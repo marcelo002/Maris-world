@@ -21,7 +21,7 @@
   };
 
   /* Looks: skin, hair colour, hair style (short, long, bun, curly, pigtails, thin, wavy),
-     shirt, pants, glasses, beard, kid. Change these to match the real family. */
+     shirt, pants, shoes, glasses, beard, dress, kid. Change these to match the real family. */
   const GUIDES = {
     mommy: { name: { en: 'Mommy', pt: 'Mamãe' }, g: 'f', look: { skin: '#F2C9A0', hair: '#6B4226', style: 'long', shirt: '#F25F8B', pants: '#3D5A99' } },
     daddy: { name: { en: 'Daddy', pt: 'Papai' }, g: 'm', look: { skin: '#E8B98E', hair: '#3B2A20', style: 'short', shirt: '#3A9AD9', pants: '#45474F', beard: true } },
@@ -30,7 +30,7 @@
     papa: { name: { en: 'Papa', pt: 'Papa' }, g: 'm', look: { skin: '#E8B98E', hair: '#D9D4CF', style: 'thin', shirt: '#E8453C', pants: '#6B5B45', glasses: true } },
     gail: { name: { en: 'Nana Gail', pt: 'Nana Gail' }, g: 'f', look: { skin: '#F6D2B4', hair: '#EDE6DF', style: 'curly', shirt: '#2EB8A6', pants: '#3E5C76', glasses: true } },
     spera: { name: { en: 'Nana Spera', pt: 'Nana Spera' }, g: 'f', look: { skin: '#E9BE95', hair: '#8F8A86', style: 'wavy', shirt: '#F58A2A', pants: '#6B4E3D' } },
-    mari: { name: { en: 'Mari', pt: 'Mari' }, g: 'f', look: { skin: '#F4CDA8', hair: '#7A4B2A', style: 'pigtails', shirt: '#F7C928', pants: '#F78FB3', kid: true } },
+    mari: { name: { en: 'Mari', pt: 'Mari' }, g: 'f', look: { skin: '#F4CDA8', hair: '#7A4B2A', style: 'pigtails', shirt: '#FFD23F', pants: '#F58FB5', shoes: '#EF6F9C', dress: true, kid: true } },
   };
 
   const GENERIC = {

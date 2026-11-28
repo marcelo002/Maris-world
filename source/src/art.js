@@ -1,7 +1,7 @@
 /* Mari's World: original cartoon art, drawn as SVG.
    Every item is centred on 0,0 and fits roughly inside a 200 x 200 box. */
 (function (G) {
-  const INK = '#2d2a32';
+  const INK = '#3b2a3f';
   const S = `stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
   const eyes = (dx, y, r = 9) =>
     `<circle cx="${-dx}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${dx}" cy="${y}" r="${r}" fill="${INK}"/>` +
@@ -301,19 +301,30 @@
     <path d="M0 -26 L6 -18 L16 -20 L18 -10 L26 -6 L22 4 L26 12 L18 18 L16 26 L6 24 L0 30 L-6 24 L-16 26 L-18 18 L-26 12 L-22 4 L-26 -6 L-18 -10 L-16 -20 L-6 -18Z" fill="#8899aa"/>
     <circle r="9" fill="#fff"/>`;
 
-  /* ---------- people ---------- */
+  /* ---------- people ----------
+     One base character, customised per family member from data.js looks.
+     Shapes use ${S}, so polish() gives them two-tone shading and soft outlines. */
+  const F = c => `fill="${c}" ${S}`;
+  const shine = (x, y, rx, ry, rot = -20, op = 0.3) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`;
   function hairBack(p, H, R) {
     const c = p.hair;
-    if (p.style === 'long') return `<path d="M${-R - 8} ${H} Q${-R - 12} ${H - R - 16} 0 ${H - R - 12} Q${R + 12} ${H - R - 16} ${R + 8} ${H} L${R + 16} ${H + R + 40} Q0 ${H + R + 54} ${-R - 16} ${H + R + 40}Z" fill="${c}" ${S}/>`;
-    if (p.style === 'wavy') return `<path d="M${-R - 10} ${H + 10} Q${-R - 14} ${H - R - 14} 0 ${H - R - 12} Q${R + 14} ${H - R - 14} ${R + 10} ${H + 10} Q${R + 20} ${H + 30} ${R + 4} ${H + 46} Q${-R - 4} ${H + 52} ${-R - 4} ${H + 46} Q${-R - 22} ${H + 30} ${-R - 10} ${H + 10}Z" fill="${c}" ${S}/>`;
-    if (p.style === 'bun') return `<circle cx="0" cy="${H - R - 14}" r="26" fill="${c}" ${S}/>`;
-    if (p.style === 'pigtails') return `<circle cx="${-R - 14}" cy="${H - 6}" r="22" fill="${c}" ${S}/><circle cx="${R + 14}" cy="${H - 6}" r="22" fill="${c}" ${S}/>
-      <circle cx="${-R - 2}" cy="${H - 22}" r="9" fill="#F25F8B" ${S}/><circle cx="${R + 2}" cy="${H - 22}" r="9" fill="#F25F8B" ${S}/>`;
+    if (p.style === 'long') return `<path d="M${-R * 1.08} ${H - R * 0.1} Q${-R * 1.25} ${H - R * 1.15} 0 ${H - R * 1.12} Q${R * 1.25} ${H - R * 1.15} ${R * 1.08} ${H - R * 0.1} Q${R * 1.18} ${H + R * 0.7} ${R * 1.18} ${H + R * 1.25} Q${R * 0.98} ${H + R * 1.45} ${R * 0.7} ${H + R * 1.3} Q${R * 0.4} ${H + R * 1.2} 0 ${H + R * 1.1} Q${-R * 0.4} ${H + R * 1.2} ${-R * 0.7} ${H + R * 1.3} Q${-R * 0.98} ${H + R * 1.45} ${-R * 1.18} ${H + R * 1.25} Q${-R * 1.18} ${H + R * 0.7} ${-R * 1.08} ${H - R * 0.1}Z" ${F(c)}/>`;
+    if (p.style === 'wavy') return `<path d="M${-R - 10} ${H + 10} Q${-R - 14} ${H - R - 14} 0 ${H - R - 12} Q${R + 14} ${H - R - 14} ${R + 10} ${H + 10} Q${R + 20} ${H + 30} ${R + 4} ${H + 46} Q${-R - 4} ${H + 52} ${-R - 4} ${H + 46} Q${-R - 22} ${H + 30} ${-R - 10} ${H + 10}Z" ${F(c)}/>`;
+    if (p.style === 'bun') return `<circle cx="0" cy="${H - R - 14}" r="26" ${F(c)}/>` + shine(-8, H - R - 24, 9, 5);
+    if (p.style === 'pigtails') {
+      let s = '';
+      for (const sx of [-1, 1]) {
+        s += `<path d="M${sx * R * 0.95} ${H - R * 0.45} Q${sx * R * 1.75} ${H - R * 0.75} ${sx * R * 1.72} ${H + R * 0.05} Q${sx * R * 1.7} ${H + R * 0.7} ${sx * R * 1.25} ${H + R * 0.55} Q${sx * R * 1.15} ${H + R * 0.1} ${sx * R * 0.95} ${H - R * 0.45}Z" ${F(c)}/>`;
+        s += shine(sx * R * 1.45, H - R * 0.3, 9, 5, sx * -30);
+        s += `<circle cx="${sx * R * 1.0}" cy="${H - R * 0.52}" r="${R * 0.17}" ${F('#EF6F9C')}/>`;
+      }
+      return s;
+    }
     if (p.style === 'curly') {
       let s = '';
       for (let i = 0; i <= 8; i++) {
         const a = Math.PI + (i / 8) * Math.PI;
-        s += `<circle cx="${(Math.cos(a) * (R + 4)).toFixed(1)}" cy="${(H + Math.sin(a) * (R + 4) + 8).toFixed(1)}" r="20" fill="${c}" ${S}/>`;
+        s += `<circle cx="${(Math.cos(a) * (R + 4)).toFixed(1)}" cy="${(H + Math.sin(a) * (R + 4) + 8).toFixed(1)}" r="20" ${F(c)}/>`;
       }
       return s;
     }
@@ -327,44 +338,69 @@
       for (let i = 0; i < 5; i++) s += `<circle cx="${-R * 0.7 + i * R * 0.35}" cy="${H - R * 0.78}" r="17" fill="${c}"/>`;
       return s;
     }
-    return `<path d="M${-R - 2} ${H + 4} Q${-R - 4} ${H - R * 1.2} 0 ${H - R - 4} Q${R + 4} ${H - R * 1.2} ${R + 2} ${H + 4} Q${R * 0.7} ${H - R * 0.55} ${R * 0.15} ${H - R * 0.62} Q${-R * 0.5} ${H - R * 0.45} ${-R - 2} ${H + 4}Z" fill="${c}" ${S}/>`;
+    if (p.style === 'long') return `<path d="M${-R * 1.04} ${H + R * 0.05} Q${-R * 1.12} ${H - R * 1.1} ${R * 0.1} ${H - R * 1.08} Q${R * 1.15} ${H - R * 1.02} ${R * 1.04} ${H + R * 0.1} Q${R * 0.92} ${H - R * 0.42} ${R * 0.55} ${H - R * 0.55} Q${R * 0.05} ${H - R * 0.62} ${-R * 0.35} ${H - R * 0.42} Q${-R * 0.62} ${H - R * 0.3} ${-R * 0.82} ${H - R * 0.42} Q${-R * 0.95} ${H - R * 0.3} ${-R * 1.04} ${H + R * 0.05}Z" ${F(c)}/>` + shine(-R * 0.3, H - R * 0.85, R * 0.38, R * 0.08, -12);
+    if (p.style === 'pigtails') return `<path d="M${-R * 1.03} ${H - R * 0.05} Q${-R * 1.1} ${H - R * 1.08} 0 ${H - R * 1.06} Q${R * 1.1} ${H - R * 1.08} ${R * 1.03} ${H - R * 0.05} Q${R * 0.88} ${H - R * 0.5} ${R * 0.6} ${H - R * 0.44} Q${R * 0.45} ${H - R * 0.62} ${R * 0.2} ${H - R * 0.46} Q0 ${H - R * 0.64} ${-R * 0.22} ${H - R * 0.46} Q${-R * 0.45} ${H - R * 0.62} ${-R * 0.62} ${H - R * 0.44} Q${-R * 0.88} ${H - R * 0.5} ${-R * 1.03} ${H - R * 0.05}Z" ${F(c)}/>` + shine(-R * 0.3, H - R * 0.85, R * 0.32, R * 0.07, -10);
+    return `<path d="M${-R - 2} ${H + 4} Q${-R - 4} ${H - R * 1.2} 0 ${H - R - 4} Q${R + 4} ${H - R * 1.2} ${R + 2} ${H + 4} Q${R * 0.7} ${H - R * 0.55} ${R * 0.15} ${H - R * 0.62} Q${-R * 0.5} ${H - R * 0.45} ${-R - 2} ${H + 4}Z" ${F(c)}/>` + shine(-R * 0.35, H - R * 0.8, R * 0.3, R * 0.07, -12);
   }
   function face(p, H, R) {
-    const skinLine = darken(p.skin, 0.62), brow = darken(p.hair, 0.7);
-    let s = `<ellipse cx="${-R - 2}" cy="${H + 4}" rx="9" ry="13" fill="${p.skin}" ${S}/><ellipse cx="${R + 2}" cy="${H + 4}" rx="9" ry="13" fill="${p.skin}" ${S}/>`;
-    s += `<circle cx="0" cy="${H}" r="${R}" fill="${p.skin}" ${S}/>`;
-    s += `<path d="M${-R * 0.62} ${H + R * 0.55} Q0 ${H + R * 1.15} ${R * 0.62} ${H + R * 0.55} Q${R * 0.3} ${H + R * 0.98} 0 ${H + R * 0.98} Q${-R * 0.3} ${H + R * 0.98} ${-R * 0.62} ${H + R * 0.55}Z" fill="${skinLine}" opacity=".12"/>`;
-    s += eyes(R * 0.36, H - 2, R * 0.13) + cheeks(R * 0.55, H + R * 0.3);
-    s += `<path d="M${-R * 0.52} ${H - R * 0.34} Q${-R * 0.36} ${H - R * 0.46} ${-R * 0.2} ${H - R * 0.36} M${R * 0.2} ${H - R * 0.36} Q${R * 0.36} ${H - R * 0.46} ${R * 0.52} ${H - R * 0.34}" fill="none" stroke="${brow}" stroke-width="4.5" stroke-linecap="round"/>`;
-    s += `<path d="M${-R * 0.07} ${H + R * 0.14} Q0 ${H + R * 0.24} ${R * 0.07} ${H + R * 0.14}" fill="none" stroke="${skinLine}" stroke-width="3.5" stroke-linecap="round"/>`;
+    const skin = p.skin, sl = darken(skin, 0.62), brow = darken(p.hair, 0.65);
+    let s = `<ellipse cx="${-R * 0.98}" cy="${H + R * 0.12}" rx="${R * 0.16}" ry="${R * 0.21}" ${F(skin)}/><ellipse cx="${R * 0.98}" cy="${H + R * 0.12}" rx="${R * 0.16}" ry="${R * 0.21}" ${F(skin)}/>`;
+    s += `<path d="M0 ${H - R * 0.95} Q${R * 1.02} ${H - R * 0.95} ${R} ${H + R * 0.05} Q${R * 0.98} ${H + R * 0.92} 0 ${H + R * 0.92} Q${-R * 0.98} ${H + R * 0.92} ${-R} ${H + R * 0.05} Q${-R * 1.02} ${H - R * 0.95} 0 ${H - R * 0.95}Z" ${F(skin)}/>`;
+    s += `<ellipse cx="${-R * 0.58}" cy="${H + R * 0.38}" rx="${R * 0.19}" ry="${R * 0.12}" fill="#ff7f97" opacity=".38"/><ellipse cx="${R * 0.58}" cy="${H + R * 0.38}" rx="${R * 0.19}" ry="${R * 0.12}" fill="#ff7f97" opacity=".38"/>`;
+    const ex = R * 0.36, ey = H + R * 0.06;
+    let e = '';
+    for (const sx of [-1, 1]) {
+      const cx = sx * ex, px = cx + R * 0.03;
+      e += `<ellipse cx="${cx}" cy="${ey}" rx="${R * 0.17}" ry="${R * 0.21}" fill="#fff"/>`;
+      e += `<ellipse cx="${px}" cy="${ey + R * 0.03}" rx="${R * 0.12}" ry="${R * 0.15}" fill="${INK}"/>`;
+      e += `<circle cx="${px + R * 0.045}" cy="${ey - R * 0.03}" r="${R * 0.05}" fill="#fff"/><circle cx="${px - R * 0.04}" cy="${ey + R * 0.08}" r="${R * 0.022}" fill="#fff"/>`;
+      e += `<path d="M${cx - R * 0.19} ${ey - R * 0.06} Q${cx} ${ey - R * 0.29} ${cx + R * 0.19} ${ey - R * 0.06}" fill="none" stroke="${INK}" stroke-width="${(R * 0.055).toFixed(1)}" stroke-linecap="round"/>`;
+    }
+    s += `<g class="eyes" style="animation-delay:-${(Math.random() * 5).toFixed(2)}s">${e}</g>`;
+    for (const sx of [-1, 1]) {
+      const cx = sx * ex;
+      s += `<path d="M${cx - R * 0.15} ${ey - R * 0.38} Q${cx} ${ey - R * 0.48} ${cx + R * 0.15} ${ey - R * 0.38}" fill="none" stroke="${brow}" stroke-width="${(R * 0.07).toFixed(1)}" stroke-linecap="round"/>`;
+    }
+    s += `<path d="M${-R * 0.07} ${H + R * 0.3} Q0 ${H + R * 0.37} ${R * 0.07} ${H + R * 0.3}" fill="none" stroke="${sl}" stroke-width="${(R * 0.05).toFixed(1)}" stroke-linecap="round"/>`;
     if (p.beard) s += `<path d="M${-R + 4} ${H + 6} Q${-R + 6} ${H + R + 14} 0 ${H + R + 16} Q${R - 6} ${H + R + 14} ${R - 4} ${H + 6} Q${R * 0.5} ${H + R * 0.6} 0 ${H + R * 0.55} Q${-R * 0.5} ${H + R * 0.6} ${-R + 4} ${H + 6}Z" fill="${p.hair}" opacity=".92"/>`;
-    s += `<g class="mouth"><path d="M${-R * 0.3} ${H + R * 0.38} Q0 ${H + R * 0.78} ${R * 0.3} ${H + R * 0.38}Z" fill="#b23a48" stroke="${darken('#b23a48', 0.6)}" stroke-width="3.5" stroke-linejoin="round"/><path d="M${-R * 0.16} ${H + R * 0.58} Q0 ${H + R * 0.5} ${R * 0.16} ${H + R * 0.58} Q0 ${H + R * 0.7} ${-R * 0.16} ${H + R * 0.58}Z" fill="#f07e8e"/></g>`;
-    if (p.glasses) s += `<circle cx="${-R * 0.36}" cy="${H - 2}" r="${R * 0.28}" fill="#fff" fill-opacity=".25" stroke="#4a3b52" stroke-width="4"/><circle cx="${R * 0.36}" cy="${H - 2}" r="${R * 0.28}" fill="#fff" fill-opacity=".25" stroke="#4a3b52" stroke-width="4"/><path d="M${-R * 0.08} ${H - 4} L${R * 0.08} ${H - 4}" stroke="#4a3b52" stroke-width="4"/>`;
+    const mw = R * (p.kid ? 0.32 : 0.27), my = H + R * 0.47;
+    const mouth = `M${-mw} ${my} Q0 ${my + mw * 1.35} ${mw} ${my} Q0 ${my + mw * 0.25} ${-mw} ${my}Z`;
+    s += `<g class="mouth"><path d="${mouth}" fill="#8f2f45"/><ellipse cx="0" cy="${my + mw * 0.72}" rx="${mw * 0.5}" ry="${mw * 0.24}" fill="#f2808f"/><path d="M${-mw * 0.78} ${my + mw * 0.12} Q0 ${my + mw * 0.36} ${mw * 0.78} ${my + mw * 0.12}" fill="none" stroke="#fff" stroke-width="${(mw * 0.2).toFixed(1)}" stroke-linecap="round" opacity=".95"/><path d="${mouth}" fill="none" stroke="#6e2236" stroke-width="${(R * 0.045).toFixed(1)}" stroke-linejoin="round"/></g>`;
+    if (p.glasses) s += `<circle cx="${-ex}" cy="${ey}" r="${R * 0.27}" fill="#fff" fill-opacity=".2" stroke="#4a3b52" stroke-width="4"/><circle cx="${ex}" cy="${ey}" r="${R * 0.27}" fill="#fff" fill-opacity=".2" stroke="#4a3b52" stroke-width="4"/><path d="M${-R * 0.09} ${ey - 2} L${R * 0.09} ${ey - 2}" stroke="#4a3b52" stroke-width="4"/>`;
     return s;
   }
-  const hairShine = (H, R) => `<path d="M${-R * 0.55} ${H - R * 0.72} Q${-R * 0.2} ${H - R * 1.0} ${R * 0.25} ${H - R * 0.92}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".3"/>`;
-  A.head = (p) => {
-    const R = 58;
-    return hairBack(p, 0, R) + face(p, 0, R) + hairFront(p, 0, R) + (p.style !== 'thin' ? hairShine(0, R) : '');
-  };
+  A.head = (p) => { const R = 58; return hairBack(p, 0, R) + face(p, 0, R) + hairFront(p, 0, R); };
+
+  /* curved arm: outline, skin, sleeve over the first part, mitten hand */
+  function limb(x1, y1, cx, cy, x2, y2, sleeve, skin, len = 55) {
+    const d = `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`, k = 'pathLength="100" fill="none" stroke-linecap="round"';
+    return `<path d="${d}" fill="none" stroke="${darken(skin, 0.62)}" stroke-width="31" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="23" stroke-linecap="round"/>` +
+      `<path d="${d}" ${k} stroke-dasharray="${len} 200" stroke="${darken(sleeve, 0.6)}" stroke-width="36"/><path d="${d}" ${k} stroke-dasharray="${len - 1} 200" stroke="${sleeve}" stroke-width="28"/>` +
+      `<circle cx="${x2}" cy="${y2}" r="17" ${F(skin)}/><ellipse cx="${x2 + (x2 > x1 ? -11 : 11)}" cy="${y2 - 11}" rx="7" ry="9" ${F(skin)}/>`;
+  }
   A.person = (p) => {
     const kid = !!p.kid;
-    const R = kid ? 60 : 56, L = kid ? -64 : -96, T = kid ? -142 : -204, Hc = T - R + 6;
-    const bw = kid ? 46 : 52, shirtD = darken(p.shirt, 0.82), pantsD = darken(p.pants, 0.8);
-    let s = '';
-    s += `<ellipse cx="0" cy="6" rx="${bw + 26}" ry="13" fill="#1b1030" opacity=".16"/>`;
-    s += `<rect x="${-bw + 6}" y="${L - 6}" width="${bw - 10}" height="${-L}" rx="12" fill="${p.pants}" ${S}/><rect x="4" y="${L - 6}" width="${bw - 10}" height="${-L}" rx="12" fill="${p.pants}" ${S}/>`;
-    s += `<rect x="4" y="${L - 6}" width="${(bw - 10) * 0.4}" height="${-L - 4}" rx="8" fill="${pantsD}" opacity=".5"/>`;
-    s += `<path d="M${-bw / 2 - 30} 4 Q${-bw / 2 - 28} -16 ${-bw / 2} -14 Q${-bw / 2 + 24} -14 ${-bw / 2 + 24} 4Z" fill="#4a3b52" stroke="#2f2536" stroke-width="3"/><path d="M${bw / 2 - 24} 4 Q${bw / 2 - 24} -14 ${bw / 2} -14 Q${bw / 2 + 28} -16 ${bw / 2 + 30} 4Z" fill="#4a3b52" stroke="#2f2536" stroke-width="3"/>`;
-    s += `<ellipse cx="${-bw / 2 - 6}" cy="-8" rx="9" ry="3.5" fill="#fff" opacity=".35"/><ellipse cx="${bw / 2 + 6}" cy="-8" rx="9" ry="3.5" fill="#fff" opacity=".35"/>`;
-    s += `<path d="M${-bw + 6} ${T + 18} L${-bw - 18} ${L - 10}" stroke="${darken(p.shirt, 0.6)}" stroke-width="30" stroke-linecap="round"/><path d="M${-bw + 6} ${T + 18} L${-bw - 18} ${L - 10}" stroke="${p.shirt}" stroke-width="21" stroke-linecap="round"/><circle cx="${-bw - 18}" cy="${L - 4}" r="15" fill="${p.skin}" ${S}/>`;
-    s += `<path d="M${-bw} ${L + 4} L${-bw} ${T + 26} Q${-bw} ${T} ${-bw + 26} ${T} L${bw - 26} ${T} Q${bw} ${T} ${bw} ${T + 26} L${bw} ${L + 4}Z" fill="${p.shirt}" ${S}/>`;
-    s += `<path d="M${bw * 0.35} ${T + 4} Q${bw - 4} ${T + 4} ${bw - 3} ${T + 30} L${bw - 3} ${L + 2} L${bw * 0.45} ${L + 2}Z" fill="${shirtD}" opacity=".55"/>`;
-    s += `<path d="M-20 ${T + 1} Q0 ${T + 26} 20 ${T + 1}" fill="${darken(p.skin, 0.9)}" stroke="${darken(p.shirt, 0.6)}" stroke-width="4"/>`;
-    s += `<g class="arm"><path d="M${bw - 6} ${T + 18} L${bw + 18} ${L - 10}" stroke="${darken(p.shirt, 0.6)}" stroke-width="30" stroke-linecap="round"/><path d="M${bw - 6} ${T + 18} L${bw + 18} ${L - 10}" stroke="${p.shirt}" stroke-width="21" stroke-linecap="round"/><circle cx="${bw + 18}" cy="${L - 4}" r="15" fill="${p.skin}" ${S}/></g>`;
-    s += `<rect x="-12" y="${T - 16}" width="24" height="22" fill="${darken(p.skin, 0.9)}"/>`;
-    s += hairBack(p, Hc, R) + face(p, Hc, R) + hairFront(p, Hc, R) + (p.style !== 'thin' ? hairShine(Hc, R) : '');
-    return s;
+    const R = kid ? 66 : 64, top = kid ? -168 : -262, hip = kid ? -78 : -128, wt = kid ? 40 : 46, wb = kid ? (p.dress ? 66 : 46) : 58;
+    const leg = kid ? 14 : 19, lx = kid ? 17 : 22, shoe = p.shoes || '#5b4a66';
+    let s = `<ellipse cx="0" cy="4" rx="${wb + 44}" ry="15" fill="#3b1f35" opacity=".16"/>`;
+    for (const x0 of [-lx, lx]) s += `<path d="M${x0 - leg} ${hip - 6} L${x0 + leg} ${hip - 6} L${x0 + leg * 0.75} -16 Q${x0} -10 ${x0 - leg * 0.75} -16Z" ${F(p.pants)}/>`;
+    const sw = kid ? 0.8 : 1;
+    for (const sx of [-1, 1]) s += `<path d="M${sx * 5 * sw} -2 Q${sx * 4 * sw} ${-28 * sw} ${sx * 26 * sw} ${-28 * sw} Q${sx * 52 * sw} ${-28 * sw} ${sx * 56 * sw} ${-6 * sw} Q${sx * 57 * sw} 4 ${sx * 46 * sw} 4 L${sx * 12 * sw} 4 Q${sx * 5 * sw} 4 ${sx * 5 * sw} -2Z" ${F(shoe)}/>` + shine(sx * 30 * sw, -20 * sw, 9, 3.5, 0, 0.35);
+    s += limb(-wt + 8, top + 24, -wt - 22, top + 70, -wt - 16, hip + 4, p.shirt, p.skin);
+    s += `<path d="M${-wt} ${top + 26} Q${-wt} ${top} ${-wt + 26} ${top} L${wt - 26} ${top} Q${wt} ${top} ${wt} ${top + 26} L${wb} ${hip + 4} Q${wb + 3} ${hip + 18} ${wb - 13} ${hip + 18} L${-wb + 13} ${hip + 18} Q${-wb - 3} ${hip + 18} ${-wb} ${hip + 4}Z" ${F(p.shirt)}/>`;
+    s += shine(-wt * 0.5, top + 28, 14, 7, -30, 0.25);
+    if (p.dress) {
+      s += `<path d="M${-wb + 8} ${hip + 6} ${Array.from({ length: 6 }, () => `q${((wb * 2 - 16) / 12).toFixed(1)} 10 ${((wb * 2 - 16) / 6).toFixed(1)} 0`).join(' ')}" fill="none" stroke="#fff" stroke-width="5" opacity=".75" stroke-linecap="round"/>`;
+      s += `<g transform="translate(-14 ${top + 44})">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.cos(a * Math.PI / 180) * 7).toFixed(1)}" cy="${(Math.sin(a * Math.PI / 180) * 7).toFixed(1)}" r="6" fill="#fff"/>`).join('')}<circle r="5" fill="#EF6F9C"/></g>`;
+    } else if (!kid) {
+      s += `<path d="M22 ${top + 64} c-6 -9 -18 -2 -10 7 l10 9 l10 -9 c8 -9 -4 -16 -10 -7z" fill="#fff" opacity=".85"/>`;
+    }
+    s += `<path d="M-20 ${top + 1} Q0 ${top + 24} 20 ${top + 1}" fill="${darken(p.skin, 0.93)}" stroke="${darken(p.shirt, 0.6)}" stroke-width="4"/>`;
+    s += `<g class="arm">${limb(wt - 8, top + 24, wt + 22, top + 70, wt + 16, hip + 4, p.shirt, p.skin)}</g>`;
+    s += `<rect x="-12" y="${top - 16}" width="24" height="22" fill="${darken(p.skin, 0.88)}"/>`;
+    const Hc = top - R * (kid ? 0.84 : 0.88);
+    s += hairBack(p, Hc, R) + face(p, Hc, R) + hairFront(p, Hc, R);
+    return `<g transform="scale(${kid ? 0.9 : 0.88})">${s}</g>`;
   };
 
   /* ---------- scenery ---------- */
@@ -378,6 +414,38 @@
   A.bench = () => `<rect x="-120" y="-60" width="240" height="22" rx="8" fill="#C77B3A" ${S}/><rect x="-120" y="-30" width="240" height="22" rx="8" fill="#C77B3A" ${S}/><rect x="-130" y="0" width="260" height="24" rx="8" fill="#D98C48" ${S}/><rect x="-110" y="20" width="16" height="50" fill="#4a3b52"/><rect x="94" y="20" width="16" height="50" fill="#4a3b52"/>`;
   A.crate = (fruit) => `<rect x="-90" y="-20" width="180" height="90" rx="8" fill="#D9A15A" ${S}/><path d="M-90 10 L90 10 M-90 40 L90 40" stroke="#b97f3c" stroke-width="5"/>${[-60, -20, 20, 60].map(x => `<g transform="translate(${x} -30) scale(.3)">${A[fruit]()}</g>`).join('')}`;
   A.watering = () => `<path d="M-60 -40 L40 -40 L50 60 L-70 60Z" fill="#3A9AD9" ${S}/><path d="M40 -10 L110 -60 L118 -50 L50 10Z" fill="#3A9AD9" ${S}/><path d="M-60 -40 Q-110 -40 -100 10 Q-96 40 -66 30" fill="none" stroke="#2b78b5" stroke-width="12" stroke-linecap="round"/>`;
+
+  /* ---------- house scene pieces (storybook style) ---------- */
+  A.window = () => {
+    let s = `<rect x="-150" y="-140" width="300" height="270" rx="22" fill="#FBF3EA" ${S}/>
+      <rect x="-130" y="-120" width="260" height="230" rx="12" fill="url(#winsky)"/>
+      <path d="M-130 70 Q-60 10 10 50 Q70 15 130 45 L130 110 L-130 110Z" fill="#9fd07e"/><path d="M-130 92 Q-40 55 50 80 Q100 70 130 82 L130 110 L-130 110Z" fill="#84bf63"/>
+      <circle cx="78" cy="-62" r="40" fill="#ffd76a" opacity=".25"/><circle cx="78" cy="-62" r="26" fill="#ffd76a"/>
+      <g fill="#fff" opacity=".9"><ellipse cx="-62" cy="-50" rx="38" ry="15"/><ellipse cx="-42" cy="-62" rx="22" ry="16"/></g>
+      <path d="M0 -120 L0 110 M-130 -5 L130 -5" stroke="#f3e6d6" stroke-width="12"/>
+      <rect x="-172" y="122" width="344" height="24" rx="10" fill="#F7E9D9" ${S}/>
+      <rect x="-200" y="-176" width="400" height="16" rx="8" fill="#b97a50"/><circle cx="-204" cy="-168" r="13" fill="#d99a5c"/><circle cx="204" cy="-168" r="13" fill="#d99a5c"/>`;
+    for (const sx of [-1, 1]) s += `<path d="M${sx * 196} -162 L${sx * 118} -162 Q${sx * 130} -40 ${sx * 146} 20 Q${sx * 120} 60 ${sx * 142} 150 L${sx * 204} 150 Q${sx * 196} 60 ${sx * 206} 20 Q${sx * 196} -60 ${sx * 196} -162Z" fill="#F08FAE" ${S}/>
+      <path d="M${sx * 150} -150 Q${sx * 160} -40 ${sx * 172} 20 Q${sx * 160} 80 ${sx * 172} 140" fill="none" stroke="#d46b8d" stroke-width="4" opacity=".6"/>
+      <path d="M${sx * 140} 20 Q${sx * 175} 34 ${sx * 210} 18" fill="none" stroke="#f9d36a" stroke-width="10" stroke-linecap="round"/>`;
+    return s;
+  };
+  A.sleepyCat = () => `
+    <path d="M-70 0 Q-72 -46 -20 -52 Q40 -60 64 -30 Q74 -14 70 0Z" fill="#A9B1BB" ${S}/>
+    <path d="M-10 -50 Q-4 -30 -12 -4 M14 -54 Q20 -32 12 -4" stroke="#8a929d" stroke-width="5" fill="none"/>
+    <path d="M64 -6 Q100 -4 96 -30" fill="none" stroke="#8a929d" stroke-width="12" stroke-linecap="round"/>
+    <path d="M-64 -24 L-58 -52 L-44 -36Z" fill="#A9B1BB" ${S}/><path d="M-34 -36 L-30 -62 L-16 -40Z" fill="#A9B1BB" ${S}/>
+    <path d="M-56 -22 q6 4 12 0 M-36 -24 q6 4 12 0" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="-62" cy="-12" rx="7" ry="4" fill="#ff8fa3" opacity=".5"/>
+    <text x="34" y="-76" font-size="28" font-weight="900" fill="#8c95a6" opacity=".85" font-family="Nunito, sans-serif">z</text><text x="58" y="-102" font-size="21" font-weight="900" fill="#8c95a6" opacity=".6" font-family="Nunito, sans-serif">z</text>`;
+  A.drawing = () => {
+    const ray = [0, 45, 90, 135, 180, 225, 270, 315].map(a => { const c = Math.cos(a * Math.PI / 180), n = Math.sin(a * Math.PI / 180); return `<path d="M${(-46 + c * 26).toFixed(1)} ${(-26 + n * 26).toFixed(1)} l${(c * 10).toFixed(1)} ${(n * 10).toFixed(1)}" stroke="#f7b500" stroke-width="5"/>`; }).join('');
+    return `<rect x="-86" y="-66" width="172" height="132" rx="6" fill="#ffffff" ${S}/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="-46" cy="-26" r="18" stroke="#f7b500" stroke-width="6"/>${ray}
+      <path d="M8 34 L30 4 L52 34Z M14 34 L14 50 L46 50 L46 34" stroke="#e8453c" stroke-width="5"/><path d="M-70 52 Q-20 40 70 54" stroke="#3fb443" stroke-width="6"/>
+      <circle cx="-16" cy="14" r="9" stroke="#3a7be0" stroke-width="5"/><path d="M-16 23 L-16 44 M-28 32 L-4 30 M-16 44 L-24 52 M-16 44 L-8 52" stroke="#3a7be0" stroke-width="5"/></g>
+      <rect x="-22" y="-76" width="44" height="18" fill="#f9e7a6" opacity=".85" transform="rotate(4)"/>`;
+  };
 
   /* ---------- map buildings ---------- */
   A.bHouse = () => `
@@ -422,20 +490,42 @@
     <g transform="translate(-40 40) scale(.5)">${A.flower('#F78FB3')}</g><g transform="translate(40 40) scale(.5)">${A.flower('#F7C928')}</g>
     <g transform="translate(0 0) scale(.4)">${A.butterfly()}</g>`;
 
-  /* soft coloured outlines: each shape's outline becomes a darker shade of its own fill */
+  /* Two-tone "paper toy" shading. Every filled shape with an ink outline becomes:
+     a darker base, the lit fill nudged up-left and clipped to the shape (leaving a shadow
+     crescent on the lower right, as if lit from the top left), then a soft outline in a
+     darker shade of its own colour. No SVG filters, so it stays fast on the iPad. */
   const expand = h => (h.length === 4 ? '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3] : h);
+  const num = (attrs, k) => { const m = attrs.match(new RegExp('\\s' + k + '="(-?[\\d.]+)"')); return m ? +m[1] : 0; };
+  function sizeOf(tag, attrs) {
+    if (tag === 'circle') return num(attrs, 'r') * 2;
+    if (tag === 'ellipse') return num(attrs, 'rx') + num(attrs, 'ry');
+    if (tag === 'rect') return Math.min(num(attrs, 'width'), num(attrs, 'height'));
+    const d = (attrs.match(/\sd="([^"]*)"/) || [, ''])[1], n = (d.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+    if (n.length < 2) return 40;
+    return (Math.max(...n) - Math.min(...n)) * 0.7;
+  }
+  const lineOf = hex => hex === '#ffffff' ? '#b3aac4' : darken(hex, 0.6);
+  let clipN = 0;
   function polish(svg) {
-    return svg.replace(/<(circle|ellipse|rect|path)\b([^>]*)>/g, (m, tag, attrs) => {
+    return svg.replace(/<(circle|ellipse|rect|path)\b([^>]*?)\/>/g, (m, tag, attrs) => {
       if (attrs.indexOf('stroke="' + INK + '"') < 0) return m;
       const f = attrs.match(/fill="(#[0-9a-fA-F]{3,6})"/);
       if (!f) return m;
       const hex = expand(f[1]).toLowerCase();
-      const col = hex === '#ffffff' ? '#a9b3c7' : darken(hex, 0.6);
-      return '<' + tag + attrs.replace('stroke="' + INK + '"', 'stroke="' + col + '"').replace('stroke-width="5"', 'stroke-width="4.5"') + '>';
+      const geo = attrs.replace(/\s(fill|stroke|stroke-width|stroke-linejoin|stroke-linecap)="[^"]*"/g, '');
+      const d = Math.max(2.5, Math.min(12, sizeOf(tag, geo) * 0.085)).toFixed(1);
+      const id = 'tt' + (++clipN).toString(36);
+      const dark = hex === '#ffffff' ? '#e9e4f0' : darken(hex, 0.84);
+      return `<clipPath id="${id}"><${tag}${geo}/></clipPath><${tag}${geo} fill="${dark}"/>` +
+        `<g clip-path="url(#${id})"><g transform="translate(${-d} ${-(d * 1.15).toFixed(1)})"><${tag}${geo} fill="${hex}"/></g></g>` +
+        `<${tag}${geo} fill="none" stroke="${lineOf(hex)}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>`;
     });
   }
   Object.keys(A).forEach(k => { const f = A[k]; A[k] = (...a) => polish(f(...a)); });
+  /* 64px paper-grain tile (generated noise), tiled over every scene */
+  A.GRAIN = 'data:image/png;base64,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';
   A.darken = darken;
+  A.S = S;
   A.polish = polish;
   G.MW_ART = A;
 })(typeof window !== 'undefined' ? window : globalThis);

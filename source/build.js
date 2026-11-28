@@ -2,8 +2,10 @@
 const fs = require('fs'), path = require('path');
 const src = f => fs.readFileSync(path.join(__dirname, 'src', f), 'utf8');
 const tpl = src('index.html');
+// Nunito (SIL Open Font License), embedded so the game looks the same offline on every device
+const FONT_FACE = `@font-face { font-family: Nunito; font-weight: 200 1000; font-display: block; src: url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'src', 'nunito.woff2')).toString('base64')}) format('woff2'); }`;
 const fill = (extraHead, extraBody) => tpl
-  .replace('/*CSS*/', () => src('style.css'))
+  .replace('/*CSS*/', () => src('style.css').replace('/*FONT*/', () => FONT_FACE))
   .replace('/*DATA*/', () => src('data.js'))
   .replace('/*ART*/', () => src('art.js'))
   .replace('/*GAME*/', () => src('game.js'))
