@@ -140,7 +140,7 @@
 
   /* ---------- text helpers ---------- */
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const FONT = `font-family="ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif"`;
+  const FONT = `font-family="Nunito, ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, sans-serif"`;
   const langLines = o => (settings.lang === 'both' ? (o.en === o.pt ? [o.en] : [o.en, o.pt]) : [o[settings.lang]]).filter(Boolean);
   const oneLine = o => langLines(o).join('  ·  ');
   const textW = (s, size) => String(s).length * size * 0.55;
@@ -169,7 +169,7 @@
     const h = sizes.reduce((a, b) => a + b * 1.12, 0) + 18;
     let ty = -h / 2 + 9;
     const txt = lines.map((l, i) => { ty += sizes[i] * 1.12; return `<text x="0" y="${(ty - sizes[i] * 0.24).toFixed(1)}" text-anchor="middle" font-size="${sizes[i].toFixed(1)}" font-weight="${i ? 700 : 800}" fill="${i ? sub : fg}" ${FONT}>${esc(l)}</text>`; }).join('');
-    return `<g transform="translate(${x} ${y})" class="label" ${o.attrs || ''}><rect x="${(-w / 2).toFixed(1)}" y="${(-h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(h / 2, o.rx || 24).toFixed(1)}" fill="${bg}" ${o.stroke ? `stroke="${o.stroke}" stroke-width="4"` : ''} filter="url(#lift)"/>${txt}</g>`;
+    return `<g transform="translate(${x} ${y})" class="label" ${o.attrs || ''}><rect x="${(-w / 2).toFixed(1)}" y="${(-h / 2 + 5).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(h / 2, o.rx || 24).toFixed(1)}" fill="#3b1f35" opacity=".13"/><rect x="${(-w / 2).toFixed(1)}" y="${(-h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(h / 2, o.rx || 24).toFixed(1)}" fill="${bg}" ${o.stroke ? `stroke="${o.stroke}" stroke-width="4"` : ''}/>${txt}</g>`;
   }
   /* ribbon title across the top */
   function banner(text, color, x = 720, y = 62, size = 42, maxW = 0) {
@@ -178,31 +178,43 @@
     return `<g transform="translate(${x} ${y})" class="banner">
       <path d="M${-w / 2 + 6} -20 L${-w / 2 - 58} -20 L${-w / 2 - 36} 6 L${-w / 2 - 58} 32 L${-w / 2 + 6} 32Z" fill="${d}"/>
       <path d="M${w / 2 - 6} -20 L${w / 2 + 58} -20 L${w / 2 + 36} 6 L${w / 2 + 58} 32 L${w / 2 - 6} 32Z" fill="${d}"/>
-      <rect x="${-w / 2}" y="-38" width="${w}" height="76" rx="18" fill="${color}" filter="url(#lift)"/>
+      <rect x="${-w / 2}" y="-31" width="${w}" height="76" rx="18" fill="#3b1f35" opacity=".14"/><rect x="${-w / 2}" y="-38" width="${w}" height="76" rx="18" fill="${color}"/>
       <rect x="${-w / 2 + 8}" y="-31" width="${w - 16}" height="26" rx="12" fill="#fff" opacity=".18"/>
       <text x="0" y="15" text-anchor="middle" font-size="${size}" font-weight="900" fill="#fff" stroke="${d}" stroke-width="6" paint-order="stroke" ${FONT}>${esc(text)}</text></g>`;
   }
-  /* question card with a repeat button */
+  /* chunky round "candy" button: darker base for a pressable 3D edge, soft top shine */
+  const candy = (r, col, icon) => `<circle cy="7" r="${r}" fill="${darken(col, 0.72)}"/><circle r="${r}" fill="${col}"/><ellipse cy="${-r * 0.45}" rx="${r * 0.62}" ry="${r * 0.32}" fill="#fff" opacity=".3"/>${icon}`;
+  const speakerIcon = `<path d="M-15 -10 L-5 -10 L8 -21 L8 21 L-5 10 L-15 10Z" fill="#fff"/><path d="M15 -10 Q23 0 15 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+  /* question: a big speaker button first; the words are smaller, for grown-ups */
   function cardSvg(obj, extra) {
     const lines = langLines(obj);
-    const maxW = 860;
-    const big = Math.min(38, maxW / (Math.max(1, lines[0].length) * 0.55));
-    const small = lines[1] ? Math.min(31, maxW / (lines[1].length * 0.55)) : 0;
-    const h = 30 + big * 1.15 + (small ? small * 1.2 : 0) + (extra ? 34 : 0);
-    let s = `<g transform="translate(345 118)"><rect width="1010" height="${h}" rx="28" fill="#fff" opacity=".97" filter="url(#lift)"/>
-      <g transform="translate(58 ${h / 2})" data-tap="repeat"><g class="it">${hit(44)}<circle r="38" fill="#3A7BE0"/><circle r="38" fill="none" stroke="#2c63b8" stroke-width="4"/>
-      <path d="M-16 -10 L-6 -10 L8 -22 L8 22 L-6 10 L-16 10Z" fill="#fff"/><path d="M14 -10 Q22 0 14 10 M19 -17 Q32 0 19 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g>`;
-    s += `<text x="118" y="${18 + big}" font-size="${big.toFixed(1)}" font-weight="800" fill="#3a2f45" ${FONT}>${esc(lines[0])}</text>`;
-    if (lines[1]) s += `<text x="118" y="${18 + big * 1.15 + small}" font-size="${small.toFixed(1)}" font-weight="700" fill="#8a5fb5" ${FONT}>${esc(lines[1])}</text>`;
-    if (extra) s += `<text x="118" y="${h - 16}" font-size="24" font-weight="700" fill="#9a8fa6" ${FONT}>${esc(extra)}</text>`;
+    const big = Math.min(32, 700 / (Math.max(1, lines[0].length) * 0.55));
+    const small = lines[1] ? Math.min(23, 700 / (lines[1].length * 0.55)) : 0;
+    const tw = Math.max(textW(lines[0], big), small ? textW(lines[1], small) : 0, extra ? textW(extra, 20) : 0);
+    const w = Math.min(900, tw + 150), h = Math.max(96, 28 + big * 1.1 + (small ? small * 1.25 : 0) + (extra ? 26 : 0));
+    const x0 = 740 - w / 2, y0 = 30, r = Math.min(h / 2, 48);
+    let s = `<g transform="translate(${x0} ${y0})"><rect y="6" width="${w}" height="${h}" rx="${r}" fill="#3b1f35" opacity=".12"/><rect width="${w}" height="${h}" rx="${r}" fill="#fff" opacity=".95"/>
+      <g transform="translate(54 ${h / 2 - 2})" data-tap="repeat"><g class="it">${hit(48)}${candy(38, '#3A7BE0', speakerIcon)}</g></g>`;
+    const ty = h / 2 - ((small ? small * 1.25 : 0) + (extra ? 26 : 0)) / 2 + big * 0.36;
+    s += `<text x="108" y="${ty.toFixed(1)}" font-size="${big.toFixed(1)}" font-weight="900" fill="${INK}" ${FONT}>${esc(lines[0])}</text>`;
+    if (lines[1]) s += `<text x="108" y="${(ty + small * 1.25).toFixed(1)}" font-size="${small.toFixed(1)}" font-weight="800" fill="#8a6fb0" ${FONT}>${esc(lines[1])}</text>`;
+    if (extra) s += `<text x="108" y="${(ty + (small ? small * 1.25 : 0) + 26).toFixed(1)}" font-size="20" font-weight="800" fill="#9a8fa6" ${FONT}>${esc(extra)}</text>`;
     return s + '</g>';
   }
   function setCard(obj, extra) { const c = stage.querySelector('#qcard'); if (c) c.innerHTML = obj ? cardSvg(obj, extra) : ''; }
+  /* progress: a glass jar that fills with stars */
+  const JAR_SPOTS = [[-22, 38, -12], [20, 40, 14], [0, 12, 4], [-24, -14, -18], [22, -16, 10], [0, -40, -6]];
   function setProgress(done, total) {
     const g = stage.querySelector('#prog'); if (!g) return;
-    let s = '';
-    for (let i = 0; i < total; i++) s += `<g transform="translate(${i * 46} 0) scale(.24)">${A.star(i < done ? '#F7C928' : '#ffffff')}</g>`;
-    g.innerHTML = `<rect x="-30" y="-30" width="${total * 46 + 14}" height="60" rx="30" fill="#fff" opacity=".85" filter="url(#lift)"/>` + s;
+    const prev = +(g.dataset.done || 0); g.dataset.done = done;
+    let s = `<rect x="-44" y="-74" width="88" height="18" rx="7" fill="#d99a5c"/><rect x="-44" y="-74" width="88" height="7" rx="3" fill="#fff" opacity=".25"/>
+      <path d="M-40 -56 L40 -56 Q56 -42 56 -10 L56 46 Q56 66 36 66 L-36 66 Q-56 66 -56 46 L-56 -10 Q-56 -42 -40 -56Z" fill="#e6f6ff" fill-opacity=".7" stroke="#a9cfe4" stroke-width="4"/>`;
+    for (let i = 0; i < Math.min(done, JAR_SPOTS.length); i++) {
+      const [x, y, r] = JAR_SPOTS[i];
+      s += `<g transform="translate(${x} ${y}) rotate(${r}) scale(.17)"><g class="it${i >= prev ? ' pop-in' : ''}">${A.star('#F7C928')}</g></g>`;
+    }
+    s += `<path d="M-40 -38 Q-46 0 -42 42" fill="none" stroke="#fff" stroke-width="7" opacity=".6" stroke-linecap="round"/>`;
+    g.innerHTML = s;
   }
   function toast(obj, color = '#4CB944') {
     const fx = fxLayer(); if (!fx) return;
@@ -231,20 +243,40 @@
     <radialGradient id="sunglow"><stop offset="0" stop-color="#fff6b8" stop-opacity=".95"/><stop offset=".5" stop-color="#fff6b8" stop-opacity=".35"/><stop offset="1" stop-color="#fff6b8" stop-opacity="0"/></radialGradient>
     <radialGradient id="vignette" cx=".5" cy=".45" r=".75"><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a1640" stop-opacity=".16"/></radialGradient>
     <filter id="gray"><feColorMatrix type="saturate" values="0"/></filter>
+    <radialGradient id="cshadow"><stop offset="0" stop-color="#4a2438" stop-opacity=".3"/><stop offset=".65" stop-color="#4a2438" stop-opacity=".17"/><stop offset="1" stop-color="#4a2438" stop-opacity="0"/></radialGradient>
+    <pattern id="grain" width="128" height="128" patternUnits="userSpaceOnUse"><image href="${A.GRAIN}" width="128" height="128"/></pattern>
   </defs>`;
   const lg = (id, stops, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map((c, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  /* one paper-grain overlay over the whole scene (a tiny tiled image, no filters) */
+  const GRAIN = `<rect x="-200" y="-300" width="1800" height="1600" fill="url(#grain)" opacity=".45" pointer-events="none"/>`;
   const vignette = `<rect x="-200" y="-200" width="1800" height="1400" fill="url(#vignette)" pointer-events="none"/>`;
 
   /* ---------- characters ---------- */
   function guideSvg(id, x, y, s, tag = true) {
     const look = GUIDES[id].look, top = (look.kid ? -262 : -322) * s;
-    return `<g transform="translate(${x} ${y}) scale(${s})"><g class="it guide" data-guide="${id}" data-tap="guide:${id}"><circle r="150" cy="-200" fill="#fff" fill-opacity="0.001"/><g filter="url(#depth)">${A.person(look)}</g></g></g>` +
+    return `<g transform="translate(${x} ${y}) scale(${s})"><g class="it guide" data-guide="${id}" data-tap="guide:${id}"><circle r="150" cy="-200" fill="#fff" fill-opacity="0.001"/>${A.person(look)}</g></g>` +
       (tag ? pill(x, y + top - 26, [oneLine(GUIDES[id].name)], { size: 26, bg: '#3a2f45', fg: '#fff', pad: 18 }) : '');
   }
-  const item = art => `<g filter="url(#depth)">${art}</g>`;
+  const item = (art, gr = false) => `<g${gr ? ' class="gr"' : ''}>${art}</g>`;
+  /* soft contact shadow under everything that rests on the ground (class "gr"), sized from its own outline */
+  function groundShadows(root) {
+    root.querySelectorAll('.gr').forEach(g => {
+      if (g.dataset.sh) return;
+      g.dataset.sh = '1';
+      let b; try { b = g.getBBox(); } catch (e) { return; }
+      if (!b || !b.width) return;
+      const e = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+      e.setAttribute('cx', (b.x + b.width / 2).toFixed(1)); e.setAttribute('cy', (b.y + b.height - 3).toFixed(1));
+      e.setAttribute('rx', (b.width * 0.44).toFixed(1)); e.setAttribute('ry', Math.max(7, b.width * 0.075).toFixed(1));
+      e.setAttribute('fill', 'url(#cshadow)');
+      g.insertBefore(e, g.firstChild);
+    });
+  }
+  /* word labels stay hidden until Mari taps that thing */
+  function showLabel(k) { const l = stage.querySelector(`.lbl[data-k="${k}"]`); if (l) l.classList.add('on'); }
 
   /* ---------- scene chrome ---------- */
-  const homeBtn = () => place(90, 90, 1.1, hit(70) + item(A.home()), 'data-tap="home"') + pill(90, 172, [oneLine(T.map)], { size: 22, pad: 14 });
+  const homeBtn = () => place(84, 80, 1, hit(70) + candy(50, '#F25F8B', `<path d="M-24 2 L0 -22 L24 2 L24 24 L-24 24Z" fill="#fff"/><rect x="-7" y="8" width="14" height="16" rx="3" fill="#F25F8B"/>`), 'data-tap="home"');
   const fun = (x, y, s, inner) => place(x, y, s, hit(90) + item(inner), 'data-tap="fun"');
   const sunAt = (x, y, s) => `<circle cx="${x}" cy="${y}" r="${230 * s}" fill="url(#sunglow)"/>` + fun(x, y, s, A.sun());
   const skyRect = (a, b) => `<defs>${lg('skyg', [a, b])}</defs><rect x="-200" y="-300" width="1800" height="1400" fill="url(#skyg)"/>`;
@@ -252,24 +284,28 @@
   const cloud = (x, y, s) => fun(x, y, s, A.cloud());
 
   const BACKGROUNDS = {
-    house: () => `<defs>${lg('wall', ['#fff4e8', '#fbe3cf'])}${lg('floor', ['#e9b47c', '#cf9156'])}${lg('glass', ['#a8ddff', '#e3f5ff'])}
-        <pattern id="dots" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="5" fill="#f6c7d6"/><circle cx="45" cy="45" r="5" fill="#cfe3f7"/></pattern></defs>
-      <rect x="-200" y="-300" width="1800" height="1000" fill="url(#wall)"/><rect x="-200" y="-300" width="1800" height="860" fill="url(#dots)" opacity=".55"/>
-      <rect x="-200" y="560" width="1800" height="140" fill="#eadcf5"/>${Array.from({ length: 12 }, (_, i) => `<rect x="${-60 + i * 130}" y="580" width="100" height="100" rx="8" fill="none" stroke="#d7c3ea" stroke-width="5"/>`).join('')}
-      <rect x="-200" y="690" width="1800" height="22" fill="#fff"/><rect x="-200" y="710" width="1800" height="400" fill="url(#floor)"/>
-      ${[760, 830, 920].map(y => `<path d="M-200 ${y} L1600 ${y}" stroke="#bf8550" stroke-width="4" opacity=".55"/>`).join('')}
-      <g transform="translate(700 365) scale(.78)"><rect x="-170" y="-130" width="340" height="250" rx="16" fill="#fff" stroke="#c7b7d6" stroke-width="6"/><rect x="-150" y="-110" width="300" height="210" rx="8" fill="url(#glass)"/>
-        <path d="M-150 60 Q-60 10 20 50 Q90 20 150 50 L150 100 L-150 100Z" fill="#8bd45e"/><circle cx="90" cy="-50" r="26" fill="#FFD93B"/><path d="M0 -110 L0 100 M-150 -5 L150 -5" stroke="#fff" stroke-width="10"/>
-        <path d="M-200 -150 Q-180 0 -210 140 L-130 140 Q-150 10 -120 -150Z" fill="#F78FB3" stroke="#d6608a" stroke-width="4"/><path d="M200 -150 Q180 0 210 140 L130 140 Q150 10 120 -150Z" fill="#F78FB3" stroke="#d6608a" stroke-width="4"/>
-        <rect x="-220" y="-162" width="440" height="20" rx="10" fill="#C77B3A"/></g>
-      <g transform="translate(700 860)"><ellipse rx="470" ry="96" fill="#f48fb1"/><ellipse rx="430" ry="78" fill="#f8bbd0"/><ellipse rx="380" ry="60" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="20 14"/></g>
-      ${fun(1290, 340, 0.7, A.clock())}${fun(1290, 640, 0.85, A.plant())}`,
+    house: () => `<defs>${lg('wall', ['#fdeee2', '#f8dccd'])}${lg('floor', ['#dba57a', '#cf9568'])}${lg('winsky', ['#8fd0f0', '#d6f0fb'])}
+        <pattern id="wallfl" width="120" height="120" patternUnits="userSpaceOnUse"><g fill="#f3c9bb"><circle cx="30" cy="30" r="5"/><circle cx="22" cy="30" r="4"/><circle cx="38" cy="30" r="4"/><circle cx="30" cy="22" r="4"/><circle cx="30" cy="38" r="4"/><circle cx="90" cy="90" r="5"/><circle cx="82" cy="90" r="4"/><circle cx="98" cy="90" r="4"/><circle cx="90" cy="82" r="4"/><circle cx="90" cy="98" r="4"/></g><circle cx="30" cy="30" r="3" fill="#fbe3a4"/><circle cx="90" cy="90" r="3" fill="#fbe3a4"/></pattern></defs>
+      <rect x="-200" y="-300" width="1800" height="940" fill="url(#wall)"/><rect x="-200" y="-300" width="1800" height="770" fill="url(#wallfl)" opacity=".5"/>
+      <rect x="-200" y="470" width="1800" height="170" fill="#f1cbbd"/><rect x="-200" y="462" width="1800" height="16" rx="4" fill="#fbe7dc"/><rect x="-200" y="476" width="1800" height="5" fill="#d9a99a" opacity=".6"/>
+      ${Array.from({ length: 12 }, (_, i) => `<rect x="${-176 + i * 150}" y="500" width="122" height="112" rx="14" fill="none" stroke="#e3b2a3" stroke-width="4"/>`).join('')}
+      <rect x="-200" y="636" width="1800" height="600" fill="url(#floor)"/><rect x="-200" y="632" width="1800" height="14" fill="#c98e62"/>
+      ${Array.from({ length: 21 }, (_, i) => `<path d="M${700 + (i - 10) * 62} 646 L${700 + (i - 10) * 160} 1200" stroke="#b97a50" stroke-width="3" opacity=".3"/>`).join('')}
+      ${[730, 830, 950].map(y => `<path d="M-200 ${y} L1600 ${y}" stroke="#b97a50" stroke-width="2.5" opacity=".2"/>`).join('')}
+      <path d="M420 410 L620 410 L1080 1200 L640 1200Z" fill="#fff8e6" opacity=".16"/>
+      <g transform="translate(520 260) scale(.8)">${A.window()}</g>
+      ${fun(470, 357, 0.55, A.sleepyCat())}
+      ${fun(1010, 250, 0.95, A.drawing())}${fun(1250, 215, 0.75, A.clock())}
+      <g transform="translate(900 742)"><ellipse cy="10" rx="540" ry="128" fill="#d99a8a" opacity=".4"/>
+        <path d="${Array.from({ length: 44 }, (_, i) => { const a = (i / 44) * Math.PI * 2, r = i % 2 ? 1 : 1.035; return `${i ? 'L' : 'M'}${(Math.cos(a) * 530 * r).toFixed(1)} ${(Math.sin(a) * 118 * r).toFixed(1)}`; }).join(' ')}Z" fill="#f4b8c4" stroke="#e094a6" stroke-width="5" stroke-linejoin="round"/>
+        <ellipse rx="440" ry="88" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="20 14" opacity=".8"/><ellipse rx="290" ry="54" fill="#f7c6cf"/></g>
+      ${place(1352, 640, 0.78, hit(90) + item(A.plant(), true), 'data-tap="fun"')}`,
     farm: () => `${skyRect('#5fbdf0', '#d6f1ff')}${sunAt(170, 300, 0.7)}${cloud(560, 290, 0.6)}${cloud(1000, 270, 0.75)}
       <defs>${lg('h1', ['#b5e38a', '#93d066'])}${lg('h2', ['#7ccd4f', '#55a93a'])}</defs>
       <path d="M-200 500 Q200 400 600 470 Q1000 390 1600 480 L1600 1200 L-200 1200Z" fill="url(#h1)"/>
       ${[[420, 470, 0.45], [520, 455, 0.55], [640, 470, 0.4], [880, 440, 0.5], [960, 452, 0.42]].map(t => `<g transform="translate(${t[0]} ${t[1]}) scale(${t[2]})" opacity=".85">${A.roundTree('#6dbb4f')}</g>`).join('')}
-      <g transform="translate(1210 430) scale(1.15)" filter="url(#depth)">${A.bBarn()}</g>
-      <g transform="translate(1350 380)" filter="url(#depth)"><rect x="-38" y="-120" width="76" height="200" rx="10" fill="#cfd8e3" stroke="#8d9bb0" stroke-width="5"/><path d="M-38 -120 Q0 -175 38 -120Z" fill="#E8453C" stroke="#a52f28" stroke-width="5"/></g>
+      <g transform="translate(1210 430) scale(1.15)" class="gr">${A.bBarn()}</g>
+      <g transform="translate(1350 380)" class="gr"><rect x="-38" y="-120" width="76" height="200" rx="10" fill="#cfd8e3" stroke="#8d9bb0" stroke-width="5"/><path d="M-38 -120 Q0 -175 38 -120Z" fill="#E8453C" stroke="#a52f28" stroke-width="5"/></g>
       ${Array.from({ length: 11 }, (_, i) => `<rect x="${360 + i * 66}" y="455" width="18" height="86" rx="5" fill="#fff" stroke="#b9a58c" stroke-width="4"/>`).join('')}
       <rect x="350" y="472" width="690" height="14" rx="5" fill="#fff" stroke="#b9a58c" stroke-width="4"/><rect x="350" y="508" width="690" height="14" rx="5" fill="#fff" stroke="#b9a58c" stroke-width="4"/>
       <path d="M-200 600 Q300 545 800 610 Q1100 570 1600 600 L1600 1200 L-200 1200Z" fill="url(#h2)"/>
@@ -286,19 +322,19 @@
       ${[0, 1].map(r => { let x = 400, s = ''; let i = 0; while (x < 1350) { const w = 30 + ((i * 13 + r * 7) % 4) * 6, h = 92 + ((i * 5 + r) % 3) * 12, c = ['#E8453C', '#3A7BE0', '#F7C928', '#4CB944', '#9B5DE5', '#F58A2A', '#F78FB3', '#2EB8A6'][(i + r * 3) % 8]; s += `<rect x="${x}" y="${376 + r * 142 - h - 8}" width="${w}" height="${h}" rx="4" fill="${c}"/><rect x="${x + 4}" y="${376 + r * 142 - h + 10}" width="${w - 8}" height="8" fill="#fff" opacity=".55"/><rect x="${x + 4}" y="${376 + r * 142 - 34}" width="${w - 8}" height="8" fill="#fff" opacity=".55"/>`; x += w + 4; i++; } return s + `<rect x="392" y="${376 + r * 142 - 8}" width="976" height="14" fill="#a0703f"/>`; }).join('')}
       <rect x="-200" y="790" width="1800" height="400" fill="url(#lf)"/><rect x="-200" y="780" width="1800" height="16" fill="#fff"/>
       <g transform="translate(860 890)"><ellipse rx="440" ry="80" fill="#F7C928" opacity=".85"/><ellipse rx="390" ry="62" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="18 12"/></g>
-      <g transform="translate(1300 760) scale(.7)" filter="url(#depth)">${A.armchair('#2EB8A6')}</g>${fun(160, 360, 0.6, A.plant())}${vignette}`,
+      <g transform="translate(1300 760) scale(.7)" class="gr">${A.armchair('#2EB8A6')}</g>${fun(160, 360, 0.6, A.plant())}${vignette}`,
     park: () => `${skyRect('#62c1f2', '#dcf4ff')}${sunAt(170, 300, 0.7)}${cloud(620, 285, 0.6)}${cloud(1080, 270, 0.8)}
       <defs>${lg('p1', ['#b0e28a', '#90cf68'])}${lg('p2', ['#86d35c', '#5eb042'])}${lg('pond', ['#7fd0f5', '#4aa6dd'])}</defs>
       <path d="M-200 560 Q300 480 800 540 Q1200 480 1600 550 L1600 1200 L-200 1200Z" fill="url(#p1)"/>
-      ${[[460, 560, 0.6, '#5aaa45'], [600, 540, 0.75, '#4fae3f'], [1000, 520, 0.7, '#62b84d'], [1150, 545, 0.55, '#4fae3f']].map(t => `<g transform="translate(${t[0]} ${t[1]}) scale(${t[2]})" filter="url(#depth)">${A.roundTree(t[3])}</g>`).join('')}
+      ${[[460, 560, 0.6, '#5aaa45'], [600, 540, 0.75, '#4fae3f'], [1000, 520, 0.7, '#62b84d'], [1150, 545, 0.55, '#4fae3f']].map(t => `<g transform="translate(${t[0]} ${t[1]}) scale(${t[2]})" class="gr">${A.roundTree(t[3])}</g>`).join('')}
       <path d="M-200 650 Q400 600 800 650 Q1100 620 1600 650 L1600 1200 L-200 1200Z" fill="url(#p2)"/>
       <path d="M520 1000 Q700 850 640 760 Q620 700 760 660" fill="none" stroke="#f1dfae" stroke-width="80" stroke-linecap="round" opacity=".9"/>
       <g transform="translate(1060 900)"><ellipse rx="230" ry="56" fill="url(#pond)" stroke="#3d8fc2" stroke-width="5"/><ellipse cx="-60" cy="-14" rx="70" ry="10" fill="#fff" opacity=".45"/></g>
-      <g transform="translate(1330 720) scale(.6)" filter="url(#depth)">${A.bench()}</g>${fun(1330, 900, 0.6, A.bush('#4fae3f'))}
+      <g transform="translate(1330 720) scale(.6)" class="gr">${A.bench()}</g>${fun(1330, 900, 0.6, A.bush('#4fae3f'))}
       ${tufts([[500, 930], [880, 980, 1.2], [1250, 990], [760, 880, 0.8]], '#3f8f2c')}${vignette}`,
     garden: () => `${skyRect('#78cdf5', '#eefaff')}${sunAt(170, 300, 0.7)}${cloud(640, 290, 0.6)}${cloud(1080, 280, 0.7)}
       <defs>${lg('g1', ['#94d86a', '#6dbf4c'])}</defs>
-      <g transform="translate(1290 520) scale(.95)" filter="url(#depth)">${A.roundTree('#4fae3f', 1.3)}</g>
+      <g transform="translate(1290 520) scale(.95)" class="gr">${A.roundTree('#4fae3f', 1.3)}</g>
       ${Array.from({ length: 21 }, (_, i) => `<path d="M${-180 + i * 84} 500 L${-150 + i * 84} 466 L${-120 + i * 84} 500 L${-120 + i * 84} 610 L${-180 + i * 84} 610Z" fill="#fff" stroke="#c9bfb0" stroke-width="4"/>`).join('')}
       <rect x="-200" y="520" width="1800" height="16" fill="#fff" stroke="#c9bfb0" stroke-width="4"/>
       <path d="M-200 590 L1600 590 L1600 1200 L-200 1200Z" fill="url(#g1)"/>
@@ -308,7 +344,7 @@
       ${fun(1300, 900, 0.7, A.watering())}${tufts([[470, 980], [1200, 990, 1.2], [820, 880, 0.8]], '#3f8f2c')}${vignette}`,
   };
 
-  const BG_EDGE = { house: 'linear-gradient(#fff4e8 50%, #cf9156 50%)', farm: 'linear-gradient(#5fbdf0 50%, #55a93a 50%)', market: 'linear-gradient(#fff8e4 50%, #e2c08b 50%)', library: 'linear-gradient(#f4edff 50%, #b08cdf 50%)', park: 'linear-gradient(#62c1f2 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)' };
+  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#5fbdf0 50%, #55a93a 50%)', market: 'linear-gradient(#fff8e4 50%, #e2c08b 50%)', library: 'linear-gradient(#f4edff 50%, #b08cdf 50%)', park: 'linear-gradient(#62c1f2 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)' };
   const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a' };
 
   /* ---------- screens ---------- */
@@ -320,7 +356,8 @@
     if (cur && cur.timer) clearTimeout(cur.timer);
     cur = null;
     stage.classList.remove('show'); void stage.getBoundingClientRect();
-    stage.innerHTML = DEFS + html + '<g id="fx"></g>';
+    stage.innerHTML = DEFS + html + '<g id="fx"></g>' + GRAIN;
+    groundShadows(stage);
     stage.classList.add('show');
     return sceneTok;
   }
@@ -336,7 +373,7 @@
       ${guideSvg('mari', 330, 920, 1.55, false)}
       ${place(760, 560, 1, `<circle r="170" fill="#fff" fill-opacity="0.001"/>${(`<circle r="146" cy="8" fill="#2a1640" opacity=".18"/><circle r="140" fill="#4CB944"/><circle r="140" fill="none" stroke="#2f8a3a" stroke-width="7"/><circle r="118" fill="#5fcb57"/><path d="M-38 -66 L76 0 L-38 66Z" fill="#fff" stroke="#2f8a3a" stroke-width="6" stroke-linejoin="round"/>`)}`, 'data-tap="start" class="it pulse"')}
       ${pill(760, 750, langLines(T.play), { size: 36 })}
-      ${fam.map((g, i) => { const x = 985 + (i % 4) * 125 + (i > 3 ? 62 : 0), y = i > 3 ? 905 : 770; return `<g transform="translate(${x} ${y}) scale(.6)"><circle r="76" fill="#fff" filter="url(#lift)"/>${A.head(GUIDES[g].look)}</g>${pill(x, y + 60, [GUIDES[g].name[settings.lang === 'pt' ? 'pt' : 'en']], { size: 19, pad: 10 })}`; }).join('')}
+      ${fam.map((g, i) => { const x = 985 + (i % 4) * 125 + (i > 3 ? 62 : 0), y = i > 3 ? 905 : 770; return `<g transform="translate(${x} ${y}) scale(.6)"><circle r="76" fill="#fff"/>${A.head(GUIDES[g].look)}</g>${pill(x, y + 60, [GUIDES[g].name[settings.lang === 'pt' ? 'pt' : 'en']], { size: 19, pad: 10 })}`; }).join('')}
       ${vignette}`, 'linear-gradient(#5fbdf0 50%, #55a93a 50%)');
   }
 
@@ -360,22 +397,21 @@
     const tok = newScene(`<defs>${lg('sea', ['#6fd0f2', '#3fb2e6'])}${lg('isl', ['#9adb6c', '#79c650'])}</defs>
       <rect x="-200" y="-300" width="1800" height="1600" fill="url(#sea)"/>
       ${[[90, 200], [1330, 470], [70, 560], [1340, 820], [640, 985]].map(p => `<path d="M${p[0] - 30} ${p[1]} q15 -12 30 0 q15 12 30 0" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>`).join('')}
-      <path d="M140 210 Q140 110 400 125 Q700 60 1000 125 Q1280 115 1290 250 Q1330 520 1290 820 Q1270 975 1000 958 Q700 995 400 958 Q120 958 110 800 Q80 520 140 210Z" fill="#f3e3a8" filter="url(#lift)"/>
+      <path d="M140 210 Q140 110 400 125 Q700 60 1000 125 Q1280 115 1290 250 Q1330 520 1290 820 Q1270 975 1000 958 Q700 995 400 958 Q120 958 110 800 Q80 520 140 210Z" fill="#f3e3a8"/>
       <path d="M170 230 Q170 145 400 155 Q700 95 1000 155 Q1250 145 1255 260 Q1290 520 1255 800 Q1240 925 1000 912 Q700 945 400 912 Q150 912 145 790 Q120 520 170 230Z" fill="url(#isl)"/>
       <path d="M320 390 Q500 470 700 540 Q900 470 1080 390 M700 540 Q500 630 310 790 M700 540 Q900 630 1090 790 M700 540 L700 800" fill="none" stroke="#f1dfae" stroke-width="38" stroke-linecap="round"/>
       ${tufts([[230, 480], [560, 380], [880, 650], [1180, 520], [460, 880], [960, 880], [600, 700, 0.8], [1200, 350, 0.8]], '#4f9e38')}
-      ${[[200, 560, 0.35], [1200, 470, 0.3], [560, 300, 0.28]].map(t => `<g transform="translate(${t[0]} ${t[1]}) scale(${t[2]})" filter="url(#depth)">${A.roundTree()}</g>`).join('')}
+      ${[[200, 560, 0.35], [1200, 470, 0.3], [560, 300, 0.28]].map(t => `<g transform="translate(${t[0]} ${t[1]}) scale(${t[2]})" class="gr">${A.roundTree()}</g>`).join('')}
       ${fun(70, 90, 0.45, A.sun())}
       ${banner(oneLine(T.world), '#F25F8B', 700, 52, 40)}
       ${Object.entries(MAP_SPOTS).map(([id, m]) => `
-        <g transform="translate(${m.x} ${m.y})"><g class="it bldg" data-tap="loc:${id}">${hit(150)}<g filter="url(#depth)">${A[m.art]()}</g></g></g>
-        ${m.heads.map((h, k) => `<g transform="translate(${m.hx} ${m.hy + k * 82}) scale(.5)"><g class="it" data-tap="loc:${id}">${hit(80)}<circle r="74" fill="#fff" stroke="${LOC_COLOR[id]}" stroke-width="8" filter="url(#lift)"/>${A.head(GUIDES[h].look)}</g></g>`).join('')}
-        ${progress.stickers[id] ? `<g transform="translate(${m.x - 115} ${m.y - 105}) scale(.42)" filter="url(#depth)">${A.star('#F7C928')}</g>` : ''}
+        <g transform="translate(${m.x} ${m.y})"><g class="it bldg" data-tap="loc:${id}">${hit(150)}<g class="gr">${A[m.art]()}</g></g></g>
+        ${m.heads.map((h, k) => `<g transform="translate(${m.hx} ${m.hy + k * 82}) scale(.5)"><g class="it" data-tap="loc:${id}">${hit(80)}<circle r="74" fill="#fff" stroke="${LOC_COLOR[id]}" stroke-width="8"/>${A.head(GUIDES[h].look)}</g></g>`).join('')}
+        ${progress.stickers[id] ? `<g transform="translate(${m.x - 115} ${m.y - 105}) scale(.42)">${A.star('#F7C928')}</g>` : ''}
         ${pill(m.x, m.y + 122, signLines(id), { size: 25, bg: LOC_COLOR[id], fg: '#fff', sub: '#ffffffdd', attrs: `data-tap="loc:${id}"` })}`).join('')}
       ${guideSvg('mari', 540, 600, 0.55, false)}
       ${place(1320, 905, 0.85, hit(80) + item(A.stickerBook()), 'data-tap="book"')}${pill(1320, 805, langLines(T.stickers), { size: 22, pad: 14 })}
-      <g transform="translate(1345 60)"><g class="gear" data-tap="gear">${A.gear()}</g></g>${pill(1345, 128, [T.grownups[settings.lang === 'pt' ? 'pt' : 'en']], { size: 15, pad: 10, bg: '#ffffffcc', fg: '#5a4f66' })}
-      ${pill(700, 132, [oneLine(T.tapPlace)], { size: 24, bg: '#ffffffee' })}`, 'linear-gradient(#6fd0f2 50%, #3fb2e6 50%)');
+      <g transform="translate(1345 60)"><g class="gear" data-tap="gear">${A.gear()}</g></g>`, 'linear-gradient(#6fd0f2 50%, #3fb2e6 50%)');
     Speech.say(fromTitle === true ? [SHARED.welcome, SHARED.where] : SHARED.where);
     return tok;
   }
@@ -383,14 +419,14 @@
   async function stickerScreen() {
     const ids = Object.keys(LOCATIONS);
     const tok = newScene(`<defs>${lg('sb', ['#f6efff', '#e9dcff'])}</defs><rect x="-200" y="-300" width="1800" height="1600" fill="url(#sb)"/>
-      <rect x="140" y="150" width="1120" height="800" rx="40" fill="#fff" filter="url(#lift)"/><rect x="160" y="170" width="1080" height="760" rx="30" fill="none" stroke="#e3d4fb" stroke-width="5" stroke-dasharray="16 12"/>
+      <rect x="140" y="150" width="1120" height="800" rx="40" fill="#fff"/><rect x="160" y="170" width="1080" height="760" rx="30" fill="none" stroke="#e3d4fb" stroke-width="5" stroke-dasharray="16 12"/>
       ${banner(oneLine(T.book), '#9B5DE5', 700, 70, 44)}
       ${ids.map((id, i) => {
         const n = progress.stickers[id] || 0, x = 330 + (i % 3) * 370, y = 370 + Math.floor(i / 3) * 340, L = LOCATIONS[id];
         const art = A[L.sticker.art]();
         return `<g transform="translate(${x} ${y})"><g class="it" data-tap="stk:${id}">${hit(140)}
           <circle r="125" fill="${n ? '#fff6c9' : '#f2f0f5'}" stroke="${n ? '#F7C928' : '#d5cfdc'}" stroke-width="10" stroke-dasharray="${n ? '0' : '18 12'}"/>
-          <g transform="scale(.9)" ${n ? 'filter="url(#depth)"' : 'opacity=".18" filter="url(#gray)"'}>${art}</g>
+          <g transform="scale(.9)" ${n ? '' : 'opacity=".18" filter="url(#gray)"'}>${art}</g>
           ${n > 1 ? `<circle cx="92" cy="-92" r="34" fill="#F25F8B" stroke="#fff" stroke-width="5"/><text x="92" y="-80" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" ${FONT}>×${n}</text>` : ''}
         </g></g>${pill(x, y + 158, n ? langLines(L.name) : [oneLine(T.notYet)], { size: 24, bg: n ? LOC_COLOR[id] : '#ece8f1', fg: n ? '#fff' : '#8a8096', sub: '#ffffffdd' })}`;
       }).join('')}
@@ -407,7 +443,7 @@
       <g transform="translate(1050 250)"><circle r="160" fill="#ffe9a8" opacity=".15"/><circle r="110" fill="#ffe9a8"/><circle cx="50" cy="-30" r="100" fill="#1d2758"/></g>
       <path d="M-200 760 Q700 680 1600 760 L1600 1200 L-200 1200Z" fill="#2f6b3a"/>
       ${banner(oneLine(T.rest), '#5a4fcf', 700, 90, 48)}
-      <g transform="translate(700 900) scale(1.3)"><g class="it" filter="url(#depth)">${A.person(GUIDES.mari.look)}</g></g>
+      <g transform="translate(700 900) scale(1.3)"><g class="it">${A.person(GUIDES.mari.look)}</g></g>
       <g transform="translate(1345 60)"><g class="gear" data-tap="gear">${A.gear()}</g></g>`, 'linear-gradient(#141c46 50%, #2f6b3a 50%)');
     Speech.say(SHARED.bedtime);
   }
@@ -534,8 +570,8 @@
     const L = LOCATIONS[id];
     progress.visits[id] = (progress.visits[id] || 0) + 1; saveProgress();
     const guides = L.guides;
-    const gHtml = guides.length === 1 ? guideSvg(guides[0], 220, 965, 1.4) : guideSvg(guides[0], 150, 960, 1.2) + guideSvg(guides[1], 330, 985, 1.25);
-    const tok = newScene(`${BACKGROUNDS[id]()}${gHtml}<g id="choices"></g><g id="labels"></g>${homeBtn()}${banner(oneLine(L.name), LOC_COLOR[id], 690, 58, 38, 700)}<g id="prog" transform="translate(1150 60)"></g><g id="qcard"></g>`, BG_EDGE[id]);
+    const gHtml = guides.length === 1 ? guideSvg(guides[0], 220, 965, 1.4, false) : guideSvg(guides[0], 150, 960, 1.2, false) + guideSvg(guides[1], 330, 985, 1.25, false);
+    const tok = newScene(`${BACKGROUNDS[id]()}${gHtml}<g id="choices"></g><g id="labels"></g>${homeBtn()}<g id="prog" transform="translate(1318 92)"></g><g id="qcard"></g>`, BG_EDGE[id]);
     cur = { id, L, tok, qs: ROUNDS[id](levelOf(id)), i: 0, streak: progress['streak_' + id] || 0 };
     const c = cur;
     setProgress(0, c.qs.length);
@@ -558,12 +594,14 @@
       const pos = Array.from({ length: q.n }, (_, k) => [600 + (k * 640) / Math.max(1, q.n - 1), 600 + (k % 2 ? -80 : 60)]);
       if (q.n === 1) pos[0] = [900, 600];
       q.tapped = new Array(q.n).fill(false); q.count = 0;
-      layer.innerHTML = pos.map((p, k) => `<g transform="translate(${p[0]} ${p[1]}) scale(.95)"><g class="it choice pop-in" data-tap="cnt${k}" style="animation-delay:${k * 0.08}s">${hit(110)}<circle class="glowc" r="112" fill="#fff59d"/>${item(A[q.item.id]())}<g class="badge"></g></g></g>`).join('');
+      layer.innerHTML = pos.map((p, k) => `<g transform="translate(${p[0]} ${p[1]}) scale(.95)"><g class="it choice pop-in" data-tap="cnt${k}" style="animation-delay:${k * 0.08}s">${hit(110)}<circle class="glowc" r="112" fill="#fff59d"/>${item(A[q.item.id](), true)}<g class="badge"></g></g></g>`).join('');
       stage.querySelector('#labels').innerHTML = '';
+      groundShadows(layer);
     } else {
       const pos = slotPositions(q.choices.length), s = q.choices.length === 4 ? 1.05 : 1.2;
-      layer.innerHTML = q.choices.map((ch, k) => `<g transform="translate(${pos[k][0]} ${pos[k][1]}) scale(${s * (ch.scale || 1)})"><g class="it choice pop-in" data-tap="c${k}" style="animation-delay:${k * 0.08}s">${hit(118)}<circle class="glowc" r="120" fill="#fff59d"/>${item(ch.art)}</g></g>`).join('');
-      stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: q.choices.length === 4 ? 24 : 27, pad: 16, attrs: `data-tap="c${k}"` }) : '').join('');
+      layer.innerHTML = q.choices.map((ch, k) => `<g transform="translate(${pos[k][0]} ${pos[k][1]}) scale(${s * (ch.scale || 1)})"><g class="it choice pop-in" data-tap="c${k}" style="animation-delay:${k * 0.08}s">${hit(118)}<circle class="glowc" r="120" fill="#fff59d"/>${item(ch.art, !ch.pop)}</g></g>`).join('');
+      groundShadows(layer);
+      stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? `<g class="lbl" data-k="${k}">${pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: q.choices.length === 4 ? 24 : 27, pad: 16 })}</g>` : '').join('');
     }
     setCard(q.prompt);
     SFX.whoosh();
@@ -593,6 +631,7 @@
     const c = cur; if (!c || c.locked) return;
     const q = c.q, ch = q.choices[k], el = choiceEl(k), who = speakerFor(c);
     if (!ch || !el) return;
+    showLabel(k);
     scheduleReprompt(c, q);
     if (ch.correct) {
       c.locked = true; clearTimeout(c.timer);
@@ -673,7 +712,7 @@
     progress.stickers[c.id] = (progress.stickers[c.id] || 0) + 1; saveProgress();
     const layer = stage.querySelector('#choices');
     layer.innerHTML = `<g transform="translate(900 560)"><g class="it pop-in" data-tap="home">${hit(200)}
-      <circle r="190" fill="#fff6c9" stroke="#F7C928" stroke-width="14" filter="url(#lift)"/>${item(A[L.sticker.art]())}</g></g>${pill(900, 800, langLines(T.earned), { size: 40, bg: '#F7C928', fg: '#5a3d00', sub: '#7a5a10' })}`;
+      <circle r="190" fill="#fff6c9" stroke="#F7C928" stroke-width="14"/>${item(A[L.sticker.art]())}</g></g>${pill(900, 800, langLines(T.earned), { size: 40, bg: '#F7C928', fg: '#5a3d00', sub: '#7a5a10' })}`;
     stage.querySelector('#labels').innerHTML = '';
     setCard(L.end[0]); setProgress(c.qs.length, c.qs.length);
     SFX.yay(); burst(900, 560); setTimeout(() => alive(c.tok) && burst(700, 400), 500); setTimeout(() => alive(c.tok) && burst(1100, 400), 900);
