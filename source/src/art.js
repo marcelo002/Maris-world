@@ -320,6 +320,18 @@
       }
       return s;
     }
+    if (p.style === 'bangs') return `<path d="M${-R * 1.06} ${H + R * 0.2} Q${-R * 1.16} ${H - R * 1.12} 0 ${H - R * 1.14} Q${R * 1.16} ${H - R * 1.12} ${R * 1.06} ${H + R * 0.2} L${R * 0.9} ${H + R * 0.2} L${-R * 0.9} ${H + R * 0.2}Z" ${F(c)}/>`;
+    if (p.style === 'curls') {
+      /* a fluffy cloud of loose curls that falls to the shoulders */
+      let s = '';
+      const puffs = [];
+      for (let i = 0; i <= 9; i++) { const a = Math.PI * 0.8 + (i / 9) * Math.PI * 1.4; puffs.push([Math.cos(a) * R * 1.02, H + Math.sin(a) * R * 1.0 - R * 0.08, R * 0.34]); }
+      for (const sx of [-1, 1]) puffs.push([sx * R * 1.12, H + R * 0.42, R * 0.33], [sx * R * 1.0, H + R * 0.86, R * 0.3], [sx * R * 0.7, H + R * 1.08, R * 0.24]);
+      for (const [x, y, r] of puffs) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" ${F(c)}/>`;
+      const curl = darken(c, 0.78);
+      for (const [x, y] of [[-1.15, 0.5], [1.12, 0.45], [-0.95, 0.95], [1.0, 0.9], [-0.7, -0.95], [0.75, -0.9]]) s += `<path d="M${(x * R - 7).toFixed(1)} ${(H + y * R).toFixed(1)} q7 -10 13 -2 q4 8 -5 9" fill="none" stroke="${curl}" stroke-width="3.5" stroke-linecap="round"/>`;
+      return s;
+    }
     if (p.style === 'curly') {
       let s = '';
       for (let i = 0; i <= 8; i++) {
@@ -339,6 +351,19 @@
       return s;
     }
     if (p.style === 'long') return `<path d="M${-R * 1.04} ${H + R * 0.05} Q${-R * 1.12} ${H - R * 1.1} ${R * 0.1} ${H - R * 1.08} Q${R * 1.15} ${H - R * 1.02} ${R * 1.04} ${H + R * 0.1} Q${R * 0.92} ${H - R * 0.42} ${R * 0.55} ${H - R * 0.55} Q${R * 0.05} ${H - R * 0.62} ${-R * 0.35} ${H - R * 0.42} Q${-R * 0.62} ${H - R * 0.3} ${-R * 0.82} ${H - R * 0.42} Q${-R * 0.95} ${H - R * 0.3} ${-R * 1.04} ${H + R * 0.05}Z" ${F(c)}/>` + shine(-R * 0.3, H - R * 0.85, R * 0.38, R * 0.08, -12);
+    if (p.style === 'bangs') {
+      /* full, straight boy's fringe down to the eyebrows, with a few comb lines */
+      const ln = darken(c, 0.8);
+      return `<path d="M${-R * 1.05} ${H + R * 0.02} Q${-R * 1.12} ${H - R * 1.12} 0 ${H - R * 1.1} Q${R * 1.12} ${H - R * 1.12} ${R * 1.05} ${H + R * 0.02} Q${R * 0.96} ${H - R * 0.22} ${R * 0.82} ${H - R * 0.3} L${R * 0.62} ${H - R * 0.24} L${R * 0.45} ${H - R * 0.32} L${R * 0.22} ${H - R * 0.25} L0 ${H - R * 0.33} L${-R * 0.24} ${H - R * 0.26} L${-R * 0.46} ${H - R * 0.34} L${-R * 0.66} ${H - R * 0.26} L${-R * 0.84} ${H - R * 0.32} Q${-R * 0.98} ${H - R * 0.22} ${-R * 1.05} ${H + R * 0.02}Z" ${F(c)}/>` +
+        `<path d="M${-R * 0.5} ${H - R * 0.85} Q${-R * 0.42} ${H - R * 0.55} ${-R * 0.5} ${H - R * 0.38} M0 ${H - R * 0.95} Q${R * 0.06} ${H - R * 0.6} 0 ${H - R * 0.42} M${R * 0.5} ${H - R * 0.85} Q${R * 0.56} ${H - R * 0.55} ${R * 0.48} ${H - R * 0.38}" fill="none" stroke="${ln}" stroke-width="3" stroke-linecap="round" opacity=".7"/>` +
+        shine(-R * 0.3, H - R * 0.88, R * 0.32, R * 0.07, -12);
+    }
+    if (p.style === 'curls') {
+      const curl = darken(c, 0.78);
+      return `<path d="M${-R * 1.04} ${H + R * 0.05} Q${-R * 1.12} ${H - R * 1.1} 0 ${H - R * 1.08} Q${R * 1.12} ${H - R * 1.1} ${R * 1.04} ${H + R * 0.05} Q${R * 0.98} ${H - R * 0.36} ${R * 0.74} ${H - R * 0.4} Q${R * 0.66} ${H - R * 0.6} ${R * 0.4} ${H - R * 0.5} Q${R * 0.22} ${H - R * 0.7} ${-R * 0.02} ${H - R * 0.52} Q${-R * 0.3} ${H - R * 0.7} ${-R * 0.5} ${H - R * 0.48} Q${-R * 0.78} ${H - R * 0.6} ${-R * 0.86} ${H - R * 0.34} Q${-R * 1.0} ${H - R * 0.3} ${-R * 1.04} ${H + R * 0.05}Z" ${F(c)}/>` +
+        `<path d="M${-R * 0.5} ${H - R * 0.78} q10 -12 18 -2 q5 9 -6 10 M${R * 0.15} ${H - R * 0.88} q10 -12 18 -2 q5 9 -6 10 M${R * 0.62} ${H - R * 0.66} q9 -10 15 -1" fill="none" stroke="${curl}" stroke-width="3.5" stroke-linecap="round"/>` +
+        shine(-R * 0.3, H - R * 0.9, R * 0.3, R * 0.07, -12);
+    }
     if (p.style === 'pigtails') return `<path d="M${-R * 1.03} ${H - R * 0.05} Q${-R * 1.1} ${H - R * 1.08} 0 ${H - R * 1.06} Q${R * 1.1} ${H - R * 1.08} ${R * 1.03} ${H - R * 0.05} Q${R * 0.88} ${H - R * 0.5} ${R * 0.6} ${H - R * 0.44} Q${R * 0.45} ${H - R * 0.62} ${R * 0.2} ${H - R * 0.46} Q0 ${H - R * 0.64} ${-R * 0.22} ${H - R * 0.46} Q${-R * 0.45} ${H - R * 0.62} ${-R * 0.62} ${H - R * 0.44} Q${-R * 0.88} ${H - R * 0.5} ${-R * 1.03} ${H - R * 0.05}Z" ${F(c)}/>` + shine(-R * 0.3, H - R * 0.85, R * 0.32, R * 0.07, -10);
     return `<path d="M${-R - 2} ${H + 4} Q${-R - 4} ${H - R * 1.2} 0 ${H - R - 4} Q${R + 4} ${H - R * 1.2} ${R + 2} ${H + 4} Q${R * 0.7} ${H - R * 0.55} ${R * 0.15} ${H - R * 0.62} Q${-R * 0.5} ${H - R * 0.45} ${-R - 2} ${H + 4}Z" ${F(c)}/>` + shine(-R * 0.35, H - R * 0.8, R * 0.3, R * 0.07, -12);
   }
@@ -352,7 +377,8 @@
     for (const sx of [-1, 1]) {
       const cx = sx * ex, px = cx + R * 0.03;
       e += `<ellipse cx="${cx}" cy="${ey}" rx="${R * 0.17}" ry="${R * 0.21}" fill="#fff"/>`;
-      e += `<ellipse cx="${px}" cy="${ey + R * 0.03}" rx="${R * 0.12}" ry="${R * 0.15}" fill="${INK}"/>`;
+      if (p.eyes) e += `<ellipse cx="${px}" cy="${ey + R * 0.03}" rx="${R * 0.13}" ry="${R * 0.16}" fill="${p.eyes}"/><ellipse cx="${px}" cy="${ey + R * 0.04}" rx="${R * 0.075}" ry="${R * 0.095}" fill="${INK}"/>`;
+      else e += `<ellipse cx="${px}" cy="${ey + R * 0.03}" rx="${R * 0.12}" ry="${R * 0.15}" fill="${INK}"/>`;
       e += `<circle cx="${px + R * 0.045}" cy="${ey - R * 0.03}" r="${R * 0.05}" fill="#fff"/><circle cx="${px - R * 0.04}" cy="${ey + R * 0.08}" r="${R * 0.022}" fill="#fff"/>`;
       e += `<path d="M${cx - R * 0.19} ${ey - R * 0.06} Q${cx} ${ey - R * 0.29} ${cx + R * 0.19} ${ey - R * 0.06}" fill="none" stroke="${INK}" stroke-width="${(R * 0.055).toFixed(1)}" stroke-linecap="round"/>`;
     }
@@ -383,10 +409,13 @@
     const R = kid ? 66 : 64, top = kid ? -168 : -262, hip = kid ? -78 : -128, wt = kid ? 40 : 46, wb = kid ? (p.dress ? 66 : 46) : 58;
     const leg = kid ? 14 : 19, lx = kid ? 17 : 22, shoe = p.shoes || '#5b4a66';
     let s = `<ellipse cx="0" cy="4" rx="${wb + 44}" ry="15" fill="#3b1f35" opacity=".16"/>`;
-    for (const x0 of [-lx, lx]) s += `<path d="M${x0 - leg} ${hip - 6} L${x0 + leg} ${hip - 6} L${x0 + leg * 0.75} -16 Q${x0} -10 ${x0 - leg * 0.75} -16Z" ${F(p.pants)}/>`;
+    for (const x0 of [-lx, lx]) s += `<path d="M${x0 - leg} ${hip - 6} L${x0 + leg} ${hip - 6} L${x0 + leg * 0.75} -16 Q${x0} -10 ${x0 - leg * 0.75} -16Z" ${F(p.shorts ? p.skin : p.pants)}/>`;
+    if (p.shorts) s += `<path d="M${-lx - leg - 3} ${hip - 4} L${lx + leg + 3} ${hip - 4} L${lx + leg + 5} ${hip + 34} Q${lx} ${hip + 40} 2 ${hip + 30} Q${-lx} ${hip + 40} ${-lx - leg - 5} ${hip + 34}Z" ${F(p.pants)}/>`;
     const sw = kid ? 0.8 : 1;
     for (const sx of [-1, 1]) s += `<path d="M${sx * 5 * sw} -2 Q${sx * 4 * sw} ${-28 * sw} ${sx * 26 * sw} ${-28 * sw} Q${sx * 52 * sw} ${-28 * sw} ${sx * 56 * sw} ${-6 * sw} Q${sx * 57 * sw} 4 ${sx * 46 * sw} 4 L${sx * 12 * sw} 4 Q${sx * 5 * sw} 4 ${sx * 5 * sw} -2Z" ${F(shoe)}/>` + shine(sx * 30 * sw, -20 * sw, 9, 3.5, 0, 0.35);
-    s += limb(-wt + 8, top + 24, -wt - 22, top + 70, -wt - 16, hip + 4, p.shirt, p.skin);
+    if (p.backpack) s += `<rect x="${-wt - 12}" y="${top + 6}" width="${wt * 2 + 24}" height="${hip - top + 6}" rx="22" ${F(p.backpack)}/>`;
+    const sleeve = kid ? 36 : 55;
+    s += limb(-wt + 8, top + 24, -wt - 22, top + 70, -wt - 16, hip + 4, p.shirt, p.skin, sleeve);
     s += `<path d="M${-wt} ${top + 26} Q${-wt} ${top} ${-wt + 26} ${top} L${wt - 26} ${top} Q${wt} ${top} ${wt} ${top + 26} L${wb} ${hip + 4} Q${wb + 3} ${hip + 18} ${wb - 13} ${hip + 18} L${-wb + 13} ${hip + 18} Q${-wb - 3} ${hip + 18} ${-wb} ${hip + 4}Z" ${F(p.shirt)}/>`;
     s += shine(-wt * 0.5, top + 28, 14, 7, -30, 0.25);
     if (p.dress) {
@@ -396,11 +425,16 @@
       s += `<path d="M22 ${top + 64} c-6 -9 -18 -2 -10 7 l10 9 l10 -9 c8 -9 -4 -16 -10 -7z" fill="#fff" opacity=".85"/>`;
     }
     s += `<path d="M-20 ${top + 1} Q0 ${top + 24} 20 ${top + 1}" fill="${darken(p.skin, 0.93)}" stroke="${darken(p.shirt, 0.6)}" stroke-width="4"/>`;
-    s += `<g class="arm">${limb(wt - 8, top + 24, wt + 22, top + 70, wt + 16, hip + 4, p.shirt, p.skin)}</g>`;
+    if (p.backpack) {
+      const bd = darken(p.backpack, 0.8);
+      for (const sx of [-1, 1]) s += `<path d="M${sx * wt * 0.55} ${top - 1} L${sx * wt * 0.6} ${hip + 10}" stroke="${bd}" stroke-width="13" stroke-linecap="round"/><path d="M${sx * wt * 0.55} ${top - 1} L${sx * wt * 0.6} ${hip + 10}" stroke="${p.backpack}" stroke-width="8" stroke-linecap="round"/>`;
+      s += `<path d="M${-wt * 0.58} ${top + 30} L${wt * 0.58} ${top + 30}" stroke="${p.backpack}" stroke-width="7" stroke-linecap="round"/><rect x="-9" y="${top + 23}" width="18" height="14" rx="4" fill="#fff" stroke="${bd}" stroke-width="3"/>`;
+    }
+    s += `<g class="arm">${limb(wt - 8, top + 24, wt + 22, top + 70, wt + 16, hip + 4, p.shirt, p.skin, sleeve)}</g>`;
     s += `<rect x="-12" y="${top - 16}" width="24" height="22" fill="${darken(p.skin, 0.88)}"/>`;
     const Hc = top - R * (kid ? 0.84 : 0.88);
     s += hairBack(p, Hc, R) + face(p, Hc, R) + hairFront(p, Hc, R);
-    return `<g transform="scale(${kid ? 0.9 : 0.88})">${s}</g>`;
+    return `<g transform="scale(${kid ? (p.tall ? 1.04 : 0.9) : 0.88})">${s}</g>`;
   };
 
   /* ---------- scenery ---------- */
@@ -513,9 +547,9 @@
       if (!f) return m;
       const hex = expand(f[1]).toLowerCase();
       const geo = attrs.replace(/\s(fill|stroke|stroke-width|stroke-linejoin|stroke-linecap)="[^"]*"/g, '');
-      const d = Math.max(2.5, Math.min(12, sizeOf(tag, geo) * 0.085)).toFixed(1);
+      const d = Math.max(2.5, Math.min(9, sizeOf(tag, geo) * 0.075)).toFixed(1);
       const id = 'tt' + (++clipN).toString(36);
-      const dark = hex === '#ffffff' ? '#e9e4f0' : darken(hex, 0.84);
+      const dark = hex === '#ffffff' ? '#e9e4f0' : darken(hex, 0.87);
       return `<clipPath id="${id}"><${tag}${geo}/></clipPath><${tag}${geo} fill="${dark}"/>` +
         `<g clip-path="url(#${id})"><g transform="translate(${-d} ${-(d * 1.15).toFixed(1)})"><${tag}${geo} fill="${hex}"/></g></g>` +
         `<${tag}${geo} fill="none" stroke="${lineOf(hex)}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>`;
