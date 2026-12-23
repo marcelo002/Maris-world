@@ -1,6 +1,6 @@
 # Mommy's lines for Mari's World
 
-127 lines. Start with the Story and Cheers sections; they are heard most often.
+128 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Mari's House (Casa da Mari)
 
@@ -166,5 +166,6 @@ These are spoken on the title screen, the map and the sticker book. Either paren
 | 8 | `mommy/map.go.library` | Let's go to the library! | Vamos para a biblioteca! |
 | 9 | `mommy/map.go.park` | Let's go to the park! | Vamos para o parque! |
 | 10 | `mommy/map.go.lake` | Let's go fishing with Grandpa! | Vamos pescar com o vovô! |
-| 11 | `mommy/map.go.garden` | Let's go to Nana Spera's garden! | Vamos para o jardim da Nana Spera! |
+| 11 | `mommy/map.go.beach` | Let's go to the beach! | Vamos para a praia! |
+| 12 | `mommy/map.go.garden` | Let's go to Nana Spera's garden! | Vamos para o jardim da Nana Spera! |
 

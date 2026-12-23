@@ -120,6 +120,8 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
 .bobber { animation: bob 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .frogj { transform-box: fill-box; transform-origin: 50% 100%; }
 
+.coco, .gullfly, .flag { transform-box: fill-box; transform-origin: center; }
+
 </style>
 </head>
 <body>
@@ -161,6 +163,8 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     spera: { name: { en: 'Nana Spera', pt: 'Nana Spera' }, g: 'f', look: { skin: '#EBC09C', hair: '#8C6446', style: 'curly', shirt: '#2C3A7A', buttons: '#E6E8EE', necklace: '#D9B45A', pants: '#25232B', shoes: '#25232B', earrings: '#D9B45A' } },
     mimi: { name: { en: 'Mimi', pt: 'Mimi' }, g: 'f', look: { skin: '#E9B48C', hair: '#D9C590', style: 'bob', shirt: '#7A5BA6', necklace: '#D9B45A', pants: '#B9CDE3', shoes: '#F1ECE4' } },
     grandpa: { name: { en: 'Grandpa', pt: 'Vovô' }, g: 'm', look: { skin: '#E4AE86', hair: '#F2F0EC', style: 'receding', beard: true, shirt: '#2F3F63', pants: '#C9BBA0', shorts: true, belly: true, shoes: '#6B5A48' } },
+    paulo: { name: { en: 'Uncle Paulo', pt: 'Tio Paulo' }, g: 'm', look: { skin: '#EDBF9E', hair: '#8C6A52', style: 'bald', shirt: '#8FA3C2', pattern: 'dots', collar: true, belt: '#B08A5A', pants: '#23263A', shoes: '#2C3654' } },
+    aimee: { name: { en: 'Aunt Aimee', pt: 'Tia Aimee' }, g: 'f', look: { skin: '#F3D0B4', hair: '#D7A56E', style: 'part', eyes: '#5B7FA6', shirt: '#F5EEDF', pants: '#4A4E5C', shoes: '#2E2C34' } },
     mari: { name: { en: 'Mari', pt: 'Mari' }, g: 'f', look: { skin: '#F8DAC8', hair: '#D7A35E', style: 'curls', eyes: '#5E95D0', shirt: '#F27FB2', pants: '#F49AC4', shorts: true, shoes: '#F4EFE6', backpack: '#F8B9D2', kid: true } },
   };
 
@@ -325,6 +329,35 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
         countHint: (it, n) => ({ id: `lake.has.${n}`, en: `That one has ${NUM.en[n]}!`, pt: `Esse tem ${NUM.m[n]}!` }),
         along: () => ({ id: 'lake.along', en: "Let's count the fish! Tap each one.", pt: 'Vamos contar os peixes! Toque em cada um.' }),
         alongDone: (it, n) => ({ id: `lake.counted.${n}`, en: `${cap(NUM.en[n])} fish! Great counting!`, pt: `${cap(NUM.m[n])} peixes! Muito bem contado!` }),
+      },
+    },
+
+    beach: {
+      id: 'beach', name: { en: 'Sunny Beach', pt: 'Praia do Sol' }, to: { en: "Let's go to the beach!", pt: 'Vamos para a praia!' },
+      guides: ['paulo', 'aimee'], sticker: { art: 'starfish' },
+      greet: [
+        { id: 'beach.greet.paulo', who: 'paulo', en: "Hi Mari! It's Uncle Paulo!", pt: 'Oi Mari! É o tio Paulo!' },
+        { id: 'beach.greet.aimee', who: 'aimee', en: 'And Aunt Aimee! Welcome to the beach!', pt: 'E a tia Aimee! Bem-vinda à praia!' },
+      ],
+      setup: [{ id: 'beach.setup', who: 'paulo', en: "The waves mixed up our beach toys. Let's find the ones that match!", pt: 'As ondas misturaram nossos brinquedos de praia. Vamos achar os iguais!' }],
+      end: [{ id: 'beach.end', who: 'aimee', en: 'We found them all! What a sunny beach day. Thank you, Mari!', pt: 'Achamos todos! Que dia de praia lindo. Obrigada, Mari!' }],
+      items: [
+        { id: 'starfish', en: 'starfish', pt: 'estrela-do-mar', g: 'f' },
+        { id: 'shell', en: 'shell', pt: 'concha', g: 'f' },
+        { id: 'crab', en: 'crab', pt: 'caranguejo', g: 'm' },
+        { id: 'pail', en: 'pail', pt: 'baldinho', g: 'm' },
+        { id: 'sandcastle', en: 'sandcastle', pt: 'castelo de areia', g: 'm' },
+        { id: 'beachball', en: 'beach ball', pt: 'bola de praia', g: 'f' },
+      ],
+      opposites: {
+        full: { art: 'pailFull', other: 'empty', en: 'full pail', pt: 'baldinho cheio', g: 'm' },
+        empty: { art: 'pailEmpty', other: 'full', en: 'empty pail', pt: 'baldinho vazio', g: 'm' },
+        open: { art: 'umbrellaOpen', other: 'closed', en: 'open umbrella', pt: 'guarda-sol aberto', g: 'm' },
+        closed: { art: 'umbrellaClosed', other: 'open', en: 'closed umbrella', pt: 'guarda-sol fechado', g: 'm' },
+      },
+      prompts: {
+        match: it => ({ id: `beach.match.${it.id}`, en: `Find the ${it.en} that matches!`, pt: `Ache ${art(it.g)} ${it.pt} igual!` }),
+        opp: k => ({ id: `beach.opp.${k}`, en: { full: 'Which pail is full?', empty: 'Which pail is empty?', open: 'Which umbrella is open?', closed: 'Which umbrella is closed?' }[k], pt: { full: 'Qual baldinho está cheio?', empty: 'Qual baldinho está vazio?', open: 'Qual guarda-sol está aberto?', closed: 'Qual guarda-sol está fechado?' }[k] }),
       },
     },
 
@@ -734,6 +767,11 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       return `<path d="M${-R * 1.02} ${H + R * 0.05} Q${-R * 1.08} ${H - R * 1.0} ${-R * 0.35} ${H - R * 1.12} Q0 ${H - R * 1.18} ${R * 0.35} ${H - R * 1.12} Q${R * 1.08} ${H - R * 1.0} ${R * 1.02} ${H + R * 0.05} Q${R * 0.95} ${H - R * 0.3} ${R * 0.84} ${H - R * 0.5} Q${R * 0.68} ${H - R * 0.98} ${R * 0.42} ${H - R * 1.02} Q${R * 0.16} ${H - R * 0.98} 0 ${H - R * 0.9} Q${-R * 0.16} ${H - R * 0.98} ${-R * 0.42} ${H - R * 1.02} Q${-R * 0.68} ${H - R * 0.98} ${-R * 0.84} ${H - R * 0.5} Q${-R * 0.95} ${H - R * 0.3} ${-R * 1.02} ${H + R * 0.05}Z" ${F(c)}/>` +
         (p.gray ? `<path d="M${-R * 0.98} ${H - R * 0.25} Q${-R * 0.96} ${H - R * 0.5} ${-R * 0.85} ${H - R * 0.6} M${R * 0.98} ${H - R * 0.25} Q${R * 0.96} ${H - R * 0.5} ${R * 0.85} ${H - R * 0.6}" fill="none" stroke="${p.gray}" stroke-width="5" stroke-linecap="round"/>` : '') +
         shine(-R * 0.3, H - R * 0.98, R * 0.26, R * 0.06, -10);
+    }
+    if (p.style === 'bald') {
+      /* shaved head: just a soft shine on top and a faint shadow of hair at the sides */
+      return `<path d="M${-R * 0.99} ${H - R * 0.05} Q${-R * 1.0} ${H - R * 0.45} ${-R * 0.86} ${H - R * 0.62} M${R * 0.99} ${H - R * 0.05} Q${R * 1.0} ${H - R * 0.45} ${R * 0.86} ${H - R * 0.62}" fill="none" stroke="${c}" stroke-width="${(R * 0.12).toFixed(1)}" stroke-linecap="round" opacity=".35"/>` +
+        shine(-R * 0.25, H - R * 0.72, R * 0.32, R * 0.12, -15, 0.45);
     }
     if (p.style === 'thin' && p.wisps) {
       /* white sides plus a thin combed-back layer on top */
@@ -1212,6 +1250,49 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     <ellipse cx="-30" cy="-2" rx="18" ry="8" ${F('#58a83a')}/><ellipse cx="30" cy="-2" rx="18" ry="8" ${F('#58a83a')}/>
     <ellipse cx="-24" cy="-26" rx="7" ry="4" fill="#ff7f97" opacity=".5"/><ellipse cx="24" cy="-26" rx="7" ry="4" fill="#ff7f97" opacity=".5"/>`;
   W.reeds = () => ring(5, i => `<g class="sway" style="animation-delay:${-i * 0.6}s"><path d="M${-40 + i * 20} 0 Q${-46 + i * 22} -90 ${-36 + i * 20} -${150 + (i % 2) * 40}" fill="none" stroke="#5aa64a" stroke-width="8" stroke-linecap="round"/><rect x="${-44 + i * 20}" y="-${190 + (i % 2) * 40}" width="16" height="46" rx="8" fill="#8a5a2b"/></g>`);
+  /* ---------- Sunny Beach ---------- */
+  W.starfish = (c = '#F58A2A') => {
+    let d = '';
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 40 : 96; d += `${i ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }
+    return `<path d="${d}Z" ${F(c)} stroke-linejoin="round"/>` + ring(5, (i, a) => `<circle cx="${(Math.cos(a - Math.PI / 2) * 62).toFixed(1)}" cy="${(Math.sin(a - Math.PI / 2) * 62).toFixed(1)}" r="6" fill="#fff" opacity=".6"/>`) +
+      `<circle cx="-14" cy="-6" r="6" fill="${INK}"/><circle cx="14" cy="-6" r="6" fill="${INK}"/><path d="M-10 10 Q0 18 10 10" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  };
+  W.shell = (c = '#F7A8C0') => `<path d="M0 80 L-24 64 Q-100 20 -84 -30 Q-60 -86 0 -86 Q60 -86 84 -30 Q100 20 24 64Z" ${F(c)}/>
+    ${[-60, -30, 0, 30, 60].map(x => `<path d="M0 70 Q${x * 0.6} 0 ${x} -78" fill="none" stroke="${darken(c, 0.82)}" stroke-width="6" stroke-linecap="round"/>`).join('')}
+    <path d="M-26 64 L26 64 L18 88 L-18 88Z" ${F(darken(c, 0.9))}/>${shine(-36, -46, 18, 7, -30)}`;
+  W.crab = (c = '#E8453C') => `${[-1, 1].map(s => `<path d="M${s * 40} 20 L${s * 92} 50 M${s * 46} 34 L${s * 86} 72" stroke="${darken(c, 0.8)}" stroke-width="10" stroke-linecap="round"/>
+      <path d="M${s * 60} -10 Q${s * 98} -40 ${s * 92} -76" fill="none" stroke="${darken(c, 0.8)}" stroke-width="12" stroke-linecap="round"/>
+      <path d="M${s * 92} -76 Q${s * 128} -96 ${s * 112} -54 Q${s * 100} -60 ${s * 92} -76Z M${s * 92} -76 Q${s * 80} -110 ${s * 116} -98Z" ${F(c)}/>
+      <path d="M${s * 18} -38 L${s * 22} -72" stroke="${darken(c, 0.8)}" stroke-width="7"/><circle cx="${s * 22}" cy="-78" r="13" fill="#fff" stroke="${darken(c, 0.7)}" stroke-width="4"/><circle cx="${s * 24}" cy="-77" r="6" fill="${INK}"/>`).join('')}
+    <ellipse cx="0" cy="0" rx="74" ry="50" ${F(c)}/><path d="M-16 14 Q0 26 16 14" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>${shine(-26, -22, 22, 8, -10)}`;
+  W.pail = (c = '#3A9AD9', full = false) => `<path d="M-74 -70 Q0 -170 74 -70" fill="none" stroke="#7f8a99" stroke-width="7"/>
+    ${full ? `<path d="M-74 -60 Q-60 -116 0 -120 Q60 -116 74 -60Z" ${F('#f2d48c')}/>${[[-30, -90], [10, -104], [36, -80]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#d9b368"/>`).join('')}` : ''}
+    <path d="M-78 -60 L78 -60 L60 70 Q0 82 -60 70Z" ${F(c)}/>
+    ${full ? '' : `<ellipse cx="0" cy="-60" rx="74" ry="16" fill="${darken(c, 0.55)}"/>`}
+    <path d="M-70 -10 L70 -10" stroke="#fff" stroke-width="9" opacity=".45"/>
+    <rect x="-84" y="-72" width="168" height="20" rx="9" ${F(darken(c, 1.08))}/>`;
+  W.pailFull = () => W.pail('#F25F8B', true);
+  W.pailEmpty = () => W.pail('#F25F8B', false);
+  W.sandcastle = () => `<rect x="-90" y="-40" width="180" height="110" rx="10" ${F('#f0cf86')}/>
+    ${[-70, 0, 70].map(x => `<rect x="${x - 28}" y="${x ? -100 : -130}" width="56" height="${x ? 70 : 100}" rx="6" ${F('#f4d894')}/>${[-20, 0, 20].map(d => `<rect x="${x + d - 8}" y="${(x ? -116 : -146)}" width="16" height="18" rx="3" ${F('#f4d894')}/>`).join('')}`).join('')}
+    <path d="M0 -146 L0 -200" stroke="#8a5a2b" stroke-width="5"/><g class="flag"><path d="M2 -200 L46 -188 L2 -176Z" fill="#E8453C"/></g>
+    <path d="M-18 70 L-18 30 Q0 10 18 30 L18 70Z" fill="#c99a52"/>${[[-60, 20], [50, 0], [-20, -10]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#d9b368"/>`).join('')}`;
+  W.beachball = () => `<circle r="82" fill="#fff" ${S}/>
+    ${['#E8453C', '#3A7BE0', '#F7C928'].map((c, i) => `<path d="M0 0 L${(Math.cos(i * 2.094 - 1.57) * 82).toFixed(1)} ${(Math.sin(i * 2.094 - 1.57) * 82).toFixed(1)} A82 82 0 0 1 ${(Math.cos(i * 2.094 - 0.52) * 82).toFixed(1)} ${(Math.sin(i * 2.094 - 0.52) * 82).toFixed(1)}Z" fill="${c}"/>`).join('')}
+    <circle r="82" fill="none" ${S}/><circle r="14" fill="#fff" stroke="${INK}" stroke-width="4"/>${shine(-34, -38, 22, 10, -35, 0.5)}`;
+  W.umbrellaOpen = (c = '#3A9AD9') => `<path d="M0 -100 L0 110" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-120 -60 Q-110 -150 0 -158 Q110 -150 120 -60 Q90 -80 60 -60 Q30 -80 0 -60 Q-30 -80 -60 -60 Q-90 -80 -120 -60Z" ${F(c)}/>
+    <path d="M0 -158 Q-40 -110 -60 -62 M0 -158 Q40 -110 60 -62" fill="none" stroke="#fff" stroke-width="14" opacity=".8"/><circle cy="-162" r="8" ${F('#F7C928')}/>`;
+  W.umbrellaClosed = (c = '#3A9AD9') => `<path d="M0 -150 L0 110" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M0 -156 Q30 -60 16 30 L-16 30 Q-30 -60 0 -156Z" ${F(c)}/><path d="M0 -150 Q8 -60 4 26" stroke="#fff" stroke-width="7" opacity=".8" fill="none"/><rect x="-14" y="-40" width="28" height="9" rx="4" fill="#F7C928"/><circle cy="-160" r="8" ${F('#F7C928')}/>`;
+  W.palm = () => `<path d="M0 0 Q-10 -120 30 -260" fill="none" stroke="#a8703f" stroke-width="30" stroke-linecap="round"/>
+    ${[-110, -60, -15, 30, 80, 130].map(a => `<path d="M30 -260 Q${30 + Math.cos(a * Math.PI / 180) * 90} ${-260 + Math.sin(a * Math.PI / 180) * 90 - 40} ${30 + Math.cos(a * Math.PI / 180) * 170} ${-260 + Math.sin(a * Math.PI / 180) * 170 + 30}" fill="none" stroke="#4fae3f" stroke-width="26" stroke-linecap="round"/>`).join('')}
+    <g class="coco">${[[14, -246], [44, -242]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="16" ${F('#7d4c2a')}/>`).join('')}</g>`;
+  W.gull = () => `<path d="M-50 0 Q-25 -26 0 0 Q25 -26 50 0" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M-50 0 Q-25 -26 0 0 Q25 -26 50 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
+  W.mBeach = () => `<ellipse cx="0" cy="40" rx="150" ry="34" fill="#f6e2a4"/>
+    <rect x="-110" y="22" width="90" height="34" rx="6" fill="#F25F8B" transform="rotate(-8 -65 39)"/><path d="M-104 30 L-28 20 M-102 44 L-26 34" stroke="#fff" stroke-width="6"/>
+    ${at(40, 40, 0.55, W.umbrellaOpen('#F7C928'))}${at(110, 50, 0.35, W.sandcastle())}${at(-30, 70, 0.26, W.beachball())}`;
+
   /* map: a little pier with a hut, a rod and a rowboat */
   W.mDock = () => `
     <path d="M-120 20 L180 20 L180 44 L-120 44Z" ${F('#b98a5a')}/>
@@ -1323,6 +1404,23 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
         <path d="M-200 840 L600 840 L640 870" fill="none" stroke="#e6bd8a" stroke-width="8"/>
         ${[40, 300, 600].map(x => `<rect x="${x - 16}" y="800" width="32" height="60" rx="8" ${F('#8a5a2b')}/>`).join('')}
         ${sp(565, 990, 0.55, 'rod', A.rod(), 120)}`,
+
+      /* bright sunny beach */
+      beach: () => `<defs>${lg('bsky', ['#62c4f2', '#d8f3ff'])}${lg('bsea', ['#47b5e6', '#2d93c9'])}${lg('bsand', ['#f8e6b0', '#efd08a'])}</defs>
+        <rect x="-200" y="-300" width="1800" height="800" fill="url(#bsky)"/>
+        ${sunAt(1150, 180, 0.55)}
+        ${drift(220, 0.6, 85, -20)}${drift(140, 0.45, 110, -60)}
+        ${sp(640, 260, 0.8, 'gull', `<g class="gullfly">${A.gull()}</g>`, 80)}${at(820, 220, 0.6, A.gull())}
+        <rect x="-200" y="430" width="1800" height="260" fill="url(#bsea)"/>
+        <g class="waves" pointer-events="none">${Array.from({ length: 12 }, (_, i) => `<path d="M${(i * 157) % 1600 - 150} ${470 + (i % 4) * 50} q20 -10 40 0 q20 10 40 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`).join('')}</g>
+        ${sp(300, 500, 0.7, 'boat', `<g class="bob">${A.polish(`<path d="M-70 0 L70 0 L50 34 L-50 34Z" fill="#E8453C" ${A.S}/><rect x="-3" y="-90" width="6" height="92" fill="#8a5a2b"/><path d="M4 -86 L60 -10 L4 -10Z" fill="#ffffff" ${A.S}/>`)}</g>`, 90)}
+        <path d="M-200 650 Q300 620 700 655 Q1100 630 1600 650 L1600 690 L-200 690Z" fill="#fff" opacity=".7"/>
+        <path d="M-200 660 Q300 640 700 668 Q1100 645 1600 662 L1600 1300 L-200 1300Z" fill="url(#bsand)"/>
+        ${[[560, 900], [760, 980], [1000, 880], [1180, 990], [880, 1040]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#d9b368"/>`).join('')}
+        ${sp(1310, 700, 0.95, 'palm', A.palm(), 150, true)}
+        ${at(1250, 890, 0.55, `<g class="gr">${A.umbrellaOpen('#F25F8B')}</g>`)}
+        <rect x="1080" y="930" width="190" height="60" rx="10" fill="#9B5DE5" transform="rotate(-6 1175 960)"/><path d="M1090 950 L1270 930 M1094 972 L1274 952" stroke="#fff" stroke-width="8" transform="rotate(-6 1175 960)"/>
+        ${sp(565, 960, 0.42, 'castle', A.sandcastle(), 90, true)}`,
 
       /* fresh spring garden */
       garden: () => `<defs>${lg('gsky', ['#78cdf5', '#eefaff'])}${lg('g1', ['#9ddc72', '#6dbf4c'])}</defs>
@@ -1684,10 +1782,11 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     park: () => SCENES.park(),
     garden: () => SCENES.garden(),
     lake: () => SCENES.lake(),
+    beach: () => SCENES.beach(),
   };
 
-  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)', lake: 'linear-gradient(#ffd7a8 50%, #a8703f 50%)' };
-  const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a', lake: '#2E8BC0' };
+  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)', lake: 'linear-gradient(#ffd7a8 50%, #a8703f 50%)', beach: 'linear-gradient(#62c4f2 50%, #efd08a 50%)' };
+  const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a', lake: '#2E8BC0', beach: '#E0A21B' };
 
   /* ---------- screens ---------- */
   let sceneTok = 0, cur = null, sessionStart = Date.now(), bedtimeShown = false;
@@ -1706,7 +1805,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
   const alive = tok => tok === sceneTok;
 
   function titleScreen() {
-    const fam = ['mommy', 'daddy', 'maxi', 'nana', 'papa', 'gail', 'spera', 'mimi', 'grandpa'];
+    const fam = ['mommy', 'daddy', 'maxi', 'nana', 'papa', 'gail', 'spera', 'mimi', 'grandpa', 'paulo', 'aimee'];
     newScene(`${skyRect('#5fbdf0', '#d6f1ff')}${sunAt(1230, 300, 0.75)}${cloud(260, 300, 0.7)}${cloud(980, 250, 0.5)}
       <defs>${lg('t1', ['#a4dd78', '#7cc753'])}${lg('t2', ['#7ccd4f', '#55a93a'])}</defs>
       <path d="M-200 640 Q400 540 900 620 Q1200 580 1600 620 L1600 1200 L-200 1200Z" fill="url(#t1)"/>
@@ -1715,7 +1814,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       ${guideSvg('mari', 330, 920, 1.55, false)}
       ${place(760, 560, 1, `<circle r="170" fill="#fff" fill-opacity="0.001"/>${(`<circle r="146" cy="8" fill="#2a1640" opacity=".18"/><circle r="140" fill="#4CB944"/><circle r="140" fill="none" stroke="#2f8a3a" stroke-width="7"/><circle r="118" fill="#5fcb57"/><path d="M-38 -66 L76 0 L-38 66Z" fill="#fff" stroke="#2f8a3a" stroke-width="6" stroke-linejoin="round"/>`)}`, 'data-tap="start" class="it pulse"')}
       ${pill(760, 750, langLines(T.play), { size: 36 })}
-      ${fam.map((g, i) => { const x = 1040 + (i % 3) * 120, y = 650 + Math.floor(i / 3) * 128; return `<g transform="translate(${x} ${y}) scale(.6)"><circle r="76" fill="#fff"/>${A.head(GUIDES[g].look)}</g>${pill(x, y + 60, [GUIDES[g].name[settings.lang === 'pt' ? 'pt' : 'en']], { size: 19, pad: 10 })}`; }).join('')}
+      ${fam.map((g, i) => { const x = 985 + (i % 4) * 108, y = 640 + Math.floor(i / 4) * 122; return `<g transform="translate(${x} ${y}) scale(.52)"><circle r="76" fill="#fff"/>${A.head(GUIDES[g].look)}</g>${pill(x, y + 52, [GUIDES[g].name[settings.lang === 'pt' ? 'pt' : 'en']], { size: 16, pad: 8 })}`; }).join('')}
       ${vignette}`, 'linear-gradient(#5fbdf0 50%, #55a93a 50%)');
   }
 
@@ -1727,6 +1826,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     library: { x: 300, y: 690, art: 'mLibrary', s: 0.92, walk: [430, 780], hosts: [[200, 770]] },
     park: { x: 1080, y: 700, art: 'mPark', s: 0.85, walk: [940, 790], hosts: [[1222, 780]] },
     garden: { x: 700, y: 840, art: 'mGarden', s: 0.8, walk: [585, 925], hosts: [[818, 920]] },
+    beach: { x: 170, y: 470, art: 'mBeach', s: 0.8, walk: [365, 590], hosts: [[300, 530], [332, 537]] },
     lake: { x: 1225, y: 500, art: 'mDock', s: 0.62, walk: [1075, 600], hosts: [[1100, 545], [1135, 553]] },
   };
   const HUB = [700, 650];
@@ -1749,7 +1849,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
   function mapScreen(fromTitle) {
     if (timeIsUp()) return bedtimeScreen();
     walking = false;
-    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30, -20][i]));
+    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30, 30, -20][i]));
     const start = lastLoc ? MAP_SPOTS[lastLoc].walk : MAP_SPOTS.house.walk;
     const tok = newScene(`<rect x="-200" y="-300" width="1800" height="1600" fill="url(#sea)" data-tap="sp:sea"/>
       <g class="waves" pointer-events="none">${Array.from({ length: 16 }, (_, i) => { const x = (i * 211) % 1700 - 150, y = [40, 140, 520, 900, 980, 300, 760][i % 7] + (i % 3) * 30; return `<path d="M${x} ${y} q18 -12 36 0 q18 12 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`; }).join('')}</g>
@@ -1763,7 +1863,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#f3e2b0" stroke-width="32" stroke-linecap="round"/>`).join('')}
       <ellipse cx="${HUB[0]}" cy="${HUB[1]}" rx="70" ry="30" fill="#f3e2b0"/>
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 22" stroke-linecap="round" opacity=".7"/>`).join('')}
-      ${[[200, 520, 0.3], [560, 250, 0.26], [860, 250, 0.3], [480, 600, 0.22], [930, 610, 0.24], [150, 410, 0.26], [1300, 690, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
+      ${[[560, 250, 0.26], [860, 250, 0.3], [480, 600, 0.22], [930, 610, 0.24], [1300, 690, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
       ${[[240, 220, 0.24], [1180, 200, 0.24], [470, 880, 0.22], [930, 900, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.pine()}</g>`)).join('')}
       ${tufts([[230, 620], [560, 420], [880, 680], [470, 890], [940, 895], [600, 700, 0.8], [1150, 380, 0.8], [800, 380, 0.8]], '#4f9e38')}
       ${sp(520, 220, 0.42, 'windmill', A.windmill(), 120, true)}
@@ -1944,6 +2044,14 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       });
       return out;
     },
+    beach(n) {
+      const L = LOCATIONS.beach, out = [], items = pickN(L.items, 3);
+      const nm = o => ({ en: o.en, pt: o.pt, g: o.g, id: o.id });
+      const mkMatch = it => ({ prompt: L.prompts.match(it), sample: A[it.id](), choices: shuffle([it, ...pickN(L.items, n - 1, [it])].map(o => choice(A[o.id](), nm(o), o === it))) });
+      const mkOpp = pair => { const k = pick(pair), O = L.opposites; return { prompt: L.prompts.opp(k), kind: 'size', choices: shuffle(pair.map(x => choice(A[O[x].art](), Object.assign({ id: x }, O[x]), x === k))) }; };
+      out.push(mkMatch(items[0]), mkOpp(['full', 'empty']), mkMatch(items[1]), mkOpp(['open', 'closed']), mkMatch(items[2]));
+      return out;
+    },
     lake(n) {
       const L = LOCATIONS.lake, out = [], F = L.fish;
       const fishArt = c => `<g class="swimfish">${A.fish(c)}</g>`;
@@ -2048,6 +2156,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     } else {
       const pos = slotPositions(q.choices.length), s = q.choices.length === 4 ? 1.05 : 1.2;
       layer.innerHTML = q.choices.map((ch, k) => `<g transform="translate(${pos[k][0]} ${pos[k][1]}) scale(${s * (ch.scale || 1)})"><g class="it choice pop-in" data-tap="c${k}" style="animation-delay:${k * 0.08}s">${hit(118)}<circle class="glowc" r="120" fill="#fff59d"/>${item(ch.art, !ch.pop && !ch.swim)}</g></g>`).join('');
+      if (q.sample) layer.insertAdjacentHTML('afterbegin', `<g transform="translate(910 330)"><g class="pop-in"><circle r="112" fill="#fff" opacity=".85"/><circle r="112" fill="none" stroke="#E0A21B" stroke-width="7" stroke-dasharray="20 12"/><g transform="scale(.72)">${q.sample}</g></g></g>`);
       groundShadows(layer);
       stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? `<g class="lbl" data-k="${k}">${pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: q.choices.length === 4 ? 24 : 27, pad: 16 })}</g>` : '').join('');
     }
@@ -2290,6 +2399,9 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     flamp(el) { SFX.tick(1); el.classList.toggle('off'); },
     kite(el) { SFX.swoosh(); anim(q(el, '.kitebob'), [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 1100 }); },
     swing(el) { SFX.giggle(); el.querySelectorAll('.swing').forEach((s, i) => anim(s, [{ transform: 'rotate(0)' }, { transform: 'rotate(28deg)' }, { transform: 'rotate(-24deg)' }, { transform: 'rotate(16deg)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(0)' }], { duration: 2200, delay: i * 150 }, '50% 0%')); },
+    palm(el) { SFX.boing(); anim(q(el, '.coco'), [{ transform: 'translateY(0)' }, { transform: 'translateY(250px)', offset: 0.4 }, { transform: 'translateY(230px)', offset: 0.5 }, { transform: 'translateY(250px)', offset: 0.6 }, { transform: 'translateY(250px)', offset: 0.85 }, { transform: 'translateY(0)', opacity: 0 }], { duration: 2400, easing: 'ease-in' }); },
+    gull(el) { SFX.tweet(); anim(q(el, '.gullfly'), [{ transform: 'translate(0,0)' }, { transform: 'translate(260px,-90px)', offset: 0.5 }, { transform: 'translate(0,0)' }], { duration: 2200, easing: 'ease-in-out' }); },
+    castle(el) { SFX.sparkle(); anim(q(el, '.flag'), [{ transform: 'scaleX(1)' }, { transform: 'scaleX(-1)' }, { transform: 'scaleX(1)' }, { transform: 'scaleX(-1)' }, { transform: 'scaleX(1)' }], { duration: 1000 }, '0% 50%'); const p = centerOf(el); burst(p.x, p.y, 10, false); },
     rod(el) { SFX.splash(); anim(q(el, '.bobber'), [{ transform: 'translateY(0)' }, { transform: 'translateY(16px)' }, { transform: 'translateY(-4px)' }, { transform: 'translateY(10px)' }, { transform: 'translateY(0)' }], { duration: 1200 }); const p = centerOf(q(el, '.bobber')); burst(p.x, p.y, 8, false); },
     lily(el) { SFX.ribbit(); anim(q(el, '.frogj'), [{ transform: 'translate(0,0)' }, { transform: 'translate(-40px,-110px) rotate(-15deg)', offset: 0.45 }, { transform: 'translate(-80px,0)', offset: 0.7 }, { transform: 'translate(-80px,0)', offset: 0.8 }, { transform: 'translate(0,0)' }], { duration: 1800, easing: 'ease-in-out' }); },
     duck(el) { SFX.quack(); anim(q(el, '.swim'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-220px)', offset: 0.45 }, { transform: 'translateX(-220px) scaleX(-1)', offset: 0.5 }, { transform: 'translateX(0) scaleX(-1)', offset: 0.95 }, { transform: 'translateX(0)' }], { duration: 2600 }); },

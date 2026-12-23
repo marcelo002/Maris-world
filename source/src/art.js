@@ -374,6 +374,11 @@
         (p.gray ? `<path d="M${-R * 0.98} ${H - R * 0.25} Q${-R * 0.96} ${H - R * 0.5} ${-R * 0.85} ${H - R * 0.6} M${R * 0.98} ${H - R * 0.25} Q${R * 0.96} ${H - R * 0.5} ${R * 0.85} ${H - R * 0.6}" fill="none" stroke="${p.gray}" stroke-width="5" stroke-linecap="round"/>` : '') +
         shine(-R * 0.3, H - R * 0.98, R * 0.26, R * 0.06, -10);
     }
+    if (p.style === 'bald') {
+      /* shaved head: just a soft shine on top and a faint shadow of hair at the sides */
+      return `<path d="M${-R * 0.99} ${H - R * 0.05} Q${-R * 1.0} ${H - R * 0.45} ${-R * 0.86} ${H - R * 0.62} M${R * 0.99} ${H - R * 0.05} Q${R * 1.0} ${H - R * 0.45} ${R * 0.86} ${H - R * 0.62}" fill="none" stroke="${c}" stroke-width="${(R * 0.12).toFixed(1)}" stroke-linecap="round" opacity=".35"/>` +
+        shine(-R * 0.25, H - R * 0.72, R * 0.32, R * 0.12, -15, 0.45);
+    }
     if (p.style === 'thin' && p.wisps) {
       /* white sides plus a thin combed-back layer on top */
       return `<path d="M${-R * 1.03} ${H + R * 0.1} Q${-R * 1.1} ${H - R * 0.9} ${-R * 0.3} ${H - R * 1.04} Q${R * 0.3} ${H - R * 1.1} ${R * 0.85} ${H - R * 0.8} Q${R * 1.1} ${H - R * 0.45} ${R * 1.03} ${H + R * 0.1} Q${R * 0.9} ${H - R * 0.3} ${R * 0.78} ${H - R * 0.6} Q${R * 0.2} ${H - R * 0.85} ${-R * 0.5} ${H - R * 0.78} Q${-R * 0.85} ${H - R * 0.6} ${-R * 1.03} ${H + R * 0.1}Z" ${F(c)}/>` +

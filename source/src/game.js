@@ -337,10 +337,11 @@
     park: () => SCENES.park(),
     garden: () => SCENES.garden(),
     lake: () => SCENES.lake(),
+    beach: () => SCENES.beach(),
   };
 
-  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)', lake: 'linear-gradient(#ffd7a8 50%, #a8703f 50%)' };
-  const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a', lake: '#2E8BC0' };
+  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)', lake: 'linear-gradient(#ffd7a8 50%, #a8703f 50%)', beach: 'linear-gradient(#62c4f2 50%, #efd08a 50%)' };
+  const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a', lake: '#2E8BC0', beach: '#E0A21B' };
 
   /* ---------- screens ---------- */
   let sceneTok = 0, cur = null, sessionStart = Date.now(), bedtimeShown = false;
@@ -359,7 +360,7 @@
   const alive = tok => tok === sceneTok;
 
   function titleScreen() {
-    const fam = ['mommy', 'daddy', 'maxi', 'nana', 'papa', 'gail', 'spera', 'mimi', 'grandpa'];
+    const fam = ['mommy', 'daddy', 'maxi', 'nana', 'papa', 'gail', 'spera', 'mimi', 'grandpa', 'paulo', 'aimee'];
     newScene(`${skyRect('#5fbdf0', '#d6f1ff')}${sunAt(1230, 300, 0.75)}${cloud(260, 300, 0.7)}${cloud(980, 250, 0.5)}
       <defs>${lg('t1', ['#a4dd78', '#7cc753'])}${lg('t2', ['#7ccd4f', '#55a93a'])}</defs>
       <path d="M-200 640 Q400 540 900 620 Q1200 580 1600 620 L1600 1200 L-200 1200Z" fill="url(#t1)"/>
@@ -368,7 +369,7 @@
       ${guideSvg('mari', 330, 920, 1.55, false)}
       ${place(760, 560, 1, `<circle r="170" fill="#fff" fill-opacity="0.001"/>${(`<circle r="146" cy="8" fill="#2a1640" opacity=".18"/><circle r="140" fill="#4CB944"/><circle r="140" fill="none" stroke="#2f8a3a" stroke-width="7"/><circle r="118" fill="#5fcb57"/><path d="M-38 -66 L76 0 L-38 66Z" fill="#fff" stroke="#2f8a3a" stroke-width="6" stroke-linejoin="round"/>`)}`, 'data-tap="start" class="it pulse"')}
       ${pill(760, 750, langLines(T.play), { size: 36 })}
-      ${fam.map((g, i) => { const x = 1040 + (i % 3) * 120, y = 650 + Math.floor(i / 3) * 128; return `<g transform="translate(${x} ${y}) scale(.6)"><circle r="76" fill="#fff"/>${A.head(GUIDES[g].look)}</g>${pill(x, y + 60, [GUIDES[g].name[settings.lang === 'pt' ? 'pt' : 'en']], { size: 19, pad: 10 })}`; }).join('')}
+      ${fam.map((g, i) => { const x = 985 + (i % 4) * 108, y = 640 + Math.floor(i / 4) * 122; return `<g transform="translate(${x} ${y}) scale(.52)"><circle r="76" fill="#fff"/>${A.head(GUIDES[g].look)}</g>${pill(x, y + 52, [GUIDES[g].name[settings.lang === 'pt' ? 'pt' : 'en']], { size: 16, pad: 8 })}`; }).join('')}
       ${vignette}`, 'linear-gradient(#5fbdf0 50%, #55a93a 50%)');
   }
 
@@ -380,6 +381,7 @@
     library: { x: 300, y: 690, art: 'mLibrary', s: 0.92, walk: [430, 780], hosts: [[200, 770]] },
     park: { x: 1080, y: 700, art: 'mPark', s: 0.85, walk: [940, 790], hosts: [[1222, 780]] },
     garden: { x: 700, y: 840, art: 'mGarden', s: 0.8, walk: [585, 925], hosts: [[818, 920]] },
+    beach: { x: 170, y: 470, art: 'mBeach', s: 0.8, walk: [365, 590], hosts: [[300, 530], [332, 537]] },
     lake: { x: 1225, y: 500, art: 'mDock', s: 0.62, walk: [1075, 600], hosts: [[1100, 545], [1135, 553]] },
   };
   const HUB = [700, 650];
@@ -402,7 +404,7 @@
   function mapScreen(fromTitle) {
     if (timeIsUp()) return bedtimeScreen();
     walking = false;
-    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30, -20][i]));
+    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30, 30, -20][i]));
     const start = lastLoc ? MAP_SPOTS[lastLoc].walk : MAP_SPOTS.house.walk;
     const tok = newScene(`<rect x="-200" y="-300" width="1800" height="1600" fill="url(#sea)" data-tap="sp:sea"/>
       <g class="waves" pointer-events="none">${Array.from({ length: 16 }, (_, i) => { const x = (i * 211) % 1700 - 150, y = [40, 140, 520, 900, 980, 300, 760][i % 7] + (i % 3) * 30; return `<path d="M${x} ${y} q18 -12 36 0 q18 12 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`; }).join('')}</g>
@@ -416,7 +418,7 @@
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#f3e2b0" stroke-width="32" stroke-linecap="round"/>`).join('')}
       <ellipse cx="${HUB[0]}" cy="${HUB[1]}" rx="70" ry="30" fill="#f3e2b0"/>
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 22" stroke-linecap="round" opacity=".7"/>`).join('')}
-      ${[[200, 520, 0.3], [560, 250, 0.26], [860, 250, 0.3], [480, 600, 0.22], [930, 610, 0.24], [150, 410, 0.26], [1300, 690, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
+      ${[[560, 250, 0.26], [860, 250, 0.3], [480, 600, 0.22], [930, 610, 0.24], [1300, 690, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
       ${[[240, 220, 0.24], [1180, 200, 0.24], [470, 880, 0.22], [930, 900, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.pine()}</g>`)).join('')}
       ${tufts([[230, 620], [560, 420], [880, 680], [470, 890], [940, 895], [600, 700, 0.8], [1150, 380, 0.8], [800, 380, 0.8]], '#4f9e38')}
       ${sp(520, 220, 0.42, 'windmill', A.windmill(), 120, true)}
@@ -597,6 +599,14 @@
       });
       return out;
     },
+    beach(n) {
+      const L = LOCATIONS.beach, out = [], items = pickN(L.items, 3);
+      const nm = o => ({ en: o.en, pt: o.pt, g: o.g, id: o.id });
+      const mkMatch = it => ({ prompt: L.prompts.match(it), sample: A[it.id](), choices: shuffle([it, ...pickN(L.items, n - 1, [it])].map(o => choice(A[o.id](), nm(o), o === it))) });
+      const mkOpp = pair => { const k = pick(pair), O = L.opposites; return { prompt: L.prompts.opp(k), kind: 'size', choices: shuffle(pair.map(x => choice(A[O[x].art](), Object.assign({ id: x }, O[x]), x === k))) }; };
+      out.push(mkMatch(items[0]), mkOpp(['full', 'empty']), mkMatch(items[1]), mkOpp(['open', 'closed']), mkMatch(items[2]));
+      return out;
+    },
     lake(n) {
       const L = LOCATIONS.lake, out = [], F = L.fish;
       const fishArt = c => `<g class="swimfish">${A.fish(c)}</g>`;
@@ -701,6 +711,7 @@
     } else {
       const pos = slotPositions(q.choices.length), s = q.choices.length === 4 ? 1.05 : 1.2;
       layer.innerHTML = q.choices.map((ch, k) => `<g transform="translate(${pos[k][0]} ${pos[k][1]}) scale(${s * (ch.scale || 1)})"><g class="it choice pop-in" data-tap="c${k}" style="animation-delay:${k * 0.08}s">${hit(118)}<circle class="glowc" r="120" fill="#fff59d"/>${item(ch.art, !ch.pop && !ch.swim)}</g></g>`).join('');
+      if (q.sample) layer.insertAdjacentHTML('afterbegin', `<g transform="translate(910 330)"><g class="pop-in"><circle r="112" fill="#fff" opacity=".85"/><circle r="112" fill="none" stroke="#E0A21B" stroke-width="7" stroke-dasharray="20 12"/><g transform="scale(.72)">${q.sample}</g></g></g>`);
       groundShadows(layer);
       stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? `<g class="lbl" data-k="${k}">${pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: q.choices.length === 4 ? 24 : 27, pad: 16 })}</g>` : '').join('');
     }
@@ -943,6 +954,9 @@
     flamp(el) { SFX.tick(1); el.classList.toggle('off'); },
     kite(el) { SFX.swoosh(); anim(q(el, '.kitebob'), [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 1100 }); },
     swing(el) { SFX.giggle(); el.querySelectorAll('.swing').forEach((s, i) => anim(s, [{ transform: 'rotate(0)' }, { transform: 'rotate(28deg)' }, { transform: 'rotate(-24deg)' }, { transform: 'rotate(16deg)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(0)' }], { duration: 2200, delay: i * 150 }, '50% 0%')); },
+    palm(el) { SFX.boing(); anim(q(el, '.coco'), [{ transform: 'translateY(0)' }, { transform: 'translateY(250px)', offset: 0.4 }, { transform: 'translateY(230px)', offset: 0.5 }, { transform: 'translateY(250px)', offset: 0.6 }, { transform: 'translateY(250px)', offset: 0.85 }, { transform: 'translateY(0)', opacity: 0 }], { duration: 2400, easing: 'ease-in' }); },
+    gull(el) { SFX.tweet(); anim(q(el, '.gullfly'), [{ transform: 'translate(0,0)' }, { transform: 'translate(260px,-90px)', offset: 0.5 }, { transform: 'translate(0,0)' }], { duration: 2200, easing: 'ease-in-out' }); },
+    castle(el) { SFX.sparkle(); anim(q(el, '.flag'), [{ transform: 'scaleX(1)' }, { transform: 'scaleX(-1)' }, { transform: 'scaleX(1)' }, { transform: 'scaleX(-1)' }, { transform: 'scaleX(1)' }], { duration: 1000 }, '0% 50%'); const p = centerOf(el); burst(p.x, p.y, 10, false); },
     rod(el) { SFX.splash(); anim(q(el, '.bobber'), [{ transform: 'translateY(0)' }, { transform: 'translateY(16px)' }, { transform: 'translateY(-4px)' }, { transform: 'translateY(10px)' }, { transform: 'translateY(0)' }], { duration: 1200 }); const p = centerOf(q(el, '.bobber')); burst(p.x, p.y, 8, false); },
     lily(el) { SFX.ribbit(); anim(q(el, '.frogj'), [{ transform: 'translate(0,0)' }, { transform: 'translate(-40px,-110px) rotate(-15deg)', offset: 0.45 }, { transform: 'translate(-80px,0)', offset: 0.7 }, { transform: 'translate(-80px,0)', offset: 0.8 }, { transform: 'translate(0,0)' }], { duration: 1800, easing: 'ease-in-out' }); },
     duck(el) { SFX.quack(); anim(q(el, '.swim'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-220px)', offset: 0.45 }, { transform: 'translateX(-220px) scaleX(-1)', offset: 0.5 }, { transform: 'translateX(0) scaleX(-1)', offset: 0.95 }, { transform: 'translateX(0)' }], { duration: 2600 }); },

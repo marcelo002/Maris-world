@@ -33,6 +33,8 @@
     spera: { name: { en: 'Nana Spera', pt: 'Nana Spera' }, g: 'f', look: { skin: '#EBC09C', hair: '#8C6446', style: 'curly', shirt: '#2C3A7A', buttons: '#E6E8EE', necklace: '#D9B45A', pants: '#25232B', shoes: '#25232B', earrings: '#D9B45A' } },
     mimi: { name: { en: 'Mimi', pt: 'Mimi' }, g: 'f', look: { skin: '#E9B48C', hair: '#D9C590', style: 'bob', shirt: '#7A5BA6', necklace: '#D9B45A', pants: '#B9CDE3', shoes: '#F1ECE4' } },
     grandpa: { name: { en: 'Grandpa', pt: 'Vovô' }, g: 'm', look: { skin: '#E4AE86', hair: '#F2F0EC', style: 'receding', beard: true, shirt: '#2F3F63', pants: '#C9BBA0', shorts: true, belly: true, shoes: '#6B5A48' } },
+    paulo: { name: { en: 'Uncle Paulo', pt: 'Tio Paulo' }, g: 'm', look: { skin: '#EDBF9E', hair: '#8C6A52', style: 'bald', shirt: '#8FA3C2', pattern: 'dots', collar: true, belt: '#B08A5A', pants: '#23263A', shoes: '#2C3654' } },
+    aimee: { name: { en: 'Aunt Aimee', pt: 'Tia Aimee' }, g: 'f', look: { skin: '#F3D0B4', hair: '#D7A56E', style: 'part', eyes: '#5B7FA6', shirt: '#F5EEDF', pants: '#4A4E5C', shoes: '#2E2C34' } },
     mari: { name: { en: 'Mari', pt: 'Mari' }, g: 'f', look: { skin: '#F8DAC8', hair: '#D7A35E', style: 'curls', eyes: '#5E95D0', shirt: '#F27FB2', pants: '#F49AC4', shorts: true, shoes: '#F4EFE6', backpack: '#F8B9D2', kid: true } },
   };
 
@@ -197,6 +199,35 @@
         countHint: (it, n) => ({ id: `lake.has.${n}`, en: `That one has ${NUM.en[n]}!`, pt: `Esse tem ${NUM.m[n]}!` }),
         along: () => ({ id: 'lake.along', en: "Let's count the fish! Tap each one.", pt: 'Vamos contar os peixes! Toque em cada um.' }),
         alongDone: (it, n) => ({ id: `lake.counted.${n}`, en: `${cap(NUM.en[n])} fish! Great counting!`, pt: `${cap(NUM.m[n])} peixes! Muito bem contado!` }),
+      },
+    },
+
+    beach: {
+      id: 'beach', name: { en: 'Sunny Beach', pt: 'Praia do Sol' }, to: { en: "Let's go to the beach!", pt: 'Vamos para a praia!' },
+      guides: ['paulo', 'aimee'], sticker: { art: 'starfish' },
+      greet: [
+        { id: 'beach.greet.paulo', who: 'paulo', en: "Hi Mari! It's Uncle Paulo!", pt: 'Oi Mari! É o tio Paulo!' },
+        { id: 'beach.greet.aimee', who: 'aimee', en: 'And Aunt Aimee! Welcome to the beach!', pt: 'E a tia Aimee! Bem-vinda à praia!' },
+      ],
+      setup: [{ id: 'beach.setup', who: 'paulo', en: "The waves mixed up our beach toys. Let's find the ones that match!", pt: 'As ondas misturaram nossos brinquedos de praia. Vamos achar os iguais!' }],
+      end: [{ id: 'beach.end', who: 'aimee', en: 'We found them all! What a sunny beach day. Thank you, Mari!', pt: 'Achamos todos! Que dia de praia lindo. Obrigada, Mari!' }],
+      items: [
+        { id: 'starfish', en: 'starfish', pt: 'estrela-do-mar', g: 'f' },
+        { id: 'shell', en: 'shell', pt: 'concha', g: 'f' },
+        { id: 'crab', en: 'crab', pt: 'caranguejo', g: 'm' },
+        { id: 'pail', en: 'pail', pt: 'baldinho', g: 'm' },
+        { id: 'sandcastle', en: 'sandcastle', pt: 'castelo de areia', g: 'm' },
+        { id: 'beachball', en: 'beach ball', pt: 'bola de praia', g: 'f' },
+      ],
+      opposites: {
+        full: { art: 'pailFull', other: 'empty', en: 'full pail', pt: 'baldinho cheio', g: 'm' },
+        empty: { art: 'pailEmpty', other: 'full', en: 'empty pail', pt: 'baldinho vazio', g: 'm' },
+        open: { art: 'umbrellaOpen', other: 'closed', en: 'open umbrella', pt: 'guarda-sol aberto', g: 'm' },
+        closed: { art: 'umbrellaClosed', other: 'open', en: 'closed umbrella', pt: 'guarda-sol fechado', g: 'm' },
+      },
+      prompts: {
+        match: it => ({ id: `beach.match.${it.id}`, en: `Find the ${it.en} that matches!`, pt: `Ache ${art(it.g)} ${it.pt} igual!` }),
+        opp: k => ({ id: `beach.opp.${k}`, en: { full: 'Which pail is full?', empty: 'Which pail is empty?', open: 'Which umbrella is open?', closed: 'Which umbrella is closed?' }[k], pt: { full: 'Qual baldinho está cheio?', empty: 'Qual baldinho está vazio?', open: 'Qual guarda-sol está aberto?', closed: 'Qual guarda-sol está fechado?' }[k] }),
       },
     },
 

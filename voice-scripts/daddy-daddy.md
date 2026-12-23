@@ -1,6 +1,6 @@
 # Daddy's lines for Mari's World
 
-133 lines. Start with the Story and Cheers sections; they are heard most often.
+134 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Corner Market (Mercadinho)
 
@@ -187,5 +187,6 @@ These are spoken on the title screen, the map and the sticker book. Either paren
 | 8 | `daddy/map.go.library` | Let's go to the library! | Vamos para a biblioteca! |
 | 9 | `daddy/map.go.park` | Let's go to the park! | Vamos para o parque! |
 | 10 | `daddy/map.go.lake` | Let's go fishing with Grandpa! | Vamos pescar com o vovô! |
-| 11 | `daddy/map.go.garden` | Let's go to Nana Spera's garden! | Vamos para o jardim da Nana Spera! |
+| 11 | `daddy/map.go.beach` | Let's go to the beach! | Vamos para a praia! |
+| 12 | `daddy/map.go.garden` | Let's go to Nana Spera's garden! | Vamos para o jardim da Nana Spera! |
 
