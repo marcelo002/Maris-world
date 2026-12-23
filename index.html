@@ -113,6 +113,13 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
 @keyframes point { from { transform: translateY(0) } to { transform: translateY(-22px) } }
 .flystar, .bal, .ff, .drop, .fish, .z { transform-box: fill-box; }
 
+/* Grandpa's dock: fish swim gently in place, the bobber floats */
+.swimfish { animation: swimfish 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes swimfish { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(-10px, -10px) rotate(3deg); } }
+.choice:nth-child(2n) .swimfish, [data-tap$="1"] .swimfish, [data-tap$="3"] .swimfish { animation-delay: -1.4s; }
+.bobber { animation: bob 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.frogj { transform-box: fill-box; transform-origin: 50% 100%; }
+
 </style>
 </head>
 <body>
@@ -293,6 +300,31 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       prompts: {
         color: c => ({ id: `park.color.${c}`, en: `Pop the ${COLORS[c].en} balloon!`, pt: `Estoure o balão ${COLORS[c].pt.m}!` }),
         size: s => ({ id: `park.size.${s}`, en: `Find the ${s} ball!`, pt: s === 'big' ? 'Ache a bola grande!' : 'Ache a bola pequena!' }),
+      },
+    },
+
+    lake: {
+      id: 'lake', name: { en: "Grandpa's Fishing Dock", pt: 'Cais do Vovô' }, to: { en: "Let's go fishing with Grandpa!", pt: 'Vamos pescar com o vovô!' },
+      guides: ['grandpa', 'mimi'], sticker: { art: 'fish' },
+      greet: [
+        { id: 'lake.greet.grandpa', who: 'grandpa', en: "Hi Mari! It's Grandpa! Want to go fishing?", pt: 'Oi Mari! É o vovô! Vamos pescar?' },
+        { id: 'lake.greet.mimi', who: 'mimi', en: 'And Mimi! Welcome to the dock!', pt: 'E a Mimi! Bem-vinda ao cais!' },
+      ],
+      setup: [{ id: 'lake.setup', who: 'grandpa', en: "I'll hold the fishing rod. You pick the fish!", pt: 'Eu seguro a vara de pescar. Você escolhe o peixe!' }],
+      end: [{ id: 'lake.end', who: 'mimi', en: 'What a great catch! Now the fish swim back home. Bye bye, fish!', pt: 'Que pescaria boa! Agora os peixinhos voltam para casa. Tchau, peixinhos!' }],
+      colors: ['red', 'blue', 'yellow', 'green', 'orange', 'purple', 'pink'],
+      fish: { id: 'fish', en: 'fish', enPl: 'fish', pt: 'peixe', ptPl: 'peixes', g: 'm', swim: true },
+      sizes: {
+        big: { en: 'big fish', pt: 'peixe grande', g: 'm' },
+        little: { en: 'little fish', pt: 'peixe pequeno', g: 'm' },
+      },
+      prompts: {
+        color: c => ({ id: `lake.color.${c}`, en: `Catch the ${COLORS[c].en} fish!`, pt: `Pegue o peixe ${COLORS[c].pt.m}!` }),
+        size: s => ({ id: `lake.size.${s}`, en: `Catch the ${s} fish!`, pt: s === 'big' ? 'Pegue o peixe grande!' : 'Pegue o peixe pequeno!' }),
+        count: (it, n) => ({ id: `lake.count.${n}`, en: `Which bucket has ${NUM.en[n]} fish?`, pt: `Qual baldinho tem ${NUM.m[n]} ${n === 1 ? 'peixe' : 'peixes'}?` }),
+        countHint: (it, n) => ({ id: `lake.has.${n}`, en: `That one has ${NUM.en[n]}!`, pt: `Esse tem ${NUM.m[n]}!` }),
+        along: () => ({ id: 'lake.along', en: "Let's count the fish! Tap each one.", pt: 'Vamos contar os peixes! Toque em cada um.' }),
+        alongDone: (it, n) => ({ id: `lake.counted.${n}`, en: `${cap(NUM.en[n])} fish! Great counting!`, pt: `${cap(NUM.m[n])} peixes! Muito bem contado!` }),
       },
     },
 
@@ -1146,6 +1178,50 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     ${[[-50, -130], [40, -150], [70, -60], [-80, -40]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="14" ${F('#E8453C')}/>`).join('')}
     ${at(10, -40, 1, `<circle r="16" ${F('#E8453C')}/><path d="M0 -16 Q4 -26 10 -28" stroke="#6b3f22" stroke-width="4" fill="none"/>`, 'fallapple')}`;
 
+  /* ---------- Grandpa's fishing dock ---------- */
+  W.fish = (c = '#F58A2A') => {
+    const d = darken(c, 0.78);
+    return `<path d="M64 0 Q96 -14 128 -54 Q140 -10 128 0 Q140 10 128 54 Q96 14 64 0Z" ${F(c)}/>
+      <path d="M-30 -52 Q0 -96 44 -58 Z" ${F(d)}/>
+      <ellipse cx="0" cy="0" rx="96" ry="64" ${F(c)}/>
+      <path d="M-56 22 Q0 64 66 18 Q20 56 -40 46Z" fill="#fff" opacity=".35"/>
+      <path d="M8 -58 Q-6 0 8 58 M38 -50 Q26 0 38 50" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+      <path d="M-10 14 Q14 30 4 46" fill="none" stroke="${d}" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="-48" cy="-12" r="19" fill="#fff"/><circle cx="-52" cy="-10" r="11" fill="${INK}"/><circle cx="-48" cy="-15" r="4" fill="#fff"/>
+      <path d="M-84 16 Q-74 26 -62 18" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="-66" cy="6" rx="10" ry="6" fill="#ff7f97" opacity=".45"/>
+      ${shine(-10, -36, 30, 8, -10, 0.4)}`;
+  };
+  W.fishBucket = (n, cols = ['#F58A2A', '#3A7BE0', '#E8453C', '#4CB944', '#9B5DE5']) => {
+    const rows = n <= 3 ? [n] : [3, n - 3], pos = [];
+    rows.forEach((k, r) => { for (let i = 0; i < k; i++) pos.push([(i - (k - 1) / 2) * 62, -46 - r * 48]); });
+    const f = pos.map((p, i) => `<g transform="translate(${p[0]} ${p[1]}) rotate(-80) scale(.42)">${W.fish(cols[i % cols.length])}</g>`).join('');
+    return `<path d="M-90 -30 Q0 -150 90 -30" fill="none" stroke="#7f8a99" stroke-width="7"/>${f}
+      <path d="M-92 -18 L92 -18 L74 90 Q0 104 -74 90Z" ${F('#5AA9E6')}/>
+      <path d="M-84 30 L84 30" stroke="#fff" stroke-width="9" opacity=".5"/>
+      <rect x="-100" y="-30" width="200" height="22" rx="10" ${F('#8fcaf2')}/>`;
+  };
+  W.rod = () => `<path d="M0 0 L250 -300" stroke="#8a5a2b" stroke-width="12" stroke-linecap="round"/><path d="M250 -300 L262 -316" stroke="#3b2a3f" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="40" cy="-48" r="18" ${F('#9aa3ad')}/><circle cx="40" cy="-48" r="6" fill="#5a6270"/>
+    <path d="M262 -316 Q300 -150 300 -40" fill="none" stroke="#ffffff" stroke-width="3" opacity=".9"/>
+    <g transform="translate(300 -30)"><g class="bobber"><ellipse rx="40" ry="10" fill="#fff" opacity=".35"/><circle cy="-8" r="16" ${F('#E8453C')}/><path d="M-16 -8 A16 16 0 0 0 16 -8Z" fill="#fff"/><rect x="-2" y="-34" width="4" height="12" fill="#3b2a3f"/></g></g>`;
+  W.lilypad = (s = 1) => `<path d="M0 0 m-70 0 a70 26 0 1 0 140 0 a70 26 0 1 0 -140 0Z M0 0 L60 -10 L58 8Z" fill="#5fb84a" stroke="#3f8f2c" stroke-width="4"/><path d="M0 0 L58 -2" stroke="#3f8f2c" stroke-width="4"/>`;
+  W.frog = () => `<ellipse cx="0" cy="-24" rx="40" ry="30" ${F('#6cc04a')}/>
+    ${[-20, 20].map(x => `<circle cx="${x}" cy="-52" r="16" ${F('#6cc04a')}/><circle cx="${x}" cy="-54" r="9" fill="#fff"/><circle cx="${x + 1}" cy="-53" r="5" fill="${INK}"/>`).join('')}
+    <path d="M-20 -22 Q0 -8 20 -22" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="-30" cy="-2" rx="18" ry="8" ${F('#58a83a')}/><ellipse cx="30" cy="-2" rx="18" ry="8" ${F('#58a83a')}/>
+    <ellipse cx="-24" cy="-26" rx="7" ry="4" fill="#ff7f97" opacity=".5"/><ellipse cx="24" cy="-26" rx="7" ry="4" fill="#ff7f97" opacity=".5"/>`;
+  W.reeds = () => ring(5, i => `<g class="sway" style="animation-delay:${-i * 0.6}s"><path d="M${-40 + i * 20} 0 Q${-46 + i * 22} -90 ${-36 + i * 20} -${150 + (i % 2) * 40}" fill="none" stroke="#5aa64a" stroke-width="8" stroke-linecap="round"/><rect x="${-44 + i * 20}" y="-${190 + (i % 2) * 40}" width="16" height="46" rx="8" fill="#8a5a2b"/></g>`);
+  /* map: a little pier with a hut, a rod and a rowboat */
+  W.mDock = () => `
+    <path d="M-120 20 L180 20 L180 44 L-120 44Z" ${F('#b98a5a')}/>
+    ${[-100, -40, 20, 80, 140].map(x => `<rect x="${x}" y="40" width="14" height="46" ${F('#8a5a2b')}/>`).join('')}
+    ${[-110, -70, -30, 10, 50, 90, 130].map(x => `<path d="M${x} 20 L${x} 44" stroke="#8a5a2b" stroke-width="3"/>`).join('')}
+    <path d="M-130 -60 L-30 -120 L70 -60Z" ${F('#3A7BE0')}/><rect x="-110" y="-60" width="160" height="80" ${F('#f4e2c0')}/>
+    <rect x="-50" y="-30" width="40" height="50" rx="4" ${F('#8a5a2b')}/><rect x="0" y="-44" width="34" height="28" rx="4" fill="#bde6fa" stroke="${INK}" stroke-width="4"/>
+    <path d="M150 20 L210 -110" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><path d="M210 -110 Q232 -30 228 50" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <g transform="translate(240 70)"><g class="bob"><path d="M-60 -10 L60 -10 L44 18 L-44 18Z" ${F('#E8453C')}/><path d="M-50 -10 L50 -10" stroke="#fff" stroke-width="5"/></g></g>`;
+
   Object.keys(W).forEach(k => { const f = W[k]; A[k] = (...a) => A.polish(f(...a)); });
 
   /* ---------- the five places ----------
@@ -1228,6 +1304,26 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
         ${tufts([[480, 930], [880, 990, 1.2], [1300, 1000], [760, 880, 0.8]], '#3f8f2c')}
         ${flowers([[400, 980], [620, 1000], [1340, 960]])}`,
 
+      /* calm golden evening at Grandpa's dock */
+      lake: () => `<defs>${lg('lsky', ['#7ec8f0', '#ffe2b8', '#ffc59a'])}${lg('lwater', ['#6cc3e8', '#2f8fc4', '#1f6fa3'])}${lg('ldock', ['#c99a68', '#a8703f'])}</defs>
+        <rect x="-200" y="-300" width="1800" height="900" fill="url(#lsky)"/>
+        ${rays(1150, 330, '#fff3c4', 0.1)}
+        ${sunAt(1150, 330, 0.6)}
+        ${drift(200, 0.6, 85, -20, '#fff4e6')}${drift(120, 0.45, 110, -65, '#ffeede')}
+        <path d="M-200 470 Q100 400 400 450 Q700 390 1000 445 Q1300 400 1600 450 L1600 520 L-200 520Z" fill="#8fbf7a"/>
+        ${[[200, 450, 0.42], [330, 440, 0.5], [860, 430, 0.46], [990, 440, 0.38]].map(t => at(t[0], t[1], t[2], A.pine('#6aa55a'))).join('')}
+        <rect x="-200" y="500" width="1800" height="800" fill="url(#lwater)"/>
+        <path d="M-200 500 L1600 500" stroke="#fff" stroke-width="6" opacity=".35"/>
+        <path d="M1080 520 L1220 520 L1300 1100 L1000 1100Z" fill="#fff3c4" opacity=".14"/>
+        <g class="waves" pointer-events="none">${Array.from({ length: 14 }, (_, i) => { const x = (i * 173) % 1500 - 100, y = 560 + ((i * 97) % 480); return `<path d="M${x} ${y} q20 -10 40 0 q20 10 40 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".4"/>`; }).join('')}</g>
+        ${sp(1320, 930, 0.9, 'lily', at(0, 0, 1, A.lilypad()) + at(-10, -4, 1, `<g class="frogj">${A.frog()}</g>`), 90)}
+        ${at(1380, 640, 0.9, A.reeds())}${at(560, 560, 0.6, A.reeds())}
+        <path d="M-200 840 L600 840 L640 870 L640 1300 L-200 1300Z" fill="url(#ldock)"/>
+        ${[880, 940, 1010, 1090].map(y => `<path d="M-200 ${y} L640 ${y}" stroke="#7d4c2a" stroke-width="4" opacity=".5"/>`).join('')}
+        <path d="M-200 840 L600 840 L640 870" fill="none" stroke="#e6bd8a" stroke-width="8"/>
+        ${[40, 300, 600].map(x => `<rect x="${x - 16}" y="800" width="32" height="60" rx="8" ${F('#8a5a2b')}/>`).join('')}
+        ${sp(565, 990, 0.55, 'rod', A.rod(), 120)}`,
+
       /* fresh spring garden */
       garden: () => `<defs>${lg('gsky', ['#78cdf5', '#eefaff'])}${lg('g1', ['#9ddc72', '#6dbf4c'])}</defs>
         <rect x="-200" y="-300" width="1800" height="1100" fill="url(#gsky)"/>
@@ -1298,6 +1394,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     tick(n) { tone(440 + n * 90, 460 + n * 90, 0.14, 'triangle', 0.24); },
     whoosh() { tone(200, 1200, 0.35, 'sawtooth', 0.04); },
     meow() { tone(520, 820, 0.18, 'triangle', 0.16); tone(820, 460, 0.32, 'triangle', 0.14, 0.17); },
+    ribbit() { tone(180, 120, 0.12, 'square', 0.06); tone(200, 130, 0.12, 'square', 0.06, 0.18); },
     quack() { tone(330, 250, 0.11, 'square', 0.07); tone(320, 240, 0.13, 'square', 0.07, 0.16); },
     tweet() { [0, 0.12, 0.24].forEach(d => tone(2200, 3200, 0.08, 'sine', 0.1, d)); },
     ding() { tone(1320, 1320, 0.7, 'sine', 0.18); tone(1980, 1980, 0.5, 'sine', 0.06); },
@@ -1586,10 +1683,11 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     library: () => SCENES.library(),
     park: () => SCENES.park(),
     garden: () => SCENES.garden(),
+    lake: () => SCENES.lake(),
   };
 
-  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)' };
-  const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a' };
+  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)', lake: 'linear-gradient(#ffd7a8 50%, #a8703f 50%)' };
+  const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a', lake: '#2E8BC0' };
 
   /* ---------- screens ---------- */
   let sceneTok = 0, cur = null, sessionStart = Date.now(), bedtimeShown = false;
@@ -1629,6 +1727,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     library: { x: 300, y: 690, art: 'mLibrary', s: 0.92, walk: [430, 780], hosts: [[200, 770]] },
     park: { x: 1080, y: 700, art: 'mPark', s: 0.85, walk: [940, 790], hosts: [[1222, 780]] },
     garden: { x: 700, y: 840, art: 'mGarden', s: 0.8, walk: [585, 925], hosts: [[818, 920]] },
+    lake: { x: 1225, y: 500, art: 'mDock', s: 0.62, walk: [1075, 600], hosts: [[1100, 545], [1135, 553]] },
   };
   const HUB = [700, 650];
   let lastLoc = null, walking = false;
@@ -1650,7 +1749,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
   function mapScreen(fromTitle) {
     if (timeIsUp()) return bedtimeScreen();
     walking = false;
-    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30][i]));
+    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30, -20][i]));
     const start = lastLoc ? MAP_SPOTS[lastLoc].walk : MAP_SPOTS.house.walk;
     const tok = newScene(`<rect x="-200" y="-300" width="1800" height="1600" fill="url(#sea)" data-tap="sp:sea"/>
       <g class="waves" pointer-events="none">${Array.from({ length: 16 }, (_, i) => { const x = (i * 211) % 1700 - 150, y = [40, 140, 520, 900, 980, 300, 760][i % 7] + (i % 3) * 30; return `<path d="M${x} ${y} q18 -12 36 0 q18 12 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`; }).join('')}</g>
@@ -1664,9 +1763,9 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#f3e2b0" stroke-width="32" stroke-linecap="round"/>`).join('')}
       <ellipse cx="${HUB[0]}" cy="${HUB[1]}" rx="70" ry="30" fill="#f3e2b0"/>
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 22" stroke-linecap="round" opacity=".7"/>`).join('')}
-      ${[[200, 520, 0.3], [1210, 500, 0.28], [560, 250, 0.26], [860, 250, 0.3], [480, 600, 0.22], [930, 610, 0.24], [150, 410, 0.26], [1260, 640, 0.24]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
+      ${[[200, 520, 0.3], [560, 250, 0.26], [860, 250, 0.3], [480, 600, 0.22], [930, 610, 0.24], [150, 410, 0.26], [1300, 690, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
       ${[[240, 220, 0.24], [1180, 200, 0.24], [470, 880, 0.22], [930, 900, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.pine()}</g>`)).join('')}
-      ${tufts([[230, 620], [560, 420], [880, 680], [1180, 560], [470, 890], [940, 895], [600, 700, 0.8], [1150, 380, 0.8], [800, 380, 0.8]], '#4f9e38')}
+      ${tufts([[230, 620], [560, 420], [880, 680], [470, 890], [940, 895], [600, 700, 0.8], [1150, 380, 0.8], [800, 380, 0.8]], '#4f9e38')}
       ${sp(520, 220, 0.42, 'windmill', A.windmill(), 120, true)}
       ${sp(70, 80, 0.45, 'sun', `<g class="sunface">${A.sun()}</g>`, 110)}
       ${sp(110, 900, 0.7, 'boat', `<g class="bob">${A.polish(`<path d="M-70 0 L70 0 L50 34 L-50 34Z" fill="#E8453C" ${A.S}/><rect x="-3" y="-90" width="6" height="92" fill="#8a5a2b"/><path d="M4 -86 L60 -10 L4 -10Z" fill="#ffffff" ${A.S}/><path d="M-4 -70 L-44 -10 L-4 -10Z" fill="#F7C928" ${A.S}/>`)}</g>`, 100)}
@@ -1718,13 +1817,13 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       <rect x="140" y="150" width="1120" height="800" rx="40" fill="#fff"/><rect x="160" y="170" width="1080" height="760" rx="30" fill="none" stroke="#e3d4fb" stroke-width="5" stroke-dasharray="16 12"/>
       ${banner(oneLine(T.book), '#9B5DE5', 700, 70, 44)}
       ${ids.map((id, i) => {
-        const n = progress.stickers[id] || 0, x = 330 + (i % 3) * 370, y = 370 + Math.floor(i / 3) * 340, L = LOCATIONS[id];
+        const n = progress.stickers[id] || 0, x = 290 + (i % 4) * 274, y = 380 + Math.floor(i / 4) * 330, L = LOCATIONS[id];
         const art = A[L.sticker.art]();
-        return `<g transform="translate(${x} ${y})"><g class="it" data-tap="stk:${id}">${hit(140)}
+        return `<g transform="translate(${x} ${y}) scale(.84)"><g class="it" data-tap="stk:${id}">${hit(140)}
           <circle r="125" fill="${n ? '#fff6c9' : '#f2f0f5'}" stroke="${n ? '#F7C928' : '#d5cfdc'}" stroke-width="10" stroke-dasharray="${n ? '0' : '18 12'}"/>
           <g transform="scale(.9)" ${n ? '' : 'opacity=".18" filter="url(#gray)"'}>${art}</g>
           ${n > 1 ? `<circle cx="92" cy="-92" r="34" fill="#F25F8B" stroke="#fff" stroke-width="5"/><text x="92" y="-80" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" ${FONT}>×${n}</text>` : ''}
-        </g></g>${pill(x, y + 158, n ? langLines(L.name) : [oneLine(T.notYet)], { size: 24, bg: n ? LOC_COLOR[id] : '#ece8f1', fg: n ? '#fff' : '#8a8096', sub: '#ffffffdd' })}`;
+        </g></g>${pill(x, y + 136, n ? langLines(L.name) : [oneLine(T.notYet)], { size: 19, bg: n ? LOC_COLOR[id] : '#ece8f1', fg: n ? '#fff' : '#8a8096', sub: '#ffffffdd' })}`;
       }).join('')}
       ${homeBtn()}`, 'linear-gradient(#f6efff 50%, #e9dcff 50%)');
     Speech.say(SHARED.stickers);
@@ -1845,6 +1944,17 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       });
       return out;
     },
+    lake(n) {
+      const L = LOCATIONS.lake, out = [], F = L.fish;
+      const fishArt = c => `<g class="swimfish">${A.fish(c)}</g>`;
+      const mkColor = () => { const cols = pickN(L.colors, n), target = cols[0]; return { prompt: L.prompts.color(target), choices: shuffle(cols.map(c => choice(fishArt(COLORS[c].hex), { en: `${COLORS[c].en} fish`, pt: `peixe ${COLORS[c].pt.m}`, g: 'm', id: `fish.${c}` }, c === target, { swim: true }))) }; };
+      const mkSize = () => { const s = pick(['big', 'little']), c = COLORS[pick(L.colors)].hex; return { prompt: L.prompts.size(s), kind: 'size', choices: shuffle(['big', 'little'].map(k => choice(fishArt(c), Object.assign({ id: k }, L.sizes[k]), k === s, { swim: true, scale: k === 'big' ? 1.4 : 0.6 }))) }; };
+      const mkCount = () => { const nums = pickN([1, 2, 3, 4, 5].filter(k => k <= (n <= 2 ? 3 : 5)), Math.min(n, 3)), target = nums[0]; return { kind: 'count', item: F, prompt: L.prompts.count(F, target), choices: shuffle(nums.map(k => choice(A.fishBucket(k), null, k === target, { count: k }))) }; };
+      const mkAlong = () => ({ kind: 'along', item: F, n: 2 + rnd(n <= 2 ? 2 : 4), prompt: L.prompts.along(F) });
+      /* Grandpa asks the fish questions, Mimi does the counting (speakers alternate) */
+      out.push(mkColor(), mkAlong(), mkSize(), mkCount(), mkColor());
+      return out;
+    },
     garden(n) {
       const L = LOCATIONS.garden, out = [];
       const cols = ['#E8453C', '#3A7BE0', '#4CB944', '#9B5DE5', '#F58A2A', '#F78FB3', '#F7C928'];
@@ -1922,12 +2032,12 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       const pos = Array.from({ length: q.n }, (_, k) => [600 + (k * 640) / Math.max(1, q.n - 1), 600 + (k % 2 ? -80 : 60)]);
       if (q.n === 1) pos[0] = [900, 600];
       q.tapped = new Array(q.n).fill(false); q.count = 0;
-      layer.innerHTML = pos.map((p, k) => `<g transform="translate(${p[0]} ${p[1]}) scale(.95)"><g class="it choice pop-in" data-tap="cnt${k}" style="animation-delay:${k * 0.08}s">${hit(110)}<circle class="glowc" r="112" fill="#fff59d"/>${item(A[q.item.id](), true)}<g class="badge"></g></g></g>`).join('');
+      layer.innerHTML = pos.map((p, k) => `<g transform="translate(${p[0]} ${p[1]}) scale(.95)"><g class="it choice pop-in" data-tap="cnt${k}" style="animation-delay:${k * 0.08}s">${hit(110)}<circle class="glowc" r="112" fill="#fff59d"/>${item(q.item.swim ? `<g class="swimfish">${A[q.item.id](PARTY[k % PARTY.length])}</g>` : A[q.item.id](), !q.item.swim)}<g class="badge"></g></g></g>`).join('');
       stage.querySelector('#labels').innerHTML = '';
       groundShadows(layer);
     } else {
       const pos = slotPositions(q.choices.length), s = q.choices.length === 4 ? 1.05 : 1.2;
-      layer.innerHTML = q.choices.map((ch, k) => `<g transform="translate(${pos[k][0]} ${pos[k][1]}) scale(${s * (ch.scale || 1)})"><g class="it choice pop-in" data-tap="c${k}" style="animation-delay:${k * 0.08}s">${hit(118)}<circle class="glowc" r="120" fill="#fff59d"/>${item(ch.art, !ch.pop)}</g></g>`).join('');
+      layer.innerHTML = q.choices.map((ch, k) => `<g transform="translate(${pos[k][0]} ${pos[k][1]}) scale(${s * (ch.scale || 1)})"><g class="it choice pop-in" data-tap="c${k}" style="animation-delay:${k * 0.08}s">${hit(118)}<circle class="glowc" r="120" fill="#fff59d"/>${item(ch.art, !ch.pop && !ch.swim)}</g></g>`).join('');
       groundShadows(layer);
       stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? `<g class="lbl" data-k="${k}">${pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: q.choices.length === 4 ? 24 : 27, pad: 16 })}</g>` : '').join('');
     }
@@ -1970,6 +2080,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       const p = centerOf(el); burst(p.x, p.y);
       act('dance', 1700, true);
       if (ch.pop) { setTimeout(() => { el.style.opacity = '0'; SFX.pop(); }, 500); }
+      if (ch.swim) setTimeout(() => { if (!alive(c.tok)) return; SFX.splash(); anim(el.querySelector('.swimfish'), [{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(-170px) rotate(-25deg)', offset: 0.45 }, { transform: 'translateY(60px) rotate(30deg)', opacity: 0 }], { duration: 900, easing: 'ease-in-out', fill: 'forwards' }); }, 600);
       adapt(c, c.misses === 0);
       const done = c.i + 1, total = c.qs.length;
       flyStar(p.x, p.y, () => { setProgress(done, total); bumpJar(); });
@@ -2169,6 +2280,8 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     flamp(el) { SFX.tick(1); el.classList.toggle('off'); },
     kite(el) { SFX.swoosh(); anim(q(el, '.kitebob'), [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 1100 }); },
     swing(el) { SFX.giggle(); el.querySelectorAll('.swing').forEach((s, i) => anim(s, [{ transform: 'rotate(0)' }, { transform: 'rotate(28deg)' }, { transform: 'rotate(-24deg)' }, { transform: 'rotate(16deg)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(0)' }], { duration: 2200, delay: i * 150 }, '50% 0%')); },
+    rod(el) { SFX.splash(); anim(q(el, '.bobber'), [{ transform: 'translateY(0)' }, { transform: 'translateY(16px)' }, { transform: 'translateY(-4px)' }, { transform: 'translateY(10px)' }, { transform: 'translateY(0)' }], { duration: 1200 }); const p = centerOf(q(el, '.bobber')); burst(p.x, p.y, 8, false); },
+    lily(el) { SFX.ribbit(); anim(q(el, '.frogj'), [{ transform: 'translate(0,0)' }, { transform: 'translate(-40px,-110px) rotate(-15deg)', offset: 0.45 }, { transform: 'translate(-80px,0)', offset: 0.7 }, { transform: 'translate(-80px,0)', offset: 0.8 }, { transform: 'translate(0,0)' }], { duration: 1800, easing: 'ease-in-out' }); },
     duck(el) { SFX.quack(); anim(q(el, '.swim'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-220px)', offset: 0.45 }, { transform: 'translateX(-220px) scaleX(-1)', offset: 0.5 }, { transform: 'translateX(0) scaleX(-1)', offset: 0.95 }, { transform: 'translateX(0)' }], { duration: 2600 }); },
     flowers(el) { SFX.sparkle(); el.querySelectorAll('.fl').forEach((f, i) => anim(f, [{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 500, delay: i * 50 }, '50% 100%')); },
     appletree(el) { SFX.boing(); anim(el, [{ transform: 'rotate(0)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(2deg)' }, { transform: 'rotate(0)' }], { duration: 600 }, '50% 100%'); anim(q(el, '.fallapple'), [{ transform: 'translateY(0)' }, { transform: 'translateY(190px)', offset: 0.25, easing: 'ease-out' }, { transform: 'translateY(160px)', offset: 0.33 }, { transform: 'translateY(190px)', offset: 0.42 }, { transform: 'translateY(190px)', offset: 0.85 }, { transform: 'translateY(0)', opacity: 0 }], { duration: 3200 }); },

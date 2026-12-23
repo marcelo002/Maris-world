@@ -170,6 +170,50 @@
     ${[[-50, -130], [40, -150], [70, -60], [-80, -40]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="14" ${F('#E8453C')}/>`).join('')}
     ${at(10, -40, 1, `<circle r="16" ${F('#E8453C')}/><path d="M0 -16 Q4 -26 10 -28" stroke="#6b3f22" stroke-width="4" fill="none"/>`, 'fallapple')}`;
 
+  /* ---------- Grandpa's fishing dock ---------- */
+  W.fish = (c = '#F58A2A') => {
+    const d = darken(c, 0.78);
+    return `<path d="M64 0 Q96 -14 128 -54 Q140 -10 128 0 Q140 10 128 54 Q96 14 64 0Z" ${F(c)}/>
+      <path d="M-30 -52 Q0 -96 44 -58 Z" ${F(d)}/>
+      <ellipse cx="0" cy="0" rx="96" ry="64" ${F(c)}/>
+      <path d="M-56 22 Q0 64 66 18 Q20 56 -40 46Z" fill="#fff" opacity=".35"/>
+      <path d="M8 -58 Q-6 0 8 58 M38 -50 Q26 0 38 50" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+      <path d="M-10 14 Q14 30 4 46" fill="none" stroke="${d}" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="-48" cy="-12" r="19" fill="#fff"/><circle cx="-52" cy="-10" r="11" fill="${INK}"/><circle cx="-48" cy="-15" r="4" fill="#fff"/>
+      <path d="M-84 16 Q-74 26 -62 18" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="-66" cy="6" rx="10" ry="6" fill="#ff7f97" opacity=".45"/>
+      ${shine(-10, -36, 30, 8, -10, 0.4)}`;
+  };
+  W.fishBucket = (n, cols = ['#F58A2A', '#3A7BE0', '#E8453C', '#4CB944', '#9B5DE5']) => {
+    const rows = n <= 3 ? [n] : [3, n - 3], pos = [];
+    rows.forEach((k, r) => { for (let i = 0; i < k; i++) pos.push([(i - (k - 1) / 2) * 62, -46 - r * 48]); });
+    const f = pos.map((p, i) => `<g transform="translate(${p[0]} ${p[1]}) rotate(-80) scale(.42)">${W.fish(cols[i % cols.length])}</g>`).join('');
+    return `<path d="M-90 -30 Q0 -150 90 -30" fill="none" stroke="#7f8a99" stroke-width="7"/>${f}
+      <path d="M-92 -18 L92 -18 L74 90 Q0 104 -74 90Z" ${F('#5AA9E6')}/>
+      <path d="M-84 30 L84 30" stroke="#fff" stroke-width="9" opacity=".5"/>
+      <rect x="-100" y="-30" width="200" height="22" rx="10" ${F('#8fcaf2')}/>`;
+  };
+  W.rod = () => `<path d="M0 0 L250 -300" stroke="#8a5a2b" stroke-width="12" stroke-linecap="round"/><path d="M250 -300 L262 -316" stroke="#3b2a3f" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="40" cy="-48" r="18" ${F('#9aa3ad')}/><circle cx="40" cy="-48" r="6" fill="#5a6270"/>
+    <path d="M262 -316 Q300 -150 300 -40" fill="none" stroke="#ffffff" stroke-width="3" opacity=".9"/>
+    <g transform="translate(300 -30)"><g class="bobber"><ellipse rx="40" ry="10" fill="#fff" opacity=".35"/><circle cy="-8" r="16" ${F('#E8453C')}/><path d="M-16 -8 A16 16 0 0 0 16 -8Z" fill="#fff"/><rect x="-2" y="-34" width="4" height="12" fill="#3b2a3f"/></g></g>`;
+  W.lilypad = (s = 1) => `<path d="M0 0 m-70 0 a70 26 0 1 0 140 0 a70 26 0 1 0 -140 0Z M0 0 L60 -10 L58 8Z" fill="#5fb84a" stroke="#3f8f2c" stroke-width="4"/><path d="M0 0 L58 -2" stroke="#3f8f2c" stroke-width="4"/>`;
+  W.frog = () => `<ellipse cx="0" cy="-24" rx="40" ry="30" ${F('#6cc04a')}/>
+    ${[-20, 20].map(x => `<circle cx="${x}" cy="-52" r="16" ${F('#6cc04a')}/><circle cx="${x}" cy="-54" r="9" fill="#fff"/><circle cx="${x + 1}" cy="-53" r="5" fill="${INK}"/>`).join('')}
+    <path d="M-20 -22 Q0 -8 20 -22" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="-30" cy="-2" rx="18" ry="8" ${F('#58a83a')}/><ellipse cx="30" cy="-2" rx="18" ry="8" ${F('#58a83a')}/>
+    <ellipse cx="-24" cy="-26" rx="7" ry="4" fill="#ff7f97" opacity=".5"/><ellipse cx="24" cy="-26" rx="7" ry="4" fill="#ff7f97" opacity=".5"/>`;
+  W.reeds = () => ring(5, i => `<g class="sway" style="animation-delay:${-i * 0.6}s"><path d="M${-40 + i * 20} 0 Q${-46 + i * 22} -90 ${-36 + i * 20} -${150 + (i % 2) * 40}" fill="none" stroke="#5aa64a" stroke-width="8" stroke-linecap="round"/><rect x="${-44 + i * 20}" y="-${190 + (i % 2) * 40}" width="16" height="46" rx="8" fill="#8a5a2b"/></g>`);
+  /* map: a little pier with a hut, a rod and a rowboat */
+  W.mDock = () => `
+    <path d="M-120 20 L180 20 L180 44 L-120 44Z" ${F('#b98a5a')}/>
+    ${[-100, -40, 20, 80, 140].map(x => `<rect x="${x}" y="40" width="14" height="46" ${F('#8a5a2b')}/>`).join('')}
+    ${[-110, -70, -30, 10, 50, 90, 130].map(x => `<path d="M${x} 20 L${x} 44" stroke="#8a5a2b" stroke-width="3"/>`).join('')}
+    <path d="M-130 -60 L-30 -120 L70 -60Z" ${F('#3A7BE0')}/><rect x="-110" y="-60" width="160" height="80" ${F('#f4e2c0')}/>
+    <rect x="-50" y="-30" width="40" height="50" rx="4" ${F('#8a5a2b')}/><rect x="0" y="-44" width="34" height="28" rx="4" fill="#bde6fa" stroke="${INK}" stroke-width="4"/>
+    <path d="M150 20 L210 -110" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><path d="M210 -110 Q232 -30 228 50" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <g transform="translate(240 70)"><g class="bob"><path d="M-60 -10 L60 -10 L44 18 L-44 18Z" ${F('#E8453C')}/><path d="M-50 -10 L50 -10" stroke="#fff" stroke-width="5"/></g></g>`;
+
   Object.keys(W).forEach(k => { const f = W[k]; A[k] = (...a) => A.polish(f(...a)); });
 
   /* ---------- the five places ----------
@@ -251,6 +295,26 @@
           ${sp(90, 6, 0.75, 'duck', `<g class="swim">${A.duck()}</g>`, 70)}</g>
         ${tufts([[480, 930], [880, 990, 1.2], [1300, 1000], [760, 880, 0.8]], '#3f8f2c')}
         ${flowers([[400, 980], [620, 1000], [1340, 960]])}`,
+
+      /* calm golden evening at Grandpa's dock */
+      lake: () => `<defs>${lg('lsky', ['#7ec8f0', '#ffe2b8', '#ffc59a'])}${lg('lwater', ['#6cc3e8', '#2f8fc4', '#1f6fa3'])}${lg('ldock', ['#c99a68', '#a8703f'])}</defs>
+        <rect x="-200" y="-300" width="1800" height="900" fill="url(#lsky)"/>
+        ${rays(1150, 330, '#fff3c4', 0.1)}
+        ${sunAt(1150, 330, 0.6)}
+        ${drift(200, 0.6, 85, -20, '#fff4e6')}${drift(120, 0.45, 110, -65, '#ffeede')}
+        <path d="M-200 470 Q100 400 400 450 Q700 390 1000 445 Q1300 400 1600 450 L1600 520 L-200 520Z" fill="#8fbf7a"/>
+        ${[[200, 450, 0.42], [330, 440, 0.5], [860, 430, 0.46], [990, 440, 0.38]].map(t => at(t[0], t[1], t[2], A.pine('#6aa55a'))).join('')}
+        <rect x="-200" y="500" width="1800" height="800" fill="url(#lwater)"/>
+        <path d="M-200 500 L1600 500" stroke="#fff" stroke-width="6" opacity=".35"/>
+        <path d="M1080 520 L1220 520 L1300 1100 L1000 1100Z" fill="#fff3c4" opacity=".14"/>
+        <g class="waves" pointer-events="none">${Array.from({ length: 14 }, (_, i) => { const x = (i * 173) % 1500 - 100, y = 560 + ((i * 97) % 480); return `<path d="M${x} ${y} q20 -10 40 0 q20 10 40 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".4"/>`; }).join('')}</g>
+        ${sp(1320, 930, 0.9, 'lily', at(0, 0, 1, A.lilypad()) + at(-10, -4, 1, `<g class="frogj">${A.frog()}</g>`), 90)}
+        ${at(1380, 640, 0.9, A.reeds())}${at(560, 560, 0.6, A.reeds())}
+        <path d="M-200 840 L600 840 L640 870 L640 1300 L-200 1300Z" fill="url(#ldock)"/>
+        ${[880, 940, 1010, 1090].map(y => `<path d="M-200 ${y} L640 ${y}" stroke="#7d4c2a" stroke-width="4" opacity=".5"/>`).join('')}
+        <path d="M-200 840 L600 840 L640 870" fill="none" stroke="#e6bd8a" stroke-width="8"/>
+        ${[40, 300, 600].map(x => `<rect x="${x - 16}" y="800" width="32" height="60" rx="8" ${F('#8a5a2b')}/>`).join('')}
+        ${sp(565, 990, 0.55, 'rod', A.rod(), 120)}`,
 
       /* fresh spring garden */
       garden: () => `<defs>${lg('gsky', ['#78cdf5', '#eefaff'])}${lg('g1', ['#9ddc72', '#6dbf4c'])}</defs>

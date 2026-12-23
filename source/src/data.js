@@ -175,6 +175,31 @@
       },
     },
 
+    lake: {
+      id: 'lake', name: { en: "Grandpa's Fishing Dock", pt: 'Cais do Vovô' }, to: { en: "Let's go fishing with Grandpa!", pt: 'Vamos pescar com o vovô!' },
+      guides: ['grandpa', 'mimi'], sticker: { art: 'fish' },
+      greet: [
+        { id: 'lake.greet.grandpa', who: 'grandpa', en: "Hi Mari! It's Grandpa! Want to go fishing?", pt: 'Oi Mari! É o vovô! Vamos pescar?' },
+        { id: 'lake.greet.mimi', who: 'mimi', en: 'And Mimi! Welcome to the dock!', pt: 'E a Mimi! Bem-vinda ao cais!' },
+      ],
+      setup: [{ id: 'lake.setup', who: 'grandpa', en: "I'll hold the fishing rod. You pick the fish!", pt: 'Eu seguro a vara de pescar. Você escolhe o peixe!' }],
+      end: [{ id: 'lake.end', who: 'mimi', en: 'What a great catch! Now the fish swim back home. Bye bye, fish!', pt: 'Que pescaria boa! Agora os peixinhos voltam para casa. Tchau, peixinhos!' }],
+      colors: ['red', 'blue', 'yellow', 'green', 'orange', 'purple', 'pink'],
+      fish: { id: 'fish', en: 'fish', enPl: 'fish', pt: 'peixe', ptPl: 'peixes', g: 'm', swim: true },
+      sizes: {
+        big: { en: 'big fish', pt: 'peixe grande', g: 'm' },
+        little: { en: 'little fish', pt: 'peixe pequeno', g: 'm' },
+      },
+      prompts: {
+        color: c => ({ id: `lake.color.${c}`, en: `Catch the ${COLORS[c].en} fish!`, pt: `Pegue o peixe ${COLORS[c].pt.m}!` }),
+        size: s => ({ id: `lake.size.${s}`, en: `Catch the ${s} fish!`, pt: s === 'big' ? 'Pegue o peixe grande!' : 'Pegue o peixe pequeno!' }),
+        count: (it, n) => ({ id: `lake.count.${n}`, en: `Which bucket has ${NUM.en[n]} fish?`, pt: `Qual baldinho tem ${NUM.m[n]} ${n === 1 ? 'peixe' : 'peixes'}?` }),
+        countHint: (it, n) => ({ id: `lake.has.${n}`, en: `That one has ${NUM.en[n]}!`, pt: `Esse tem ${NUM.m[n]}!` }),
+        along: () => ({ id: 'lake.along', en: "Let's count the fish! Tap each one.", pt: 'Vamos contar os peixes! Toque em cada um.' }),
+        alongDone: (it, n) => ({ id: `lake.counted.${n}`, en: `${cap(NUM.en[n])} fish! Great counting!`, pt: `${cap(NUM.m[n])} peixes! Muito bem contado!` }),
+      },
+    },
+
     garden: {
       id: 'garden', name: { en: "Nana Spera's Garden", pt: 'Jardim da Nana Spera' }, to: { en: "Let's go to Nana Spera's garden!", pt: 'Vamos para o jardim da Nana Spera!' },
       guides: ['spera'], sticker: { art: 'butterfly' },
