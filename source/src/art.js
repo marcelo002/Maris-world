@@ -442,9 +442,16 @@
   }
   A.person = (p) => {
     const kid = !!p.kid;
-    const R = kid ? 66 : 64, top = kid ? -168 : -262, hip = kid ? -78 : -128, wt = kid ? 40 : 46, wb = kid ? (p.dress ? 66 : 46) : (p.belly ? 64 : 58);
+    const seat = !!p.wheelchair, R = kid ? 66 : 64, top = kid ? -168 : (seat ? -222 : -262), hip = kid ? -78 : (seat ? -88 : -128), wt = kid ? 40 : 46, wb = kid ? (p.dress ? 66 : 46) : (p.belly ? 64 : 58);
     const leg = kid ? 14 : 19, lx = kid ? 17 : 22, shoe = p.shoes || '#5b4a66';
     let s = `<ellipse cx="0" cy="4" rx="${wb + 44}" ry="15" fill="#3b1f35" opacity=".16"/>`;
+    if (seat) {
+      /* black power wheelchair, seen from the front: backrest, big side wheels, seat */
+      const ch = '#2E2D33', wx = wb + 30;
+      s += `<rect x="${-wb - 8}" y="${top - 26}" width="${wb * 2 + 16}" height="${hip - top + 40}" rx="22" ${F(ch)}/>`;
+      for (const sx of [-1, 1]) s += `<circle cx="${sx * wx}" cy="-46" r="46" ${F(ch)}/><circle cx="${sx * wx}" cy="-46" r="30" fill="#4A4952"/><circle cx="${sx * wx}" cy="-46" r="11" fill="#9C9AA6"/>`;
+      s += `<rect x="${-wb - 6}" y="${hip - 4}" width="${wb * 2 + 12}" height="26" rx="10" ${F('#3A3940')}/>`;
+    }
     for (const x0 of [-lx, lx]) s += `<path d="M${x0 - leg} ${hip - 6} L${x0 + leg} ${hip - 6} L${x0 + leg * 0.75} -16 Q${x0} -10 ${x0 - leg * 0.75} -16Z" ${F(p.shorts ? p.skin : p.pants)}/>`;
     if (p.shorts) s += `<path d="M${-lx - leg - 3} ${hip - 4} L${lx + leg + 3} ${hip - 4} L${lx + leg + 5} ${hip + 34} Q${lx} ${hip + 40} 2 ${hip + 30} Q${-lx} ${hip + 40} ${-lx - leg - 5} ${hip + 34}Z" ${F(p.pants)}/>`;
     const sw = kid ? 0.8 : 1;
@@ -490,6 +497,12 @@
       const bd = darken(p.backpack, 0.8);
       for (const sx of [-1, 1]) s += `<path d="M${sx * wt * 0.55} ${top - 1} L${sx * wt * 0.6} ${hip + 10}" stroke="${bd}" stroke-width="13" stroke-linecap="round"/><path d="M${sx * wt * 0.55} ${top - 1} L${sx * wt * 0.6} ${hip + 10}" stroke="${p.backpack}" stroke-width="8" stroke-linecap="round"/>`;
       s += `<path d="M${-wt * 0.58} ${top + 30} L${wt * 0.58} ${top + 30}" stroke="${p.backpack}" stroke-width="7" stroke-linecap="round"/><rect x="-9" y="${top + 23}" width="18" height="14" rx="4" fill="#fff" stroke="${bd}" stroke-width="3"/>`;
+    }
+    if (seat) {
+      const ch = '#2E2D33';
+      s += `<rect x="-58" y="-14" width="116" height="14" rx="6" ${F('#3A3940')}/><circle cx="-44" cy="4" r="9" ${F(ch)}/><circle cx="44" cy="4" r="9" ${F(ch)}/>`;
+      for (const sx of [-1, 1]) s += `<rect x="${sx > 0 ? wb - 8 : -wb - 40}" y="${hip - 8}" width="48" height="18" rx="9" ${F(ch)}/>`;
+      s += `<rect x="${wb + 14}" y="${hip - 26}" width="26" height="20" rx="6" ${F('#3A3940')}/><path d="M${wb + 27} ${hip - 26} L${wb + 27} ${hip - 44}" stroke="#2E2D33" stroke-width="6" stroke-linecap="round"/><circle cx="${wb + 27}" cy="${hip - 48}" r="8" ${F('#56555E')}/>`;
     }
     s += `<g class="arm">${limb(wt - 8, top + 24, wt + 22, top + 70, wt + 16, hip + 4, p.cardigan || p.shirt, p.skin, sleeve)}</g>`;
     s += `<rect x="-12" y="${top - 16}" width="24" height="22" fill="${darken(p.skin, 0.88)}"/>`;

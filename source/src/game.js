@@ -615,7 +615,7 @@
     const L = LOCATIONS[id];
     progress.visits[id] = (progress.visits[id] || 0) + 1; saveProgress();
     const guides = L.guides;
-    const gHtml = (guides.length === 1 ? guideSvg(guides[0], 190, 965, 1.3, false) + guideSvg('mari', 390, 985, 1.0, false)
+    const gHtml = (guides.length === 1 ? guideSvg(guides[0], 190, 965, 1.3, false) + guideSvg('mari', D.GUIDES[guides[0]].look.wheelchair ? 425 : 390, 985, 1.0, false)
       : guideSvg(guides[0], 120, 960, 1.1, false) + guideSvg(guides[1], 280, 980, 1.15, false) + guideSvg('mari', 430, 995, 0.9, false));
     const tok = newScene(`${BACKGROUNDS[id]()}${gHtml}<g id="choices"></g><g id="labels"></g>${homeBtn()}<g id="prog" transform="translate(1318 92)"></g><g id="qcard"></g>`, BG_EDGE[id]);
     cur = { id, L, tok, qs: ROUNDS[id](levelOf(id)), i: 0, streak: progress['streak_' + id] || 0 };
