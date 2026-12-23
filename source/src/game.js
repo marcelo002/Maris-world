@@ -100,9 +100,12 @@
         const chk = setInterval(() => { if (tok !== token) { clearInterval(chk); aud.pause(); fin(true); } else if (done) clearInterval(chk); }, 100);
       });
     }
-    async function speakOne(text, lang, tok) {
-      const file = clipName(lang, text);
-      if (aud && CLIPS.has(file) && tok === token) { if (await playClip(file, tok)) return; }
+    /* grown-up men (Daddy, Papa, Grandpa, Uncle Paulo) have their own clips: Michael and Alex */
+    const isMan = who => !!(who && GUIDES[who] && GUIDES[who].g === 'm' && !GUIDES[who].look.kid);
+    async function speakOne(text, lang, tok, who) {
+      const files = isMan(who) ? [clipName(lang + 'm', text), clipName(lang, text)] : [clipName(lang, text)];
+      const file = files.find(f => CLIPS.has(f));
+      if (aud && file && tok === token) { if (await playClip(file, tok)) return; }
       return speakTTS(text, lang, tok);
     }
     function speakTTS(text, lang, tok) {
@@ -131,10 +134,11 @@
       await wait(70);
       for (const L of lines) {
         if (tok !== token) return false;
-        setTalking(L.who || defaultWho);
+        const who = L.who || defaultWho;
+        setTalking(who);
         for (const lg of langs()) {
           if (tok !== token) return false;
-          if (L[lg]) await speakOne(L[lg], lg, tok);
+          if (L[lg]) await speakOne(L[lg], lg, tok, who);
         }
       }
       if (tok !== token) return false;

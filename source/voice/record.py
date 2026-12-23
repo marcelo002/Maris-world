@@ -7,7 +7,7 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 model, voices, outdir = sys.argv[1:4]
-VOICE = {'en': ('af_bella', 'en-us'), 'pt': ('pf_dora', 'pt-br')}
+VOICE = {'en': ('af_bella', 'en-us'), 'pt': ('pf_dora', 'pt-br'), 'enm': ('am_michael', 'en-us'), 'ptm': ('pm_alex', 'pt-br')}
 SPEED = 0.92  # a little slower than normal, for a toddler
 os.makedirs(outdir, exist_ok=True)
 clips = json.load(open(os.path.join(os.path.dirname(__file__), 'lines.json')))

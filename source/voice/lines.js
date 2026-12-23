@@ -2,7 +2,9 @@
 // Used by voice/record.py (makes the clips) and build.js (tells the game which clips exist).
 const fs = require('fs'), path = require('path');
 require('../src/data.js');
-const { COLORS, GENERIC, SHARED, LOCATIONS } = globalThis.MW_DATA;
+const { COLORS, GENERIC, SHARED, LOCATIONS, GUIDES } = globalThis.MW_DATA;
+/* grown-up men speak with Michael (English) and Alex (Portuguese); clip names use the language codes enm / ptm */
+const isMan = id => GUIDES[id] && GUIDES[id].g === 'm' && !GUIDES[id].look.kid;
 
 /* same tiny hash as the game uses (FNV-1a, 32 bit) */
 function clipName(lang, text) {
@@ -13,14 +15,16 @@ function clipName(lang, text) {
 }
 
 function allLines() {
-  const out = [];
+  let out = [];
   const add = (...xs) => xs.flat(Infinity).forEach(x => x && out.push(x));
+  const male = [];
   const thats = nm => GENERIC.thats(nm, nm.id || 'x');
   const N15 = [1, 2, 3, 4, 5], N25 = [2, 3, 4, 5];
   add(SHARED.welcome, SHARED.where, SHARED.stickers, SHARED.bedtime, SHARED.count);
   add(GENERIC.praise, GENERIC.tryAgain, GENERIC.here, GENERIC.guideTap, GENERIC.sticker, GENERIC.bye);
+  const common = out.slice(); /* lines any host may say */
   for (const L of Object.values(LOCATIONS)) {
-    const P = L.prompts;
+    const P = L.prompts, start = out.length;
     add(L.name, L.to, L.greet, L.setup, L.end, L.nameIntro, L.nameDone);
     switch (L.id) {
       case 'house':
@@ -42,14 +46,16 @@ function allLines() {
       case 'beach': add(L.items.map(P.match), Object.keys(L.opposites).map(P.opp), L.items.map(thats)); break;
       default: throw new Error('voice/lines.js does not know the place ' + L.id + ': add its lines here');
     }
+    if (L.guides.some(isMan)) male.push(...out.slice(start), GENERIC.praise, GENERIC.tryAgain, GENERIC.here, GENERIC.guideTap, GENERIC.sticker, GENERIC.bye, SHARED.count);
   }
   const seen = new Set(), clips = [];
-  for (const l of out) for (const lang of ['en', 'pt']) {
-    const text = l[lang]; if (!text) continue;
-    const file = clipName(lang, text);
+  const put = (lines, suffix) => { for (const l of lines.flat(Infinity)) for (const lang of ['en', 'pt']) {
+    const text = l && l[lang]; if (!text) continue;
+    const code = lang + suffix, file = clipName(code, text);
     if (seen.has(file)) continue; seen.add(file);
-    clips.push({ file, lang, text });
-  }
+    clips.push({ file, lang: code, text });
+  } };
+  put(out, ''); put(male, 'm');
   return clips;
 }
 
