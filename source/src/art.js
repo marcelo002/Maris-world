@@ -308,6 +308,16 @@
   const shine = (x, y, rx, ry, rot = -20, op = 0.3) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`;
   function hairBack(p, H, R) {
     const c = p.hair;
+    if (p.style === 'bob') {
+      /* voluminous jaw-length bob, flipped out a little at the ends */
+      return `<path d="M${-R * 1.2} ${H + R * 0.1} Q${-R * 1.35} ${H - R * 1.25} 0 ${H - R * 1.25} Q${R * 1.35} ${H - R * 1.25} ${R * 1.2} ${H + R * 0.1} Q${R * 1.32} ${H + R * 0.6} ${R * 1.05} ${H + R * 0.78} Q${R * 0.8} ${H + R * 0.7} ${R * 0.72} ${H + R * 0.4} L${-R * 0.72} ${H + R * 0.4} Q${-R * 0.8} ${H + R * 0.7} ${-R * 1.05} ${H + R * 0.78} Q${-R * 1.32} ${H + R * 0.6} ${-R * 1.2} ${H + R * 0.1}Z" ${F(c)}/>`;
+    }
+    if (p.style === 'part') {
+      /* long, loosely wavy hair past the shoulders */
+      const ln = darken(c, 0.8);
+      return `<path d="M${-R * 1.1} ${H - R * 0.1} Q${-R * 1.25} ${H - R * 1.15} 0 ${H - R * 1.12} Q${R * 1.25} ${H - R * 1.15} ${R * 1.1} ${H - R * 0.1} Q${R * 1.35} ${H + R * 0.5} ${R * 1.15} ${H + R * 0.9} Q${R * 1.45} ${H + R * 1.3} ${R * 1.2} ${H + R * 1.6} Q${R * 1.0} ${H + R * 1.75} ${R * 0.8} ${H + R * 1.55} Q${R * 0.7} ${H + R * 1.3} ${R * 0.55} ${H + R * 1.2} L${-R * 0.55} ${H + R * 1.2} Q${-R * 0.7} ${H + R * 1.3} ${-R * 0.8} ${H + R * 1.55} Q${-R * 1.0} ${H + R * 1.75} ${-R * 1.2} ${H + R * 1.6} Q${-R * 1.45} ${H + R * 1.3} ${-R * 1.15} ${H + R * 0.9} Q${-R * 1.35} ${H + R * 0.5} ${-R * 1.1} ${H - R * 0.1}Z" ${F(c)}/>` +
+        `<path d="M${R * 1.18} ${H + R * 0.6} q${R * 0.12} ${R * 0.3} -${R * 0.05} ${R * 0.55} q-${R * 0.12} ${R * 0.25} ${R * 0.02} ${R * 0.45} M${-R * 1.18} ${H + R * 0.6} q-${R * 0.12} ${R * 0.3} ${R * 0.05} ${R * 0.55} q${R * 0.12} ${R * 0.25} -${R * 0.02} ${R * 0.45}" fill="none" stroke="${ln}" stroke-width="3" stroke-linecap="round" opacity=".6"/>`;
+    }
     if (p.style === 'long') return `<path d="M${-R * 1.08} ${H - R * 0.1} Q${-R * 1.25} ${H - R * 1.15} 0 ${H - R * 1.12} Q${R * 1.25} ${H - R * 1.15} ${R * 1.08} ${H - R * 0.1} Q${R * 1.18} ${H + R * 0.7} ${R * 1.18} ${H + R * 1.25} Q${R * 0.98} ${H + R * 1.45} ${R * 0.7} ${H + R * 1.3} Q${R * 0.4} ${H + R * 1.2} 0 ${H + R * 1.1} Q${-R * 0.4} ${H + R * 1.2} ${-R * 0.7} ${H + R * 1.3} Q${-R * 0.98} ${H + R * 1.45} ${-R * 1.18} ${H + R * 1.25} Q${-R * 1.18} ${H + R * 0.7} ${-R * 1.08} ${H - R * 0.1}Z" ${F(c)}/>`;
     if (p.style === 'wavy') return `<path d="M${-R - 10} ${H + 10} Q${-R - 14} ${H - R - 14} 0 ${H - R - 12} Q${R + 14} ${H - R - 14} ${R + 10} ${H + 10} Q${R + 20} ${H + 30} ${R + 4} ${H + 46} Q${-R - 4} ${H + 52} ${-R - 4} ${H + 46} Q${-R - 22} ${H + 30} ${-R - 10} ${H + 10}Z" ${F(c)}/>`;
     if (p.style === 'bun') return `<circle cx="0" cy="${H - R - 14}" r="26" ${F(c)}/>` + shine(-8, H - R - 24, 9, 5);
@@ -344,6 +354,31 @@
   }
   function hairFront(p, H, R) {
     const c = p.hair;
+    if (p.style === 'part') {
+      /* long hair with a centre part, falling softly to both sides of the face */
+      const ln = darken(c, 0.8);
+      return `<path d="M${-R * 1.06} ${H + R * 0.4} Q${-R * 1.14} ${H - R * 1.1} 0 ${H - R * 1.1} Q${R * 1.14} ${H - R * 1.1} ${R * 1.06} ${H + R * 0.4} Q${R * 0.94} ${H - R * 0.1} ${R * 0.76} ${H - R * 0.48} Q${R * 0.35} ${H - R * 0.78} ${R * 0.04} ${H - R * 0.86} L${-R * 0.04} ${H - R * 0.86} Q${-R * 0.38} ${H - R * 0.8} ${-R * 0.76} ${H - R * 0.48} Q${-R * 0.94} ${H - R * 0.1} ${-R * 1.06} ${H + R * 0.4}Z" ${F(c)}/>` +
+        `<path d="M0 ${H - R * 1.06} L0 ${H - R * 0.88} M${-R * 0.55} ${H - R * 0.75} Q${-R * 0.9} ${H - R * 0.3} ${-R * 0.92} ${H + R * 0.2} M${R * 0.55} ${H - R * 0.75} Q${R * 0.9} ${H - R * 0.3} ${R * 0.92} ${H + R * 0.2}" fill="none" stroke="${ln}" stroke-width="3" stroke-linecap="round" opacity=".6"/>` +
+        shine(-R * 0.45, H - R * 0.85, R * 0.26, R * 0.07, -25) + shine(R * 0.45, H - R * 0.85, R * 0.26, R * 0.07, 25);
+    }
+    if (p.style === 'bob') {
+      /* full, side-swept fringe */
+      const ln = darken(c, 0.8);
+      return `<path d="M${-R * 1.16} ${H + R * 0.2} Q${-R * 1.3} ${H - R * 1.2} 0 ${H - R * 1.2} Q${R * 1.3} ${H - R * 1.2} ${R * 1.16} ${H + R * 0.2} Q${R * 1.02} ${H - R * 0.2} ${R * 0.85} ${H - R * 0.38} Q${R * 0.4} ${H - R * 0.36} ${-R * 0.1} ${H - R * 0.6} Q${-R * 0.5} ${H - R * 0.5} ${-R * 0.85} ${H - R * 0.25} Q${-R * 1.02} ${H - R * 0.1} ${-R * 1.16} ${H + R * 0.2}Z" ${F(c)}/>` +
+        `<path d="M${-R * 0.6} ${H - R * 0.95} Q${-R * 0.1} ${H - R * 0.8} ${R * 0.3} ${H - R * 0.45} M${R * 0.1} ${H - R * 1.05} Q${R * 0.6} ${H - R * 0.85} ${R * 0.8} ${H - R * 0.5}" fill="none" stroke="${ln}" stroke-width="3" stroke-linecap="round" opacity=".6"/>` +
+        shine(-R * 0.35, H - R * 0.92, R * 0.3, R * 0.08, -18);
+    }
+    if (p.style === 'receding') {
+      /* short hair, high forehead with receding temples, fuller on the sides */
+      return `<path d="M${-R * 1.02} ${H + R * 0.05} Q${-R * 1.08} ${H - R * 1.0} ${-R * 0.35} ${H - R * 1.12} Q0 ${H - R * 1.18} ${R * 0.35} ${H - R * 1.12} Q${R * 1.08} ${H - R * 1.0} ${R * 1.02} ${H + R * 0.05} Q${R * 0.95} ${H - R * 0.3} ${R * 0.84} ${H - R * 0.5} Q${R * 0.68} ${H - R * 0.98} ${R * 0.42} ${H - R * 1.02} Q${R * 0.16} ${H - R * 0.98} 0 ${H - R * 0.9} Q${-R * 0.16} ${H - R * 0.98} ${-R * 0.42} ${H - R * 1.02} Q${-R * 0.68} ${H - R * 0.98} ${-R * 0.84} ${H - R * 0.5} Q${-R * 0.95} ${H - R * 0.3} ${-R * 1.02} ${H + R * 0.05}Z" ${F(c)}/>` +
+        (p.gray ? `<path d="M${-R * 0.98} ${H - R * 0.25} Q${-R * 0.96} ${H - R * 0.5} ${-R * 0.85} ${H - R * 0.6} M${R * 0.98} ${H - R * 0.25} Q${R * 0.96} ${H - R * 0.5} ${R * 0.85} ${H - R * 0.6}" fill="none" stroke="${p.gray}" stroke-width="5" stroke-linecap="round"/>` : '') +
+        shine(-R * 0.3, H - R * 0.98, R * 0.26, R * 0.06, -10);
+    }
+    if (p.style === 'thin' && p.wisps) {
+      /* white sides plus a thin combed-back layer on top */
+      return `<path d="M${-R * 1.03} ${H + R * 0.1} Q${-R * 1.1} ${H - R * 0.9} ${-R * 0.3} ${H - R * 1.04} Q${R * 0.3} ${H - R * 1.1} ${R * 0.85} ${H - R * 0.8} Q${R * 1.1} ${H - R * 0.45} ${R * 1.03} ${H + R * 0.1} Q${R * 0.9} ${H - R * 0.3} ${R * 0.78} ${H - R * 0.6} Q${R * 0.2} ${H - R * 0.85} ${-R * 0.5} ${H - R * 0.78} Q${-R * 0.85} ${H - R * 0.6} ${-R * 1.03} ${H + R * 0.1}Z" ${F(c)}/>` +
+        `<path d="M${-R * 0.55} ${H - R * 0.88} Q0 ${H - R * 1.0} ${R * 0.6} ${H - R * 0.78}" fill="none" stroke="${darken(c, 0.82)}" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+    }
     if (p.style === 'thin') return `<ellipse cx="${-R + 4}" cy="${H - 8}" rx="12" ry="22" fill="${c}"/><ellipse cx="${R - 4}" cy="${H - 8}" rx="12" ry="22" fill="${c}"/>`;
     if (p.style === 'curly') {
       let s = '';
@@ -392,7 +427,8 @@
     const mw = R * (p.kid ? 0.32 : 0.27), my = H + R * 0.47;
     const mouth = `M${-mw} ${my} Q0 ${my + mw * 1.35} ${mw} ${my} Q0 ${my + mw * 0.25} ${-mw} ${my}Z`;
     s += `<g class="mouth"><path d="${mouth}" fill="#8f2f45"/><ellipse cx="0" cy="${my + mw * 0.72}" rx="${mw * 0.5}" ry="${mw * 0.24}" fill="#f2808f"/><path d="M${-mw * 0.78} ${my + mw * 0.12} Q0 ${my + mw * 0.36} ${mw * 0.78} ${my + mw * 0.12}" fill="none" stroke="#fff" stroke-width="${(mw * 0.2).toFixed(1)}" stroke-linecap="round" opacity=".95"/><path d="${mouth}" fill="none" stroke="#6e2236" stroke-width="${(R * 0.045).toFixed(1)}" stroke-linejoin="round"/></g>`;
-    if (p.glasses) s += `<circle cx="${-ex}" cy="${ey}" r="${R * 0.27}" fill="#fff" fill-opacity=".2" stroke="#4a3b52" stroke-width="4"/><circle cx="${ex}" cy="${ey}" r="${R * 0.27}" fill="#fff" fill-opacity=".2" stroke="#4a3b52" stroke-width="4"/><path d="M${-R * 0.09} ${ey - 2} L${R * 0.09} ${ey - 2}" stroke="#4a3b52" stroke-width="4"/>`;
+    if (p.glasses) { const gc = p.glasses === true ? '#4a3b52' : p.glasses, gw = p.glasses === true ? 4 : 3; s += `<circle cx="${-ex}" cy="${ey}" r="${R * 0.27}" fill="#fff" fill-opacity=".2" stroke="${gc}" stroke-width="${gw}"/><circle cx="${ex}" cy="${ey}" r="${R * 0.27}" fill="#fff" fill-opacity=".2" stroke="${gc}" stroke-width="${gw}"/><path d="M${-R * 0.09} ${ey - 2} L${R * 0.09} ${ey - 2}" stroke="${gc}" stroke-width="${gw}"/>`; }
+    if (p.earrings) for (const sx of [-1, 1]) s += `<circle cx="${sx * R * 0.98}" cy="${H + R * 0.4}" r="${R * 0.07}" fill="${p.earrings}" stroke="#4a3b52" stroke-width="2"/>`;
     return s;
   }
   A.head = (p) => { const R = 58; return hairBack(p, 0, R) + face(p, 0, R) + hairFront(p, 0, R); };
@@ -406,7 +442,7 @@
   }
   A.person = (p) => {
     const kid = !!p.kid;
-    const R = kid ? 66 : 64, top = kid ? -168 : -262, hip = kid ? -78 : -128, wt = kid ? 40 : 46, wb = kid ? (p.dress ? 66 : 46) : 58;
+    const R = kid ? 66 : 64, top = kid ? -168 : -262, hip = kid ? -78 : -128, wt = kid ? 40 : 46, wb = kid ? (p.dress ? 66 : 46) : (p.belly ? 64 : 58);
     const leg = kid ? 14 : 19, lx = kid ? 17 : 22, shoe = p.shoes || '#5b4a66';
     let s = `<ellipse cx="0" cy="4" rx="${wb + 44}" ry="15" fill="#3b1f35" opacity=".16"/>`;
     for (const x0 of [-lx, lx]) s += `<path d="M${x0 - leg} ${hip - 6} L${x0 + leg} ${hip - 6} L${x0 + leg * 0.75} -16 Q${x0} -10 ${x0 - leg * 0.75} -16Z" ${F(p.shorts ? p.skin : p.pants)}/>`;
@@ -415,22 +451,47 @@
     for (const sx of [-1, 1]) s += `<path d="M${sx * 5 * sw} -2 Q${sx * 4 * sw} ${-28 * sw} ${sx * 26 * sw} ${-28 * sw} Q${sx * 52 * sw} ${-28 * sw} ${sx * 56 * sw} ${-6 * sw} Q${sx * 57 * sw} 4 ${sx * 46 * sw} 4 L${sx * 12 * sw} 4 Q${sx * 5 * sw} 4 ${sx * 5 * sw} -2Z" ${F(shoe)}/>` + shine(sx * 30 * sw, -20 * sw, 9, 3.5, 0, 0.35);
     if (p.backpack) s += `<rect x="${-wt - 12}" y="${top + 6}" width="${wt * 2 + 24}" height="${hip - top + 6}" rx="22" ${F(p.backpack)}/>`;
     const sleeve = kid ? 36 : 55;
-    s += limb(-wt + 8, top + 24, -wt - 22, top + 70, -wt - 16, hip + 4, p.shirt, p.skin, sleeve);
+    s += limb(-wt + 8, top + 24, -wt - 22, top + 70, -wt - 16, hip + 4, p.cardigan || p.shirt, p.skin, sleeve);
     s += `<path d="M${-wt} ${top + 26} Q${-wt} ${top} ${-wt + 26} ${top} L${wt - 26} ${top} Q${wt} ${top} ${wt} ${top + 26} L${wb} ${hip + 4} Q${wb + 3} ${hip + 18} ${wb - 13} ${hip + 18} L${-wb + 13} ${hip + 18} Q${-wb - 3} ${hip + 18} ${-wb} ${hip + 4}Z" ${F(p.shirt)}/>`;
     s += shine(-wt * 0.5, top + 28, 14, 7, -30, 0.25);
     if (p.dress) {
       s += `<path d="M${-wb + 8} ${hip + 6} ${Array.from({ length: 6 }, () => `q${((wb * 2 - 16) / 12).toFixed(1)} 10 ${((wb * 2 - 16) / 6).toFixed(1)} 0`).join(' ')}" fill="none" stroke="#fff" stroke-width="5" opacity=".75" stroke-linecap="round"/>`;
       s += `<g transform="translate(-14 ${top + 44})">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.cos(a * Math.PI / 180) * 7).toFixed(1)}" cy="${(Math.sin(a * Math.PI / 180) * 7).toFixed(1)}" r="6" fill="#fff"/>`).join('')}<circle r="5" fill="#EF6F9C"/></g>`;
-    } else if (!kid) {
+    } else if (p.pattern) {
+      const torso = `M${-wt} ${top + 26} Q${-wt} ${top} ${-wt + 26} ${top} L${wt - 26} ${top} Q${wt} ${top} ${wt} ${top + 26} L${wb} ${hip + 4} Q${wb + 3} ${hip + 18} ${wb - 13} ${hip + 18} L${-wb + 13} ${hip + 18} Q${-wb - 3} ${hip + 18} ${-wb} ${hip + 4}Z`;
+      const id = 'pt' + Math.random().toString(36).slice(2, 8);
+      let pat = '';
+      if (p.pattern === 'plaid') {
+        const a = p.plaid || ['#2C3E66', '#F2E6E0'];
+        for (let x = -wb; x <= wb; x += 22) pat += `<rect x="${x}" y="${top}" width="9" height="${hip - top + 20}" fill="${a[0]}" opacity=".45"/>`;
+        for (let y = top + 8; y <= hip + 20; y += 22) pat += `<rect x="${-wb}" y="${y}" width="${wb * 2}" height="9" fill="${a[0]}" opacity=".45"/>`;
+        for (let x = -wb + 15; x <= wb; x += 22) pat += `<rect x="${x}" y="${top}" width="2.5" height="${hip - top + 20}" fill="${a[1]}" opacity=".6"/>`;
+      } else if (p.pattern === 'lace') {
+        for (let y = top + 14, r = 0; y <= hip + 14; y += 12, r++) for (let x = -wb + (r % 2) * 6; x <= wb; x += 12) pat += `<circle cx="${x}" cy="${y}" r="3.2" fill="none" stroke="#fff" stroke-width="1.6" opacity=".4"/>`;
+      } else if (p.pattern === 'dots') {
+        for (let y = top + 10, r = 0; y <= hip + 16; y += 12, r++) for (let x = -wb + (r % 2) * 7; x <= wb; x += 14) pat += `<circle cx="${x}" cy="${y}" r="2" fill="${darken(p.shirt, 0.7)}" opacity=".6"/>`;
+      }
+      s += `<clipPath id="${id}"><path d="${torso}"/></clipPath><g clip-path="url(#${id})">${pat}</g>`;
+    } else if (!kid && !p.buttons && !p.cardigan) {
       s += `<path d="M22 ${top + 64} c-6 -9 -18 -2 -10 7 l10 9 l10 -9 c8 -9 -4 -16 -10 -7z" fill="#fff" opacity=".85"/>`;
     }
+    if (p.skirt) s += `<path d="M${-wb - 2} ${hip + 8} L${wb + 2} ${hip + 8} L${wb + 14} -34 Q0 -24 ${-wb - 14} -34Z" ${F(p.skirt)}/><path d="M${-wb * 0.45} ${hip + 24} L${-wb * 0.55} -40 M${wb * 0.45} ${hip + 24} L${wb * 0.55} -40" stroke="${darken(p.skirt, 0.82)}" stroke-width="3" opacity=".6"/>`;
+    if (p.cardigan) for (const sx of [-1, 1]) s += `<path d="M${sx * 12} ${top + 4} Q${sx * 18} ${top + 50} ${sx * 22} ${hip + 18} L${sx * (wb - 13)} ${hip + 18} Q${sx * (wb + 3)} ${hip + 18} ${sx * wb} ${hip + 4} L${sx * wt} ${top + 26} Q${sx * wt} ${top} ${sx * (wt - 26)} ${top}Z" ${F(p.cardigan)}/>`;
+    if (p.buttons) s += [0, 1, 2, 3].map(i => `<circle cx="0" cy="${top + 34 + i * ((hip - top - 34) / 3.3)}" r="4" fill="${p.buttons}" stroke="${darken(p.shirt, 0.6)}" stroke-width="1.5"/>`).join('');
+    if (p.collar) {
+      const cd = darken(p.shirt, 0.6);
+      s += `<path d="M0 ${top + 22} L0 ${hip}" stroke="${cd}" stroke-width="3" opacity=".7"/>` + [0, 1, 2, 3].map(i => `<circle cx="5" cy="${top + 36 + i * ((hip - top - 40) / 3)}" r="3" fill="${cd}"/>`).join('');
+    }
+    if (p.belt) s += `<rect x="${-wb + 1}" y="${hip}" width="${wb * 2 - 2}" height="12" rx="3" fill="${p.belt}"/><rect x="-9" y="${hip - 1}" width="18" height="14" rx="3" fill="none" stroke="#C9B37A" stroke-width="3"/>`;
     s += `<path d="M-20 ${top + 1} Q0 ${top + 24} 20 ${top + 1}" fill="${darken(p.skin, 0.93)}" stroke="${darken(p.shirt, 0.6)}" stroke-width="4"/>`;
+    if (p.necklace) s += `<path d="M-22 ${top + 4} Q0 ${top + 40} 22 ${top + 4}" fill="none" stroke="${p.necklace}" stroke-width="2.5"/><circle cx="0" cy="${top + 23}" r="4" fill="${p.necklace}"/>`;
+    if (p.collar) for (const sx of [-1, 1]) s += `<path d="M${sx * 2} ${top + 20} L${sx * 26} ${top - 4} L${sx * 30} ${top + 14}Z" fill="${p.collarColor || p.shirt}" stroke="${darken(p.shirt, 0.6)}" stroke-width="3" stroke-linejoin="round"/>`;
     if (p.backpack) {
       const bd = darken(p.backpack, 0.8);
       for (const sx of [-1, 1]) s += `<path d="M${sx * wt * 0.55} ${top - 1} L${sx * wt * 0.6} ${hip + 10}" stroke="${bd}" stroke-width="13" stroke-linecap="round"/><path d="M${sx * wt * 0.55} ${top - 1} L${sx * wt * 0.6} ${hip + 10}" stroke="${p.backpack}" stroke-width="8" stroke-linecap="round"/>`;
       s += `<path d="M${-wt * 0.58} ${top + 30} L${wt * 0.58} ${top + 30}" stroke="${p.backpack}" stroke-width="7" stroke-linecap="round"/><rect x="-9" y="${top + 23}" width="18" height="14" rx="4" fill="#fff" stroke="${bd}" stroke-width="3"/>`;
     }
-    s += `<g class="arm">${limb(wt - 8, top + 24, wt + 22, top + 70, wt + 16, hip + 4, p.shirt, p.skin, sleeve)}</g>`;
+    s += `<g class="arm">${limb(wt - 8, top + 24, wt + 22, top + 70, wt + 16, hip + 4, p.cardigan || p.shirt, p.skin, sleeve)}</g>`;
     s += `<rect x="-12" y="${top - 16}" width="24" height="22" fill="${darken(p.skin, 0.88)}"/>`;
     const Hc = top - R * (kid ? 0.84 : 0.88);
     s += hairBack(p, Hc, R) + face(p, Hc, R) + hairFront(p, Hc, R);
