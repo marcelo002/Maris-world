@@ -1584,7 +1584,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 22" stroke-linecap="round" opacity=".7"/>`).join('')}
       ${[[200, 520, 0.3], [1210, 500, 0.28], [560, 250, 0.26], [860, 250, 0.3], [480, 600, 0.22], [930, 610, 0.24], [150, 410, 0.26], [1260, 640, 0.24]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
       ${[[240, 220, 0.24], [1180, 200, 0.24], [470, 880, 0.22], [930, 900, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.pine()}</g>`)).join('')}
-      ${tufts([[230, 620], [560, 420], [880, 680], [1180, 560], [460, 960], [960, 970], [600, 700, 0.8], [1150, 380, 0.8], [800, 380, 0.8]], '#4f9e38')}
+      ${tufts([[230, 620], [560, 420], [880, 680], [1180, 560], [470, 890], [940, 895], [600, 700, 0.8], [1150, 380, 0.8], [800, 380, 0.8]], '#4f9e38')}
       ${sp(520, 220, 0.42, 'windmill', A.windmill(), 120, true)}
       ${sp(70, 80, 0.45, 'sun', `<g class="sunface">${A.sun()}</g>`, 110)}
       ${sp(110, 900, 0.7, 'boat', `<g class="bob">${A.polish(`<path d="M-70 0 L70 0 L50 34 L-50 34Z" fill="#E8453C" ${A.S}/><rect x="-3" y="-90" width="6" height="92" fill="#8a5a2b"/><path d="M4 -86 L60 -10 L4 -10Z" fill="#ffffff" ${A.S}/><path d="M-4 -70 L-44 -10 L-4 -10Z" fill="#F7C928" ${A.S}/>`)}</g>`, 100)}
