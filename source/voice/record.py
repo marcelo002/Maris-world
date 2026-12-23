@@ -15,9 +15,15 @@ todo = [c for c in clips if not os.path.exists(os.path.join(outdir, c['file']))]
 print(len(clips), 'lines,', len(todo), 'to record', flush=True)
 k = Kokoro(model, voices)
 tmp = tempfile.mkdtemp()
+# "Mari" is said like the start of Mariana (MAH-ree), not "Mary"/"marry" and not "ma-REE".
+NAME_FIX = {'en-us': [('mˈæɹi', 'mˈɑːɾi')], 'pt-br': [('maɾˈi', 'mˈaɾi')]}
+def phonemes(text, lang):
+    ph = k.tokenizer.phonemize(text, lang)
+    for a, b in NAME_FIX[lang]: ph = ph.replace(a, b)
+    return ph
 for i, c in enumerate(todo):
     voice, lang = VOICE[c['lang']]
-    audio, sr = k.create(c['text'], voice=voice, speed=SPEED, lang=lang)
+    audio, sr = k.create(phonemes(c['text'], lang), voice=voice, speed=SPEED, lang=lang, is_phonemes=True)
     wav = os.path.join(tmp, 'x.wav')
     sf.write(wav, audio, sr)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,apad=pad_dur=0.12',
