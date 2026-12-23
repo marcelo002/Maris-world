@@ -8,6 +8,7 @@ const fill = (extraHead, extraBody) => tpl
   .replace('/*CSS*/', () => src('style.css').replace('/*FONT*/', () => FONT_FACE))
   .replace('/*DATA*/', () => src('data.js'))
   .replace('/*ART*/', () => src('art.js'))
+  .replace('/*WORLD*/', () => src('world.js'))
   .replace('/*GAME*/', () => src('game.js'))
   .replace('<!--MANIFEST-->', () => extraHead)
   .replace('<!--SW-->', () => extraBody);

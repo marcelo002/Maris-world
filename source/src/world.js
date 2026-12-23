@@ -1,0 +1,272 @@
+/* Mari's World: the storybook world. Map buildings, scene pieces with moving parts,
+   and the five places drawn in the same style as the House.
+   Moving parts sit in their own <g class="..."> with no transform attribute, so CSS and
+   the Web Animations API can move them without the "jump to the corner" bug. */
+(function (G) {
+  const A = G.MW_ART, S = A.S, darken = A.darken;
+  const INK = '#3b2a3f';
+  const F = c => `fill="${c}" ${S}`;
+  const shine = (x, y, rx, ry, rot = -20, op = 0.32) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`;
+  const at = (x, y, s, inner, cls = '') => `<g transform="translate(${x} ${y})${s !== 1 ? ` scale(${s})` : ''}">${cls ? `<g class="${cls}">${inner}</g>` : inner}</g>`;
+  const ring = (n, f) => Array.from({ length: n }, (_, i) => f(i, (i / n) * Math.PI * 2)).join('');
+  const W = {};
+
+  /* ---------- small pieces ---------- */
+  W.cloudSoft = (tint = '#ffffff') => `<path d="M-96 28 Q-118 -6 -78 -22 Q-70 -62 -24 -54 Q0 -86 44 -62 Q88 -70 94 -26 Q124 -10 104 28Z" fill="${tint}"/>
+    <path d="M-96 28 Q-60 40 0 36 Q60 40 104 28 Q100 40 80 44 L-80 44 Q-100 40 -96 28Z" fill="#000" opacity=".05"/>
+    <ellipse cx="-30" cy="-36" rx="34" ry="10" fill="#fff" opacity=".6"/>`;
+  W.smoke = () => ring(3, i => `<circle class="puff" r="${11 + i * 2}" fill="#fff" opacity=".85" style="animation-delay:${-i * 1}s"/>`);
+  W.flowerSmall = (c = '#F78FB3') => `<path d="M0 0 L0 -26" stroke="#4f9e38" stroke-width="5" stroke-linecap="round"/>${ring(5, (i, a) => `<circle cx="${(Math.cos(a) * 8).toFixed(1)}" cy="${(-30 + Math.sin(a) * 8).toFixed(1)}" r="7" fill="${c}"/>`)}<circle cy="-30" r="5" fill="#ffe27a"/>`;
+  W.pine = (c = '#5aa64a') => `<rect x="-8" y="-6" width="16" height="30" rx="4" ${F('#8a5a2b')}/><path d="M0 -110 L44 -10 Q46 0 34 0 L-34 0 Q-46 0 -44 -10Z" ${F(c)}/>`;
+  W.fence = (w, c = '#ffffff') => {
+    let s = `<rect x="0" y="-52" width="${w}" height="12" rx="5" ${F(c)}/><rect x="0" y="-24" width="${w}" height="12" rx="5" ${F(c)}/>`;
+    for (let x = 6; x < w; x += 46) s += `<path d="M${x} 0 L${x} -62 L${x + 9} -74 L${x + 18} -62 L${x + 18} 0Z" ${F(c)}/>`;
+    return s;
+  };
+  W.sparkleStar = (r = 10, c = '#fff') => `<path d="M0 ${-r} Q${r * 0.18} ${-r * 0.18} ${r} 0 Q${r * 0.18} ${r * 0.18} 0 ${r} Q${-r * 0.18} ${r * 0.18} ${-r} 0 Q${-r * 0.18} ${-r * 0.18} 0 ${-r}Z" fill="${c}"/>`;
+
+  /* ---------- map buildings ---------- */
+  W.mHouse = () => `
+    <rect x="50" y="-146" width="30" height="60" rx="4" ${F('#c0564b')}/>
+    ${at(65, -152, 1, W.smoke())}
+    <rect x="-104" y="-66" width="208" height="144" rx="10" ${F('#FFE8C9')}/>
+    <path d="M-130 -54 L0 -152 L130 -54 Q134 -42 120 -42 L-120 -42 Q-134 -42 -130 -54Z" ${F('#F25F8B')}/>
+    <path d="M-14 -102 C-26 -118 -46 -100 -14 -80 C18 -100 -2 -118 -14 -102Z" fill="#fff" transform="translate(14 0)"/>
+    <rect x="-36" y="70" width="72" height="12" rx="5" ${F('#e7c9a6')}/>
+    <path d="M-24 72 L-24 20 Q-24 -6 0 -6 Q24 -6 24 20 L24 72Z" ${F('#9B5DE5')}/><circle cx="12" cy="40" r="4.5" fill="#F7C928"/>
+    ${[-68, 68].map(x => `<rect x="${x - 24}" y="-28" width="48" height="44" rx="7" ${F('#bfe7ff')}/><path d="M${x} -28 L${x} 16 M${x - 24} -6 L${x + 24} -6" stroke="#fff" stroke-width="5"/>
+      <rect x="${x - 28}" y="16" width="56" height="12" rx="4" ${F('#a8693a')}/>${[-14, 0, 14].map((d, i) => `<circle cx="${x + d}" cy="13" r="6" fill="${['#E8453C', '#F7C928', '#F78FB3'][i]}"/>`).join('')}`).join('')}`;
+
+  W.barn = () => `
+    <rect x="96" y="-118" width="70" height="196" rx="8" ${F('#d9dfe8')}/>
+    <path d="M96 -112 Q131 -168 166 -112Z" ${F('#E8453C')}/>
+    <path d="M96 -70 L166 -70 M96 -24 L166 -24 M96 22 L166 22" stroke="#aeb8c6" stroke-width="4"/>
+    <path d="M-112 78 L-112 -40 L-62 -108 L62 -108 L112 -40 L112 78Z" ${F('#E8453C')}/>
+    <path d="M-124 -32 L-62 -122 L62 -122 L124 -32" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-24" y="-82" width="48" height="40" rx="6" ${F('#ffffff')}/><path d="M-24 -82 L24 -42 M24 -82 L-24 -42" stroke="#E8453C" stroke-width="6"/>
+    <rect x="-52" y="-6" width="104" height="84" fill="#4a2c2a"/>
+    <g class="peek"><circle cx="-12" cy="44" r="7" fill="#fff"/><circle cx="12" cy="44" r="7" fill="#fff"/><circle cx="-11" cy="45" r="3.5" fill="${INK}"/><circle cx="13" cy="45" r="3.5" fill="${INK}"/></g>
+    ${at(-52, -6, 1, `<rect x="0" y="0" width="52" height="84" ${F('#ffffff')}/><path d="M6 6 L46 78 M46 6 L6 78" stroke="#E8453C" stroke-width="7" stroke-linecap="round"/>`, 'doorL')}
+    ${at(0, -6, 1, `<rect x="0" y="0" width="52" height="84" ${F('#ffffff')}/><path d="M6 6 L46 78 M46 6 L6 78" stroke="#E8453C" stroke-width="7" stroke-linecap="round"/>`, 'doorR')}`;
+
+  W.windmill = () => `
+    <path d="M-30 100 L-18 -110 L18 -110 L30 100Z" ${F('#f3e3c4')}/>
+    <rect x="-12" y="40" width="24" height="60" rx="10" ${F('#a8693a')}/>
+    <path d="M-26 -108 Q0 -150 26 -108Z" ${F('#c0564b')}/>
+    ${at(0, -120, 1, `<circle r="104" fill="#fff" fill-opacity="0.001"/>${ring(4, (i, a) => `<g transform="rotate(${i * 90})"><rect x="-9" y="-100" width="18" height="96" rx="6" ${F('#ffffff')}/><path d="M-9 -96 L-9 -20 M9 -96 L9 -20" stroke="#c9b49b" stroke-width="3"/></g>`)}<circle r="13" ${F('#8a5a2b')}/>`, 'blades')}`;
+
+  W.mMarket = () => `
+    <rect x="-112" y="-56" width="224" height="134" rx="8" ${F('#fff6dc')}/>
+    <rect x="-88" y="-106" width="176" height="34" rx="10" ${F('#2EB8A6')}/>
+    <circle cx="0" cy="-88" r="11" fill="#fff"/><path d="M0 -99 Q3 -106 8 -107" stroke="#fff" stroke-width="3" fill="none"/>
+    <rect x="-124" y="-70" width="248" height="22" rx="8" ${F('#E8453C')}/>
+    ${Array.from({ length: 6 }, (_, i) => `<path d="M${-124 + i * 41.3} -50 q20.6 28 41.3 0Z" ${F(i % 2 ? '#ffffff' : '#E8453C')}/>`).join('')}
+    <rect x="-92" y="-6" width="96" height="58" rx="8" ${F('#bfe7ff')}/>
+    <circle cx="-70" cy="34" r="11" fill="#E8453C"/><circle cx="-46" cy="36" r="11" fill="#F58A2A"/><circle cx="-22" cy="34" r="11" fill="#4CB944"/>
+    <rect x="26" y="-4" width="56" height="82" rx="8" ${F('#4CB944')}/><circle cx="72" cy="40" r="4.5" fill="#F7C928"/>
+    <rect x="-118" y="58" width="56" height="30" rx="5" ${F('#d99a4e')}/>${[-104, -90, -76].map(x => `<circle cx="${x}" cy="54" r="9" fill="#F7C928"/>`).join('')}`;
+
+  W.mLibrary = () => `
+    <path d="M-52 82 Q-40 40 -38 -20 L38 -20 Q40 40 52 82Z" ${F('#a8693a')}/>
+    <path d="M-30 -10 Q-12 30 -20 70 M24 -8 Q14 30 26 72" stroke="#8a5530" stroke-width="5" fill="none"/>
+    <path d="M-20 82 L-20 40 Q-20 18 0 18 Q20 18 20 40 L20 82Z" ${F('#6b3f22')}/><circle cx="10" cy="54" r="3.5" fill="#F7C928"/>
+    <circle cx="-60" cy="-74" r="56" ${F('#4CB944')}/><circle cx="60" cy="-74" r="56" ${F('#4CB944')}/><circle cx="0" cy="-112" r="70" ${F('#57c24d')}/>
+    <circle cx="-28" cy="-40" r="44" ${F('#4CB944')}/><circle cx="34" cy="-40" r="44" ${F('#4CB944')}/>
+    <circle cx="0" cy="-60" r="26" ${F('#ffe9a8')}/><path d="M0 -86 L0 -34 M-26 -60 L26 -60" stroke="#c99a5c" stroke-width="5"/>
+    ${at(56, -6, 1, `<path d="M0 -14 L0 0" stroke="#6b3f22" stroke-width="3"/><rect x="-26" y="0" width="52" height="34" rx="6" ${F('#9B5DE5')}/><path d="M-14 10 L0 6 L14 10 L14 26 L0 22 L-14 26Z" fill="#fff"/>`, 'sway')}`;
+
+  W.swing = (h = 110) => `<path d="M-22 0 L-22 ${h} M22 0 L22 ${h}" stroke="#8a7a6a" stroke-width="4"/><rect x="-30" y="${h - 4}" width="60" height="14" rx="5" ${F('#E8453C')}/>`;
+  W.mPark = () => `
+    <path d="M-120 80 L-92 -70 M-64 80 L-92 -70 M60 80 L88 -70 M116 80 L88 -70" stroke="#F58A2A" stroke-width="14" stroke-linecap="round"/>
+    <rect x="-100" y="-80" width="196" height="18" rx="8" ${F('#F7C928')}/>
+    ${at(-40, -62, 1, W.swing(110), 'swing')}${at(36, -62, 1, W.swing(110), 'swing sw2')}
+    ${at(138, 14, 1, `<path d="M0 0 L0 66" stroke="#6b5a4a" stroke-width="3"/>${[[-14, -66, '#E8453C'], [14, -74, '#3A7BE0'], [0, -96, '#F7C928']].map(b => `<path d="M0 0 Q${b[0] / 2} ${b[1] / 2} ${b[0]} ${b[1] + 30}" stroke="#6b5a4a" stroke-width="2" fill="none"/><ellipse cx="${b[0]}" cy="${b[1]}" rx="22" ry="27" ${F(b[2])}/>${shine(b[0] - 7, b[1] - 9, 6, 9)}`).join('')}`, 'bob')}`;
+
+  W.butterfly = (c = '#9B5DE5') => `<g class="wings"><ellipse cx="-14" cy="-6" rx="14" ry="18" fill="${c}"/><ellipse cx="14" cy="-6" rx="14" ry="18" fill="${c}"/><ellipse cx="-11" cy="14" rx="9" ry="11" fill="${darken(c, 0.85)}"/><ellipse cx="11" cy="14" rx="9" ry="11" fill="${darken(c, 0.85)}"/></g><rect x="-3" y="-18" width="6" height="38" rx="3" fill="${INK}"/>`;
+  W.mGarden = () => `
+    ${[-1, 1].map(sx => at(sx * 130 - (sx > 0 ? 0 : 60), 80, 0.7, W.fence(86))).join('')}
+    <path d="M-92 80 L-92 -30 Q-92 -128 0 -128 Q92 -128 92 -30 L92 80" fill="none" stroke="#8a5a2b" stroke-width="18" stroke-linecap="round"/>
+    <path d="M-92 80 L-92 -30 Q-92 -128 0 -128 Q92 -128 92 -30 L92 80" fill="none" stroke="#4CB944" stroke-width="10" stroke-dasharray="2 16" stroke-linecap="round"/>
+    ${[[-92, 30], [-92, -20], [-78, -82], [-40, -120], [0, -130], [40, -120], [78, -82], [92, -20], [92, 30]].map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="13" ${F(['#F78FB3', '#F7C928', '#E8453C', '#9B5DE5'][i % 4])}/><circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#fff6c0"/>`).join('')}
+    <path d="M-70 80 Q0 64 70 80 L70 92 L-70 92Z" fill="#8a5a2b"/>
+    ${[-54, -30, -6, 18, 42, 62].map((x, i) => at(x, 82, 1, W.flowerSmall(['#F78FB3', '#F7C928', '#E8453C', '#9B5DE5', '#3A7BE0', '#F58A2A'][i]))).join('')}
+    ${at(0, -40, 1, W.butterfly('#F78FB3'), 'flutter')}`;
+
+  /* ---------- scene pieces with moving parts ---------- */
+  W.hayBale = () => `${at(40, -40, 1, `<ellipse cx="0" cy="0" rx="20" ry="17" fill="#b3a79a"/><circle cx="-14" cy="-14" r="9" fill="#b3a79a"/><circle cx="14" cy="-14" r="9" fill="#b3a79a"/><circle cx="-14" cy="-14" r="4.5" fill="#f2b8c4"/><circle cx="14" cy="-14" r="4.5" fill="#f2b8c4"/><circle cx="-7" cy="-2" r="3.5" fill="${INK}"/><circle cx="7" cy="-2" r="3.5" fill="${INK}"/><circle cx="0" cy="6" r="3.5" fill="#e07a90"/>`, 'mouse')}
+    <rect x="-100" y="-62" width="200" height="104" rx="26" ${F('#f2c45c')}/>
+    <path d="M-80 -40 Q0 -50 80 -40 M-84 -10 Q0 -20 84 -10 M-80 20 Q0 10 80 20" stroke="#d6a43c" stroke-width="5" fill="none"/>
+    <path d="M-40 -62 L-40 42 M40 -62 L40 42" stroke="#b5762f" stroke-width="6"/>`;
+  W.scarecrow = () => `
+    <rect x="-7" y="-150" width="14" height="250" rx="5" ${F('#a8693a')}/>
+    ${at(0, -100, 1, `<rect x="-110" y="-7" width="220" height="14" rx="5" ${F('#a8693a')}/><circle cx="-112" cy="0" r="12" fill="#f2c45c"/><circle cx="112" cy="0" r="12" fill="#f2c45c"/>`, 'arms')}
+    <path d="M-44 -110 L44 -110 L52 0 L-52 0Z" ${F('#3A7BE0')}/><rect x="-14" y="-74" width="28" height="24" rx="4" ${F('#F7C928')}/>
+    <circle cx="0" cy="-150" r="40" ${F('#f6e2b8')}/>
+    <path d="M-60 -168 L60 -168 Q50 -178 30 -180 L22 -214 L-22 -214 L-30 -180 Q-50 -178 -60 -168Z" ${F('#a8693a')}/>
+    <path d="M-16 -154 l7 7 m0 -7 l-7 7 M10 -154 l7 7 m0 -7 l-7 7" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-16 -132 Q0 -122 16 -132" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  W.lamp = () => `<path d="M0 -400 L0 -40" stroke="#6b5a4a" stroke-width="4"/>
+    <circle cy="10" r="64" fill="url(#lampglow)"/>
+    <path d="M-46 0 Q-44 -42 0 -44 Q44 -42 46 0Z" ${F('#2EB8A6')}/><ellipse cy="2" rx="22" ry="9" fill="#fff6c0"/>`;
+  W.register = () => `
+    <rect x="-120" y="-10" width="240" height="140" rx="12" ${F('#c98a52')}/>
+    ${at(0, -8, 1, `<rect x="-70" y="-34" width="140" height="40" rx="8" ${F('#e6e1d6')}/><circle cx="0" cy="-14" r="6" fill="#a89f8c"/>`, 'drawer')}
+    <path d="M-80 -16 L-70 -110 L70 -110 L80 -16Z" ${F('#3A9AD9')}/>
+    <rect x="-52" y="-100" width="104" height="36" rx="7" fill="#c4f5cf"/>
+    <text x="0" y="-74" text-anchor="middle" font-size="26" font-weight="900" fill="#2f6b3a" font-family="Nunito, sans-serif">1 2 3</text>
+    ${[-40, 0, 40].map(x => `<circle cx="${x}" cy="-40" r="10" fill="#fff"/>`).join('')}`;
+  W.shopDoor = () => `
+    <rect x="-80" y="-180" width="160" height="300" rx="14" ${F('#2EB8A6')}/>
+    <rect x="-58" y="-156" width="116" height="120" rx="10" fill="#bfe7ff"/><path d="M-30 -90 Q0 -130 30 -90" stroke="#9fd07e" stroke-width="40" fill="none"/>
+    <circle cx="52" cy="10" r="7" fill="#F7C928"/>
+    ${at(0, -196, 1, `<path d="M0 -14 L0 0" stroke="#6b5a4a" stroke-width="4"/><path d="M-18 24 Q-18 -2 0 -2 Q18 -2 18 24Z" ${F('#F7C928')}/><circle cy="27" r="5" fill="#c99a12"/>`, 'bell')}`;
+  W.shelf = (w, items) => `<rect x="0" y="0" width="${w}" height="16" rx="5" ${F('#c98a52')}/>${items}`;
+  W.jar = (c, h = 60) => `<rect x="-20" y="${-h}" width="40" height="${h}" rx="10" fill="#e6f6ff" fill-opacity=".7" stroke="#a9cfe4" stroke-width="3"/><rect x="-16" y="${-h * 0.7}" width="32" height="${h * 0.66}" rx="7" fill="${c}" opacity=".85"/><rect x="-22" y="${-h - 10}" width="44" height="12" rx="4" ${F('#d99a5c')}/>`;
+  W.box = (c, w = 56, h = 46) => `<rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" rx="6" ${F(c)}/><rect x="${-w / 2 + 8}" y="${-h + 10}" width="${w - 16}" height="14" rx="4" fill="#fff" opacity=".8"/>`;
+
+  W.roundWindow = () => `<circle r="96" ${F('#8a5530')}/><circle r="80" fill="url(#leafsky)"/>
+    ${[[-40, 46, 34], [30, 52, 30], [60, -40, 26]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#6dbb4f" opacity=".9"/>`).join('')}
+    <path d="M0 -80 L0 80 M-80 0 L80 0" stroke="#8a5530" stroke-width="10"/>`;
+  W.bookshelf = (w, rows) => {
+    const cols = ['#c8665e', '#5f8fd1', '#e3b94a', '#69b265', '#9a73c7', '#e08a52', '#e092b3', '#4fb0a4'];
+    let s = `<rect x="-14" y="-16" width="${w + 28}" height="${rows * 140 + 30}" rx="14" ${F('#8a5530')}/><rect x="0" y="0" width="${w}" height="${rows * 140}" fill="#5e3a20"/>`;
+    for (let r = 0; r < rows; r++) {
+      let x = 6, i = 0;
+      const base = r * 140 + 124;
+      while (x < w - 30) {
+        const bw = 24 + ((i * 7 + r * 5) % 4) * 6, bh = 80 + ((i * 5 + r * 3) % 3) * 14, tilt = (i + r) % 9 === 4;
+        const c = cols[(i + r * 3) % cols.length];
+        s += tilt ? `<rect x="${x + 6}" y="${base - bh + 6}" width="${bw}" height="${bh}" rx="3" fill="${c}" transform="rotate(12 ${x} ${base})"/>`
+          : `<rect x="${x}" y="${base - bh}" width="${bw}" height="${bh}" rx="3" fill="${c}"/><rect x="${x + 4}" y="${base - bh + 12}" width="${bw - 8}" height="6" fill="#fff" opacity=".5"/>`;
+        x += bw + 3 + (tilt ? 20 : 0); i++;
+      }
+      s += `<rect x="-6" y="${base}" width="${w + 12}" height="16" rx="4" ${F('#a8693a')}/>`;
+    }
+    return s;
+  };
+  W.owl = () => `
+    <path d="M-44 40 Q-52 -10 -36 -40 L-28 -64 L-12 -46 L12 -46 L28 -64 L36 -40 Q52 -10 44 40Z" ${F('#a87b52')}/>
+    <ellipse cx="0" cy="14" rx="28" ry="26" fill="#e9cfa6"/>
+    <g class="owleyes"><circle cx="-16" cy="-20" r="15" fill="#fff"/><circle cx="16" cy="-20" r="15" fill="#fff"/><circle cx="-14" cy="-19" r="7" fill="${INK}"/><circle cx="18" cy="-19" r="7" fill="${INK}"/><circle cx="-12" cy="-22" r="2.5" fill="#fff"/><circle cx="20" cy="-22" r="2.5" fill="#fff"/></g>
+    <path d="M-6 -6 L6 -6 L0 6Z" fill="#f2a03c"/>
+    <path d="M-20 40 l-4 8 M-12 40 l0 9 M12 40 l0 9 M20 40 l4 8" stroke="#f2a03c" stroke-width="4" stroke-linecap="round"/>`;
+  W.floorLamp = () => `<circle cy="-250" r="190" fill="url(#lampglow)" class="lglow"/>
+    <rect x="-6" y="-230" width="12" height="230" ${F('#6b5a4a')}/><ellipse cx="0" cy="0" rx="46" ry="12" ${F('#6b5a4a')}/>
+    <path d="M-64 -230 L-40 -300 L40 -300 L64 -230Z" ${F('#F7B34C')}/><ellipse cy="-228" rx="40" ry="9" fill="#fff6c0" class="lbulb"/>`;
+  W.fireflyJar = () => `<rect x="-34" y="-90" width="68" height="90" rx="18" fill="#e6f6ff" fill-opacity=".55" stroke="#a9cfe4" stroke-width="4"/>
+    <rect x="-30" y="-104" width="60" height="18" rx="6" ${F('#a8693a')}/>
+    ${[[-12, -50], [10, -34], [4, -66], [-8, -22]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#fff39a" opacity=".5"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fffbd0"/>`).join('')}`;
+  W.kite = () => `<path d="M0 -70 L50 0 L0 80 L-50 0Z" ${F('#F25F8B')}/><path d="M0 -70 L0 80 M-50 0 L50 0" stroke="#fff" stroke-width="4"/>
+    <path d="M0 80 Q-30 120 0 150 Q30 180 0 210" fill="none" stroke="#6b5a4a" stroke-width="3"/>${[120, 160, 200].map((y, i) => `<path d="M-12 ${y} L0 ${y - 8} L12 ${y} L0 ${y + 8}Z" fill="${['#F7C928', '#3A7BE0', '#4CB944'][i]}"/>`).join('')}`;
+  W.duck = () => `<ellipse cx="10" cy="0" rx="46" ry="26" ${F('#ffffff')}/><circle cx="-24" cy="-30" r="22" ${F('#ffffff')}/>
+    <path d="M-44 -30 L-62 -24 L-44 -20Z" fill="#F58A2A"/><circle cx="-28" cy="-34" r="4" fill="${INK}"/><path d="M36 -10 Q60 -24 54 4" fill="#eef4f7" stroke="#b3aac4" stroke-width="3"/>`;
+  W.birdhouse = () => `<rect x="-8" y="0" width="16" height="200" rx="5" ${F('#a8693a')}/>
+    ${at(0, -30, 1, `<circle cx="0" cy="-6" r="20" fill="#7cc0ef"/><path d="M-20 -6 L-30 -2 L-20 2Z" fill="#F58A2A"/><circle cx="-6" cy="-10" r="3.5" fill="${INK}"/>`, 'bird')}
+    <path d="M-60 -10 L0 -80 L60 -10Z" ${F('#E8453C')}/><rect x="-46" y="-12" width="92" height="76" rx="6" ${F('#F7C928')}/><circle cx="0" cy="22" r="18" fill="#5e3a20"/><rect x="-4" y="44" width="8" height="18" rx="3" fill="#8a5530"/>`;
+  W.mushroom = () => `<path d="M-20 0 Q-24 -40 -16 -50 L16 -50 Q24 -40 20 0Z" ${F('#f6ead6')}/>
+    <path d="M-60 -44 Q-60 -110 0 -112 Q60 -110 60 -44 Q0 -32 -60 -44Z" ${F('#E8453C')}/>${[[-30, -78, 10], [12, -92, 8], [34, -62, 9], [-6, -60, 6]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#fff"/>`).join('')}`;
+  W.appleTree = () => `<rect x="-26" y="-20" width="52" height="170" rx="12" ${F('#8a5a2b')}/>
+    <circle cx="0" cy="-110" r="110" ${F('#4CB944')}/><circle cx="-80" cy="-50" r="66" ${F('#4CB944')}/><circle cx="80" cy="-50" r="66" ${F('#4CB944')}/><circle cx="0" cy="-70" r="96" fill="#4CB944"/>
+    ${[[-50, -130], [40, -150], [70, -60], [-80, -40]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="14" ${F('#E8453C')}/>`).join('')}
+    ${at(10, -40, 1, `<circle r="16" ${F('#E8453C')}/><path d="M0 -16 Q4 -26 10 -28" stroke="#6b3f22" stroke-width="4" fill="none"/>`, 'fallapple')}`;
+
+  Object.keys(W).forEach(k => { const f = W[k]; A[k] = (...a) => A.polish(f(...a)); });
+
+  /* ---------- the five places ----------
+     h gives the game helpers: lg (gradient), fun (tap to wiggle), sp (tap for a surprise),
+     place, hit, item, drift (a cloud that floats across). */
+  G.MW_SCENES = h => {
+    const { lg, sp, drift } = h;
+    const tufts = (pts, c = '#4a9e36') => pts.map(p => at(p[0], p[1], p[2] || 1, `<path d="M-18 0 Q-14 -26 -8 0 Q-2 -34 4 0 Q10 -24 16 0Z" fill="${c}"/>`)).join('');
+    const flowers = pts => pts.map((p, i) => at(p[0], p[1], p[2] || 1, W.flowerSmall(['#F78FB3', '#F7C928', '#ffffff', '#9B5DE5'][i % 4]))).join('');
+    const rays = (x, y, col, op = 0.1) => ring(7, (i, a) => { const a1 = 0.15 + i * 0.22, a2 = a1 + 0.09; return `<path d="M${x} ${y} L${x + Math.cos(a1) * 1800} ${y + Math.sin(a1) * 1800} L${x + Math.cos(a2) * 1800} ${y + Math.sin(a2) * 1800}Z" fill="${col}" opacity="${op}"/>`; });
+    const sunAt = (x, y, s) => `<circle cx="${x}" cy="${y}" r="${240 * s}" fill="url(#sunglow)"/>` + sp(x, y, s, 'sun', `<g class="sunface">${A.sun()}</g>`, 110);
+
+    return {
+      /* golden morning on the farm */
+      farm: () => `<defs>${lg('fsky', ['#8ecdf0', '#ffe6b8', '#ffcd8f'])}${lg('fh1', ['#d4dc96', '#bccf7c'])}${lg('fh2', ['#a9d36f', '#8fc45c'])}${lg('fg', ['#9fd46a', '#6fb54a'])}</defs>
+        <rect x="-200" y="-300" width="1800" height="1100" fill="url(#fsky)"/>
+        ${rays(210, 420, '#fff3c4', 0.12)}
+        ${sunAt(210, 420, 0.8)}
+        ${drift(380, 0.7, 70, -20, '#fff4e6')}${drift(250, 0.5, 90, -60, '#ffeede')}
+        <path d="M-200 520 Q150 430 520 500 Q850 440 1200 490 Q1450 470 1600 500 L1600 800 L-200 800Z" fill="url(#fh1)"/>
+        ${[[480, 492, 0.32], [560, 486, 0.4], [1030, 470, 0.36]].map(t => at(t[0], t[1], t[2], A.pine('#7fb35c'))).join('')}
+        ${sp(780, 490, 0.62, 'windmill', A.windmill(), 120)}
+        <path d="M-200 580 Q300 530 800 575 Q1150 545 1600 570 L1600 900 L-200 900Z" fill="url(#fh2)"/>
+        ${at(380, 590, 0.9, A.fence(720))}
+        ${sp(1250, 440, 0.85, 'barn', A.barn(), 150, true)}
+        <path d="M-200 630 Q400 600 900 625 Q1200 610 1600 625 L1600 1300 L-200 1300Z" fill="url(#fg)"/>
+        ${[700, 790, 900].map((y, i) => `<path d="M-200 ${y} Q700 ${y - 30} 1600 ${y}" stroke="#fff" stroke-width="${10 + i * 6}" fill="none" opacity=".08"/>`).join('')}
+        ${sp(1320, 930, 0.62, 'hay', A.hayBale(), 90, true)}
+        ${sp(420, 575, 0.45, 'scarecrow', A.scarecrow(), 150, true)}
+        ${tufts([[480, 900], [640, 960, 1.2], [1000, 920], [1160, 975, 1.3], [820, 870, 0.9]], '#4a9e36')}
+        ${flowers([[560, 930], [940, 960], [1220, 900], [700, 990]])}
+        <rect x="-200" y="-300" width="1800" height="1600" fill="url(#warm)" pointer-events="none"/>`,
+
+      /* bright corner shop */
+      market: () => `<defs>${lg('mw', ['#fff9ea', '#fff0cf'])}${lg('mf', ['#f3dcb2', '#e2c08b'])}
+          <pattern id="mstripe" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="30" height="60" fill="#fff" opacity=".45"/></pattern></defs>
+        <rect x="-200" y="-300" width="1800" height="1000" fill="url(#mw)"/><rect x="-200" y="-300" width="1800" height="800" fill="url(#mstripe)"/>
+        <rect x="-200" y="500" width="1800" height="150" fill="#bfe6d6"/><rect x="-200" y="494" width="1800" height="14" rx="4" fill="#dff4ea"/>
+        ${Array.from({ length: 24 }, (_, i) => `<path d="M${-200 + i * 80} -14 L${-120 + i * 80} -14 L${-120 + i * 80} 16 Q${-160 + i * 80} 52 ${-200 + i * 80} 16Z" fill="${i % 2 ? '#fff' : '#E8453C'}"/>`).join('')}
+        <rect x="-200" y="-300" width="1800" height="288" fill="#E8453C"/>
+        ${at(150, 270, 0.9, `<rect x="-130" y="-120" width="260" height="210" rx="18" ${F('#ffffff')}/><rect x="-112" y="-102" width="224" height="174" rx="10" fill="url(#leafsky)"/><path d="M-112 40 Q-40 0 30 30 Q80 10 112 28 L112 72 L-112 72Z" fill="#9fd07e"/><path d="M0 -102 L0 72" stroke="#fff" stroke-width="10"/>`)}
+        ${at(430, 250, 1, W.shelf(700, [90, 170, 250, 330, 410, 490, 570, 650].map((x, i) => at(x, 0, 1, i % 3 === 2 ? A.box(['#f3a7a0', '#a9c8ef', '#f6d77c'][i % 3]) : A.jar(['#f3a7a0', '#ffd27a', '#b9dc8f', '#d8b5ef'][i % 4], 50 + (i % 2) * 14))).join('')))}
+        ${at(430, 420, 1, W.shelf(700, [70, 150, 230, 310, 390, 470, 550, 630].map((x, i) => at(x, 0, 1, i % 2 ? A.box(['#b9dc8f', '#f6d77c', '#a9c8ef', '#f3a7a0'][i % 4], 60, 54) : A.jar(['#ffd27a', '#d8b5ef', '#f3a7a0', '#b9dc8f'][i % 4]))).join('')))}
+        ${sp(1310, 470, 0.8, 'door', A.shopDoor(), 120)}
+        ${[330, 1190].map(x => sp(x, 168, 0.8, 'lamp', `<g class="lampsw">${A.lamp()}</g>`, 70)).join('')}
+        <rect x="-200" y="640" width="1800" height="600" fill="url(#mf)"/><rect x="-200" y="636" width="1800" height="10" fill="#c99a68"/>
+        ${(() => { let s = ''; const vx = 700, vy = 260; const ys = [646, 700, 770, 860, 980, 1140, 1300]; for (let r = 0; r < ys.length - 1; r++) for (let c = -14; c < 14; c++) { if ((r + c) % 2) continue; const k = (y, cc) => vx + (cc * 110 - 0) * (y - vy) / (646 - vy); s += `<path d="M${k(ys[r], c).toFixed(0)} ${ys[r]} L${k(ys[r], c + 1).toFixed(0)} ${ys[r]} L${k(ys[r + 1], c + 1).toFixed(0)} ${ys[r + 1]} L${k(ys[r + 1], c).toFixed(0)} ${ys[r + 1]}Z" fill="#d9b47c" opacity=".55"/>`; } return s; })()}
+        ${sp(1270, 900, 0.7, 'register', A.register(), 110, true)}`,
+
+      /* cozy glow inside the library tree */
+      library: () => `<defs>${lg('lw', ['#c99060', '#a8703f'])}${lg('lf', ['#9a6238', '#7d4c2a'])}</defs>
+        <rect x="-200" y="-300" width="1800" height="1100" fill="url(#lw)"/>
+        ${[260, 420, 600].map(r => `<ellipse cx="700" cy="380" rx="${r * 1.5}" ry="${r}" fill="none" stroke="#8a5530" stroke-width="5" opacity=".25"/>`).join('')}
+        <path d="M120 660 L120 180 Q120 -20 700 -30 Q1280 -20 1280 180 L1280 660Z" fill="#d6a06c" opacity=".35"/>
+        ${at(470, 230, 0.95, A.roundWindow())}
+        ${at(780, 120, 1, A.bookshelf(560, 3))}
+        ${sp(400, 300, 0.7, 'owl', A.owl(), 70)}
+        ${sp(548, 326, 0.6, 'fireflies', A.fireflyJar(), 70)}
+        ${sp(880, 377, 1, 'book', `<g class="popbook"><rect x="-14" y="-96" width="30" height="96" rx="3" fill="#e3b94a" stroke="#a37a1f" stroke-width="3"/><circle cx="1" cy="-60" r="7" fill="#fff"/></g>`, 60)}
+        <rect x="-200" y="650" width="1800" height="600" fill="url(#lf)"/><rect x="-200" y="642" width="1800" height="14" fill="#6b3f22"/>
+        ${[720, 820, 960].map(y => `<path d="M-200 ${y} L1600 ${y}" stroke="#5e3a20" stroke-width="3" opacity=".3"/>`).join('')}
+        <g transform="translate(860 800)"><ellipse rx="520" ry="110" fill="#F7C928" opacity=".75"/><ellipse rx="440" ry="84" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="18 12" opacity=".8"/><ellipse rx="300" ry="54" fill="#f9d867" opacity=".8"/></g>
+        ${sp(1330, 640, 0.95, 'flamp', A.floorLamp(), 120, true)}
+        <g class="motes">${[[300, 300], [620, 420], [980, 520], [1180, 300], [760, 560], [420, 560]].map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff6c0" opacity=".7" class="mote" style="animation-delay:${-i * 1.3}s"/>`).join('')}</g>
+        <rect x="-200" y="-300" width="1800" height="1600" fill="url(#cozy)" pointer-events="none"/>`,
+
+      /* sunny afternoon in the park */
+      park: () => `<defs>${lg('psky', ['#5fbdf0', '#cdeffd'])}${lg('p1', ['#b5e38a', '#98d26b'])}${lg('p2', ['#86d35c', '#5eb042'])}${lg('pond', ['#8fd8f7', '#4aa6dd'])}</defs>
+        <rect x="-200" y="-300" width="1800" height="1100" fill="url(#psky)"/>
+        ${sunAt(1140, 200, 0.55)}
+        ${drift(240, 0.7, 80, -10)}${drift(160, 0.5, 100, -55)}
+        ${sp(760, 190, 0.85, 'kite', `<g class="kitebob">${A.kite()}</g>`, 90)}
+        <path d="M-200 560 Q300 480 800 540 Q1200 480 1600 550 L1600 1200 L-200 1200Z" fill="url(#p1)"/>
+        ${[[460, 560, 0.55, '#5aaa45'], [580, 545, 0.7, '#4fae3f'], [1000, 525, 0.65, '#62b84d']].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(t[3])}</g>`)).join('')}
+        ${sp(1300, 560, 0.8, 'swing', A.mPark(), 140, true)}
+        <path d="M-200 650 Q400 600 800 650 Q1100 620 1600 650 L1600 1300 L-200 1300Z" fill="url(#p2)"/>
+        <path d="M520 1100 Q700 850 640 760 Q620 700 760 660" fill="none" stroke="#f1dfae" stroke-width="80" stroke-linecap="round" opacity=".9"/>
+        <g transform="translate(1080 905)"><ellipse rx="250" ry="62" fill="url(#pond)" stroke="#3d8fc2" stroke-width="5"/><ellipse cx="-70" cy="-16" rx="80" ry="10" fill="#fff" opacity=".45"/>
+          ${sp(90, 6, 0.75, 'duck', `<g class="swim">${A.duck()}</g>`, 70)}</g>
+        ${tufts([[480, 930], [880, 990, 1.2], [1300, 1000], [760, 880, 0.8]], '#3f8f2c')}
+        ${flowers([[400, 980], [620, 1000], [1340, 960]])}`,
+
+      /* fresh spring garden */
+      garden: () => `<defs>${lg('gsky', ['#78cdf5', '#eefaff'])}${lg('g1', ['#9ddc72', '#6dbf4c'])}</defs>
+        <rect x="-200" y="-300" width="1800" height="1100" fill="url(#gsky)"/>
+        ${sunAt(200, 230, 0.6)}
+        ${drift(250, 0.6, 85, -30)}${drift(170, 0.45, 110, -70)}
+        ${at(-200, 600, 1, A.fence(1800))}
+        <path d="M-200 590 L1600 590 L1600 1300 L-200 1300Z" fill="url(#g1)"/>
+        <path d="M-200 594 L1600 594 L1600 650 Q700 670 -200 650Z" fill="#8a5a2b" opacity=".32"/>
+        ${sp(700, 640, 1, 'flowers', Array.from({ length: 14 }, (_, i) => at(-640 + i * 100, (i % 2) * 6, 1.5, `<g class="fl">${A.flowerSmall(['#F78FB3', '#F7C928', '#E8453C', '#9B5DE5', '#F58A2A', '#ffffff'][i % 6])}</g>`)).join(''), 60)}
+        ${sp(1270, 610, 0.9, 'appletree', A.appleTree(), 160, true)}
+        ${sp(960, 330, 0.75, 'birdhouse', A.birdhouse(), 90)}
+        ${[[560, 930, 0.9], [720, 960], [900, 940, 1.1], [1060, 965]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="${46 * (p[2] || 1)}" ry="${16 * (p[2] || 1)}" fill="#d8d0c0" stroke="#b5aa95" stroke-width="3"/>`).join('')}
+        ${sp(1320, 940, 0.6, 'can', `<g class="tip">${A.watering()}</g>`, 90, true)}
+        ${sp(470, 980, 0.6, 'mushroom', `<g class="squish">${A.mushroom()}</g>`, 70, true)}
+        ${tufts([[600, 990], [1200, 995, 1.2], [820, 880, 0.8]], '#3f8f2c')}`,
+    };
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

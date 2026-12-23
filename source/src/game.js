@@ -46,6 +46,18 @@
     soft() { tone(330, 290, 0.25, 'sine', 0.14); },
     tick(n) { tone(440 + n * 90, 460 + n * 90, 0.14, 'triangle', 0.24); },
     whoosh() { tone(200, 1200, 0.35, 'sawtooth', 0.04); },
+    meow() { tone(520, 820, 0.18, 'triangle', 0.16); tone(820, 460, 0.32, 'triangle', 0.14, 0.17); },
+    quack() { tone(330, 250, 0.11, 'square', 0.07); tone(320, 240, 0.13, 'square', 0.07, 0.16); },
+    tweet() { [0, 0.12, 0.24].forEach(d => tone(2200, 3200, 0.08, 'sine', 0.1, d)); },
+    ding() { tone(1320, 1320, 0.7, 'sine', 0.18); tone(1980, 1980, 0.5, 'sine', 0.06); },
+    dingdong() { tone(988, 988, 0.5, 'sine', 0.18); tone(784, 784, 0.7, 'sine', 0.18, 0.4); },
+    hoot() { tone(420, 380, 0.25, 'sine', 0.2); tone(400, 350, 0.35, 'sine', 0.2, 0.32); },
+    toot() { tone(260, 260, 0.35, 'square', 0.06); tone(260, 260, 0.35, 'square', 0.06, 0.45); },
+    splash() { tone(900, 200, 0.3, 'triangle', 0.12); tone(1400, 400, 0.2, 'sine', 0.06, 0.05); },
+    giggle() { [0, 0.1, 0.2, 0.3].forEach((d, i) => tone(700 + i * 60, 900 + i * 60, 0.08, 'sine', 0.12, d)); },
+    step(i) { tone(i % 2 ? 260 : 300, 200, 0.06, 'triangle', 0.08); },
+    whirr() { tone(300, 900, 0.9, 'sawtooth', 0.025); },
+    swoosh() { tone(600, 2400, 0.5, 'sine', 0.06); },
   };
   const funSfx = () => pick([SFX.boing, SFX.sparkle, SFX.pop])();
 
@@ -207,13 +219,13 @@
   function setProgress(done, total) {
     const g = stage.querySelector('#prog'); if (!g) return;
     const prev = +(g.dataset.done || 0); g.dataset.done = done;
-    let s = `<rect x="-44" y="-74" width="88" height="18" rx="7" fill="#d99a5c"/><rect x="-44" y="-74" width="88" height="7" rx="3" fill="#fff" opacity=".25"/>
+    let s = `<g class="jar"><rect x="-44" y="-74" width="88" height="18" rx="7" fill="#d99a5c"/><rect x="-44" y="-74" width="88" height="7" rx="3" fill="#fff" opacity=".25"/>
       <path d="M-40 -56 L40 -56 Q56 -42 56 -10 L56 46 Q56 66 36 66 L-36 66 Q-56 66 -56 46 L-56 -10 Q-56 -42 -40 -56Z" fill="#e6f6ff" fill-opacity=".7" stroke="#a9cfe4" stroke-width="4"/>`;
     for (let i = 0; i < Math.min(done, JAR_SPOTS.length); i++) {
       const [x, y, r] = JAR_SPOTS[i];
       s += `<g transform="translate(${x} ${y}) rotate(${r}) scale(.17)"><g class="it${i >= prev ? ' pop-in' : ''}">${A.star('#F7C928')}</g></g>`;
     }
-    s += `<path d="M-40 -38 Q-46 0 -42 42" fill="none" stroke="#fff" stroke-width="7" opacity=".6" stroke-linecap="round"/>`;
+    s += `<path d="M-40 -38 Q-46 0 -42 42" fill="none" stroke="#fff" stroke-width="7" opacity=".6" stroke-linecap="round"/></g>`;
     g.innerHTML = s;
   }
   function toast(obj, color = '#4CB944') {
@@ -243,6 +255,11 @@
     <radialGradient id="sunglow"><stop offset="0" stop-color="#fff6b8" stop-opacity=".95"/><stop offset=".5" stop-color="#fff6b8" stop-opacity=".35"/><stop offset="1" stop-color="#fff6b8" stop-opacity="0"/></radialGradient>
     <radialGradient id="vignette" cx=".5" cy=".45" r=".75"><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a1640" stop-opacity=".16"/></radialGradient>
     <filter id="gray"><feColorMatrix type="saturate" values="0"/></filter>
+    <linearGradient id="leafsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f0"/><stop offset="1" stop-color="#e0f5ff"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb347" stop-opacity=".2"/><stop offset=".6" stop-color="#ffb347" stop-opacity="0"/></linearGradient>
+    <radialGradient id="cozy" cx=".5" cy=".45" r=".8"><stop offset=".45" stop-color="#ff9a3c" stop-opacity="0"/><stop offset="1" stop-color="#5a2a10" stop-opacity=".35"/></radialGradient>
+    <radialGradient id="lampglow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".75"/><stop offset=".5" stop-color="#ffd970" stop-opacity=".25"/><stop offset="1" stop-color="#ffd970" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6f4"/><stop offset="1" stop-color="#3aa9e0"/></linearGradient>
     <radialGradient id="cshadow"><stop offset="0" stop-color="#4a2438" stop-opacity=".3"/><stop offset=".65" stop-color="#4a2438" stop-opacity=".17"/><stop offset="1" stop-color="#4a2438" stop-opacity="0"/></radialGradient>
     <pattern id="grain" width="128" height="128" patternUnits="userSpaceOnUse"><image href="${A.GRAIN}" width="128" height="128"/></pattern>
   </defs>`;
@@ -257,6 +274,7 @@
     return `<g transform="translate(${x} ${y}) scale(${s})"><g class="it guide" data-guide="${id}" data-tap="guide:${id}"><circle r="150" cy="-200" fill="#fff" fill-opacity="0.001"/>${A.person(look)}</g></g>` +
       (tag ? pill(x, y + top - 26, [oneLine(GUIDES[id].name)], { size: 26, bg: '#3a2f45', fg: '#fff', pad: 18 }) : '');
   }
+  const at = (x, y, sc, inner) => `<g transform="translate(${x} ${y}) scale(${sc})">${inner}</g>`;
   const item = (art, gr = false) => `<g${gr ? ' class="gr"' : ''}>${art}</g>`;
   /* soft contact shadow under everything that rests on the ground (class "gr"), sized from its own outline */
   function groundShadows(root) {
@@ -282,7 +300,19 @@
   const skyRect = (a, b) => `<defs>${lg('skyg', [a, b])}</defs><rect x="-200" y="-300" width="1800" height="1400" fill="url(#skyg)"/>`;
   const tufts = (pts, c) => pts.map(p => `<g transform="translate(${p[0]} ${p[1]}) scale(${p[2] || 1})">${A.tuft(c)}</g>`).join('');
   const cloud = (x, y, s) => fun(x, y, s, A.cloud());
+  /* a thing that does its own little surprise when tapped (see SURPRISE below) */
+  const sp = (x, y, s, name, inner, r = 90, gr = false) => place(x, y, s, hit(r) + item(inner, gr), `data-tap="sp:${name}"`);
+  /* a cloud that floats slowly across the sky; tap it for a little rain */
+  const drift = (y, s, dur, delay, tint = '#ffffff') => `<g transform="translate(0 ${y})"><g class="drift" style="animation-duration:${dur}s;animation-delay:${delay}s"><g transform="scale(${s})"><g class="it" data-tap="sp:cloud">${hit(110)}${A.cloudSoft(tint)}</g></g></g></g>`;
+  /* move one part with the Web Animations API (parts never carry a transform attribute) */
+  function anim(node, frames, opts = {}, origin = 'center') {
+    if (!node || !node.animate) return null;
+    node.style.transformBox = 'fill-box'; node.style.transformOrigin = origin;
+    return node.animate(frames, Object.assign({ duration: 600, easing: 'ease-in-out' }, opts));
+  }
+  const svgEl = (html, parent) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = html; (parent || fxLayer()).appendChild(g); return g; };
 
+  const SCENES = window.MW_SCENES({ lg, sp, drift });
   const BACKGROUNDS = {
     house: () => `<defs>${lg('wall', ['#fdeee2', '#f8dccd'])}${lg('floor', ['#dba57a', '#cf9568'])}${lg('winsky', ['#8fd0f0', '#d6f0fb'])}
         <pattern id="wallfl" width="120" height="120" patternUnits="userSpaceOnUse"><g fill="#f3c9bb"><circle cx="30" cy="30" r="5"/><circle cx="22" cy="30" r="4"/><circle cx="38" cy="30" r="4"/><circle cx="30" cy="22" r="4"/><circle cx="30" cy="38" r="4"/><circle cx="90" cy="90" r="5"/><circle cx="82" cy="90" r="4"/><circle cx="98" cy="90" r="4"/><circle cx="90" cy="82" r="4"/><circle cx="90" cy="98" r="4"/></g><circle cx="30" cy="30" r="3" fill="#fbe3a4"/><circle cx="90" cy="90" r="3" fill="#fbe3a4"/></pattern></defs>
@@ -293,58 +323,21 @@
       ${Array.from({ length: 21 }, (_, i) => `<path d="M${700 + (i - 10) * 62} 646 L${700 + (i - 10) * 160} 1200" stroke="#b97a50" stroke-width="3" opacity=".3"/>`).join('')}
       ${[730, 830, 950].map(y => `<path d="M-200 ${y} L1600 ${y}" stroke="#b97a50" stroke-width="2.5" opacity=".2"/>`).join('')}
       <path d="M420 410 L620 410 L1080 1200 L640 1200Z" fill="#fff8e6" opacity=".16"/>
-      <g transform="translate(520 260) scale(.8)">${A.window()}</g>
-      ${fun(470, 357, 0.55, A.sleepyCat())}
-      ${fun(1010, 250, 0.95, A.drawing())}${fun(1250, 215, 0.75, A.clock())}
+      ${sp(520, 260, 0.8, 'curtains', A.window(), 180)}
+      ${sp(470, 357, 0.55, 'cat', A.sleepyCat(), 80)}
+      ${sp(1010, 250, 0.95, 'drawing', A.drawing())}${sp(1250, 215, 0.75, 'clock', A.clock())}
       <g transform="translate(900 742)"><ellipse cy="10" rx="540" ry="128" fill="#d99a8a" opacity=".4"/>
         <path d="${Array.from({ length: 44 }, (_, i) => { const a = (i / 44) * Math.PI * 2, r = i % 2 ? 1 : 1.035; return `${i ? 'L' : 'M'}${(Math.cos(a) * 530 * r).toFixed(1)} ${(Math.sin(a) * 118 * r).toFixed(1)}`; }).join(' ')}Z" fill="#f4b8c4" stroke="#e094a6" stroke-width="5" stroke-linejoin="round"/>
         <ellipse rx="440" ry="88" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="20 14" opacity=".8"/><ellipse rx="290" ry="54" fill="#f7c6cf"/></g>
-      ${place(1352, 640, 0.78, hit(90) + item(A.plant(), true), 'data-tap="fun"')}`,
-    farm: () => `${skyRect('#5fbdf0', '#d6f1ff')}${sunAt(170, 300, 0.7)}${cloud(560, 290, 0.6)}${cloud(1000, 270, 0.75)}
-      <defs>${lg('h1', ['#b5e38a', '#93d066'])}${lg('h2', ['#7ccd4f', '#55a93a'])}</defs>
-      <path d="M-200 500 Q200 400 600 470 Q1000 390 1600 480 L1600 1200 L-200 1200Z" fill="url(#h1)"/>
-      ${[[420, 470, 0.45], [520, 455, 0.55], [640, 470, 0.4], [880, 440, 0.5], [960, 452, 0.42]].map(t => `<g transform="translate(${t[0]} ${t[1]}) scale(${t[2]})" opacity=".85">${A.roundTree('#6dbb4f')}</g>`).join('')}
-      <g transform="translate(1210 430) scale(1.15)" class="gr">${A.bBarn()}</g>
-      <g transform="translate(1350 380)" class="gr"><rect x="-38" y="-120" width="76" height="200" rx="10" fill="#cfd8e3" stroke="#8d9bb0" stroke-width="5"/><path d="M-38 -120 Q0 -175 38 -120Z" fill="#E8453C" stroke="#a52f28" stroke-width="5"/></g>
-      ${Array.from({ length: 11 }, (_, i) => `<rect x="${360 + i * 66}" y="455" width="18" height="86" rx="5" fill="#fff" stroke="#b9a58c" stroke-width="4"/>`).join('')}
-      <rect x="350" y="472" width="690" height="14" rx="5" fill="#fff" stroke="#b9a58c" stroke-width="4"/><rect x="350" y="508" width="690" height="14" rx="5" fill="#fff" stroke="#b9a58c" stroke-width="4"/>
-      <path d="M-200 600 Q300 545 800 610 Q1100 570 1600 600 L1600 1200 L-200 1200Z" fill="url(#h2)"/>
-      ${tufts([[480, 900], [620, 960, 1.2], [1000, 920], [1180, 975, 1.3], [1320, 880], [820, 870, 0.9]], '#3f8f2c')}${vignette}`,
-    market: () => `<defs>${lg('mw', ['#fff8e4', '#ffeec4'])}${lg('mf', ['#f3dcb2', '#e2c08b'])}</defs>
-      <rect x="-200" y="-300" width="1800" height="1080" fill="url(#mw)"/>
-      ${Array.from({ length: 24 }, (_, i) => `<path d="M${-200 + i * 80} -10 L${-120 + i * 80} -10 L${-120 + i * 80} 18 Q${-160 + i * 80} 52 ${-200 + i * 80} 18Z" fill="${i % 2 ? '#fff' : '#E8453C'}"/>`).join('')}
-      ${[440].map((y, r) => `<rect x="430" y="${y}" width="940" height="22" rx="6" fill="#C77B3A"/><rect x="430" y="${y + 22}" width="940" height="10" fill="#a8652c"/>` + Array.from({ length: 13 }, (_, i) => { const c = ['#E8453C', '#3A7BE0', '#F7C928', '#4CB944', '#9B5DE5', '#F58A2A'][(i + r * 3) % 6]; const tall = 52 + ((i * 7 + r * 3) % 3) * 14; return `<g><rect x="${448 + i * 70}" y="${y - tall}" width="54" height="${tall}" rx="8" fill="${c}"/><rect x="${456 + i * 70}" y="${y - tall + 16}" width="38" height="18" rx="4" fill="#fff" opacity=".85"/></g>`; }).join('')).join('')}
-      <rect x="-200" y="740" width="1800" height="460" fill="url(#mf)"/>${Array.from({ length: 18 }, (_, i) => `<rect x="${-200 + i * 100}" y="${740 + (i % 2) * 70}" width="100" height="70" fill="#d9b47c" opacity=".55"/><rect x="${-200 + i * 100}" y="${880 + ((i + 1) % 2) * 70}" width="100" height="70" fill="#d9b47c" opacity=".55"/>`).join('')}
-      ${fun(1280, 880, 0.8, `<rect x="-90" y="-70" width="180" height="120" rx="16" fill="#3A9AD9" stroke="#2c63b8" stroke-width="5"/><rect x="-66" y="-52" width="132" height="44" rx="8" fill="#c4f5cf"/><text x="0" y="-19" text-anchor="middle" font-size="32" font-weight="900" fill="#2f6b3a" ${FONT}>1 2 3</text><circle cx="-40" cy="22" r="10" fill="#fff"/><circle cx="0" cy="22" r="10" fill="#fff"/><circle cx="40" cy="22" r="10" fill="#fff"/>`)}${vignette}`,
-    library: () => `<defs>${lg('lw', ['#f4edff', '#e6dafc'])}${lg('lf', ['#c9a8ef', '#b08cdf'])}</defs>
-      <rect x="-200" y="-300" width="1800" height="1100" fill="url(#lw)"/>
-      <rect x="380" y="232" width="1000" height="308" rx="10" fill="#a0703f"/><rect x="392" y="244" width="976" height="284" fill="#7d5430"/>
-      ${[0, 1].map(r => { let x = 400, s = ''; let i = 0; while (x < 1350) { const w = 30 + ((i * 13 + r * 7) % 4) * 6, h = 92 + ((i * 5 + r) % 3) * 12, c = ['#E8453C', '#3A7BE0', '#F7C928', '#4CB944', '#9B5DE5', '#F58A2A', '#F78FB3', '#2EB8A6'][(i + r * 3) % 8]; s += `<rect x="${x}" y="${376 + r * 142 - h - 8}" width="${w}" height="${h}" rx="4" fill="${c}"/><rect x="${x + 4}" y="${376 + r * 142 - h + 10}" width="${w - 8}" height="8" fill="#fff" opacity=".55"/><rect x="${x + 4}" y="${376 + r * 142 - 34}" width="${w - 8}" height="8" fill="#fff" opacity=".55"/>`; x += w + 4; i++; } return s + `<rect x="392" y="${376 + r * 142 - 8}" width="976" height="14" fill="#a0703f"/>`; }).join('')}
-      <rect x="-200" y="790" width="1800" height="400" fill="url(#lf)"/><rect x="-200" y="780" width="1800" height="16" fill="#fff"/>
-      <g transform="translate(860 890)"><ellipse rx="440" ry="80" fill="#F7C928" opacity=".85"/><ellipse rx="390" ry="62" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="18 12"/></g>
-      <g transform="translate(1300 760) scale(.7)" class="gr">${A.armchair('#2EB8A6')}</g>${fun(160, 360, 0.6, A.plant())}${vignette}`,
-    park: () => `${skyRect('#62c1f2', '#dcf4ff')}${sunAt(170, 300, 0.7)}${cloud(620, 285, 0.6)}${cloud(1080, 270, 0.8)}
-      <defs>${lg('p1', ['#b0e28a', '#90cf68'])}${lg('p2', ['#86d35c', '#5eb042'])}${lg('pond', ['#7fd0f5', '#4aa6dd'])}</defs>
-      <path d="M-200 560 Q300 480 800 540 Q1200 480 1600 550 L1600 1200 L-200 1200Z" fill="url(#p1)"/>
-      ${[[460, 560, 0.6, '#5aaa45'], [600, 540, 0.75, '#4fae3f'], [1000, 520, 0.7, '#62b84d'], [1150, 545, 0.55, '#4fae3f']].map(t => `<g transform="translate(${t[0]} ${t[1]}) scale(${t[2]})" class="gr">${A.roundTree(t[3])}</g>`).join('')}
-      <path d="M-200 650 Q400 600 800 650 Q1100 620 1600 650 L1600 1200 L-200 1200Z" fill="url(#p2)"/>
-      <path d="M520 1000 Q700 850 640 760 Q620 700 760 660" fill="none" stroke="#f1dfae" stroke-width="80" stroke-linecap="round" opacity=".9"/>
-      <g transform="translate(1060 900)"><ellipse rx="230" ry="56" fill="url(#pond)" stroke="#3d8fc2" stroke-width="5"/><ellipse cx="-60" cy="-14" rx="70" ry="10" fill="#fff" opacity=".45"/></g>
-      <g transform="translate(1330 720) scale(.6)" class="gr">${A.bench()}</g>${fun(1330, 900, 0.6, A.bush('#4fae3f'))}
-      ${tufts([[500, 930], [880, 980, 1.2], [1250, 990], [760, 880, 0.8]], '#3f8f2c')}${vignette}`,
-    garden: () => `${skyRect('#78cdf5', '#eefaff')}${sunAt(170, 300, 0.7)}${cloud(640, 290, 0.6)}${cloud(1080, 280, 0.7)}
-      <defs>${lg('g1', ['#94d86a', '#6dbf4c'])}</defs>
-      <g transform="translate(1290 520) scale(.95)" class="gr">${A.roundTree('#4fae3f', 1.3)}</g>
-      ${Array.from({ length: 21 }, (_, i) => `<path d="M${-180 + i * 84} 500 L${-150 + i * 84} 466 L${-120 + i * 84} 500 L${-120 + i * 84} 610 L${-180 + i * 84} 610Z" fill="#fff" stroke="#c9bfb0" stroke-width="4"/>`).join('')}
-      <rect x="-200" y="520" width="1800" height="16" fill="#fff" stroke="#c9bfb0" stroke-width="4"/>
-      <path d="M-200 590 L1600 590 L1600 1200 L-200 1200Z" fill="url(#g1)"/>
-      <path d="M-200 600 L1600 600 L1600 640 L-200 640Z" fill="#8a5a2b" opacity=".35"/>
-      ${Array.from({ length: 16 }, (_, i) => `<g transform="translate(${-120 + i * 100} ${625 + (i % 2) * 6}) scale(.45)">${A.flower(['#F78FB3', '#F7C928', '#E8453C', '#9B5DE5', '#F58A2A'][i % 5])}</g>`).join('')}
-      ${[[560, 930, 0.9], [720, 960], [900, 940, 1.1], [1060, 965]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="${46 * (p[2] || 1)}" ry="${16 * (p[2] || 1)}" fill="#d8d0c0" stroke="#b5aa95" stroke-width="3"/>`).join('')}
-      ${fun(1300, 900, 0.7, A.watering())}${tufts([[470, 980], [1200, 990, 1.2], [820, 880, 0.8]], '#3f8f2c')}${vignette}`,
+      ${sp(1352, 640, 0.78, 'plant', A.plant(), 90, true)}`,
+    farm: () => SCENES.farm(),
+    market: () => SCENES.market(),
+    library: () => SCENES.library(),
+    park: () => SCENES.park(),
+    garden: () => SCENES.garden(),
   };
 
-  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#5fbdf0 50%, #55a93a 50%)', market: 'linear-gradient(#fff8e4 50%, #e2c08b 50%)', library: 'linear-gradient(#f4edff 50%, #b08cdf 50%)', park: 'linear-gradient(#62c1f2 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)' };
+  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)' };
   const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a' };
 
   /* ---------- screens ---------- */
@@ -377,45 +370,97 @@
       ${vignette}`, 'linear-gradient(#5fbdf0 50%, #55a93a 50%)');
   }
 
+  /* the island map: building spot, where Mari stands in front of it, where the host waits */
   const MAP_SPOTS = {
-    house: { x: 700, y: 500, art: 'bHouse', heads: ['mommy'], hx: 850, hy: 420 },
-    farm: { x: 320, y: 290, art: 'bBarn', heads: ['nana', 'papa'], hx: 455, hy: 210 },
-    market: { x: 1080, y: 290, art: 'bMarket', heads: ['daddy'], hx: 1215, hy: 210 },
-    library: { x: 310, y: 710, art: 'bLibrary', heads: ['gail'], hx: 445, hy: 630 },
-    park: { x: 1090, y: 710, art: 'bPark', heads: ['maxi'], hx: 1225, hy: 640 },
-    garden: { x: 700, y: 820, art: 'bGarden', heads: ['spera'], hx: 840, hy: 760 },
+    house: { x: 700, y: 470, art: 'mHouse', s: 0.95, walk: [600, 575], hosts: [[812, 560]] },
+    farm: { x: 330, y: 280, art: 'barn', s: 0.82, walk: [470, 370], hosts: [[214, 352], [262, 362]] },
+    market: { x: 1075, y: 285, art: 'mMarket', s: 0.9, walk: [940, 375], hosts: [[1200, 362]] },
+    library: { x: 300, y: 690, art: 'mLibrary', s: 0.92, walk: [430, 780], hosts: [[200, 770]] },
+    park: { x: 1080, y: 700, art: 'mPark', s: 0.85, walk: [940, 790], hosts: [[1222, 780]] },
+    garden: { x: 700, y: 840, art: 'mGarden', s: 0.8, walk: [585, 925], hosts: [[818, 920]] },
   };
+  const HUB = [700, 650];
+  let lastLoc = null, walking = false;
   function signLines(id) {
     const L = LOCATIONS[id];
     if (settings.lang === 'both') return [L.name.en, L.name.pt];
-    const h = T.hostedBy(L.guides.map(g => GUIDES[g].name));
-    return [L.name[settings.lang], h[settings.lang]];
+    return [L.name[settings.lang]];
   }
+  function islandPath(cx, cy, rx, ry, wob) {
+    let d = '';
+    for (let i = 0; i <= 48; i++) {
+      const a = (i / 48) * Math.PI * 2, w = 1 + wob * Math.sin(a * 5 + 1) + wob * 0.6 * Math.cos(a * 3);
+      d += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * rx * w).toFixed(1)} ${(cy + Math.sin(a) * ry * w).toFixed(1)}`;
+    }
+    return d + 'Z';
+  }
+  const road = (x1, y1, x2, y2, bend) => { const mx = (x1 + x2) / 2 + bend, my = (y1 + y2) / 2 - bend * 0.4; return `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`; };
 
   function mapScreen(fromTitle) {
     if (timeIsUp()) return bedtimeScreen();
-    const tok = newScene(`<defs>${lg('sea', ['#6fd0f2', '#3fb2e6'])}${lg('isl', ['#9adb6c', '#79c650'])}</defs>
-      <rect x="-200" y="-300" width="1800" height="1600" fill="url(#sea)"/>
-      ${[[90, 200], [1330, 470], [70, 560], [1340, 820], [640, 985]].map(p => `<path d="M${p[0] - 30} ${p[1]} q15 -12 30 0 q15 12 30 0" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>`).join('')}
-      <path d="M140 210 Q140 110 400 125 Q700 60 1000 125 Q1280 115 1290 250 Q1330 520 1290 820 Q1270 975 1000 958 Q700 995 400 958 Q120 958 110 800 Q80 520 140 210Z" fill="#f3e3a8"/>
-      <path d="M170 230 Q170 145 400 155 Q700 95 1000 155 Q1250 145 1255 260 Q1290 520 1255 800 Q1240 925 1000 912 Q700 945 400 912 Q150 912 145 790 Q120 520 170 230Z" fill="url(#isl)"/>
-      <path d="M320 390 Q500 470 700 540 Q900 470 1080 390 M700 540 Q500 630 310 790 M700 540 Q900 630 1090 790 M700 540 L700 800" fill="none" stroke="#f1dfae" stroke-width="38" stroke-linecap="round"/>
-      ${tufts([[230, 480], [560, 380], [880, 650], [1180, 520], [460, 880], [960, 880], [600, 700, 0.8], [1200, 350, 0.8]], '#4f9e38')}
-      ${[[200, 560, 0.35], [1200, 470, 0.3], [560, 300, 0.28]].map(t => `<g transform="translate(${t[0]} ${t[1]}) scale(${t[2]})" class="gr">${A.roundTree()}</g>`).join('')}
-      ${fun(70, 90, 0.45, A.sun())}
-      ${banner(oneLine(T.world), '#F25F8B', 700, 52, 40)}
+    walking = false;
+    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30][i]));
+    const start = lastLoc ? MAP_SPOTS[lastLoc].walk : MAP_SPOTS.house.walk;
+    const tok = newScene(`<rect x="-200" y="-300" width="1800" height="1600" fill="url(#sea)" data-tap="sp:sea"/>
+      <g class="waves" pointer-events="none">${Array.from({ length: 16 }, (_, i) => { const x = (i * 211) % 1700 - 150, y = [40, 140, 520, 900, 980, 300, 760][i % 7] + (i % 3) * 30; return `<path d="M${x} ${y} q18 -12 36 0 q18 12 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`; }).join('')}</g>
+      ${[[60, 120], [1350, 420], [1330, 860], [90, 600], [640, 985], [1250, 120]].map((p, i) => `<g transform="translate(${p[0]} ${p[1]})"><g class="twinkle" style="animation-delay:${-i * 0.7}s">${A.sparkleStar(12)}</g></g>`).join('')}
+      <path d="${islandPath(700, 560, 640, 430, 0.03)}" fill="#e9d79a"/>
+      <path d="${islandPath(700, 548, 622, 414, 0.03)}" fill="#f6e7b0"/>
+      <path d="${islandPath(700, 540, 590, 386, 0.035)}" fill="#8fd062"/>
+      <path d="${islandPath(700, 530, 560, 360, 0.03)}" fill="#9ad86c"/>
+      ${[[330, 470, 200, 70], [1060, 470, 190, 64], [700, 330, 220, 70], [560, 760, 170, 60], [870, 760, 170, 60]].map(h => `<ellipse cx="${h[0]}" cy="${h[1]}" rx="${h[2]}" ry="${h[3]}" fill="#a8e07a" opacity=".8"/>`).join('')}
+      ${roads.map(d => `<path d="${d}" fill="none" stroke="#e2c98d" stroke-width="44" stroke-linecap="round"/>`).join('')}
+      ${roads.map(d => `<path d="${d}" fill="none" stroke="#f3e2b0" stroke-width="32" stroke-linecap="round"/>`).join('')}
+      <ellipse cx="${HUB[0]}" cy="${HUB[1]}" rx="70" ry="30" fill="#f3e2b0"/>
+      ${roads.map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 22" stroke-linecap="round" opacity=".7"/>`).join('')}
+      ${[[200, 520, 0.3], [1210, 500, 0.28], [560, 250, 0.26], [860, 250, 0.3], [480, 600, 0.22], [930, 610, 0.24], [150, 410, 0.26], [1260, 640, 0.24]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
+      ${[[240, 220, 0.24], [1180, 200, 0.24], [470, 880, 0.22], [930, 900, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.pine()}</g>`)).join('')}
+      ${tufts([[230, 620], [560, 420], [880, 680], [1180, 560], [460, 960], [960, 970], [600, 700, 0.8], [1150, 380, 0.8], [800, 380, 0.8]], '#4f9e38')}
+      ${sp(520, 220, 0.42, 'windmill', A.windmill(), 120, true)}
+      ${sp(70, 80, 0.45, 'sun', `<g class="sunface">${A.sun()}</g>`, 110)}
+      ${sp(110, 900, 0.7, 'boat', `<g class="bob">${A.polish(`<path d="M-70 0 L70 0 L50 34 L-50 34Z" fill="#E8453C" ${A.S}/><rect x="-3" y="-90" width="6" height="92" fill="#8a5a2b"/><path d="M4 -86 L60 -10 L4 -10Z" fill="#ffffff" ${A.S}/><path d="M-4 -70 L-44 -10 L-4 -10Z" fill="#F7C928" ${A.S}/>`)}</g>`, 100)}
       ${Object.entries(MAP_SPOTS).map(([id, m]) => `
-        <g transform="translate(${m.x} ${m.y})"><g class="it bldg" data-tap="loc:${id}">${hit(150)}<g class="gr">${A[m.art]()}</g></g></g>
-        ${m.heads.map((h, k) => `<g transform="translate(${m.hx} ${m.hy + k * 82}) scale(.5)"><g class="it" data-tap="loc:${id}">${hit(80)}<circle r="74" fill="#fff" stroke="${LOC_COLOR[id]}" stroke-width="8"/>${A.head(GUIDES[h].look)}</g></g>`).join('')}
-        ${progress.stickers[id] ? `<g transform="translate(${m.x - 115} ${m.y - 105}) scale(.42)">${A.star('#F7C928')}</g>` : ''}
-        ${pill(m.x, m.y + 122, signLines(id), { size: 25, bg: LOC_COLOR[id], fg: '#fff', sub: '#ffffffdd', attrs: `data-tap="loc:${id}"` })}`).join('')}
-      ${guideSvg('mari', 540, 600, 0.55, false)}
-      ${place(1320, 905, 0.85, hit(80) + item(A.stickerBook()), 'data-tap="book"')}${pill(1320, 805, langLines(T.stickers), { size: 22, pad: 14 })}
-      <g transform="translate(1345 60)"><g class="gear" data-tap="gear">${A.gear()}</g></g>`, 'linear-gradient(#6fd0f2 50%, #3fb2e6 50%)');
+        <g transform="translate(${m.x} ${m.y}) scale(${m.s})"><g class="it bldg" data-tap="loc:${id}">${hit(160)}<g class="gr">${A[m.art]()}</g></g></g>
+        ${m.hosts.map((p, k) => `<g transform="translate(${p[0]} ${p[1]}) scale(.3)"><g class="it mhost" data-tap="loc:${id}">${hit(160)}${A.person(GUIDES[LOCATIONS[id].guides[k]].look)}</g></g>`).join('')}
+        ${progress.stickers[id] ? `<g transform="translate(${m.x - 105 * m.s} ${m.y - 120 * m.s}) scale(.32)"><g class="twinkle">${A.star('#F7C928')}</g></g>` : ''}
+        ${pill(m.x, m.y + 112 * m.s + 20, signLines(id), { size: 19, pad: 12, bg: LOC_COLOR[id], fg: '#fff', sub: '#ffffffdd', attrs: `data-tap="loc:${id}"` })}`).join('')}
+      <g transform="translate(${start[0]} ${start[1]})"><g id="walker"><g class="hopper">${guideSvg('mari', 0, 0, 0.42, false)}</g></g></g>
+      ${drift(60, 0.5, 70, -15)}${drift(170, 0.35, 95, -60)}
+      ${place(1320, 905, 0.85, hit(80) + item(A.stickerBook()), 'data-tap="book"')}
+      <g transform="translate(1345 60)"><g class="gear" data-tap="gear">${A.gear()}</g></g>`, 'linear-gradient(#7fd6f4 50%, #3aa9e0 50%)');
+    const hosts = () => stage.querySelectorAll('.mhost');
+    const timer = setInterval(() => {
+      if (!alive(tok)) return clearInterval(timer);
+      const hs = hosts(); if (!hs.length || walking) return;
+      const h = hs[rnd(hs.length)]; h.classList.add('waving'); setTimeout(() => h.classList.remove('waving'), 1700);
+    }, 2600);
+    const mari = stage.querySelector('#walker .guide');
+    if (mari) { mari.classList.add('waving'); setTimeout(() => mari.classList.remove('waving'), 1800); }
     Speech.say(fromTitle === true ? [SHARED.welcome, SHARED.where] : SHARED.where);
     return tok;
   }
 
+  /* Mari walks along the roads to the place that was tapped, then we go in */
+  async function walkTo(id) {
+    const walker = stage.querySelector('#walker'); if (!walker || walking) return;
+    walking = true;
+    const from = lastLoc ? MAP_SPOTS[lastLoc].walk : MAP_SPOTS.house.walk, to = MAP_SPOTS[id].walk;
+    const pts = [from];
+    if ((lastLoc || 'house') !== id) pts.push(HUB);
+    pts.push(to);
+    let len = 0; const segs = [];
+    for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); len += d; }
+    const dur = Math.max(500, Math.min(1700, len * 2.2));
+    let acc = 0;
+    const frames = pts.map((p, i) => { if (i) acc += segs[i - 1]; return { transform: `translate(${p[0] - from[0]}px, ${p[1] - from[1]}px)`, offset: len ? acc / len : i }; });
+    const hop = walker.querySelector('.hopper');
+    const hopA = anim(hop, [{ transform: 'translateY(0)' }, { transform: 'translateY(-14px)' }, { transform: 'translateY(0)' }], { duration: 280, iterations: Infinity });
+    let n = 0; const steps = setInterval(() => SFX.step(n++), 280);
+    const w = anim(walker, frames, { duration: dur, easing: 'linear', fill: 'forwards' });
+    await new Promise(r => { if (w) w.onfinish = r; else r(); setTimeout(r, dur + 100); });
+    clearInterval(steps); if (hopA) hopA.cancel();
+    lastLoc = id;
+  }
   async function stickerScreen() {
     const ids = Object.keys(LOCATIONS);
     const tok = newScene(`<defs>${lg('sb', ['#f6efff', '#e9dcff'])}</defs><rect x="-200" y="-300" width="1800" height="1600" fill="url(#sb)"/>
@@ -570,11 +615,13 @@
     const L = LOCATIONS[id];
     progress.visits[id] = (progress.visits[id] || 0) + 1; saveProgress();
     const guides = L.guides;
-    const gHtml = guides.length === 1 ? guideSvg(guides[0], 220, 965, 1.4, false) : guideSvg(guides[0], 150, 960, 1.2, false) + guideSvg(guides[1], 330, 985, 1.25, false);
+    const gHtml = (guides.length === 1 ? guideSvg(guides[0], 190, 965, 1.3, false) + guideSvg('mari', 390, 985, 1.0, false)
+      : guideSvg(guides[0], 120, 960, 1.1, false) + guideSvg(guides[1], 280, 980, 1.15, false) + guideSvg('mari', 430, 995, 0.9, false));
     const tok = newScene(`${BACKGROUNDS[id]()}${gHtml}<g id="choices"></g><g id="labels"></g>${homeBtn()}<g id="prog" transform="translate(1318 92)"></g><g id="qcard"></g>`, BG_EDGE[id]);
     cur = { id, L, tok, qs: ROUNDS[id](levelOf(id)), i: 0, streak: progress['streak_' + id] || 0 };
     const c = cur;
     setProgress(0, c.qs.length);
+    act('waving', 2600, true);
     for (const line of [...L.greet, ...L.setup]) {
       setCard(line);
       if (!(await Speech.say(line, guides[0])) || !alive(tok)) return;
@@ -583,6 +630,36 @@
   }
 
   const speakerFor = c => c.L.guides[c.i % c.L.guides.length];
+  /* characters act: waving, dance, think, pointing. Hosts always, Mari too when withMari. */
+  function act(cls, ms, withMari = false, only = null) {
+    const els = [...stage.querySelectorAll('.guide')].filter(g => (only ? g.dataset.guide === only : (withMari || g.dataset.guide !== 'mari')));
+    els.forEach(g => { g.classList.remove(cls); void g.getBoundingClientRect(); g.classList.add(cls); });
+    if (ms) setTimeout(() => els.forEach(g => g.classList.remove(cls)), ms);
+  }
+  const calm = () => stage.querySelectorAll('.guide').forEach(g => g.classList.remove('pointing', 'think'));
+  /* a star flies from where Mari tapped into the jar */
+  function flyStar(x, y, done) {
+    const tx = 1318, ty = 100;
+    const g = svgEl(`<g transform="translate(${x} ${y})"><g class="flystar"><g transform="scale(.32)">${A.star('#F7C928')}</g></g></g>`);
+    const fly = g.querySelector('.flystar'), cx = (x + tx) / 2 - 120, cy = Math.min(y, ty) - 220, frames = [];
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12, px = (1 - t) * (1 - t) * x + 2 * (1 - t) * t * cx + t * t * tx, py = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * cy + t * t * ty;
+      frames.push({ transform: `translate(${(px - x).toFixed(1)}px, ${(py - y).toFixed(1)}px) rotate(${i * 50}deg) scale(${(1.6 - t * 0.9).toFixed(2)})`, offset: t });
+    }
+    SFX.swoosh();
+    const a = anim(fly, frames, { duration: 900, easing: 'ease-in', fill: 'forwards' });
+    const fin = () => { g.remove(); done && done(); };
+    if (a) a.onfinish = fin; else setTimeout(fin, 900);
+  }
+  function bumpJar() { anim(stage.querySelector('#prog .jar'), [{ transform: 'scale(1)' }, { transform: 'scale(1.25, .85)' }, { transform: 'scale(.92, 1.1)' }, { transform: 'scale(1)' }], { duration: 450 }, '50% 100%'); SFX.tick(4); }
+  /* a little bouncing hand over the right answer */
+  function showPointer(el) {
+    if (!el || el.querySelector('.pointer')) return;
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('transform', 'translate(0 -150)');
+    g.innerHTML = `<g class="pointer"><path d="M-14 -40 L-14 6 Q-30 2 -32 14 Q-30 24 -14 34 L14 40 Q32 34 30 10 L30 -6 Q30 -16 20 -16 Q16 -24 6 -22 Q2 -30 -6 -26 L-6 -40 Q-10 -50 -14 -40Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round" transform="rotate(180)"/></g>`;
+    el.appendChild(g);
+  }
 
   async function askQuestion(c) {
     if (!alive(c.tok)) return;
@@ -604,6 +681,8 @@
       stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? `<g class="lbl" data-k="${k}">${pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: q.choices.length === 4 ? 24 : 27, pad: 16 })}</g>` : '').join('');
     }
     setCard(q.prompt);
+    /* once the items have popped in, drop the class so a later wiggle doesn't replay the pop */
+    setTimeout(() => layer.querySelectorAll('.pop-in').forEach(e => e.classList.remove('pop-in')), 900);
     SFX.whoosh();
     if (q.intro) { setCard(q.intro); if (!(await Speech.say(q.intro, speakerFor(c))) || !alive(c.tok)) return; setCard(q.prompt); }
     if (c.q !== q) return;
@@ -635,21 +714,24 @@
     scheduleReprompt(c, q);
     if (ch.correct) {
       c.locked = true; clearTimeout(c.timer);
+      calm();
       restart(el, 'yay'); SFX.yay();
       const p = centerOf(el); burst(p.x, p.y);
+      act('dance', 1700, true);
       if (ch.pop) { setTimeout(() => { el.style.opacity = '0'; SFX.pop(); }, 500); }
       adapt(c, c.misses === 0);
-      setProgress(c.i + 1, c.qs.length);
+      const done = c.i + 1, total = c.qs.length;
+      flyStar(p.x, p.y, () => { setProgress(done, total); bumpJar(); });
       const lines = [], pr = pick(GENERIC.praise);
-      toast(pr);
       if (ch.says) lines.push(ch.says);
       lines.push(pr);
       if (q.outro) lines.push(q.outro);
       await Speech.say(lines, who);
       if (!alive(c.tok)) return;
-      await wait(250);
+      await wait(350);
       c.i++; askQuestion(c);
     } else {
+      /* no red X and no words to read: the thing shakes its head, the host thinks, then points */
       c.misses++;
       restart(el, 'wiggle'); SFX.soft();
       const right = q.choices.findIndex(x => x.correct);
@@ -658,10 +740,12 @@
       if (q.kind === 'count') lines.push(c.L.prompts.countHint(q.item, ch.count));
       else if (q.kind !== 'size') lines.push(GENERIC.thats(ch.name, ch.name.id));
       if (c.misses >= 2) {
-        const r = choiceEl(right); if (r) r.classList.add('glow');
-        lines.push(GENERIC.here); toast(GENERIC.here, '#3A7BE0');
+        const r = choiceEl(right); if (r) { r.classList.add('glow'); showPointer(r); }
+        act('pointing', 0);
+        lines.push(GENERIC.here);
       } else {
-        lines.push(GENERIC.tryAgain, q.prompt); toast(GENERIC.tryAgain, '#F58A2A');
+        act('think', 1200);
+        lines.push(GENERIC.tryAgain, q.prompt);
       }
       await Speech.say(lines, who);
     }
@@ -680,9 +764,10 @@
     if (q.count >= q.n) {
       c.locked = true;
       adapt(c, true);
-      setProgress(c.i + 1, c.qs.length);
       const done = c.L.prompts.alongDone(q.item, q.n);
-      toast(done); setCard(done);
+      setCard(done);
+      const p2 = centerOf(el); act('dance', 1700, true);
+      flyStar(p2.x, p2.y, () => { setProgress(c.i + 1, c.qs.length); bumpJar(); });
       await Speech.say([SHARED.count[q.count - 1], done, pick(GENERIC.praise)], speakerFor(c));
       if (!alive(c.tok)) return;
       SFX.yay(); burst(900, 500);
@@ -712,17 +797,33 @@
     progress.stickers[c.id] = (progress.stickers[c.id] || 0) + 1; saveProgress();
     const layer = stage.querySelector('#choices');
     layer.innerHTML = `<g transform="translate(900 560)"><g class="it pop-in" data-tap="home">${hit(200)}
-      <circle r="190" fill="#fff6c9" stroke="#F7C928" stroke-width="14"/>${item(A[L.sticker.art]())}</g></g>${pill(900, 800, langLines(T.earned), { size: 40, bg: '#F7C928', fg: '#5a3d00', sub: '#7a5a10' })}`;
+      <circle r="190" fill="#fff6c9" stroke="#F7C928" stroke-width="14"/>${item(A[L.sticker.art]())}</g></g>`;
     stage.querySelector('#labels').innerHTML = '';
     setCard(L.end[0]); setProgress(c.qs.length, c.qs.length);
     SFX.yay(); burst(900, 560); setTimeout(() => alive(c.tok) && burst(700, 400), 500); setTimeout(() => alive(c.tok) && burst(1100, 400), 900);
-    const g = stage.querySelectorAll('.guide'); g.forEach(x => x.classList.add('waving'));
+    bumpJar(); balloonParty(c.tok);
+    act('dance', 2400, true);
+    setTimeout(() => alive(c.tok) && act('waving', 0, true), 2500);
     await Speech.say([...L.end, GENERIC.sticker], L.guides[0]);
     if (!alive(c.tok)) return;
     await Speech.say(GENERIC.bye, L.guides[L.guides.length - 1]);
     if (!alive(c.tok)) return;
-    await wait(1200);
+    await wait(2200);
     if (alive(c.tok)) mapScreen();
+  }
+  /* a full jar lets loose a bunch of balloons; Mari can pop them */
+  const PARTY = ['#E8453C', '#F7C928', '#3A7BE0', '#4CB944', '#9B5DE5', '#F78FB3', '#F58A2A'];
+  function balloonParty(tok) {
+    for (let i = 0; i < 16; i++) {
+      setTimeout(() => {
+        if (!alive(tok)) return;
+        const x = 120 + Math.random() * 1180, sway = 30 + Math.random() * 50, dur = 6500 + Math.random() * 3000;
+        const g = svgEl(`<g transform="translate(${x.toFixed(0)} 1180)"><g class="bal it" data-tap="pop"><g transform="scale(.55)">${hit(110)}${A.balloon(PARTY[i % PARTY.length])}</g></g></g>`);
+        const b = g.querySelector('.bal');
+        const a = anim(b, [{ transform: 'translate(0px, 0px)' }, { transform: `translate(${sway}px, -500px)` }, { transform: `translate(${-sway}px, -1000px)` }, { transform: `translate(${sway / 2}px, -1500px)` }], { duration: dur, easing: 'linear', fill: 'forwards' });
+        if (a) a.onfinish = () => g.remove(); else setTimeout(() => g.remove(), dur);
+      }, i * 220);
+    }
   }
 
   /* ---------- parent area ---------- */
@@ -778,6 +879,7 @@
     if (!e.isPrimary) return;
     e.preventDefault();
     audioInit();
+    lastPt = svgPoint(e);
     const t = e.target.closest('[data-tap]');
     if (!t) { const p = svgPoint(e); burst(p.x, p.y, 8, false); SFX.sparkle(); return; }
     const key = t.dataset.tap;
@@ -790,6 +892,42 @@
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('gesturestart', e => e.preventDefault());
 
+  /* ---------- surprises: every scene has things that do something funny when tapped ---------- */
+  let lastPt = null;
+  const q = (el, sel) => el.querySelector(sel) || el;
+  const rain = (x, y) => { for (let i = 0; i < 14; i++) { const g = svgEl(`<g transform="translate(${(x - 60 + Math.random() * 120).toFixed(0)} ${y + 20})"><path class="drop" d="M0 0 Q-6 10 0 14 Q6 10 0 0Z" fill="#7cc0ef"/></g>`); const a = anim(g.querySelector('.drop'), [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(240px)', opacity: 0 }], { duration: 700 + Math.random() * 300, delay: i * 50, easing: 'ease-in', fill: 'forwards' }); setTimeout(() => g.remove(), 1400); } };
+  const zzz = (x, y) => { const g = svgEl(`<g transform="translate(${x} ${y})"><text class="z" font-size="34" font-weight="900" fill="#8c95a6" ${FONT}>z</text></g>`); anim(g.firstChild.firstChild, [{ transform: 'translate(0,0) scale(.6)', opacity: 1 }, { transform: 'translate(40px,-90px) scale(1.4)', opacity: 0 }], { duration: 1200, fill: 'forwards' }); setTimeout(() => g.remove(), 1300); };
+  const SURPRISE = {
+    cat(el, p) { SFX.meow(); anim(el, [{ transform: 'scale(1,1)' }, { transform: 'scale(1.25,.82)' }, { transform: 'scale(.95,1.08)' }, { transform: 'scale(1,1)' }], { duration: 900 }, '50% 100%'); zzz(p.x + 20, p.y - 40); },
+    curtains(el) { el.classList.toggle('open'); SFX.swoosh(); },
+    clock(el) { SFX.ding(); anim(q(el, '.hands'), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }], { duration: 1200 }); },
+    drawing(el) { SFX.sparkle(); anim(el, [{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0)' }], { duration: 700 }, '50% 0%'); const p = centerOf(el); burst(p.x, p.y, 10, false); },
+    plant(el) { SFX.boing(); anim(el, [{ transform: 'scale(1,1)' }, { transform: 'scale(.9,1.25)' }, { transform: 'scale(1.06,.94)' }, { transform: 'scale(1,1)' }], { duration: 800 }, '50% 100%'); },
+    sun(el) { SFX.giggle(); anim(q(el, '.sunface'), [{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(180deg) scale(1.2)' }, { transform: 'rotate(360deg) scale(1)' }], { duration: 1000 }); },
+    cloud(el, p) { SFX.splash(); anim(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.1,.9)' }, { transform: 'scale(1)' }], { duration: 500 }); rain(p.x, p.y); },
+    windmill(el) { SFX.whirr(); el.classList.add('fast'); setTimeout(() => el.classList.remove('fast'), 2200); },
+    barn(el) { SFX.dingdong(); el.classList.add('open'); setTimeout(() => el.classList.remove('open'), 2400); },
+    hay(el) { SFX.giggle(); anim(q(el, '.mouse'), [{ transform: 'translateY(40px)' }, { transform: 'translateY(-18px)', offset: 0.25 }, { transform: 'translateY(-18px)', offset: 0.75 }, { transform: 'translateY(40px)' }], { duration: 1800 }); },
+    scarecrow(el) { SFX.boing(); anim(q(el, '.arms'), [{ transform: 'rotate(0)' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(0)' }], { duration: 1000 }); },
+    lamp(el) { SFX.tick(2); anim(q(el, '.lampsw'), [{ transform: 'rotate(0)' }, { transform: 'rotate(16deg)' }, { transform: 'rotate(-12deg)' }, { transform: 'rotate(7deg)' }, { transform: 'rotate(0)' }], { duration: 1600 }, '50% 0%'); },
+    register(el, p) { SFX.ding(); anim(q(el, '.drawer'), [{ transform: 'translateY(0)' }, { transform: 'translateY(26px)', offset: 0.2 }, { transform: 'translateY(26px)', offset: 0.8 }, { transform: 'translateY(0)' }], { duration: 1400 }); burst(p.x, p.y - 30, 12, false); },
+    door(el) { SFX.dingdong(); anim(q(el, '.bell'), [{ transform: 'rotate(0)' }, { transform: 'rotate(25deg)' }, { transform: 'rotate(-22deg)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(0)' }], { duration: 1000 }, '50% 0%'); },
+    owl(el) { SFX.hoot(); anim(q(el, '.owleyes'), [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)', offset: 0.15 }, { transform: 'scaleY(1)', offset: 0.3 }, { transform: 'scaleY(1)' }], { duration: 900 }); anim(el, [{ transform: 'rotate(0)' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(10deg)' }, { transform: 'rotate(0)' }], { duration: 1100 }, '50% 100%'); },
+    fireflies(el, p) { SFX.sparkle(); for (let i = 0; i < 9; i++) { const g = svgEl(`<g transform="translate(${p.x} ${p.y - 30})"><g class="ff"><circle r="12" fill="#fff39a" opacity=".45"/><circle r="5" fill="#fffbd0"/></g></g>`); const dx = (Math.random() - 0.5) * 700, dy = -50 - Math.random() * 260; anim(g.querySelector('.ff'), [{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${dx / 2}px, ${dy}px)`, opacity: 1 }, { transform: `translate(${dx}px, ${dy / 2}px)`, opacity: 0 }], { duration: 2600 + i * 120, easing: 'ease-out', fill: 'forwards' }); setTimeout(() => g.remove(), 3200); } },
+    book(el) { SFX.pop(); anim(q(el, '.popbook'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-40px) rotate(-8deg)' }, { transform: 'translateY(0)' }], { duration: 800 }); },
+    flamp(el) { SFX.tick(1); el.classList.toggle('off'); },
+    kite(el) { SFX.swoosh(); anim(q(el, '.kitebob'), [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 1100 }); },
+    swing(el) { SFX.giggle(); el.querySelectorAll('.swing').forEach((s, i) => anim(s, [{ transform: 'rotate(0)' }, { transform: 'rotate(28deg)' }, { transform: 'rotate(-24deg)' }, { transform: 'rotate(16deg)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(0)' }], { duration: 2200, delay: i * 150 }, '50% 0%')); },
+    duck(el) { SFX.quack(); anim(q(el, '.swim'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-220px)', offset: 0.45 }, { transform: 'translateX(-220px) scaleX(-1)', offset: 0.5 }, { transform: 'translateX(0) scaleX(-1)', offset: 0.95 }, { transform: 'translateX(0)' }], { duration: 2600 }); },
+    flowers(el) { SFX.sparkle(); el.querySelectorAll('.fl').forEach((f, i) => anim(f, [{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 500, delay: i * 50 }, '50% 100%')); },
+    appletree(el) { SFX.boing(); anim(el, [{ transform: 'rotate(0)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(2deg)' }, { transform: 'rotate(0)' }], { duration: 600 }, '50% 100%'); anim(q(el, '.fallapple'), [{ transform: 'translateY(0)' }, { transform: 'translateY(190px)', offset: 0.25, easing: 'ease-out' }, { transform: 'translateY(160px)', offset: 0.33 }, { transform: 'translateY(190px)', offset: 0.42 }, { transform: 'translateY(190px)', offset: 0.85 }, { transform: 'translateY(0)', opacity: 0 }], { duration: 3200 }); },
+    birdhouse(el) { SFX.tweet(); anim(q(el, '.bird'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-36px)', offset: 0.2 }, { transform: 'translateX(-36px) translateY(-6px)', offset: 0.5 }, { transform: 'translateX(-36px)', offset: 0.8 }, { transform: 'translateX(0)' }], { duration: 1600 }); },
+    can(el, p) { SFX.splash(); anim(q(el, '.tip'), [{ transform: 'rotate(0)' }, { transform: 'rotate(-30deg)', offset: 0.3 }, { transform: 'rotate(-30deg)', offset: 0.7 }, { transform: 'rotate(0)' }], { duration: 1400 }, '30% 90%'); rain(p.x - 110, p.y - 20); },
+    mushroom(el) { SFX.boing(); anim(q(el, '.squish'), [{ transform: 'scale(1,1)' }, { transform: 'scale(1.3,.7)' }, { transform: 'scale(.85,1.2) translateY(-30px)' }, { transform: 'scale(1,1)' }], { duration: 700 }, '50% 100%'); },
+    boat(el) { SFX.toot(); anim(el, [{ transform: 'rotate(0)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(0)' }], { duration: 1000 }, '50% 100%'); },
+    sea(el, p) { SFX.splash(); const g = svgEl(`<g transform="translate(${p.x} ${p.y})"><g class="fish"><ellipse rx="26" ry="14" fill="#F58A2A" stroke="#b35d14" stroke-width="3"/><path d="M22 0 L42 -14 L42 14Z" fill="#F58A2A" stroke="#b35d14" stroke-width="3"/><circle cx="-12" cy="-3" r="3.5" fill="${INK}"/></g></g>`); anim(g.querySelector('.fish'), [{ transform: 'translate(0,0) rotate(30deg)', opacity: 0 }, { transform: 'translate(-40px,-90px) rotate(-10deg)', opacity: 1, offset: 0.4 }, { transform: 'translate(-80px,0) rotate(-50deg)', opacity: 0 }], { duration: 1000, fill: 'forwards' }); burst(p.x, p.y, 8, false); setTimeout(() => g.remove(), 1100); },
+  };
+
   async function handleTap(key, el) {
     if (key === 'start') {
       Speech.unlock(); SFX.yay();
@@ -799,10 +937,13 @@
     if (key.startsWith('loc:')) {
       const id = key.slice(4);
       const tok = sceneTok;
-      SFX.whoosh();
+      if (walking) return;
+      SFX.pop();
       const p = centerOf(el); burst(p.x, p.y, 14, false);
-      stage.querySelectorAll(`.it[data-tap="loc:${id}"]`).forEach(x => restart(x, 'yay'));
-      setTimeout(() => { if (alive(tok)) playLocation(id); }, 280);
+      stage.querySelectorAll(`.bldg[data-tap="loc:${id}"]`).forEach(x => restart(x, 'yay'));
+      await walkTo(id);
+      SFX.whoosh();
+      setTimeout(() => { if (alive(tok)) playLocation(id); }, 150);
       return;
     }
     if (key === 'home') { SFX.pop(); return mapScreen(); }
@@ -813,11 +954,14 @@
     }
     if (key === 'book') { SFX.sparkle(); return stickerScreen(); }
     if (key === 'fun') { restart(el, 'wiggle'); funSfx(); const p = centerOf(el); burst(p.x, p.y, 8, false); return; }
+    if (key === 'guide:mari') { restart(el, 'yay'); SFX.giggle(); return; }
     if (key.startsWith('guide:')) {
       restart(el, 'yay'); SFX.boing();
       if (!cur) Speech.say(pick(GENERIC.guideTap), key.slice(6));
       return;
     }
+    if (key.startsWith('sp:')) { const f = SURPRISE[key.slice(3)]; if (f && !el.dataset.busy) { el.dataset.busy = '1'; setTimeout(() => delete el.dataset.busy, 900); f(el, lastPt || centerOf(el)); } return; }
+    if (key === 'pop') { const p = centerOf(el); burst(p.x, p.y, 16, false); SFX.pop(); const g = el.parentNode; if (g) g.remove(); return; }
     if (key.startsWith('stk:')) {
       const id = key.slice(4); restart(el, 'wiggle'); SFX.sparkle();
       Speech.say(LOCATIONS[id].name);

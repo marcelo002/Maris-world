@@ -443,7 +443,7 @@
   A.tuft = (c = '#4a9e36') => `<path d="M-18 0 Q-14 -26 -8 0 Q-2 -34 4 0 Q10 -24 16 0Z" fill="${c}"/>`;
   A.plant = () => `<path d="M-40 20 L40 20 L30 90 L-30 90Z" fill="#E8743C" ${S}/><rect x="-46" y="10" width="92" height="20" rx="8" fill="#F58A2A" ${S}/>
     <path d="M0 10 Q-60 -40 -50 -100 Q-10 -60 0 10Z M0 10 Q60 -40 56 -96 Q10 -60 0 10Z M0 10 Q-6 -80 10 -130 Q24 -70 0 10Z" fill="#4CB944" ${S}/>`;
-  A.clock = () => `<circle r="70" fill="#fff" ${S}/><circle r="58" fill="#FFF3C4"/>${[0, 1, 2, 3].map(i => `<rect x="-3" y="-54" width="6" height="12" rx="3" fill="#9a8a70" transform="rotate(${i * 90})"/>`).join('')}<path d="M0 0 L0 -38 M0 0 L26 10" stroke="#4a3b52" stroke-width="7" stroke-linecap="round"/><circle r="6" fill="#E8453C"/>`;
+  A.clock = () => `<circle r="70" fill="#fff" ${S}/><circle r="58" fill="#FFF3C4"/>${[0, 1, 2, 3].map(i => `<rect x="-3" y="-54" width="6" height="12" rx="3" fill="#9a8a70" transform="rotate(${i * 90})"/>`).join('')}<g class="hands"><circle r="46" fill="#fff" fill-opacity="0.001"/><path d="M0 0 L0 -38 M0 0 L26 10" stroke="#4a3b52" stroke-width="7" stroke-linecap="round"/></g><circle r="6" fill="#E8453C"/>`;
   A.armchair = (c = '#3A9AD9') => `<rect x="-110" y="-120" width="220" height="150" rx="40" fill="${c}" ${S}/><rect x="-140" y="-40" width="60" height="120" rx="26" fill="${c}" ${S}/><rect x="80" y="-40" width="60" height="120" rx="26" fill="${c}" ${S}/><rect x="-86" y="-10" width="172" height="80" rx="20" fill="${c}" ${S}/><rect x="-100" y="70" width="18" height="30" rx="6" fill="#8a5a2b"/><rect x="82" y="70" width="18" height="30" rx="6" fill="#8a5a2b"/>`;
   A.bench = () => `<rect x="-120" y="-60" width="240" height="22" rx="8" fill="#C77B3A" ${S}/><rect x="-120" y="-30" width="240" height="22" rx="8" fill="#C77B3A" ${S}/><rect x="-130" y="0" width="260" height="24" rx="8" fill="#D98C48" ${S}/><rect x="-110" y="20" width="16" height="50" fill="#4a3b52"/><rect x="94" y="20" width="16" height="50" fill="#4a3b52"/>`;
   A.crate = (fruit) => `<rect x="-90" y="-20" width="180" height="90" rx="8" fill="#D9A15A" ${S}/><path d="M-90 10 L90 10 M-90 40 L90 40" stroke="#b97f3c" stroke-width="5"/>${[-60, -20, 20, 60].map(x => `<g transform="translate(${x} -30) scale(.3)">${A[fruit]()}</g>`).join('')}`;
@@ -459,9 +459,9 @@
       <path d="M0 -120 L0 110 M-130 -5 L130 -5" stroke="#f3e6d6" stroke-width="12"/>
       <rect x="-172" y="122" width="344" height="24" rx="10" fill="#F7E9D9" ${S}/>
       <rect x="-200" y="-176" width="400" height="16" rx="8" fill="#b97a50"/><circle cx="-204" cy="-168" r="13" fill="#d99a5c"/><circle cx="204" cy="-168" r="13" fill="#d99a5c"/>`;
-    for (const sx of [-1, 1]) s += `<path d="M${sx * 196} -162 L${sx * 118} -162 Q${sx * 130} -40 ${sx * 146} 20 Q${sx * 120} 60 ${sx * 142} 150 L${sx * 204} 150 Q${sx * 196} 60 ${sx * 206} 20 Q${sx * 196} -60 ${sx * 196} -162Z" fill="#F08FAE" ${S}/>
+    for (const sx of [-1, 1]) s += `<g class="${sx < 0 ? 'cl' : 'cr'}"><path d="M${sx * 196} -162 L${sx * 118} -162 Q${sx * 130} -40 ${sx * 146} 20 Q${sx * 120} 60 ${sx * 142} 150 L${sx * 204} 150 Q${sx * 196} 60 ${sx * 206} 20 Q${sx * 196} -60 ${sx * 196} -162Z" fill="#F08FAE" ${S}/>
       <path d="M${sx * 150} -150 Q${sx * 160} -40 ${sx * 172} 20 Q${sx * 160} 80 ${sx * 172} 140" fill="none" stroke="#d46b8d" stroke-width="4" opacity=".6"/>
-      <path d="M${sx * 140} 20 Q${sx * 175} 34 ${sx * 210} 18" fill="none" stroke="#f9d36a" stroke-width="10" stroke-linecap="round"/>`;
+      <path d="M${sx * 140} 20 Q${sx * 175} 34 ${sx * 210} 18" fill="none" stroke="#f9d36a" stroke-width="10" stroke-linecap="round"/></g>`;
     return s;
   };
   A.sleepyCat = () => `
