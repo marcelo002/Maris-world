@@ -152,6 +152,8 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
     papa: { name: { en: 'Papa', pt: 'Papa' }, g: 'm', look: { skin: '#EDBE9C', hair: '#EEEAE6', style: 'thin', wisps: true, shirt: '#B9CBE6', pattern: 'dots', collar: true, belt: '#2B2A33', belly: true, pants: '#7C7D82', shoes: '#2B2A33', glasses: '#8A7A5A' } },
     gail: { name: { en: 'Nana Gail', pt: 'Nana Gail' }, g: 'f', look: { skin: '#F4CDB0', hair: '#B5653A', style: 'curly', belly: true, shirt: '#2A6F97', skirt: '#2A6F97', cardigan: '#F7F4EE', pants: '#2A6F97', shoes: '#3A3440', earrings: '#C9D3DC', wheelchair: true } },
     spera: { name: { en: 'Nana Spera', pt: 'Nana Spera' }, g: 'f', look: { skin: '#EBC09C', hair: '#8C6446', style: 'curly', shirt: '#2C3A7A', buttons: '#E6E8EE', necklace: '#D9B45A', pants: '#25232B', shoes: '#25232B', earrings: '#D9B45A' } },
+    mimi: { name: { en: 'Mimi', pt: 'Mimi' }, g: 'f', look: { skin: '#E9B48C', hair: '#D9C590', style: 'bob', shirt: '#7A5BA6', necklace: '#D9B45A', pants: '#B9CDE3', shoes: '#F1ECE4' } },
+    grandpa: { name: { en: 'Grandpa', pt: 'Vovô' }, g: 'm', look: { skin: '#E4AE86', hair: '#F2F0EC', style: 'receding', beard: true, shirt: '#2F3F63', pants: '#C9BBA0', shorts: true, belly: true, shoes: '#6B5A48' } },
     mari: { name: { en: 'Mari', pt: 'Mari' }, g: 'f', look: { skin: '#F8DAC8', hair: '#D7A35E', style: 'curls', eyes: '#5E95D0', shirt: '#F27FB2', pants: '#F49AC4', shorts: true, shoes: '#F4EFE6', backpack: '#F8B9D2', kid: true } },
   };
 
@@ -750,7 +752,12 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       s += `<path d="M${cx - R * 0.15} ${ey - R * 0.38} Q${cx} ${ey - R * 0.48} ${cx + R * 0.15} ${ey - R * 0.38}" fill="none" stroke="${brow}" stroke-width="${(R * 0.07).toFixed(1)}" stroke-linecap="round"/>`;
     }
     s += `<path d="M${-R * 0.07} ${H + R * 0.3} Q0 ${H + R * 0.37} ${R * 0.07} ${H + R * 0.3}" fill="none" stroke="${sl}" stroke-width="${(R * 0.05).toFixed(1)}" stroke-linecap="round"/>`;
-    if (p.beard) s += `<path d="M${-R + 4} ${H + 6} Q${-R + 6} ${H + R + 14} 0 ${H + R + 16} Q${R - 6} ${H + R + 14} ${R - 4} ${H + 6} Q${R * 0.5} ${H + R * 0.6} 0 ${H + R * 0.55} Q${-R * 0.5} ${H + R * 0.6} ${-R + 4} ${H + 6}Z" fill="${p.hair}" opacity=".92"/>`;
+    if (p.beard) {
+      /* short trimmed beard along the jaw and chin, with a moustache; the mouth stays visible */
+      const bc = p.beardColor || p.hair, bd = darken(bc, 0.8);
+      s += `<path d="M${-R * 0.97} ${H + R * 0.12} Q${-R * 0.95} ${H + R * 0.85} 0 ${H + R * 1.02} Q${R * 0.95} ${H + R * 0.85} ${R * 0.97} ${H + R * 0.12} Q${R * 0.8} ${H + R * 0.5} ${R * 0.42} ${H + R * 0.55} Q${R * 0.3} ${H + R * 0.82} 0 ${H + R * 0.84} Q${-R * 0.3} ${H + R * 0.82} ${-R * 0.42} ${H + R * 0.55} Q${-R * 0.8} ${H + R * 0.5} ${-R * 0.97} ${H + R * 0.12}Z" fill="${bc}" stroke="${bd}" stroke-width="2.5"/>`;
+      s += `<path d="M${-R * 0.36} ${H + R * 0.47} Q${-R * 0.2} ${H + R * 0.32} 0 ${H + R * 0.4} Q${R * 0.2} ${H + R * 0.32} ${R * 0.36} ${H + R * 0.47} Q0 ${H + R * 0.46} ${-R * 0.36} ${H + R * 0.47}Z" fill="${bc}" stroke="${bd}" stroke-width="2.5"/>`;
+    }
     const mw = R * (p.kid ? 0.32 : 0.27), my = H + R * 0.47;
     const mouth = `M${-mw} ${my} Q0 ${my + mw * 1.35} ${mw} ${my} Q0 ${my + mw * 0.25} ${-mw} ${my}Z`;
     s += `<g class="mouth"><path d="${mouth}" fill="#8f2f45"/><ellipse cx="0" cy="${my + mw * 0.72}" rx="${mw * 0.5}" ry="${mw * 0.24}" fill="#f2808f"/><path d="M${-mw * 0.78} ${my + mw * 0.12} Q0 ${my + mw * 0.36} ${mw * 0.78} ${my + mw * 0.12}" fill="none" stroke="#fff" stroke-width="${(mw * 0.2).toFixed(1)}" stroke-linecap="round" opacity=".95"/><path d="${mouth}" fill="none" stroke="#6e2236" stroke-width="${(R * 0.045).toFixed(1)}" stroke-linejoin="round"/></g>`;
@@ -1601,7 +1608,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
   const alive = tok => tok === sceneTok;
 
   function titleScreen() {
-    const fam = ['mommy', 'daddy', 'maxi', 'nana', 'papa', 'gail', 'spera'];
+    const fam = ['mommy', 'daddy', 'maxi', 'nana', 'papa', 'gail', 'spera', 'mimi', 'grandpa'];
     newScene(`${skyRect('#5fbdf0', '#d6f1ff')}${sunAt(1230, 300, 0.75)}${cloud(260, 300, 0.7)}${cloud(980, 250, 0.5)}
       <defs>${lg('t1', ['#a4dd78', '#7cc753'])}${lg('t2', ['#7ccd4f', '#55a93a'])}</defs>
       <path d="M-200 640 Q400 540 900 620 Q1200 580 1600 620 L1600 1200 L-200 1200Z" fill="url(#t1)"/>
@@ -1610,7 +1617,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
       ${guideSvg('mari', 330, 920, 1.55, false)}
       ${place(760, 560, 1, `<circle r="170" fill="#fff" fill-opacity="0.001"/>${(`<circle r="146" cy="8" fill="#2a1640" opacity=".18"/><circle r="140" fill="#4CB944"/><circle r="140" fill="none" stroke="#2f8a3a" stroke-width="7"/><circle r="118" fill="#5fcb57"/><path d="M-38 -66 L76 0 L-38 66Z" fill="#fff" stroke="#2f8a3a" stroke-width="6" stroke-linejoin="round"/>`)}`, 'data-tap="start" class="it pulse"')}
       ${pill(760, 750, langLines(T.play), { size: 36 })}
-      ${fam.map((g, i) => { const x = 985 + (i % 4) * 125 + (i > 3 ? 62 : 0), y = i > 3 ? 905 : 770; return `<g transform="translate(${x} ${y}) scale(.6)"><circle r="76" fill="#fff"/>${A.head(GUIDES[g].look)}</g>${pill(x, y + 60, [GUIDES[g].name[settings.lang === 'pt' ? 'pt' : 'en']], { size: 19, pad: 10 })}`; }).join('')}
+      ${fam.map((g, i) => { const x = 1040 + (i % 3) * 120, y = 650 + Math.floor(i / 3) * 128; return `<g transform="translate(${x} ${y}) scale(.6)"><circle r="76" fill="#fff"/>${A.head(GUIDES[g].look)}</g>${pill(x, y + 60, [GUIDES[g].name[settings.lang === 'pt' ? 'pt' : 'en']], { size: 19, pad: 10 })}`; }).join('')}
       ${vignette}`, 'linear-gradient(#5fbdf0 50%, #55a93a 50%)');
   }
 

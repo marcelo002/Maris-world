@@ -357,7 +357,7 @@
   const alive = tok => tok === sceneTok;
 
   function titleScreen() {
-    const fam = ['mommy', 'daddy', 'maxi', 'nana', 'papa', 'gail', 'spera'];
+    const fam = ['mommy', 'daddy', 'maxi', 'nana', 'papa', 'gail', 'spera', 'mimi', 'grandpa'];
     newScene(`${skyRect('#5fbdf0', '#d6f1ff')}${sunAt(1230, 300, 0.75)}${cloud(260, 300, 0.7)}${cloud(980, 250, 0.5)}
       <defs>${lg('t1', ['#a4dd78', '#7cc753'])}${lg('t2', ['#7ccd4f', '#55a93a'])}</defs>
       <path d="M-200 640 Q400 540 900 620 Q1200 580 1600 620 L1600 1200 L-200 1200Z" fill="url(#t1)"/>
@@ -366,7 +366,7 @@
       ${guideSvg('mari', 330, 920, 1.55, false)}
       ${place(760, 560, 1, `<circle r="170" fill="#fff" fill-opacity="0.001"/>${(`<circle r="146" cy="8" fill="#2a1640" opacity=".18"/><circle r="140" fill="#4CB944"/><circle r="140" fill="none" stroke="#2f8a3a" stroke-width="7"/><circle r="118" fill="#5fcb57"/><path d="M-38 -66 L76 0 L-38 66Z" fill="#fff" stroke="#2f8a3a" stroke-width="6" stroke-linejoin="round"/>`)}`, 'data-tap="start" class="it pulse"')}
       ${pill(760, 750, langLines(T.play), { size: 36 })}
-      ${fam.map((g, i) => { const x = 985 + (i % 4) * 125 + (i > 3 ? 62 : 0), y = i > 3 ? 905 : 770; return `<g transform="translate(${x} ${y}) scale(.6)"><circle r="76" fill="#fff"/>${A.head(GUIDES[g].look)}</g>${pill(x, y + 60, [GUIDES[g].name[settings.lang === 'pt' ? 'pt' : 'en']], { size: 19, pad: 10 })}`; }).join('')}
+      ${fam.map((g, i) => { const x = 1040 + (i % 3) * 120, y = 650 + Math.floor(i / 3) * 128; return `<g transform="translate(${x} ${y}) scale(.6)"><circle r="76" fill="#fff"/>${A.head(GUIDES[g].look)}</g>${pill(x, y + 60, [GUIDES[g].name[settings.lang === 'pt' ? 'pt' : 'en']], { size: 19, pad: 10 })}`; }).join('')}
       ${vignette}`, 'linear-gradient(#5fbdf0 50%, #55a93a 50%)');
   }
 

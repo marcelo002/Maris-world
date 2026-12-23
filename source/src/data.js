@@ -31,6 +31,8 @@
     papa: { name: { en: 'Papa', pt: 'Papa' }, g: 'm', look: { skin: '#EDBE9C', hair: '#EEEAE6', style: 'thin', wisps: true, shirt: '#B9CBE6', pattern: 'dots', collar: true, belt: '#2B2A33', belly: true, pants: '#7C7D82', shoes: '#2B2A33', glasses: '#8A7A5A' } },
     gail: { name: { en: 'Nana Gail', pt: 'Nana Gail' }, g: 'f', look: { skin: '#F4CDB0', hair: '#B5653A', style: 'curly', belly: true, shirt: '#2A6F97', skirt: '#2A6F97', cardigan: '#F7F4EE', pants: '#2A6F97', shoes: '#3A3440', earrings: '#C9D3DC', wheelchair: true } },
     spera: { name: { en: 'Nana Spera', pt: 'Nana Spera' }, g: 'f', look: { skin: '#EBC09C', hair: '#8C6446', style: 'curly', shirt: '#2C3A7A', buttons: '#E6E8EE', necklace: '#D9B45A', pants: '#25232B', shoes: '#25232B', earrings: '#D9B45A' } },
+    mimi: { name: { en: 'Mimi', pt: 'Mimi' }, g: 'f', look: { skin: '#E9B48C', hair: '#D9C590', style: 'bob', shirt: '#7A5BA6', necklace: '#D9B45A', pants: '#B9CDE3', shoes: '#F1ECE4' } },
+    grandpa: { name: { en: 'Grandpa', pt: 'Vovô' }, g: 'm', look: { skin: '#E4AE86', hair: '#F2F0EC', style: 'receding', beard: true, shirt: '#2F3F63', pants: '#C9BBA0', shorts: true, belly: true, shoes: '#6B5A48' } },
     mari: { name: { en: 'Mari', pt: 'Mari' }, g: 'f', look: { skin: '#F8DAC8', hair: '#D7A35E', style: 'curls', eyes: '#5E95D0', shirt: '#F27FB2', pants: '#F49AC4', shorts: true, shoes: '#F4EFE6', backpack: '#F8B9D2', kid: true } },
   };
 

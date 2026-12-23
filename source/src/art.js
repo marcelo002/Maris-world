@@ -423,7 +423,12 @@
       s += `<path d="M${cx - R * 0.15} ${ey - R * 0.38} Q${cx} ${ey - R * 0.48} ${cx + R * 0.15} ${ey - R * 0.38}" fill="none" stroke="${brow}" stroke-width="${(R * 0.07).toFixed(1)}" stroke-linecap="round"/>`;
     }
     s += `<path d="M${-R * 0.07} ${H + R * 0.3} Q0 ${H + R * 0.37} ${R * 0.07} ${H + R * 0.3}" fill="none" stroke="${sl}" stroke-width="${(R * 0.05).toFixed(1)}" stroke-linecap="round"/>`;
-    if (p.beard) s += `<path d="M${-R + 4} ${H + 6} Q${-R + 6} ${H + R + 14} 0 ${H + R + 16} Q${R - 6} ${H + R + 14} ${R - 4} ${H + 6} Q${R * 0.5} ${H + R * 0.6} 0 ${H + R * 0.55} Q${-R * 0.5} ${H + R * 0.6} ${-R + 4} ${H + 6}Z" fill="${p.hair}" opacity=".92"/>`;
+    if (p.beard) {
+      /* short trimmed beard along the jaw and chin, with a moustache; the mouth stays visible */
+      const bc = p.beardColor || p.hair, bd = darken(bc, 0.8);
+      s += `<path d="M${-R * 0.97} ${H + R * 0.12} Q${-R * 0.95} ${H + R * 0.85} 0 ${H + R * 1.02} Q${R * 0.95} ${H + R * 0.85} ${R * 0.97} ${H + R * 0.12} Q${R * 0.8} ${H + R * 0.5} ${R * 0.42} ${H + R * 0.55} Q${R * 0.3} ${H + R * 0.82} 0 ${H + R * 0.84} Q${-R * 0.3} ${H + R * 0.82} ${-R * 0.42} ${H + R * 0.55} Q${-R * 0.8} ${H + R * 0.5} ${-R * 0.97} ${H + R * 0.12}Z" fill="${bc}" stroke="${bd}" stroke-width="2.5"/>`;
+      s += `<path d="M${-R * 0.36} ${H + R * 0.47} Q${-R * 0.2} ${H + R * 0.32} 0 ${H + R * 0.4} Q${R * 0.2} ${H + R * 0.32} ${R * 0.36} ${H + R * 0.47} Q0 ${H + R * 0.46} ${-R * 0.36} ${H + R * 0.47}Z" fill="${bc}" stroke="${bd}" stroke-width="2.5"/>`;
+    }
     const mw = R * (p.kid ? 0.32 : 0.27), my = H + R * 0.47;
     const mouth = `M${-mw} ${my} Q0 ${my + mw * 1.35} ${mw} ${my} Q0 ${my + mw * 0.25} ${-mw} ${my}Z`;
     s += `<g class="mouth"><path d="${mouth}" fill="#8f2f45"/><ellipse cx="0" cy="${my + mw * 0.72}" rx="${mw * 0.5}" ry="${mw * 0.24}" fill="#f2808f"/><path d="M${-mw * 0.78} ${my + mw * 0.12} Q0 ${my + mw * 0.36} ${mw * 0.78} ${my + mw * 0.12}" fill="none" stroke="#fff" stroke-width="${(mw * 0.2).toFixed(1)}" stroke-linecap="round" opacity=".95"/><path d="${mouth}" fill="none" stroke="#6e2236" stroke-width="${(R * 0.045).toFixed(1)}" stroke-linejoin="round"/></g>`;
