@@ -97,3 +97,10 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
 .pointer { animation: point .6s ease-in-out infinite alternate; }
 @keyframes point { from { transform: translateY(0) } to { transform: translateY(-22px) } }
 .flystar, .bal, .ff, .drop, .fish, .z { transform-box: fill-box; }
+
+/* Grandpa's dock: fish swim gently in place, the bobber floats */
+.swimfish { animation: swimfish 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes swimfish { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(-10px, -10px) rotate(3deg); } }
+.choice:nth-child(2n) .swimfish, [data-tap$="1"] .swimfish, [data-tap$="3"] .swimfish { animation-delay: -1.4s; }
+.bobber { animation: bob 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.frogj { transform-box: fill-box; transform-origin: 50% 100%; }

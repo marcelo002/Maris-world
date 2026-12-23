@@ -20,16 +20,19 @@
     pink: { hex: '#F78FB3', en: 'pink', pt: { m: 'rosa', f: 'rosa' } },
   };
 
-  /* Looks: skin, hair colour, hair style (short, long, bun, curly, curls, bangs, pigtails, thin, wavy),
+  /* Looks: skin, hair colour, hair style (short, long, part, bob, receding, bun, curly, curls, bangs, pigtails, thin (+ wisps), wavy), gray (temple colour),
+     pattern (plaid, lace, dots), plaid colours, collar, belt, belly, earrings, skirt, cardigan, buttons, necklace, wheelchair (seated in a power chair),
      shirt, pants, shoes, eyes (iris colour), glasses, beard, dress, shorts, backpack, kid, tall (big kid). Change these to match the real family. */
   const GUIDES = {
-    mommy: { name: { en: 'Mommy', pt: 'Mamãe' }, g: 'f', look: { skin: '#F2C9A0', hair: '#6B4226', style: 'long', shirt: '#F25F8B', pants: '#3D5A99' } },
-    daddy: { name: { en: 'Daddy', pt: 'Papai' }, g: 'm', look: { skin: '#E8B98E', hair: '#3B2A20', style: 'short', shirt: '#3A9AD9', pants: '#45474F', beard: true } },
+    mommy: { name: { en: 'Mommy', pt: 'Mamãe' }, g: 'f', look: { skin: '#F1C7A2', hair: '#5A3522', style: 'part', eyes: '#5B3A26', shirt: '#7E2A3E', pants: '#2B2A33', shoes: '#B78A5E' } },
+    daddy: { name: { en: 'Daddy', pt: 'Papai' }, g: 'm', look: { skin: '#EDC09C', hair: '#4A3A30', gray: '#9C948C', style: 'receding', shirt: '#8E2F3C', pattern: 'plaid', plaid: ['#2C3E66', '#F2E6E0'], collar: true, pants: '#2F4F7F', shoes: '#5C4A3A' } },
     maxi: { name: { en: 'Maxi', pt: 'Maxi' }, g: 'm', look: { skin: '#F3CBA8', hair: '#6E5238', style: 'bangs', eyes: '#7F9C8C', shirt: '#7D838D', pants: '#3A5FC8', shorts: true, shoes: '#4A5A78', kid: true, tall: true } },
-    nana: { name: { en: 'Nana', pt: 'Nana' }, g: 'f', look: { skin: '#F2C9A0', hair: '#C9C3BE', style: 'bun', shirt: '#9B5DE5', pants: '#5C4B73' } },
-    papa: { name: { en: 'Papa', pt: 'Papa' }, g: 'm', look: { skin: '#E8B98E', hair: '#D9D4CF', style: 'thin', shirt: '#E8453C', pants: '#6B5B45', glasses: true } },
-    gail: { name: { en: 'Nana Gail', pt: 'Nana Gail' }, g: 'f', look: { skin: '#F6D2B4', hair: '#EDE6DF', style: 'curly', shirt: '#2EB8A6', pants: '#3E5C76', glasses: true } },
-    spera: { name: { en: 'Nana Spera', pt: 'Nana Spera' }, g: 'f', look: { skin: '#E9BE95', hair: '#8F8A86', style: 'wavy', shirt: '#F58A2A', pants: '#6B4E3D' } },
+    nana: { name: { en: 'Nana', pt: 'Nana' }, g: 'f', look: { skin: '#F0C4A0', hair: '#B5532E', style: 'bob', shirt: '#13917C', pattern: 'lace', pants: '#25232B', shoes: '#25232B', earrings: '#F3E9D2' } },
+    papa: { name: { en: 'Papa', pt: 'Papa' }, g: 'm', look: { skin: '#EDBE9C', hair: '#EEEAE6', style: 'thin', wisps: true, shirt: '#B9CBE6', pattern: 'dots', collar: true, belt: '#2B2A33', belly: true, pants: '#7C7D82', shoes: '#2B2A33', glasses: '#8A7A5A' } },
+    gail: { name: { en: 'Nana Gail', pt: 'Nana Gail' }, g: 'f', look: { skin: '#F4CDB0', hair: '#B5653A', style: 'curly', belly: true, shirt: '#2A6F97', skirt: '#2A6F97', cardigan: '#F7F4EE', pants: '#2A6F97', shoes: '#3A3440', earrings: '#C9D3DC', wheelchair: true } },
+    spera: { name: { en: 'Nana Spera', pt: 'Nana Spera' }, g: 'f', look: { skin: '#EBC09C', hair: '#8C6446', style: 'curly', shirt: '#2C3A7A', buttons: '#E6E8EE', necklace: '#D9B45A', pants: '#25232B', shoes: '#25232B', earrings: '#D9B45A' } },
+    mimi: { name: { en: 'Mimi', pt: 'Mimi' }, g: 'f', look: { skin: '#E9B48C', hair: '#D9C590', style: 'bob', shirt: '#7A5BA6', necklace: '#D9B45A', pants: '#B9CDE3', shoes: '#F1ECE4' } },
+    grandpa: { name: { en: 'Grandpa', pt: 'Vovô' }, g: 'm', look: { skin: '#E4AE86', hair: '#F2F0EC', style: 'receding', beard: true, shirt: '#2F3F63', pants: '#C9BBA0', shorts: true, belly: true, shoes: '#6B5A48' } },
     mari: { name: { en: 'Mari', pt: 'Mari' }, g: 'f', look: { skin: '#F8DAC8', hair: '#D7A35E', style: 'curls', eyes: '#5E95D0', shirt: '#F27FB2', pants: '#F49AC4', shorts: true, shoes: '#F4EFE6', backpack: '#F8B9D2', kid: true } },
   };
 
@@ -169,6 +172,31 @@
       prompts: {
         color: c => ({ id: `park.color.${c}`, en: `Pop the ${COLORS[c].en} balloon!`, pt: `Estoure o balão ${COLORS[c].pt.m}!` }),
         size: s => ({ id: `park.size.${s}`, en: `Find the ${s} ball!`, pt: s === 'big' ? 'Ache a bola grande!' : 'Ache a bola pequena!' }),
+      },
+    },
+
+    lake: {
+      id: 'lake', name: { en: "Grandpa's Fishing Dock", pt: 'Cais do Vovô' }, to: { en: "Let's go fishing with Grandpa!", pt: 'Vamos pescar com o vovô!' },
+      guides: ['grandpa', 'mimi'], sticker: { art: 'fish' },
+      greet: [
+        { id: 'lake.greet.grandpa', who: 'grandpa', en: "Hi Mari! It's Grandpa! Want to go fishing?", pt: 'Oi Mari! É o vovô! Vamos pescar?' },
+        { id: 'lake.greet.mimi', who: 'mimi', en: 'And Mimi! Welcome to the dock!', pt: 'E a Mimi! Bem-vinda ao cais!' },
+      ],
+      setup: [{ id: 'lake.setup', who: 'grandpa', en: "I'll hold the fishing rod. You pick the fish!", pt: 'Eu seguro a vara de pescar. Você escolhe o peixe!' }],
+      end: [{ id: 'lake.end', who: 'mimi', en: 'What a great catch! Now the fish swim back home. Bye bye, fish!', pt: 'Que pescaria boa! Agora os peixinhos voltam para casa. Tchau, peixinhos!' }],
+      colors: ['red', 'blue', 'yellow', 'green', 'orange', 'purple', 'pink'],
+      fish: { id: 'fish', en: 'fish', enPl: 'fish', pt: 'peixe', ptPl: 'peixes', g: 'm', swim: true },
+      sizes: {
+        big: { en: 'big fish', pt: 'peixe grande', g: 'm' },
+        little: { en: 'little fish', pt: 'peixe pequeno', g: 'm' },
+      },
+      prompts: {
+        color: c => ({ id: `lake.color.${c}`, en: `Catch the ${COLORS[c].en} fish!`, pt: `Pegue o peixe ${COLORS[c].pt.m}!` }),
+        size: s => ({ id: `lake.size.${s}`, en: `Catch the ${s} fish!`, pt: s === 'big' ? 'Pegue o peixe grande!' : 'Pegue o peixe pequeno!' }),
+        count: (it, n) => ({ id: `lake.count.${n}`, en: `Which bucket has ${NUM.en[n]} fish?`, pt: `Qual baldinho tem ${NUM.m[n]} ${n === 1 ? 'peixe' : 'peixes'}?` }),
+        countHint: (it, n) => ({ id: `lake.has.${n}`, en: `That one has ${NUM.en[n]}!`, pt: `Esse tem ${NUM.m[n]}!` }),
+        along: () => ({ id: 'lake.along', en: "Let's count the fish! Tap each one.", pt: 'Vamos contar os peixes! Toque em cada um.' }),
+        alongDone: (it, n) => ({ id: `lake.counted.${n}`, en: `${cap(NUM.en[n])} fish! Great counting!`, pt: `${cap(NUM.m[n])} peixes! Muito bem contado!` }),
       },
     },
 
