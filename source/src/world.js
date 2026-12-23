@@ -204,6 +204,49 @@
     <ellipse cx="-30" cy="-2" rx="18" ry="8" ${F('#58a83a')}/><ellipse cx="30" cy="-2" rx="18" ry="8" ${F('#58a83a')}/>
     <ellipse cx="-24" cy="-26" rx="7" ry="4" fill="#ff7f97" opacity=".5"/><ellipse cx="24" cy="-26" rx="7" ry="4" fill="#ff7f97" opacity=".5"/>`;
   W.reeds = () => ring(5, i => `<g class="sway" style="animation-delay:${-i * 0.6}s"><path d="M${-40 + i * 20} 0 Q${-46 + i * 22} -90 ${-36 + i * 20} -${150 + (i % 2) * 40}" fill="none" stroke="#5aa64a" stroke-width="8" stroke-linecap="round"/><rect x="${-44 + i * 20}" y="-${190 + (i % 2) * 40}" width="16" height="46" rx="8" fill="#8a5a2b"/></g>`);
+  /* ---------- Sunny Beach ---------- */
+  W.starfish = (c = '#F58A2A') => {
+    let d = '';
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 40 : 96; d += `${i ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }
+    return `<path d="${d}Z" ${F(c)} stroke-linejoin="round"/>` + ring(5, (i, a) => `<circle cx="${(Math.cos(a - Math.PI / 2) * 62).toFixed(1)}" cy="${(Math.sin(a - Math.PI / 2) * 62).toFixed(1)}" r="6" fill="#fff" opacity=".6"/>`) +
+      `<circle cx="-14" cy="-6" r="6" fill="${INK}"/><circle cx="14" cy="-6" r="6" fill="${INK}"/><path d="M-10 10 Q0 18 10 10" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  };
+  W.shell = (c = '#F7A8C0') => `<path d="M0 80 L-24 64 Q-100 20 -84 -30 Q-60 -86 0 -86 Q60 -86 84 -30 Q100 20 24 64Z" ${F(c)}/>
+    ${[-60, -30, 0, 30, 60].map(x => `<path d="M0 70 Q${x * 0.6} 0 ${x} -78" fill="none" stroke="${darken(c, 0.82)}" stroke-width="6" stroke-linecap="round"/>`).join('')}
+    <path d="M-26 64 L26 64 L18 88 L-18 88Z" ${F(darken(c, 0.9))}/>${shine(-36, -46, 18, 7, -30)}`;
+  W.crab = (c = '#E8453C') => `${[-1, 1].map(s => `<path d="M${s * 40} 20 L${s * 92} 50 M${s * 46} 34 L${s * 86} 72" stroke="${darken(c, 0.8)}" stroke-width="10" stroke-linecap="round"/>
+      <path d="M${s * 60} -10 Q${s * 98} -40 ${s * 92} -76" fill="none" stroke="${darken(c, 0.8)}" stroke-width="12" stroke-linecap="round"/>
+      <path d="M${s * 92} -76 Q${s * 128} -96 ${s * 112} -54 Q${s * 100} -60 ${s * 92} -76Z M${s * 92} -76 Q${s * 80} -110 ${s * 116} -98Z" ${F(c)}/>
+      <path d="M${s * 18} -38 L${s * 22} -72" stroke="${darken(c, 0.8)}" stroke-width="7"/><circle cx="${s * 22}" cy="-78" r="13" fill="#fff" stroke="${darken(c, 0.7)}" stroke-width="4"/><circle cx="${s * 24}" cy="-77" r="6" fill="${INK}"/>`).join('')}
+    <ellipse cx="0" cy="0" rx="74" ry="50" ${F(c)}/><path d="M-16 14 Q0 26 16 14" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>${shine(-26, -22, 22, 8, -10)}`;
+  W.pail = (c = '#3A9AD9', full = false) => `<path d="M-74 -70 Q0 -170 74 -70" fill="none" stroke="#7f8a99" stroke-width="7"/>
+    ${full ? `<path d="M-74 -60 Q-60 -116 0 -120 Q60 -116 74 -60Z" ${F('#f2d48c')}/>${[[-30, -90], [10, -104], [36, -80]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#d9b368"/>`).join('')}` : ''}
+    <path d="M-78 -60 L78 -60 L60 70 Q0 82 -60 70Z" ${F(c)}/>
+    ${full ? '' : `<ellipse cx="0" cy="-60" rx="74" ry="16" fill="${darken(c, 0.55)}"/>`}
+    <path d="M-70 -10 L70 -10" stroke="#fff" stroke-width="9" opacity=".45"/>
+    <rect x="-84" y="-72" width="168" height="20" rx="9" ${F(darken(c, 1.08))}/>`;
+  W.pailFull = () => W.pail('#F25F8B', true);
+  W.pailEmpty = () => W.pail('#F25F8B', false);
+  W.sandcastle = () => `<rect x="-90" y="-40" width="180" height="110" rx="10" ${F('#f0cf86')}/>
+    ${[-70, 0, 70].map(x => `<rect x="${x - 28}" y="${x ? -100 : -130}" width="56" height="${x ? 70 : 100}" rx="6" ${F('#f4d894')}/>${[-20, 0, 20].map(d => `<rect x="${x + d - 8}" y="${(x ? -116 : -146)}" width="16" height="18" rx="3" ${F('#f4d894')}/>`).join('')}`).join('')}
+    <path d="M0 -146 L0 -200" stroke="#8a5a2b" stroke-width="5"/><g class="flag"><path d="M2 -200 L46 -188 L2 -176Z" fill="#E8453C"/></g>
+    <path d="M-18 70 L-18 30 Q0 10 18 30 L18 70Z" fill="#c99a52"/>${[[-60, 20], [50, 0], [-20, -10]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#d9b368"/>`).join('')}`;
+  W.beachball = () => `<circle r="82" fill="#fff" ${S}/>
+    ${['#E8453C', '#3A7BE0', '#F7C928'].map((c, i) => `<path d="M0 0 L${(Math.cos(i * 2.094 - 1.57) * 82).toFixed(1)} ${(Math.sin(i * 2.094 - 1.57) * 82).toFixed(1)} A82 82 0 0 1 ${(Math.cos(i * 2.094 - 0.52) * 82).toFixed(1)} ${(Math.sin(i * 2.094 - 0.52) * 82).toFixed(1)}Z" fill="${c}"/>`).join('')}
+    <circle r="82" fill="none" ${S}/><circle r="14" fill="#fff" stroke="${INK}" stroke-width="4"/>${shine(-34, -38, 22, 10, -35, 0.5)}`;
+  W.umbrellaOpen = (c = '#3A9AD9') => `<path d="M0 -100 L0 110" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-120 -60 Q-110 -150 0 -158 Q110 -150 120 -60 Q90 -80 60 -60 Q30 -80 0 -60 Q-30 -80 -60 -60 Q-90 -80 -120 -60Z" ${F(c)}/>
+    <path d="M0 -158 Q-40 -110 -60 -62 M0 -158 Q40 -110 60 -62" fill="none" stroke="#fff" stroke-width="14" opacity=".8"/><circle cy="-162" r="8" ${F('#F7C928')}/>`;
+  W.umbrellaClosed = (c = '#3A9AD9') => `<path d="M0 -150 L0 110" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M0 -156 Q30 -60 16 30 L-16 30 Q-30 -60 0 -156Z" ${F(c)}/><path d="M0 -150 Q8 -60 4 26" stroke="#fff" stroke-width="7" opacity=".8" fill="none"/><rect x="-14" y="-40" width="28" height="9" rx="4" fill="#F7C928"/><circle cy="-160" r="8" ${F('#F7C928')}/>`;
+  W.palm = () => `<path d="M0 0 Q-10 -120 30 -260" fill="none" stroke="#a8703f" stroke-width="30" stroke-linecap="round"/>
+    ${[-110, -60, -15, 30, 80, 130].map(a => `<path d="M30 -260 Q${30 + Math.cos(a * Math.PI / 180) * 90} ${-260 + Math.sin(a * Math.PI / 180) * 90 - 40} ${30 + Math.cos(a * Math.PI / 180) * 170} ${-260 + Math.sin(a * Math.PI / 180) * 170 + 30}" fill="none" stroke="#4fae3f" stroke-width="26" stroke-linecap="round"/>`).join('')}
+    <g class="coco">${[[14, -246], [44, -242]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="16" ${F('#7d4c2a')}/>`).join('')}</g>`;
+  W.gull = () => `<path d="M-50 0 Q-25 -26 0 0 Q25 -26 50 0" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M-50 0 Q-25 -26 0 0 Q25 -26 50 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
+  W.mBeach = () => `<ellipse cx="0" cy="40" rx="150" ry="34" fill="#f6e2a4"/>
+    <rect x="-110" y="22" width="90" height="34" rx="6" fill="#F25F8B" transform="rotate(-8 -65 39)"/><path d="M-104 30 L-28 20 M-102 44 L-26 34" stroke="#fff" stroke-width="6"/>
+    ${at(40, 40, 0.55, W.umbrellaOpen('#F7C928'))}${at(110, 50, 0.35, W.sandcastle())}${at(-30, 70, 0.26, W.beachball())}`;
+
   /* map: a little pier with a hut, a rod and a rowboat */
   W.mDock = () => `
     <path d="M-120 20 L180 20 L180 44 L-120 44Z" ${F('#b98a5a')}/>
@@ -315,6 +358,23 @@
         <path d="M-200 840 L600 840 L640 870" fill="none" stroke="#e6bd8a" stroke-width="8"/>
         ${[40, 300, 600].map(x => `<rect x="${x - 16}" y="800" width="32" height="60" rx="8" ${F('#8a5a2b')}/>`).join('')}
         ${sp(565, 990, 0.55, 'rod', A.rod(), 120)}`,
+
+      /* bright sunny beach */
+      beach: () => `<defs>${lg('bsky', ['#62c4f2', '#d8f3ff'])}${lg('bsea', ['#47b5e6', '#2d93c9'])}${lg('bsand', ['#f8e6b0', '#efd08a'])}</defs>
+        <rect x="-200" y="-300" width="1800" height="800" fill="url(#bsky)"/>
+        ${sunAt(1150, 180, 0.55)}
+        ${drift(220, 0.6, 85, -20)}${drift(140, 0.45, 110, -60)}
+        ${sp(640, 260, 0.8, 'gull', `<g class="gullfly">${A.gull()}</g>`, 80)}${at(820, 220, 0.6, A.gull())}
+        <rect x="-200" y="430" width="1800" height="260" fill="url(#bsea)"/>
+        <g class="waves" pointer-events="none">${Array.from({ length: 12 }, (_, i) => `<path d="M${(i * 157) % 1600 - 150} ${470 + (i % 4) * 50} q20 -10 40 0 q20 10 40 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`).join('')}</g>
+        ${sp(300, 500, 0.7, 'boat', `<g class="bob">${A.polish(`<path d="M-70 0 L70 0 L50 34 L-50 34Z" fill="#E8453C" ${A.S}/><rect x="-3" y="-90" width="6" height="92" fill="#8a5a2b"/><path d="M4 -86 L60 -10 L4 -10Z" fill="#ffffff" ${A.S}/>`)}</g>`, 90)}
+        <path d="M-200 650 Q300 620 700 655 Q1100 630 1600 650 L1600 690 L-200 690Z" fill="#fff" opacity=".7"/>
+        <path d="M-200 660 Q300 640 700 668 Q1100 645 1600 662 L1600 1300 L-200 1300Z" fill="url(#bsand)"/>
+        ${[[560, 900], [760, 980], [1000, 880], [1180, 990], [880, 1040]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#d9b368"/>`).join('')}
+        ${sp(1310, 700, 0.95, 'palm', A.palm(), 150, true)}
+        ${at(1250, 890, 0.55, `<g class="gr">${A.umbrellaOpen('#F25F8B')}</g>`)}
+        <rect x="1080" y="930" width="190" height="60" rx="10" fill="#9B5DE5" transform="rotate(-6 1175 960)"/><path d="M1090 950 L1270 930 M1094 972 L1274 952" stroke="#fff" stroke-width="8" transform="rotate(-6 1175 960)"/>
+        ${sp(565, 960, 0.42, 'castle', A.sandcastle(), 90, true)}`,
 
       /* fresh spring garden */
       garden: () => `<defs>${lg('gsky', ['#78cdf5', '#eefaff'])}${lg('g1', ['#9ddc72', '#6dbf4c'])}</defs>

@@ -12,8 +12,8 @@ One script per family member. Each line has an English and a Portuguese version;
 
 ## Scripts
 
-- [Mommy](mommy-mommy.md): Mari's House, 127 lines
-- [Daddy](daddy-daddy.md): Corner Market, 133 lines
+- [Mommy](mommy-mommy.md): Mari's House, 128 lines
+- [Daddy](daddy-daddy.md): Corner Market, 134 lines
 - [Maxi](maxi-maxi.md): Balloon Park, 31 lines
 - [Nana](nana-nana.md): Sunny Farm, 46 lines
 - [Papa](papa-papa.md): Sunny Farm, 46 lines
@@ -21,3 +21,5 @@ One script per family member. Each line has an English and a Portuguese version;
 - [Nana Spera](spera-nana-spera.md): Nana Spera's Garden, 33 lines
 - [Mimi](mimi-mimi.md): Grandpa's Fishing Dock, 14 lines
 - [Grandpa](grandpa-grandpa.md): Grandpa's Fishing Dock, 14 lines
+- [Uncle Paulo](paulo-uncle-paulo.md): Sunny Beach, 14 lines
+- [Aunt Aimee](aimee-aunt-aimee.md): Sunny Beach, 14 lines
