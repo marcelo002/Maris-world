@@ -78,7 +78,37 @@
       return pool.find(v => /enhanced|premium|natural|samantha|luciana|felipe|google/i.test(v.name)) || pool.find(v => v.localService) || pool[0] || null;
     }
     const langs = () => (settings.lang === 'both' ? ['en', 'pt'] : [settings.lang]);
-    function speakOne(text, lang, tok) {
+    /* recorded voices (Kokoro: Bella in English, Dora in Portuguese) live in audio/<lang>-<hash>.mp3;
+       build.js lists the clips that exist. Lines without a clip use the device voice. */
+    const CLIPS = new Set(window.MW_CLIPS || []);
+    const aud = typeof Audio !== 'undefined' ? new Audio() : null;
+    if (aud) aud.preload = 'auto';
+    function clipName(lang, text) {
+      let h = 0x811c9dc5; const s = lang + '|' + text;
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+      return lang + '-' + h.toString(16).padStart(8, '0') + '.mp3';
+    }
+    function playClip(file, tok) {
+      return new Promise(res => {
+        let done = false;
+        const fin = ok => { if (done) return; done = true; clearTimeout(to); aud.onended = aud.onerror = null; res(ok); };
+        const to = setTimeout(() => fin(true), 15000);
+        aud.onended = () => fin(true); aud.onerror = () => fin(false);
+        aud.src = 'audio/' + file;
+        aud.playbackRate = settings.rate / 0.9;
+        const p = aud.play(); if (p && p.catch) p.catch(() => fin(false));
+        const chk = setInterval(() => { if (tok !== token) { clearInterval(chk); aud.pause(); fin(true); } else if (done) clearInterval(chk); }, 100);
+      });
+    }
+    /* grown-up men (Daddy, Papa, Grandpa, Uncle Paulo) have their own clips: Michael and Alex */
+    const isMan = who => !!(who && GUIDES[who] && GUIDES[who].g === 'm' && !GUIDES[who].look.kid);
+    async function speakOne(text, lang, tok, who) {
+      const files = isMan(who) ? [clipName(lang + 'm', text), clipName(lang, text)] : [clipName(lang, text)];
+      const file = files.find(f => CLIPS.has(f));
+      if (aud && file && tok === token) { if (await playClip(file, tok)) return; }
+      return speakTTS(text, lang, tok);
+    }
+    function speakTTS(text, lang, tok) {
       return new Promise(res => {
         if (!syn || tok !== token) return res();
         const u = new SpeechSynthesisUtterance(text);
@@ -104,18 +134,22 @@
       await wait(70);
       for (const L of lines) {
         if (tok !== token) return false;
-        setTalking(L.who || defaultWho);
+        const who = L.who || defaultWho;
+        setTalking(who);
         for (const lg of langs()) {
           if (tok !== token) return false;
-          if (L[lg]) await speakOne(L[lg], lg, tok);
+          if (L[lg]) await speakOne(L[lg], lg, tok, who);
         }
       }
       if (tok !== token) return false;
       setTalking(null);
       return true;
     }
-    function stop() { token++; if (syn) syn.cancel(); setTalking(null); }
-    function unlock() { if (!syn) return; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; syn.speak(u); } catch (e) { /* ignore */ } }
+    function stop() { token++; if (syn) syn.cancel(); if (aud) aud.pause(); setTalking(null); }
+    function unlock() {
+      /* iPad only lets sound play after a tap: play a tiny silent clip on the first tap to open the gate */
+      if (aud && !aud.dataset.ok) { aud.dataset.ok = '1'; aud.src = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'; const p = aud.play(); if (p && p.catch) p.catch(() => {}); }
+      if (!syn) return; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; syn.speak(u); } catch (e) { /* ignore */ } }
     return { say, stop, unlock, voiceFor };
   })();
 

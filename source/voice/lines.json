@@ -1,0 +1,6062 @@
+[
+ {
+  "file": "en-be7d20cf.mp3",
+  "lang": "en",
+  "text": "Welcome to Mari's World!"
+ },
+ {
+  "file": "pt-4bf19fe0.mp3",
+  "lang": "pt",
+  "text": "Bem-vinda ao Mundo da Mari!"
+ },
+ {
+  "file": "en-0018884d.mp3",
+  "lang": "en",
+  "text": "Where do you want to go?"
+ },
+ {
+  "file": "pt-cf46d4ff.mp3",
+  "lang": "pt",
+  "text": "Aonde você quer ir?"
+ },
+ {
+  "file": "en-a3b3391f.mp3",
+  "lang": "en",
+  "text": "Look at all your stickers!"
+ },
+ {
+  "file": "pt-8276df21.mp3",
+  "lang": "pt",
+  "text": "Olha todas as suas figurinhas!"
+ },
+ {
+  "file": "en-46963119.mp3",
+  "lang": "en",
+  "text": "Time for a rest, Mari. Bye bye!"
+ },
+ {
+  "file": "pt-e9446d94.mp3",
+  "lang": "pt",
+  "text": "Hora de descansar, Mari. Tchau tchau!"
+ },
+ {
+  "file": "en-d1b65661.mp3",
+  "lang": "en",
+  "text": "One!"
+ },
+ {
+  "file": "pt-379cccc0.mp3",
+  "lang": "pt",
+  "text": "Um!"
+ },
+ {
+  "file": "en-57c31b53.mp3",
+  "lang": "en",
+  "text": "Two!"
+ },
+ {
+  "file": "pt-ea25fae5.mp3",
+  "lang": "pt",
+  "text": "Dois!"
+ },
+ {
+  "file": "en-9c9b16d9.mp3",
+  "lang": "en",
+  "text": "Three!"
+ },
+ {
+  "file": "pt-0a10a205.mp3",
+  "lang": "pt",
+  "text": "Três!"
+ },
+ {
+  "file": "en-4d08e359.mp3",
+  "lang": "en",
+  "text": "Four!"
+ },
+ {
+  "file": "pt-7d96fba6.mp3",
+  "lang": "pt",
+  "text": "Quatro!"
+ },
+ {
+  "file": "en-41974631.mp3",
+  "lang": "en",
+  "text": "Five!"
+ },
+ {
+  "file": "pt-3223ac34.mp3",
+  "lang": "pt",
+  "text": "Cinco!"
+ },
+ {
+  "file": "en-674943ce.mp3",
+  "lang": "en",
+  "text": "Yay!"
+ },
+ {
+  "file": "pt-b6b2a702.mp3",
+  "lang": "pt",
+  "text": "Eba!"
+ },
+ {
+  "file": "en-9afeab3a.mp3",
+  "lang": "en",
+  "text": "Great job, Mari!"
+ },
+ {
+  "file": "pt-4a18d7d9.mp3",
+  "lang": "pt",
+  "text": "Muito bem, Mari!"
+ },
+ {
+  "file": "en-b444a968.mp3",
+  "lang": "en",
+  "text": "You did it!"
+ },
+ {
+  "file": "pt-03b4307a.mp3",
+  "lang": "pt",
+  "text": "Você conseguiu!"
+ },
+ {
+  "file": "en-5a922ee6.mp3",
+  "lang": "en",
+  "text": "Wow, you're so smart!"
+ },
+ {
+  "file": "pt-17982ae0.mp3",
+  "lang": "pt",
+  "text": "Uau, que esperta!"
+ },
+ {
+  "file": "en-f4391013.mp3",
+  "lang": "en",
+  "text": "Hooray!"
+ },
+ {
+  "file": "pt-4bd399ce.mp3",
+  "lang": "pt",
+  "text": "Viva!"
+ },
+ {
+  "file": "en-56c41ba7.mp3",
+  "lang": "en",
+  "text": "Let's try again!"
+ },
+ {
+  "file": "pt-5b040be1.mp3",
+  "lang": "pt",
+  "text": "Vamos tentar de novo!"
+ },
+ {
+  "file": "en-06c2c29f.mp3",
+  "lang": "en",
+  "text": "Look, here it is!"
+ },
+ {
+  "file": "pt-f708e7f7.mp3",
+  "lang": "pt",
+  "text": "Olha, está aqui!"
+ },
+ {
+  "file": "en-f0c65b8f.mp3",
+  "lang": "en",
+  "text": "Hi Mari!"
+ },
+ {
+  "file": "pt-899776e9.mp3",
+  "lang": "pt",
+  "text": "Oi Mari!"
+ },
+ {
+  "file": "en-3f9af376.mp3",
+  "lang": "en",
+  "text": "I love you, Mari!"
+ },
+ {
+  "file": "pt-2827e443.mp3",
+  "lang": "pt",
+  "text": "Eu te amo, Mari!"
+ },
+ {
+  "file": "en-453d6d6e.mp3",
+  "lang": "en",
+  "text": "This is fun!"
+ },
+ {
+  "file": "pt-a95f59c9.mp3",
+  "lang": "pt",
+  "text": "Que divertido!"
+ },
+ {
+  "file": "en-8d7aa1c2.mp3",
+  "lang": "en",
+  "text": "You got a sticker!"
+ },
+ {
+  "file": "pt-46d7528c.mp3",
+  "lang": "pt",
+  "text": "Você ganhou uma figurinha!"
+ },
+ {
+  "file": "en-ed5e3be3.mp3",
+  "lang": "en",
+  "text": "Bye bye! See you soon!"
+ },
+ {
+  "file": "pt-6d9a76d6.mp3",
+  "lang": "pt",
+  "text": "Tchau tchau! Até logo!"
+ },
+ {
+  "file": "en-a8573ebf.mp3",
+  "lang": "en",
+  "text": "Mari's House"
+ },
+ {
+  "file": "pt-6eca0f31.mp3",
+  "lang": "pt",
+  "text": "Casa da Mari"
+ },
+ {
+  "file": "en-fed8229f.mp3",
+  "lang": "en",
+  "text": "Let's go home!"
+ },
+ {
+  "file": "pt-d32c3ec4.mp3",
+  "lang": "pt",
+  "text": "Vamos para casa!"
+ },
+ {
+  "file": "en-477e2b5e.mp3",
+  "lang": "en",
+  "text": "Hi Mari! It's Mommy!"
+ },
+ {
+  "file": "pt-1514102b.mp3",
+  "lang": "pt",
+  "text": "Oi Mari! É a mamãe!"
+ },
+ {
+  "file": "en-5f260a37.mp3",
+  "lang": "en",
+  "text": "Let's get ready to go out and play. Can you help me find some things?"
+ },
+ {
+  "file": "pt-90bf40bf.mp3",
+  "lang": "pt",
+  "text": "Vamos nos arrumar para brincar lá fora. Você me ajuda a achar algumas coisas?"
+ },
+ {
+  "file": "en-c3acae90.mp3",
+  "lang": "en",
+  "text": "We are all ready! Thank you for helping, Mari!"
+ },
+ {
+  "file": "pt-70ffabc3.mp3",
+  "lang": "pt",
+  "text": "Estamos prontas! Obrigada pela ajuda, Mari!"
+ },
+ {
+  "file": "en-b9ff7732.mp3",
+  "lang": "en",
+  "text": "Can you find the hairbrush?"
+ },
+ {
+  "file": "pt-46334044.mp3",
+  "lang": "pt",
+  "text": "Você acha a escova de cabelo?"
+ },
+ {
+  "file": "en-18a284e6.mp3",
+  "lang": "en",
+  "text": "Can you find the cup?"
+ },
+ {
+  "file": "pt-544c4099.mp3",
+  "lang": "pt",
+  "text": "Você acha o copo?"
+ },
+ {
+  "file": "en-4c618a74.mp3",
+  "lang": "en",
+  "text": "Can you find the sock?"
+ },
+ {
+  "file": "pt-00d940fe.mp3",
+  "lang": "pt",
+  "text": "Você acha a meia?"
+ },
+ {
+  "file": "en-2fd05ceb.mp3",
+  "lang": "en",
+  "text": "Can you find the ball?"
+ },
+ {
+  "file": "pt-1f8dee22.mp3",
+  "lang": "pt",
+  "text": "Você acha a bola?"
+ },
+ {
+  "file": "en-db67c65d.mp3",
+  "lang": "en",
+  "text": "Can you find the shoe?"
+ },
+ {
+  "file": "pt-16bca3ce.mp3",
+  "lang": "pt",
+  "text": "Você acha o sapato?"
+ },
+ {
+  "file": "en-92f3adf9.mp3",
+  "lang": "en",
+  "text": "Can you find the hat?"
+ },
+ {
+  "file": "pt-bc92ada4.mp3",
+  "lang": "pt",
+  "text": "Você acha o chapéu?"
+ },
+ {
+  "file": "en-21120a10.mp3",
+  "lang": "en",
+  "text": "Can you find the teddy bear?"
+ },
+ {
+  "file": "pt-06b162d0.mp3",
+  "lang": "pt",
+  "text": "Você acha o ursinho?"
+ },
+ {
+  "file": "en-2f6f0825.mp3",
+  "lang": "en",
+  "text": "Can you find the spoon?"
+ },
+ {
+  "file": "pt-529f8e91.mp3",
+  "lang": "pt",
+  "text": "Você acha a colher?"
+ },
+ {
+  "file": "en-044b7e8e.mp3",
+  "lang": "en",
+  "text": "Can you find the toothbrush?"
+ },
+ {
+  "file": "pt-5a970003.mp3",
+  "lang": "pt",
+  "text": "Você acha a escova de dentes?"
+ },
+ {
+  "file": "en-2df0e803.mp3",
+  "lang": "en",
+  "text": "Can you find the book?"
+ },
+ {
+  "file": "pt-a65361ce.mp3",
+  "lang": "pt",
+  "text": "Você acha o livro?"
+ },
+ {
+  "file": "en-44360b93.mp3",
+  "lang": "en",
+  "text": "Which one do we brush our hair with?"
+ },
+ {
+  "file": "pt-9bb7b753.mp3",
+  "lang": "pt",
+  "text": "Com qual a gente penteia o cabelo?"
+ },
+ {
+  "file": "en-b33f7af3.mp3",
+  "lang": "en",
+  "text": "Which one do we drink from?"
+ },
+ {
+  "file": "pt-ba5c9c87.mp3",
+  "lang": "pt",
+  "text": "Em qual a gente bebe?"
+ },
+ {
+  "file": "en-8bc1a6f0.mp3",
+  "lang": "en",
+  "text": "Which one do we kick and throw?"
+ },
+ {
+  "file": "pt-da1bff7c.mp3",
+  "lang": "pt",
+  "text": "Qual a gente chuta e joga?"
+ },
+ {
+  "file": "en-561714c8.mp3",
+  "lang": "en",
+  "text": "What do we wear on our feet?"
+ },
+ {
+  "file": "pt-463eeb99.mp3",
+  "lang": "pt",
+  "text": "O que a gente usa nos pés?"
+ },
+ {
+  "file": "en-d80bb9ca.mp3",
+  "lang": "en",
+  "text": "What do we wear on our head?"
+ },
+ {
+  "file": "pt-0316e8ef.mp3",
+  "lang": "pt",
+  "text": "O que a gente usa na cabeça?"
+ },
+ {
+  "file": "en-e935867c.mp3",
+  "lang": "en",
+  "text": "Which one do we hug at bedtime?"
+ },
+ {
+  "file": "pt-8aafb92a.mp3",
+  "lang": "pt",
+  "text": "Qual a gente abraça na hora de dormir?"
+ },
+ {
+  "file": "en-9cb24dfb.mp3",
+  "lang": "en",
+  "text": "Which one do we eat with?"
+ },
+ {
+  "file": "pt-9b32ecf4.mp3",
+  "lang": "pt",
+  "text": "Com qual a gente come?"
+ },
+ {
+  "file": "en-b4853965.mp3",
+  "lang": "en",
+  "text": "Which one do we brush our teeth with?"
+ },
+ {
+  "file": "pt-9c2ba460.mp3",
+  "lang": "pt",
+  "text": "Com qual a gente escova os dentes?"
+ },
+ {
+  "file": "en-1edb64cd.mp3",
+  "lang": "en",
+  "text": "Which one do we read?"
+ },
+ {
+  "file": "pt-f7f8dc2d.mp3",
+  "lang": "pt",
+  "text": "Qual a gente lê?"
+ },
+ {
+  "file": "en-7aad6ab5.mp3",
+  "lang": "en",
+  "text": "That's the hairbrush!"
+ },
+ {
+  "file": "pt-44376b62.mp3",
+  "lang": "pt",
+  "text": "Essa é a escova de cabelo!"
+ },
+ {
+  "file": "en-4761a619.mp3",
+  "lang": "en",
+  "text": "That's the cup!"
+ },
+ {
+  "file": "pt-51aa8207.mp3",
+  "lang": "pt",
+  "text": "Esse é o copo!"
+ },
+ {
+  "file": "en-96298c6d.mp3",
+  "lang": "en",
+  "text": "That's the sock!"
+ },
+ {
+  "file": "pt-3bd98518.mp3",
+  "lang": "pt",
+  "text": "Essa é a meia!"
+ },
+ {
+  "file": "en-d9acc65a.mp3",
+  "lang": "en",
+  "text": "That's the ball!"
+ },
+ {
+  "file": "pt-5030de44.mp3",
+  "lang": "pt",
+  "text": "Essa é a bola!"
+ },
+ {
+  "file": "en-8b668338.mp3",
+  "lang": "en",
+  "text": "That's the shoe!"
+ },
+ {
+  "file": "pt-4b018dac.mp3",
+  "lang": "pt",
+  "text": "Esse é o sapato!"
+ },
+ {
+  "file": "en-15467012.mp3",
+  "lang": "en",
+  "text": "That's the hat!"
+ },
+ {
+  "file": "pt-f38b0e96.mp3",
+  "lang": "pt",
+  "text": "Esse é o chapéu!"
+ },
+ {
+  "file": "en-3d0acc15.mp3",
+  "lang": "en",
+  "text": "That's the teddy bear!"
+ },
+ {
+  "file": "pt-6f640d2a.mp3",
+  "lang": "pt",
+  "text": "Esse é o ursinho!"
+ },
+ {
+  "file": "en-82ffc032.mp3",
+  "lang": "en",
+  "text": "That's the spoon!"
+ },
+ {
+  "file": "pt-859f8953.mp3",
+  "lang": "pt",
+  "text": "Essa é a colher!"
+ },
+ {
+  "file": "en-c3b5d93b.mp3",
+  "lang": "en",
+  "text": "That's the toothbrush!"
+ },
+ {
+  "file": "pt-0d487509.mp3",
+  "lang": "pt",
+  "text": "Essa é a escova de dentes!"
+ },
+ {
+  "file": "en-226e9386.mp3",
+  "lang": "en",
+  "text": "That's the book!"
+ },
+ {
+  "file": "pt-fd73d0ac.mp3",
+  "lang": "pt",
+  "text": "Esse é o livro!"
+ },
+ {
+  "file": "en-b42c3702.mp3",
+  "lang": "en",
+  "text": "Tap the red hairbrush!"
+ },
+ {
+  "file": "pt-ba706e37.mp3",
+  "lang": "pt",
+  "text": "Toque na escova de cabelo vermelha!"
+ },
+ {
+  "file": "en-46fb36ec.mp3",
+  "lang": "en",
+  "text": "That's the red hairbrush!"
+ },
+ {
+  "file": "pt-2d8132d2.mp3",
+  "lang": "pt",
+  "text": "Essa é a escova de cabelo vermelha!"
+ },
+ {
+  "file": "en-658f74c3.mp3",
+  "lang": "en",
+  "text": "Tap the blue hairbrush!"
+ },
+ {
+  "file": "pt-26f4323f.mp3",
+  "lang": "pt",
+  "text": "Toque na escova de cabelo azul!"
+ },
+ {
+  "file": "en-8a3c6c41.mp3",
+  "lang": "en",
+  "text": "That's the blue hairbrush!"
+ },
+ {
+  "file": "pt-1e06c05e.mp3",
+  "lang": "pt",
+  "text": "Essa é a escova de cabelo azul!"
+ },
+ {
+  "file": "en-fbfc076f.mp3",
+  "lang": "en",
+  "text": "Tap the yellow hairbrush!"
+ },
+ {
+  "file": "pt-20e381d0.mp3",
+  "lang": "pt",
+  "text": "Toque na escova de cabelo amarela!"
+ },
+ {
+  "file": "en-f098a0c1.mp3",
+  "lang": "en",
+  "text": "That's the yellow hairbrush!"
+ },
+ {
+  "file": "pt-63e36ea7.mp3",
+  "lang": "pt",
+  "text": "Essa é a escova de cabelo amarela!"
+ },
+ {
+  "file": "en-e16d585e.mp3",
+  "lang": "en",
+  "text": "Tap the green hairbrush!"
+ },
+ {
+  "file": "pt-08359b27.mp3",
+  "lang": "pt",
+  "text": "Toque na escova de cabelo verde!"
+ },
+ {
+  "file": "en-8f9023e0.mp3",
+  "lang": "en",
+  "text": "That's the green hairbrush!"
+ },
+ {
+  "file": "pt-05c3e64c.mp3",
+  "lang": "pt",
+  "text": "Essa é a escova de cabelo verde!"
+ },
+ {
+  "file": "en-da368e13.mp3",
+  "lang": "en",
+  "text": "Tap the pink hairbrush!"
+ },
+ {
+  "file": "pt-b3c0222c.mp3",
+  "lang": "pt",
+  "text": "Toque na escova de cabelo rosa!"
+ },
+ {
+  "file": "en-4025a485.mp3",
+  "lang": "en",
+  "text": "That's the pink hairbrush!"
+ },
+ {
+  "file": "pt-a05d1899.mp3",
+  "lang": "pt",
+  "text": "Essa é a escova de cabelo rosa!"
+ },
+ {
+  "file": "en-1254a8f5.mp3",
+  "lang": "en",
+  "text": "Tap the purple hairbrush!"
+ },
+ {
+  "file": "pt-e209b2cd.mp3",
+  "lang": "pt",
+  "text": "Toque na escova de cabelo roxa!"
+ },
+ {
+  "file": "en-cfb806c3.mp3",
+  "lang": "en",
+  "text": "That's the purple hairbrush!"
+ },
+ {
+  "file": "pt-32132338.mp3",
+  "lang": "pt",
+  "text": "Essa é a escova de cabelo roxa!"
+ },
+ {
+  "file": "en-6033976a.mp3",
+  "lang": "en",
+  "text": "Tap the red cup!"
+ },
+ {
+  "file": "pt-b0c2ead6.mp3",
+  "lang": "pt",
+  "text": "Toque no copo vermelho!"
+ },
+ {
+  "file": "en-61987868.mp3",
+  "lang": "en",
+  "text": "That's the red cup!"
+ },
+ {
+  "file": "pt-dc9f8393.mp3",
+  "lang": "pt",
+  "text": "Esse é o copo vermelho!"
+ },
+ {
+  "file": "en-ef3b6ab3.mp3",
+  "lang": "en",
+  "text": "Tap the blue cup!"
+ },
+ {
+  "file": "pt-3e070964.mp3",
+  "lang": "pt",
+  "text": "Toque no copo azul!"
+ },
+ {
+  "file": "en-c9e8c1c5.mp3",
+  "lang": "en",
+  "text": "That's the blue cup!"
+ },
+ {
+  "file": "pt-62ab00c5.mp3",
+  "lang": "pt",
+  "text": "Esse é o copo azul!"
+ },
+ {
+  "file": "en-1253827f.mp3",
+  "lang": "en",
+  "text": "Tap the yellow cup!"
+ },
+ {
+  "file": "pt-72104953.mp3",
+  "lang": "pt",
+  "text": "Toque no copo amarelo!"
+ },
+ {
+  "file": "en-1608ba45.mp3",
+  "lang": "en",
+  "text": "That's the yellow cup!"
+ },
+ {
+  "file": "pt-b1ba6d00.mp3",
+  "lang": "pt",
+  "text": "Esse é o copo amarelo!"
+ },
+ {
+  "file": "en-2bf9cfe6.mp3",
+  "lang": "en",
+  "text": "Tap the green cup!"
+ },
+ {
+  "file": "pt-30d753ba.mp3",
+  "lang": "pt",
+  "text": "Toque no copo verde!"
+ },
+ {
+  "file": "en-31236edc.mp3",
+  "lang": "en",
+  "text": "That's the green cup!"
+ },
+ {
+  "file": "pt-febc5f4d.mp3",
+  "lang": "pt",
+  "text": "Esse é o copo verde!"
+ },
+ {
+  "file": "en-06fcb883.mp3",
+  "lang": "en",
+  "text": "Tap the pink cup!"
+ },
+ {
+  "file": "pt-2e051467.mp3",
+  "lang": "pt",
+  "text": "Toque no copo rosa!"
+ },
+ {
+  "file": "en-fc7c4169.mp3",
+  "lang": "en",
+  "text": "That's the pink cup!"
+ },
+ {
+  "file": "pt-187955b2.mp3",
+  "lang": "pt",
+  "text": "Esse é o copo rosa!"
+ },
+ {
+  "file": "en-5e338c59.mp3",
+  "lang": "en",
+  "text": "Tap the purple cup!"
+ },
+ {
+  "file": "pt-1738ff40.mp3",
+  "lang": "pt",
+  "text": "Toque no copo roxo!"
+ },
+ {
+  "file": "en-0da10cb3.mp3",
+  "lang": "en",
+  "text": "That's the purple cup!"
+ },
+ {
+  "file": "pt-c6e44f25.mp3",
+  "lang": "pt",
+  "text": "Esse é o copo roxo!"
+ },
+ {
+  "file": "en-c914d71c.mp3",
+  "lang": "en",
+  "text": "Tap the red sock!"
+ },
+ {
+  "file": "pt-32d5cb25.mp3",
+  "lang": "pt",
+  "text": "Toque na meia vermelha!"
+ },
+ {
+  "file": "en-1376ef12.mp3",
+  "lang": "en",
+  "text": "That's the red sock!"
+ },
+ {
+  "file": "pt-ac6333bc.mp3",
+  "lang": "pt",
+  "text": "Essa é a meia vermelha!"
+ },
+ {
+  "file": "en-5afced8f.mp3",
+  "lang": "en",
+  "text": "Tap the blue sock!"
+ },
+ {
+  "file": "pt-446a65c1.mp3",
+  "lang": "pt",
+  "text": "Toque na meia azul!"
+ },
+ {
+  "file": "en-20a1e851.mp3",
+  "lang": "en",
+  "text": "That's the blue sock!"
+ },
+ {
+  "file": "pt-fee984bc.mp3",
+  "lang": "pt",
+  "text": "Essa é a meia azul!"
+ },
+ {
+  "file": "en-eb7e9383.mp3",
+  "lang": "en",
+  "text": "Tap the yellow sock!"
+ },
+ {
+  "file": "pt-2a09aa06.mp3",
+  "lang": "pt",
+  "text": "Toque na meia amarela!"
+ },
+ {
+  "file": "en-76f619d1.mp3",
+  "lang": "en",
+  "text": "That's the yellow sock!"
+ },
+ {
+  "file": "pt-0b3d79b9.mp3",
+  "lang": "pt",
+  "text": "Essa é a meia amarela!"
+ },
+ {
+  "file": "en-640c2510.mp3",
+  "lang": "en",
+  "text": "Tap the green sock!"
+ },
+ {
+  "file": "pt-e8c65681.mp3",
+  "lang": "pt",
+  "text": "Toque na meia verde!"
+ },
+ {
+  "file": "en-64b0a21e.mp3",
+  "lang": "en",
+  "text": "That's the green sock!"
+ },
+ {
+  "file": "pt-eb3e8582.mp3",
+  "lang": "pt",
+  "text": "Essa é a meia verde!"
+ },
+ {
+  "file": "en-e6ca4b9f.mp3",
+  "lang": "en",
+  "text": "Tap the pink sock!"
+ },
+ {
+  "file": "pt-97f1cfe6.mp3",
+  "lang": "pt",
+  "text": "Toque na meia rosa!"
+ },
+ {
+  "file": "en-f3653e3d.mp3",
+  "lang": "en",
+  "text": "That's the pink sock!"
+ },
+ {
+  "file": "pt-fb21fb2f.mp3",
+  "lang": "pt",
+  "text": "Essa é a meia rosa!"
+ },
+ {
+  "file": "en-ed98dfad.mp3",
+  "lang": "en",
+  "text": "Tap the purple sock!"
+ },
+ {
+  "file": "pt-bffb2873.mp3",
+  "lang": "pt",
+  "text": "Toque na meia roxa!"
+ },
+ {
+  "file": "en-34faf38f.mp3",
+  "lang": "en",
+  "text": "That's the purple sock!"
+ },
+ {
+  "file": "pt-4fff9f62.mp3",
+  "lang": "pt",
+  "text": "Essa é a meia roxa!"
+ },
+ {
+  "file": "en-dedd5e9f.mp3",
+  "lang": "en",
+  "text": "Tap the red ball!"
+ },
+ {
+  "file": "pt-ee73d11d.mp3",
+  "lang": "pt",
+  "text": "Toque na bola vermelha!"
+ },
+ {
+  "file": "en-258e5619.mp3",
+  "lang": "en",
+  "text": "That's the red ball!"
+ },
+ {
+  "file": "pt-57efdbc8.mp3",
+  "lang": "pt",
+  "text": "Essa é a bola vermelha!"
+ },
+ {
+  "file": "en-1a3a2718.mp3",
+  "lang": "en",
+  "text": "Tap the blue ball!"
+ },
+ {
+  "file": "pt-dc2b1ec9.mp3",
+  "lang": "pt",
+  "text": "Toque na bola azul!"
+ },
+ {
+  "file": "en-933a9176.mp3",
+  "lang": "en",
+  "text": "That's the blue ball!"
+ },
+ {
+  "file": "pt-1827d410.mp3",
+  "lang": "pt",
+  "text": "Essa é a bola azul!"
+ },
+ {
+  "file": "en-3678bbb4.mp3",
+  "lang": "en",
+  "text": "Tap the yellow ball!"
+ },
+ {
+  "file": "pt-724df89e.mp3",
+  "lang": "pt",
+  "text": "Toque na bola amarela!"
+ },
+ {
+  "file": "en-e98ec2f6.mp3",
+  "lang": "en",
+  "text": "That's the yellow ball!"
+ },
+ {
+  "file": "pt-387ce95d.mp3",
+  "lang": "pt",
+  "text": "Essa é a bola amarela!"
+ },
+ {
+  "file": "en-d010fafb.mp3",
+  "lang": "en",
+  "text": "Tap the green ball!"
+ },
+ {
+  "file": "pt-0b1a9ef9.mp3",
+  "lang": "pt",
+  "text": "Toque na bola verde!"
+ },
+ {
+  "file": "en-8a2d67ad.mp3",
+  "lang": "en",
+  "text": "That's the green ball!"
+ },
+ {
+  "file": "pt-6b13890e.mp3",
+  "lang": "pt",
+  "text": "Essa é a bola verde!"
+ },
+ {
+  "file": "en-ec8abfc8.mp3",
+  "lang": "en",
+  "text": "Tap the pink ball!"
+ },
+ {
+  "file": "pt-36ba2b5e.mp3",
+  "lang": "pt",
+  "text": "Toque na bola rosa!"
+ },
+ {
+  "file": "en-e767950a.mp3",
+  "lang": "en",
+  "text": "That's the pink ball!"
+ },
+ {
+  "file": "pt-aee6fd8b.mp3",
+  "lang": "pt",
+  "text": "Essa é a bola rosa!"
+ },
+ {
+  "file": "en-0757719a.mp3",
+  "lang": "en",
+  "text": "Tap the purple ball!"
+ },
+ {
+  "file": "pt-31951efb.mp3",
+  "lang": "pt",
+  "text": "Toque na bola roxa!"
+ },
+ {
+  "file": "en-f4382d18.mp3",
+  "lang": "en",
+  "text": "That's the purple ball!"
+ },
+ {
+  "file": "pt-740ba52e.mp3",
+  "lang": "pt",
+  "text": "Essa é a bola roxa!"
+ },
+ {
+  "file": "en-61a84ae9.mp3",
+  "lang": "en",
+  "text": "Tap the red shoe!"
+ },
+ {
+  "file": "pt-a4a2cb87.mp3",
+  "lang": "pt",
+  "text": "Toque no sapato vermelho!"
+ },
+ {
+  "file": "en-ccb5a9a7.mp3",
+  "lang": "en",
+  "text": "That's the red shoe!"
+ },
+ {
+  "file": "pt-b2bcfc1a.mp3",
+  "lang": "pt",
+  "text": "Esse é o sapato vermelho!"
+ },
+ {
+  "file": "en-d21999f2.mp3",
+  "lang": "en",
+  "text": "Tap the blue shoe!"
+ },
+ {
+  "file": "pt-4ccd1929.mp3",
+  "lang": "pt",
+  "text": "Toque no sapato azul!"
+ },
+ {
+  "file": "en-651b9024.mp3",
+  "lang": "en",
+  "text": "That's the blue shoe!"
+ },
+ {
+  "file": "pt-efd08608.mp3",
+  "lang": "pt",
+  "text": "Esse é o sapato azul!"
+ },
+ {
+  "file": "en-9463520e.mp3",
+  "lang": "en",
+  "text": "Tap the yellow shoe!"
+ },
+ {
+  "file": "pt-ea79736c.mp3",
+  "lang": "pt",
+  "text": "Toque no sapato amarelo!"
+ },
+ {
+  "file": "en-bb6fc1a4.mp3",
+  "lang": "en",
+  "text": "That's the yellow shoe!"
+ },
+ {
+  "file": "pt-daf764ff.mp3",
+  "lang": "pt",
+  "text": "Esse é o sapato amarelo!"
+ },
+ {
+  "file": "en-d91bde55.mp3",
+  "lang": "en",
+  "text": "Tap the green shoe!"
+ },
+ {
+  "file": "pt-a29d2059.mp3",
+  "lang": "pt",
+  "text": "Toque no sapato verde!"
+ },
+ {
+  "file": "en-5d5c62bb.mp3",
+  "lang": "en",
+  "text": "That's the green shoe!"
+ },
+ {
+  "file": "pt-77613fb6.mp3",
+  "lang": "pt",
+  "text": "Esse é o sapato verde!"
+ },
+ {
+  "file": "en-a061c5c2.mp3",
+  "lang": "en",
+  "text": "Tap the pink shoe!"
+ },
+ {
+  "file": "pt-d39b36be.mp3",
+  "lang": "pt",
+  "text": "Toque no sapato rosa!"
+ },
+ {
+  "file": "en-2a7d9f08.mp3",
+  "lang": "en",
+  "text": "That's the pink shoe!"
+ },
+ {
+  "file": "pt-2fcd3533.mp3",
+  "lang": "pt",
+  "text": "Esse é o sapato rosa!"
+ },
+ {
+  "file": "en-e5503f78.mp3",
+  "lang": "en",
+  "text": "Tap the purple shoe!"
+ },
+ {
+  "file": "pt-c4ec0349.mp3",
+  "lang": "pt",
+  "text": "Toque no sapato roxo!"
+ },
+ {
+  "file": "en-ac179ff2.mp3",
+  "lang": "en",
+  "text": "That's the purple shoe!"
+ },
+ {
+  "file": "pt-196c2564.mp3",
+  "lang": "pt",
+  "text": "Esse é o sapato roxo!"
+ },
+ {
+  "file": "en-22520d59.mp3",
+  "lang": "en",
+  "text": "Tap the red hat!"
+ },
+ {
+  "file": "pt-09e27225.mp3",
+  "lang": "pt",
+  "text": "Toque no chapéu vermelho!"
+ },
+ {
+  "file": "en-93f0055b.mp3",
+  "lang": "en",
+  "text": "That's the red hat!"
+ },
+ {
+  "file": "pt-2b261064.mp3",
+  "lang": "pt",
+  "text": "Esse é o chapéu vermelho!"
+ },
+ {
+  "file": "en-2ab88b10.mp3",
+  "lang": "en",
+  "text": "Tap the blue hat!"
+ },
+ {
+  "file": "pt-66d75c37.mp3",
+  "lang": "pt",
+  "text": "Toque no chapéu azul!"
+ },
+ {
+  "file": "en-b8adb9ce.mp3",
+  "lang": "en",
+  "text": "That's the blue hat!"
+ },
+ {
+  "file": "pt-8d3231fa.mp3",
+  "lang": "pt",
+  "text": "Esse é o chapéu azul!"
+ },
+ {
+  "file": "en-d0e0925c.mp3",
+  "lang": "en",
+  "text": "Tap the yellow hat!"
+ },
+ {
+  "file": "pt-d04da2b2.mp3",
+  "lang": "pt",
+  "text": "Toque no chapéu amarelo!"
+ },
+ {
+  "file": "en-04cdb24e.mp3",
+  "lang": "en",
+  "text": "That's the yellow hat!"
+ },
+ {
+  "file": "pt-014d0f51.mp3",
+  "lang": "pt",
+  "text": "Esse é o chapéu amarelo!"
+ },
+ {
+  "file": "en-0d70b675.mp3",
+  "lang": "en",
+  "text": "Tap the green hat!"
+ },
+ {
+  "file": "pt-3bfde30f.mp3",
+  "lang": "pt",
+  "text": "Toque no chapéu verde!"
+ },
+ {
+  "file": "en-588097ff.mp3",
+  "lang": "en",
+  "text": "That's the green hat!"
+ },
+ {
+  "file": "pt-961957d0.mp3",
+  "lang": "pt",
+  "text": "Esse é o chapéu verde!"
+ },
+ {
+  "file": "en-b93b9180.mp3",
+  "lang": "en",
+  "text": "Tap the pink hat!"
+ },
+ {
+  "file": "pt-072f8534.mp3",
+  "lang": "pt",
+  "text": "Toque no chapéu rosa!"
+ },
+ {
+  "file": "en-acec6c82.mp3",
+  "lang": "en",
+  "text": "That's the pink hat!"
+ },
+ {
+  "file": "pt-c53ab5bd.mp3",
+  "lang": "pt",
+  "text": "Esse é o chapéu rosa!"
+ },
+ {
+  "file": "en-299ded52.mp3",
+  "lang": "en",
+  "text": "Tap the purple hat!"
+ },
+ {
+  "file": "pt-83c5a83f.mp3",
+  "lang": "pt",
+  "text": "Toque no chapéu roxo!"
+ },
+ {
+  "file": "en-491e2d10.mp3",
+  "lang": "en",
+  "text": "That's the purple hat!"
+ },
+ {
+  "file": "pt-62f5506e.mp3",
+  "lang": "pt",
+  "text": "Esse é o chapéu roxo!"
+ },
+ {
+  "file": "en-45b8439b.mp3",
+  "lang": "en",
+  "text": "Sunny Farm"
+ },
+ {
+  "file": "pt-38029c63.mp3",
+  "lang": "pt",
+  "text": "Fazenda do Sol"
+ },
+ {
+  "file": "en-fea52bae.mp3",
+  "lang": "en",
+  "text": "Let's go to the farm!"
+ },
+ {
+  "file": "pt-19fefb88.mp3",
+  "lang": "pt",
+  "text": "Vamos para a fazenda!"
+ },
+ {
+  "file": "en-c8a9fde9.mp3",
+  "lang": "en",
+  "text": "Hi Mari! It's Nana!"
+ },
+ {
+  "file": "pt-cb06af12.mp3",
+  "lang": "pt",
+  "text": "Oi Mari! É a Nana!"
+ },
+ {
+  "file": "en-e7b32f69.mp3",
+  "lang": "en",
+  "text": "And Papa! Welcome to the farm!"
+ },
+ {
+  "file": "pt-66b5654d.mp3",
+  "lang": "pt",
+  "text": "E o Papa! Bem-vinda à fazenda!"
+ },
+ {
+  "file": "en-10b28546.mp3",
+  "lang": "en",
+  "text": "The animals are playing hide and seek. Let's find them!"
+ },
+ {
+  "file": "pt-37e4aef5.mp3",
+  "lang": "pt",
+  "text": "Os bichinhos estão brincando de esconde-esconde. Vamos achar eles!"
+ },
+ {
+  "file": "en-82c5c895.mp3",
+  "lang": "en",
+  "text": "You found all the animals! Time for their dinner."
+ },
+ {
+  "file": "pt-85e17e42.mp3",
+  "lang": "pt",
+  "text": "Você achou todos os bichinhos! Hora do jantar deles."
+ },
+ {
+  "file": "en-07a46534.mp3",
+  "lang": "en",
+  "text": "Where is the cow?"
+ },
+ {
+  "file": "pt-080e8f00.mp3",
+  "lang": "pt",
+  "text": "Cadê a vaca?"
+ },
+ {
+  "file": "en-ff26bbfd.mp3",
+  "lang": "en",
+  "text": "Where is the pig?"
+ },
+ {
+  "file": "pt-8643adec.mp3",
+  "lang": "pt",
+  "text": "Cadê o porco?"
+ },
+ {
+  "file": "en-93bfc634.mp3",
+  "lang": "en",
+  "text": "Where is the sheep?"
+ },
+ {
+  "file": "pt-52768d66.mp3",
+  "lang": "pt",
+  "text": "Cadê a ovelha?"
+ },
+ {
+  "file": "en-3dc43f55.mp3",
+  "lang": "en",
+  "text": "Where is the chick?"
+ },
+ {
+  "file": "pt-4ace01e8.mp3",
+  "lang": "pt",
+  "text": "Cadê o pintinho?"
+ },
+ {
+  "file": "en-d53b09c2.mp3",
+  "lang": "en",
+  "text": "Where is the horse?"
+ },
+ {
+  "file": "pt-c70884d1.mp3",
+  "lang": "pt",
+  "text": "Cadê o cavalo?"
+ },
+ {
+  "file": "en-e2396aae.mp3",
+  "lang": "en",
+  "text": "Where is the duck?"
+ },
+ {
+  "file": "pt-914da1e7.mp3",
+  "lang": "pt",
+  "text": "Cadê o pato?"
+ },
+ {
+  "file": "en-b1ed8bbb.mp3",
+  "lang": "en",
+  "text": "Where is the dog?"
+ },
+ {
+  "file": "pt-293b6802.mp3",
+  "lang": "pt",
+  "text": "Cadê o cachorro?"
+ },
+ {
+  "file": "en-49e6875d.mp3",
+  "lang": "en",
+  "text": "Where is the cat?"
+ },
+ {
+  "file": "pt-3e99e26a.mp3",
+  "lang": "pt",
+  "text": "Cadê o gato?"
+ },
+ {
+  "file": "en-f78bab90.mp3",
+  "lang": "en",
+  "text": "Who says moo?"
+ },
+ {
+  "file": "pt-70cbf2fb.mp3",
+  "lang": "pt",
+  "text": "Quem faz muuu?"
+ },
+ {
+  "file": "en-91ccd005.mp3",
+  "lang": "en",
+  "text": "Who says oink oink?"
+ },
+ {
+  "file": "pt-22af6189.mp3",
+  "lang": "pt",
+  "text": "Quem faz óinc óinc?"
+ },
+ {
+  "file": "en-46cc6ce7.mp3",
+  "lang": "en",
+  "text": "Who says baa?"
+ },
+ {
+  "file": "pt-ecdc9910.mp3",
+  "lang": "pt",
+  "text": "Quem faz méé?"
+ },
+ {
+  "file": "en-3fcbdcff.mp3",
+  "lang": "en",
+  "text": "Who says peep peep?"
+ },
+ {
+  "file": "pt-47652087.mp3",
+  "lang": "pt",
+  "text": "Quem faz piu piu?"
+ },
+ {
+  "file": "en-42636356.mp3",
+  "lang": "en",
+  "text": "Who says neigh?"
+ },
+ {
+  "file": "pt-3bbb95a0.mp3",
+  "lang": "pt",
+  "text": "Quem faz hiiinn?"
+ },
+ {
+  "file": "en-09ece933.mp3",
+  "lang": "en",
+  "text": "Who says quack quack?"
+ },
+ {
+  "file": "pt-e392bbbb.mp3",
+  "lang": "pt",
+  "text": "Quem faz quá quá?"
+ },
+ {
+  "file": "en-b7cfaad5.mp3",
+  "lang": "en",
+  "text": "Who says woof woof?"
+ },
+ {
+  "file": "pt-0252441b.mp3",
+  "lang": "pt",
+  "text": "Quem faz au au?"
+ },
+ {
+  "file": "en-5a14b21f.mp3",
+  "lang": "en",
+  "text": "Who says meow?"
+ },
+ {
+  "file": "pt-1859578b.mp3",
+  "lang": "pt",
+  "text": "Quem faz miau?"
+ },
+ {
+  "file": "en-eabf948e.mp3",
+  "lang": "en",
+  "text": "Moo!"
+ },
+ {
+  "file": "pt-40ced60e.mp3",
+  "lang": "pt",
+  "text": "Muuu!"
+ },
+ {
+  "file": "en-ef001607.mp3",
+  "lang": "en",
+  "text": "Oink oink!"
+ },
+ {
+  "file": "pt-1bd6c64e.mp3",
+  "lang": "pt",
+  "text": "Óinc óinc!"
+ },
+ {
+  "file": "en-962b9815.mp3",
+  "lang": "en",
+  "text": "Baa!"
+ },
+ {
+  "file": "pt-d65d0bef.mp3",
+  "lang": "pt",
+  "text": "Méé!"
+ },
+ {
+  "file": "en-6958a35d.mp3",
+  "lang": "en",
+  "text": "Peep peep!"
+ },
+ {
+  "file": "pt-dd033348.mp3",
+  "lang": "pt",
+  "text": "Piu piu!"
+ },
+ {
+  "file": "en-63cd7d28.mp3",
+  "lang": "en",
+  "text": "Neigh!"
+ },
+ {
+  "file": "pt-b0603bbd.mp3",
+  "lang": "pt",
+  "text": "Hiiinn!"
+ },
+ {
+  "file": "en-e333d3e9.mp3",
+  "lang": "en",
+  "text": "Quack quack!"
+ },
+ {
+  "file": "pt-a3ea7d84.mp3",
+  "lang": "pt",
+  "text": "Quá quá!"
+ },
+ {
+  "file": "en-2812fc57.mp3",
+  "lang": "en",
+  "text": "Woof woof!"
+ },
+ {
+  "file": "pt-af6eeff4.mp3",
+  "lang": "pt",
+  "text": "Au au!"
+ },
+ {
+  "file": "en-74c6a3f5.mp3",
+  "lang": "en",
+  "text": "Meow!"
+ },
+ {
+  "file": "pt-c85c083e.mp3",
+  "lang": "pt",
+  "text": "Miau!"
+ },
+ {
+  "file": "en-36a7ca04.mp3",
+  "lang": "en",
+  "text": "That's the cow!"
+ },
+ {
+  "file": "pt-62b0e03b.mp3",
+  "lang": "pt",
+  "text": "Essa é a vaca!"
+ },
+ {
+  "file": "en-b57a5791.mp3",
+  "lang": "en",
+  "text": "That's the pig!"
+ },
+ {
+  "file": "pt-4c9d330d.mp3",
+  "lang": "pt",
+  "text": "Esse é o porco!"
+ },
+ {
+  "file": "en-a6dbab8c.mp3",
+  "lang": "en",
+  "text": "That's the sheep!"
+ },
+ {
+  "file": "pt-a31156b5.mp3",
+  "lang": "pt",
+  "text": "Essa é a ovelha!"
+ },
+ {
+  "file": "en-4e196139.mp3",
+  "lang": "en",
+  "text": "That's the chick!"
+ },
+ {
+  "file": "pt-842a2a17.mp3",
+  "lang": "pt",
+  "text": "Esse é o pintinho!"
+ },
+ {
+  "file": "en-4dfac2e6.mp3",
+  "lang": "en",
+  "text": "That's the horse!"
+ },
+ {
+  "file": "pt-209bf0a6.mp3",
+  "lang": "pt",
+  "text": "Esse é o cavalo!"
+ },
+ {
+  "file": "en-bbd19292.mp3",
+  "lang": "en",
+  "text": "That's the duck!"
+ },
+ {
+  "file": "pt-d7f1bacc.mp3",
+  "lang": "pt",
+  "text": "Esse é o pato!"
+ },
+ {
+  "file": "en-21324bd7.mp3",
+  "lang": "en",
+  "text": "That's the dog!"
+ },
+ {
+  "file": "pt-c9e447d9.mp3",
+  "lang": "pt",
+  "text": "Esse é o cachorro!"
+ },
+ {
+  "file": "en-c9719199.mp3",
+  "lang": "en",
+  "text": "That's the cat!"
+ },
+ {
+  "file": "pt-4cb4087d.mp3",
+  "lang": "pt",
+  "text": "Esse é o gato!"
+ },
+ {
+  "file": "en-afabb40d.mp3",
+  "lang": "en",
+  "text": "Corner Market"
+ },
+ {
+  "file": "pt-15fa89ad.mp3",
+  "lang": "pt",
+  "text": "Mercadinho"
+ },
+ {
+  "file": "en-c9a3a05e.mp3",
+  "lang": "en",
+  "text": "Let's go to the market!"
+ },
+ {
+  "file": "pt-4aef4d5b.mp3",
+  "lang": "pt",
+  "text": "Vamos para o mercadinho!"
+ },
+ {
+  "file": "en-605578d7.mp3",
+  "lang": "en",
+  "text": "Hi Mari! It's Daddy!"
+ },
+ {
+  "file": "pt-5afa1d47.mp3",
+  "lang": "pt",
+  "text": "Oi Mari! É o papai!"
+ },
+ {
+  "file": "en-64ee24ca.mp3",
+  "lang": "en",
+  "text": "Let's go shopping for a yummy fruit salad!"
+ },
+ {
+  "file": "pt-ef1a996c.mp3",
+  "lang": "pt",
+  "text": "Vamos fazer compras para uma salada de frutas gostosa!"
+ },
+ {
+  "file": "en-b7150a5c.mp3",
+  "lang": "en",
+  "text": "Our basket is full! Yummy fruit salad! Thank you, Mari!"
+ },
+ {
+  "file": "pt-da32c273.mp3",
+  "lang": "pt",
+  "text": "A cesta está cheia! Que salada de frutas gostosa! Obrigado, Mari!"
+ },
+ {
+  "file": "en-95a60eaa.mp3",
+  "lang": "en",
+  "text": "Can you tap the apple?"
+ },
+ {
+  "file": "pt-80192c8b.mp3",
+  "lang": "pt",
+  "text": "Toque na maçã!"
+ },
+ {
+  "file": "en-1e7ac17f.mp3",
+  "lang": "en",
+  "text": "Can you tap the banana?"
+ },
+ {
+  "file": "pt-8218694c.mp3",
+  "lang": "pt",
+  "text": "Toque na banana!"
+ },
+ {
+  "file": "en-dcc81522.mp3",
+  "lang": "en",
+  "text": "Can you tap the orange?"
+ },
+ {
+  "file": "pt-179cdb94.mp3",
+  "lang": "pt",
+  "text": "Toque na laranja!"
+ },
+ {
+  "file": "en-c44b8d77.mp3",
+  "lang": "en",
+  "text": "Can you tap the strawberry?"
+ },
+ {
+  "file": "pt-4b40db78.mp3",
+  "lang": "pt",
+  "text": "Toque no morango!"
+ },
+ {
+  "file": "en-ce496cd8.mp3",
+  "lang": "en",
+  "text": "Can you tap the pear?"
+ },
+ {
+  "file": "pt-f0f774cd.mp3",
+  "lang": "pt",
+  "text": "Toque na pera!"
+ },
+ {
+  "file": "en-31ae797e.mp3",
+  "lang": "en",
+  "text": "Can you tap the watermelon?"
+ },
+ {
+  "file": "pt-b069e473.mp3",
+  "lang": "pt",
+  "text": "Toque na melancia!"
+ },
+ {
+  "file": "en-eb97b6e5.mp3",
+  "lang": "en",
+  "text": "Let's count the apples! Tap each one."
+ },
+ {
+  "file": "pt-8a0f759e.mp3",
+  "lang": "pt",
+  "text": "Vamos contar as maçãs! Toque em cada uma."
+ },
+ {
+  "file": "en-8dfc811a.mp3",
+  "lang": "en",
+  "text": "Let's count the bananas! Tap each one."
+ },
+ {
+  "file": "pt-a17b4209.mp3",
+  "lang": "pt",
+  "text": "Vamos contar as bananas! Toque em cada uma."
+ },
+ {
+  "file": "en-5e05ed7d.mp3",
+  "lang": "en",
+  "text": "Let's count the oranges! Tap each one."
+ },
+ {
+  "file": "pt-e670b1dd.mp3",
+  "lang": "pt",
+  "text": "Vamos contar as laranjas! Toque em cada uma."
+ },
+ {
+  "file": "en-c4bd5da9.mp3",
+  "lang": "en",
+  "text": "Let's count the strawberries! Tap each one."
+ },
+ {
+  "file": "pt-a801da6c.mp3",
+  "lang": "pt",
+  "text": "Vamos contar os morangos! Toque em cada um."
+ },
+ {
+  "file": "en-d7a0ef7f.mp3",
+  "lang": "en",
+  "text": "Let's count the pears! Tap each one."
+ },
+ {
+  "file": "pt-4b1f5174.mp3",
+  "lang": "pt",
+  "text": "Vamos contar as peras! Toque em cada uma."
+ },
+ {
+  "file": "en-a2c7ff79.mp3",
+  "lang": "en",
+  "text": "Let's count the watermelons! Tap each one."
+ },
+ {
+  "file": "pt-1f7f8056.mp3",
+  "lang": "pt",
+  "text": "Vamos contar as melancias! Toque em cada uma."
+ },
+ {
+  "file": "en-1f09bf51.mp3",
+  "lang": "en",
+  "text": "That's the apple!"
+ },
+ {
+  "file": "pt-561bcdd4.mp3",
+  "lang": "pt",
+  "text": "Essa é a maçã!"
+ },
+ {
+  "file": "en-711115ce.mp3",
+  "lang": "en",
+  "text": "That's the banana!"
+ },
+ {
+  "file": "pt-b4d045eb.mp3",
+  "lang": "pt",
+  "text": "Essa é a banana!"
+ },
+ {
+  "file": "en-f5de6d8b.mp3",
+  "lang": "en",
+  "text": "That's the orange!"
+ },
+ {
+  "file": "pt-2b76a275.mp3",
+  "lang": "pt",
+  "text": "Essa é a laranja!"
+ },
+ {
+  "file": "en-ea7e847a.mp3",
+  "lang": "en",
+  "text": "That's the strawberry!"
+ },
+ {
+  "file": "pt-737fbdb5.mp3",
+  "lang": "pt",
+  "text": "Esse é o morango!"
+ },
+ {
+  "file": "en-2ab7f779.mp3",
+  "lang": "en",
+  "text": "That's the pear!"
+ },
+ {
+  "file": "pt-ba8c6002.mp3",
+  "lang": "pt",
+  "text": "Essa é a pera!"
+ },
+ {
+  "file": "en-2f8471b3.mp3",
+  "lang": "en",
+  "text": "That's the watermelon!"
+ },
+ {
+  "file": "pt-1d896684.mp3",
+  "lang": "pt",
+  "text": "Essa é a melancia!"
+ },
+ {
+  "file": "en-92833bf9.mp3",
+  "lang": "en",
+  "text": "Two apples! Great counting!"
+ },
+ {
+  "file": "pt-db25242d.mp3",
+  "lang": "pt",
+  "text": "Duas maçãs! Muito bem contado!"
+ },
+ {
+  "file": "en-be371ecb.mp3",
+  "lang": "en",
+  "text": "Three apples! Great counting!"
+ },
+ {
+  "file": "pt-547696db.mp3",
+  "lang": "pt",
+  "text": "Três maçãs! Muito bem contado!"
+ },
+ {
+  "file": "en-1380004b.mp3",
+  "lang": "en",
+  "text": "Four apples! Great counting!"
+ },
+ {
+  "file": "pt-54da4bee.mp3",
+  "lang": "pt",
+  "text": "Quatro maçãs! Muito bem contado!"
+ },
+ {
+  "file": "en-8a5de6c3.mp3",
+  "lang": "en",
+  "text": "Five apples! Great counting!"
+ },
+ {
+  "file": "pt-5b27ff2c.mp3",
+  "lang": "pt",
+  "text": "Cinco maçãs! Muito bem contado!"
+ },
+ {
+  "file": "en-166a50b0.mp3",
+  "lang": "en",
+  "text": "Which basket has one apple?"
+ },
+ {
+  "file": "pt-df5fd1e5.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem uma maçã?"
+ },
+ {
+  "file": "en-d606c44b.mp3",
+  "lang": "en",
+  "text": "Which basket has two apples?"
+ },
+ {
+  "file": "pt-3b54dc16.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem duas maçãs?"
+ },
+ {
+  "file": "en-c146638d.mp3",
+  "lang": "en",
+  "text": "Which basket has three apples?"
+ },
+ {
+  "file": "pt-e26e2674.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem três maçãs?"
+ },
+ {
+  "file": "en-f3b8487f.mp3",
+  "lang": "en",
+  "text": "Which basket has four apples?"
+ },
+ {
+  "file": "pt-32b900df.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem quatro maçãs?"
+ },
+ {
+  "file": "en-dc5d464f.mp3",
+  "lang": "en",
+  "text": "Which basket has five apples?"
+ },
+ {
+  "file": "pt-743a8e35.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem cinco maçãs?"
+ },
+ {
+  "file": "en-226a856a.mp3",
+  "lang": "en",
+  "text": "That one has one!"
+ },
+ {
+  "file": "pt-279b6f9b.mp3",
+  "lang": "pt",
+  "text": "Essa tem uma!"
+ },
+ {
+  "file": "en-a45f0ab8.mp3",
+  "lang": "en",
+  "text": "That one has two!"
+ },
+ {
+  "file": "pt-7604c867.mp3",
+  "lang": "pt",
+  "text": "Essa tem duas!"
+ },
+ {
+  "file": "en-4fff8466.mp3",
+  "lang": "en",
+  "text": "That one has three!"
+ },
+ {
+  "file": "pt-f40e7f1d.mp3",
+  "lang": "pt",
+  "text": "Essa tem três!"
+ },
+ {
+  "file": "en-3a4ef36c.mp3",
+  "lang": "en",
+  "text": "That one has four!"
+ },
+ {
+  "file": "pt-ea92f45e.mp3",
+  "lang": "pt",
+  "text": "Essa tem quatro!"
+ },
+ {
+  "file": "en-4c473f7c.mp3",
+  "lang": "en",
+  "text": "That one has five!"
+ },
+ {
+  "file": "pt-fc4b07dc.mp3",
+  "lang": "pt",
+  "text": "Essa tem cinco!"
+ },
+ {
+  "file": "en-6baaf584.mp3",
+  "lang": "en",
+  "text": "Two bananas! Great counting!"
+ },
+ {
+  "file": "pt-a2beae32.mp3",
+  "lang": "pt",
+  "text": "Duas bananas! Muito bem contado!"
+ },
+ {
+  "file": "en-d386b9be.mp3",
+  "lang": "en",
+  "text": "Three bananas! Great counting!"
+ },
+ {
+  "file": "pt-983d97a4.mp3",
+  "lang": "pt",
+  "text": "Três bananas! Muito bem contado!"
+ },
+ {
+  "file": "en-9541b63e.mp3",
+  "lang": "en",
+  "text": "Four bananas! Great counting!"
+ },
+ {
+  "file": "pt-19dec4d1.mp3",
+  "lang": "pt",
+  "text": "Quatro bananas! Muito bem contado!"
+ },
+ {
+  "file": "en-3ac1ec36.mp3",
+  "lang": "en",
+  "text": "Five bananas! Great counting!"
+ },
+ {
+  "file": "pt-68fc89eb.mp3",
+  "lang": "pt",
+  "text": "Cinco bananas! Muito bem contado!"
+ },
+ {
+  "file": "en-f06d918d.mp3",
+  "lang": "en",
+  "text": "Which basket has one banana?"
+ },
+ {
+  "file": "pt-dcc734be.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem uma banana?"
+ },
+ {
+  "file": "en-f3e801cc.mp3",
+  "lang": "en",
+  "text": "Which basket has two bananas?"
+ },
+ {
+  "file": "pt-204c9aa3.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem duas bananas?"
+ },
+ {
+  "file": "en-5b3051d6.mp3",
+  "lang": "en",
+  "text": "Which basket has three bananas?"
+ },
+ {
+  "file": "pt-34950acd.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem três bananas?"
+ },
+ {
+  "file": "en-4831d028.mp3",
+  "lang": "en",
+  "text": "Which basket has four bananas?"
+ },
+ {
+  "file": "pt-798adf8a.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem quatro bananas?"
+ },
+ {
+  "file": "en-a849c1d8.mp3",
+  "lang": "en",
+  "text": "Which basket has five bananas?"
+ },
+ {
+  "file": "pt-d77da314.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem cinco bananas?"
+ },
+ {
+  "file": "en-b8116813.mp3",
+  "lang": "en",
+  "text": "Two oranges! Great counting!"
+ },
+ {
+  "file": "pt-cae06a8a.mp3",
+  "lang": "pt",
+  "text": "Duas laranjas! Muito bem contado!"
+ },
+ {
+  "file": "en-b206bbd9.mp3",
+  "lang": "en",
+  "text": "Three oranges! Great counting!"
+ },
+ {
+  "file": "pt-6f95d1b0.mp3",
+  "lang": "pt",
+  "text": "Três laranjas! Muito bem contado!"
+ },
+ {
+  "file": "en-73c1b859.mp3",
+  "lang": "en",
+  "text": "Four oranges! Great counting!"
+ },
+ {
+  "file": "pt-285e88e7.mp3",
+  "lang": "pt",
+  "text": "Quatro laranjas! Muito bem contado!"
+ },
+ {
+  "file": "en-fb8090d1.mp3",
+  "lang": "en",
+  "text": "Five oranges! Great counting!"
+ },
+ {
+  "file": "pt-0b5365ed.mp3",
+  "lang": "pt",
+  "text": "Cinco laranjas! Muito bem contado!"
+ },
+ {
+  "file": "en-a9e5462c.mp3",
+  "lang": "en",
+  "text": "Which basket has one orange?"
+ },
+ {
+  "file": "pt-9a4980b6.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem uma laranja?"
+ },
+ {
+  "file": "en-4d9823d3.mp3",
+  "lang": "en",
+  "text": "Which basket has two oranges?"
+ },
+ {
+  "file": "pt-2b400c73.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem duas laranjas?"
+ },
+ {
+  "file": "en-70f78d49.mp3",
+  "lang": "en",
+  "text": "Which basket has three oranges?"
+ },
+ {
+  "file": "pt-93482419.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem três laranjas?"
+ },
+ {
+  "file": "en-e11a470f.mp3",
+  "lang": "en",
+  "text": "Which basket has four oranges?"
+ },
+ {
+  "file": "pt-f5be0dd0.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem quatro laranjas?"
+ },
+ {
+  "file": "en-2423411f.mp3",
+  "lang": "en",
+  "text": "Which basket has five oranges?"
+ },
+ {
+  "file": "pt-b0a86846.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem cinco laranjas?"
+ },
+ {
+  "file": "en-2aac1c7d.mp3",
+  "lang": "en",
+  "text": "Two strawberries! Great counting!"
+ },
+ {
+  "file": "pt-1a00a0c6.mp3",
+  "lang": "pt",
+  "text": "Dois morangos! Muito bem contado!"
+ },
+ {
+  "file": "en-3dd8fe67.mp3",
+  "lang": "en",
+  "text": "Three strawberries! Great counting!"
+ },
+ {
+  "file": "pt-00b111a6.mp3",
+  "lang": "pt",
+  "text": "Três morangos! Muito bem contado!"
+ },
+ {
+  "file": "en-62ced3e7.mp3",
+  "lang": "en",
+  "text": "Four strawberries! Great counting!"
+ },
+ {
+  "file": "pt-dd4cb6f5.mp3",
+  "lang": "pt",
+  "text": "Quatro morangos! Muito bem contado!"
+ },
+ {
+  "file": "en-2fe4c95f.mp3",
+  "lang": "en",
+  "text": "Five strawberries! Great counting!"
+ },
+ {
+  "file": "pt-f827c193.mp3",
+  "lang": "pt",
+  "text": "Cinco morangos! Muito bem contado!"
+ },
+ {
+  "file": "en-46371489.mp3",
+  "lang": "en",
+  "text": "Which basket has one strawberry?"
+ },
+ {
+  "file": "pt-a9e02393.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem um morango?"
+ },
+ {
+  "file": "en-2a2d5857.mp3",
+  "lang": "en",
+  "text": "Which basket has two strawberries?"
+ },
+ {
+  "file": "pt-b04bc8ff.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem dois morangos?"
+ },
+ {
+  "file": "en-f1648321.mp3",
+  "lang": "en",
+  "text": "Which basket has three strawberries?"
+ },
+ {
+  "file": "pt-18f56577.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem três morangos?"
+ },
+ {
+  "file": "en-816019eb.mp3",
+  "lang": "en",
+  "text": "Which basket has four strawberries?"
+ },
+ {
+  "file": "pt-e7d72176.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem quatro morangos?"
+ },
+ {
+  "file": "en-e94a65fb.mp3",
+  "lang": "en",
+  "text": "Which basket has five strawberries?"
+ },
+ {
+  "file": "pt-5a77d6fc.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem cinco morangos?"
+ },
+ {
+  "file": "pt-9e3623b8.mp3",
+  "lang": "pt",
+  "text": "Essa tem um!"
+ },
+ {
+  "file": "pt-7dafb0ed.mp3",
+  "lang": "pt",
+  "text": "Essa tem dois!"
+ },
+ {
+  "file": "en-7b4fcae1.mp3",
+  "lang": "en",
+  "text": "Two pears! Great counting!"
+ },
+ {
+  "file": "pt-4804f813.mp3",
+  "lang": "pt",
+  "text": "Duas peras! Muito bem contado!"
+ },
+ {
+  "file": "en-7555b983.mp3",
+  "lang": "en",
+  "text": "Three pears! Great counting!"
+ },
+ {
+  "file": "pt-d02317bd.mp3",
+  "lang": "pt",
+  "text": "Três peras! Muito bem contado!"
+ },
+ {
+  "file": "en-5e5c4203.mp3",
+  "lang": "en",
+  "text": "Four pears! Great counting!"
+ },
+ {
+  "file": "pt-0a2da800.mp3",
+  "lang": "pt",
+  "text": "Quatro peras! Muito bem contado!"
+ },
+ {
+  "file": "en-3cfde2db.mp3",
+  "lang": "en",
+  "text": "Five pears! Great counting!"
+ },
+ {
+  "file": "pt-bff6cc0a.mp3",
+  "lang": "pt",
+  "text": "Cinco peras! Muito bem contado!"
+ },
+ {
+  "file": "en-e25940e6.mp3",
+  "lang": "en",
+  "text": "Which basket has one pear?"
+ },
+ {
+  "file": "pt-004ea263.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem uma pera?"
+ },
+ {
+  "file": "en-37d69e39.mp3",
+  "lang": "en",
+  "text": "Which basket has two pears?"
+ },
+ {
+  "file": "pt-b88b595c.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem duas peras?"
+ },
+ {
+  "file": "en-d60da38b.mp3",
+  "lang": "en",
+  "text": "Which basket has three pears?"
+ },
+ {
+  "file": "pt-8a645246.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem três peras?"
+ },
+ {
+  "file": "en-6f96bc0d.mp3",
+  "lang": "en",
+  "text": "Which basket has four pears?"
+ },
+ {
+  "file": "pt-c551f099.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem quatro peras?"
+ },
+ {
+  "file": "en-8f50b1fd.mp3",
+  "lang": "en",
+  "text": "Which basket has five pears?"
+ },
+ {
+  "file": "pt-61afe9ab.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem cinco peras?"
+ },
+ {
+  "file": "en-f899b533.mp3",
+  "lang": "en",
+  "text": "Two watermelons! Great counting!"
+ },
+ {
+  "file": "pt-aac59935.mp3",
+  "lang": "pt",
+  "text": "Duas melancias! Muito bem contado!"
+ },
+ {
+  "file": "en-453a6bb1.mp3",
+  "lang": "en",
+  "text": "Three watermelons! Great counting!"
+ },
+ {
+  "file": "pt-784fd2b3.mp3",
+  "lang": "pt",
+  "text": "Três melancias! Muito bem contado!"
+ },
+ {
+  "file": "en-8cc8b031.mp3",
+  "lang": "en",
+  "text": "Four watermelons! Great counting!"
+ },
+ {
+  "file": "pt-42b885fe.mp3",
+  "lang": "pt",
+  "text": "Quatro melancias! Muito bem contado!"
+ },
+ {
+  "file": "en-05733b69.mp3",
+  "lang": "en",
+  "text": "Five watermelons! Great counting!"
+ },
+ {
+  "file": "pt-807d4ce4.mp3",
+  "lang": "pt",
+  "text": "Cinco melancias! Muito bem contado!"
+ },
+ {
+  "file": "en-c20b2688.mp3",
+  "lang": "en",
+  "text": "Which basket has one watermelon?"
+ },
+ {
+  "file": "pt-fcafec7d.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem uma melancia?"
+ },
+ {
+  "file": "en-a808b187.mp3",
+  "lang": "en",
+  "text": "Which basket has two watermelons?"
+ },
+ {
+  "file": "pt-415c6cfe.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem duas melancias?"
+ },
+ {
+  "file": "en-5d06df5d.mp3",
+  "lang": "en",
+  "text": "Which basket has three watermelons?"
+ },
+ {
+  "file": "pt-c47a724c.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem três melancias?"
+ },
+ {
+  "file": "en-0352db83.mp3",
+  "lang": "en",
+  "text": "Which basket has four watermelons?"
+ },
+ {
+  "file": "pt-ad2104ef.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem quatro melancias?"
+ },
+ {
+  "file": "en-d1fee253.mp3",
+  "lang": "en",
+  "text": "Which basket has five watermelons?"
+ },
+ {
+  "file": "pt-e3f995bd.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem cinco melancias?"
+ },
+ {
+  "file": "en-8de65462.mp3",
+  "lang": "en",
+  "text": "Story Tree Library"
+ },
+ {
+  "file": "pt-61e8e62f.mp3",
+  "lang": "pt",
+  "text": "Biblioteca da Árvore"
+ },
+ {
+  "file": "en-0a345119.mp3",
+  "lang": "en",
+  "text": "Let's go to the library!"
+ },
+ {
+  "file": "pt-41723427.mp3",
+  "lang": "pt",
+  "text": "Vamos para a biblioteca!"
+ },
+ {
+  "file": "en-de97e186.mp3",
+  "lang": "en",
+  "text": "Hi Mari! It's Nana Gail!"
+ },
+ {
+  "file": "pt-5821a83b.mp3",
+  "lang": "pt",
+  "text": "Oi Mari! É a Nana Gail!"
+ },
+ {
+  "file": "en-d2978f19.mp3",
+  "lang": "en",
+  "text": "Oh no, the letters fell out of the storybook! Let's put them back."
+ },
+ {
+  "file": "pt-62da242b.mp3",
+  "lang": "pt",
+  "text": "Ah não, as letras caíram do livro de histórias! Vamos colocar de volta."
+ },
+ {
+  "file": "en-8386bfae.mp3",
+  "lang": "en",
+  "text": "All the letters are back! Now we can read the story. Thank you, Mari!"
+ },
+ {
+  "file": "pt-4db08e06.mp3",
+  "lang": "pt",
+  "text": "As letras voltaram! Agora podemos ler a história. Obrigada, Mari!"
+ },
+ {
+  "file": "en-345818b1.mp3",
+  "lang": "en",
+  "text": "Let's find the letters in your name. M, A, R, I!"
+ },
+ {
+  "file": "pt-82c12216.mp3",
+  "lang": "pt",
+  "text": "Vamos achar as letras do seu nome. M, A, R, I!"
+ },
+ {
+  "file": "en-96b75a8b.mp3",
+  "lang": "en",
+  "text": "M, A, R, I. That spells Mari!"
+ },
+ {
+  "file": "pt-b15ba21d.mp3",
+  "lang": "pt",
+  "text": "M, A, R, I. Isso é Mari!"
+ },
+ {
+  "file": "en-d8c952c8.mp3",
+  "lang": "en",
+  "text": "Find the M for Mari!"
+ },
+ {
+  "file": "pt-f5a50833.mp3",
+  "lang": "pt",
+  "text": "Ache o M de Mari!"
+ },
+ {
+  "file": "en-c31a5ec4.mp3",
+  "lang": "en",
+  "text": "Find the A for Mari!"
+ },
+ {
+  "file": "pt-d22f5baf.mp3",
+  "lang": "pt",
+  "text": "Ache o A de Mari!"
+ },
+ {
+  "file": "en-57f44d39.mp3",
+  "lang": "en",
+  "text": "Find the R for Mari!"
+ },
+ {
+  "file": "pt-d91c7080.mp3",
+  "lang": "pt",
+  "text": "Ache o R de Mari!"
+ },
+ {
+  "file": "en-7da485bc.mp3",
+  "lang": "en",
+  "text": "Find the I for Mari!"
+ },
+ {
+  "file": "pt-1c67d097.mp3",
+  "lang": "pt",
+  "text": "Ache o I de Mari!"
+ },
+ {
+  "file": "en-d1a8873c.mp3",
+  "lang": "en",
+  "text": "Find the letter A!"
+ },
+ {
+  "file": "pt-1e6e2d60.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra A!"
+ },
+ {
+  "file": "en-61a11b27.mp3",
+  "lang": "en",
+  "text": "Find the letter B!"
+ },
+ {
+  "file": "pt-ae66c14b.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra B!"
+ },
+ {
+  "file": "en-c5a3f72a.mp3",
+  "lang": "en",
+  "text": "Find the letter C!"
+ },
+ {
+  "file": "pt-d269388e.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra C!"
+ },
+ {
+  "file": "en-559c8b15.mp3",
+  "lang": "en",
+  "text": "Find the letter D!"
+ },
+ {
+  "file": "pt-52753b01.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra D!"
+ },
+ {
+  "file": "en-399e9d98.mp3",
+  "lang": "en",
+  "text": "Find the letter E!"
+ },
+ {
+  "file": "pt-b6781704.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra E!"
+ },
+ {
+  "file": "en-c9973183.mp3",
+  "lang": "en",
+  "text": "Find the letter F!"
+ },
+ {
+  "file": "pt-4670aaef.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra F!"
+ },
+ {
+  "file": "en-2d9a0d86.mp3",
+  "lang": "en",
+  "text": "Find the letter G!"
+ },
+ {
+  "file": "pt-2a72bd72.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra G!"
+ },
+ {
+  "file": "en-ddb9e341.mp3",
+  "lang": "en",
+  "text": "Find the letter H!"
+ },
+ {
+  "file": "pt-ca57e2d5.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra H!"
+ },
+ {
+  "file": "en-41bcbf44.mp3",
+  "lang": "en",
+  "text": "Find the letter I!"
+ },
+ {
+  "file": "pt-ae59f558.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra I!"
+ },
+ {
+  "file": "en-d1b5532f.mp3",
+  "lang": "en",
+  "text": "Find the letter J!"
+ },
+ {
+  "file": "pt-3e528943.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra J!"
+ },
+ {
+  "file": "en-b5b765b2.mp3",
+  "lang": "en",
+  "text": "Find the letter K!"
+ },
+ {
+  "file": "pt-a2556546.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra K!"
+ },
+ {
+  "file": "en-45aff99d.mp3",
+  "lang": "en",
+  "text": "Find the letter L!"
+ },
+ {
+  "file": "pt-226167b9.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra L!"
+ },
+ {
+  "file": "en-a9b2d5a0.mp3",
+  "lang": "en",
+  "text": "Find the letter M!"
+ },
+ {
+  "file": "pt-4663defc.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra M!"
+ },
+ {
+  "file": "en-39ab698b.mp3",
+  "lang": "en",
+  "text": "Find the letter N!"
+ },
+ {
+  "file": "pt-d65c72e7.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra N!"
+ },
+ {
+  "file": "en-5dade0ce.mp3",
+  "lang": "en",
+  "text": "Find the letter O!"
+ },
+ {
+  "file": "pt-3a5f4eea.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra O!"
+ },
+ {
+  "file": "en-4d7e6969.mp3",
+  "lang": "en",
+  "text": "Find the letter P!"
+ },
+ {
+  "file": "pt-5a43aacd.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra P!"
+ },
+ {
+  "file": "en-b181456c.mp3",
+  "lang": "en",
+  "text": "Find the letter Q!"
+ },
+ {
+  "file": "pt-be4686d0.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra Q!"
+ },
+ {
+  "file": "en-4179d957.mp3",
+  "lang": "en",
+  "text": "Find the letter R!"
+ },
+ {
+  "file": "pt-4e3f1abb.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra R!"
+ },
+ {
+  "file": "en-657c509a.mp3",
+  "lang": "en",
+  "text": "Find the letter S!"
+ },
+ {
+  "file": "pt-32412d3e.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra S!"
+ },
+ {
+  "file": "en-b5747fc5.mp3",
+  "lang": "en",
+  "text": "Find the letter T!"
+ },
+ {
+  "file": "pt-324df931.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra T!"
+ },
+ {
+  "file": "en-d976f708.mp3",
+  "lang": "en",
+  "text": "Find the letter U!"
+ },
+ {
+  "file": "pt-56507074.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra U!"
+ },
+ {
+  "file": "en-a96fefb3.mp3",
+  "lang": "en",
+  "text": "Find the letter V!"
+ },
+ {
+  "file": "pt-a6489f9f.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra V!"
+ },
+ {
+  "file": "en-cd7266f6.mp3",
+  "lang": "en",
+  "text": "Find the letter W!"
+ },
+ {
+  "file": "pt-ca4b16e2.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra W!"
+ },
+ {
+  "file": "en-bd92a171.mp3",
+  "lang": "en",
+  "text": "Find the letter X!"
+ },
+ {
+  "file": "pt-2a2fd785.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra X!"
+ },
+ {
+  "file": "en-e19518b4.mp3",
+  "lang": "en",
+  "text": "Find the letter Y!"
+ },
+ {
+  "file": "pt-4e324ec8.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra Y!"
+ },
+ {
+  "file": "en-318d47df.mp3",
+  "lang": "en",
+  "text": "Find the letter Z!"
+ },
+ {
+  "file": "pt-1e2b4773.mp3",
+  "lang": "pt",
+  "text": "Encontre a letra Z!"
+ },
+ {
+  "file": "en-1f677f3c.mp3",
+  "lang": "en",
+  "text": "That's the letter A!"
+ },
+ {
+  "file": "pt-af6af4db.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra A!"
+ },
+ {
+  "file": "en-af601327.mp3",
+  "lang": "en",
+  "text": "That's the letter B!"
+ },
+ {
+  "file": "pt-1f7260f0.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra B!"
+ },
+ {
+  "file": "en-1362ef2a.mp3",
+  "lang": "en",
+  "text": "That's the letter C!"
+ },
+ {
+  "file": "pt-3b704e6d.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra C!"
+ },
+ {
+  "file": "en-a35b8315.mp3",
+  "lang": "en",
+  "text": "That's the letter D!"
+ },
+ {
+  "file": "pt-ab77ba82.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra D!"
+ },
+ {
+  "file": "en-875d9598.mp3",
+  "lang": "en",
+  "text": "That's the letter E!"
+ },
+ {
+  "file": "pt-8775433f.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra E!"
+ },
+ {
+  "file": "en-17562983.mp3",
+  "lang": "en",
+  "text": "That's the letter F!"
+ },
+ {
+  "file": "pt-b77c4a94.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra F!"
+ },
+ {
+  "file": "en-7b590586.mp3",
+  "lang": "en",
+  "text": "That's the letter G!"
+ },
+ {
+  "file": "pt-9379d351.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra G!"
+ },
+ {
+  "file": "en-2b78db41.mp3",
+  "lang": "en",
+  "text": "That's the letter H!"
+ },
+ {
+  "file": "pt-a35998d6.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra H!"
+ },
+ {
+  "file": "en-8f7bb744.mp3",
+  "lang": "en",
+  "text": "That's the letter I!"
+ },
+ {
+  "file": "pt-7f572193.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra I!"
+ },
+ {
+  "file": "en-1f744b2f.mp3",
+  "lang": "en",
+  "text": "That's the letter J!"
+ },
+ {
+  "file": "pt-2f5ef268.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra J!"
+ },
+ {
+  "file": "en-03765db2.mp3",
+  "lang": "en",
+  "text": "That's the letter K!"
+ },
+ {
+  "file": "pt-0b5c7b25.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra K!"
+ },
+ {
+  "file": "en-936ef19d.mp3",
+  "lang": "en",
+  "text": "That's the letter L!"
+ },
+ {
+  "file": "pt-3b63827a.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra L!"
+ },
+ {
+  "file": "en-f771cda0.mp3",
+  "lang": "en",
+  "text": "That's the letter M!"
+ },
+ {
+  "file": "pt-17610b37.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra M!"
+ },
+ {
+  "file": "en-876a618b.mp3",
+  "lang": "en",
+  "text": "That's the letter N!"
+ },
+ {
+  "file": "pt-8768774c.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra N!"
+ },
+ {
+  "file": "en-ab6cd8ce.mp3",
+  "lang": "en",
+  "text": "That's the letter O!"
+ },
+ {
+  "file": "pt-a36664c9.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra O!"
+ },
+ {
+  "file": "en-9b3d6169.mp3",
+  "lang": "en",
+  "text": "That's the letter P!"
+ },
+ {
+  "file": "pt-339512ae.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra P!"
+ },
+ {
+  "file": "en-ff403d6c.mp3",
+  "lang": "en",
+  "text": "That's the letter Q!"
+ },
+ {
+  "file": "pt-0f929b6b.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra Q!"
+ },
+ {
+  "file": "en-8f38d157.mp3",
+  "lang": "en",
+  "text": "That's the letter R!"
+ },
+ {
+  "file": "pt-7f9a0780.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra R!"
+ },
+ {
+  "file": "en-b33b489a.mp3",
+  "lang": "en",
+  "text": "That's the letter S!"
+ },
+ {
+  "file": "pt-9b97f4fd.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra S!"
+ },
+ {
+  "file": "en-033377c5.mp3",
+  "lang": "en",
+  "text": "That's the letter T!"
+ },
+ {
+  "file": "pt-0b9f6112.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra T!"
+ },
+ {
+  "file": "en-2735ef08.mp3",
+  "lang": "en",
+  "text": "That's the letter U!"
+ },
+ {
+  "file": "pt-a79c850f.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra U!"
+ },
+ {
+  "file": "en-f72ee7b3.mp3",
+  "lang": "en",
+  "text": "That's the letter V!"
+ },
+ {
+  "file": "pt-17a3f124.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra V!"
+ },
+ {
+  "file": "en-1b315ef6.mp3",
+  "lang": "en",
+  "text": "That's the letter W!"
+ },
+ {
+  "file": "pt-33a1dea1.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra W!"
+ },
+ {
+  "file": "en-0b519971.mp3",
+  "lang": "en",
+  "text": "That's the letter X!"
+ },
+ {
+  "file": "pt-03813f66.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra X!"
+ },
+ {
+  "file": "en-2f5410b4.mp3",
+  "lang": "en",
+  "text": "That's the letter Y!"
+ },
+ {
+  "file": "pt-1f7f2ce3.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra Y!"
+ },
+ {
+  "file": "en-7f4c3fdf.mp3",
+  "lang": "en",
+  "text": "That's the letter Z!"
+ },
+ {
+  "file": "pt-8f8698f8.mp3",
+  "lang": "pt",
+  "text": "Essa é a letra Z!"
+ },
+ {
+  "file": "en-fe61eb33.mp3",
+  "lang": "en",
+  "text": "Balloon Park"
+ },
+ {
+  "file": "pt-62e0dbf5.mp3",
+  "lang": "pt",
+  "text": "Parque dos Balões"
+ },
+ {
+  "file": "en-7574dd6e.mp3",
+  "lang": "en",
+  "text": "Let's go to the park!"
+ },
+ {
+  "file": "pt-c6846429.mp3",
+  "lang": "pt",
+  "text": "Vamos para o parque!"
+ },
+ {
+  "file": "en-27ce5e2e.mp3",
+  "lang": "en",
+  "text": "Hi Mari! It's Maxi!"
+ },
+ {
+  "file": "pt-e537e3c3.mp3",
+  "lang": "pt",
+  "text": "Oi Mari! Sou eu, o Maxi!"
+ },
+ {
+  "file": "en-6a3a2e75.mp3",
+  "lang": "en",
+  "text": "The balloons are flying away. Let's catch them!"
+ },
+ {
+  "file": "pt-d3e75eeb.mp3",
+  "lang": "pt",
+  "text": "Os balões estão voando. Vamos pegar eles!"
+ },
+ {
+  "file": "en-bf281ee0.mp3",
+  "lang": "en",
+  "text": "We caught all the balloons! Hooray!"
+ },
+ {
+  "file": "pt-0f0d0220.mp3",
+  "lang": "pt",
+  "text": "Pegamos todos os balões! Viva!"
+ },
+ {
+  "file": "en-81c77eb5.mp3",
+  "lang": "en",
+  "text": "Pop the red balloon!"
+ },
+ {
+  "file": "pt-bbfe9cb3.mp3",
+  "lang": "pt",
+  "text": "Estoure o balão vermelho!"
+ },
+ {
+  "file": "en-96a0c750.mp3",
+  "lang": "en",
+  "text": "Pop the blue balloon!"
+ },
+ {
+  "file": "pt-01c31ce5.mp3",
+  "lang": "pt",
+  "text": "Estoure o balão azul!"
+ },
+ {
+  "file": "en-890513b0.mp3",
+  "lang": "en",
+  "text": "Pop the yellow balloon!"
+ },
+ {
+  "file": "pt-abc587a0.mp3",
+  "lang": "pt",
+  "text": "Estoure o balão amarelo!"
+ },
+ {
+  "file": "en-d0e86139.mp3",
+  "lang": "en",
+  "text": "Pop the green balloon!"
+ },
+ {
+  "file": "pt-ff2d4fed.mp3",
+  "lang": "pt",
+  "text": "Estoure o balão verde!"
+ },
+ {
+  "file": "en-8f9db48e.mp3",
+  "lang": "en",
+  "text": "Pop the orange balloon!"
+ },
+ {
+  "file": "pt-5aa08284.mp3",
+  "lang": "pt",
+  "text": "Estoure o balão laranja!"
+ },
+ {
+  "file": "en-6372d1aa.mp3",
+  "lang": "en",
+  "text": "Pop the purple balloon!"
+ },
+ {
+  "file": "pt-123ab2c5.mp3",
+  "lang": "pt",
+  "text": "Estoure o balão roxo!"
+ },
+ {
+  "file": "en-f9914424.mp3",
+  "lang": "en",
+  "text": "Pop the pink balloon!"
+ },
+ {
+  "file": "pt-e3d082d2.mp3",
+  "lang": "pt",
+  "text": "Estoure o balão rosa!"
+ },
+ {
+  "file": "en-dba84f5c.mp3",
+  "lang": "en",
+  "text": "Find the big ball!"
+ },
+ {
+  "file": "pt-c3b8488d.mp3",
+  "lang": "pt",
+  "text": "Ache a bola grande!"
+ },
+ {
+  "file": "en-d7616ee2.mp3",
+  "lang": "en",
+  "text": "Find the little ball!"
+ },
+ {
+  "file": "pt-2dd742c3.mp3",
+  "lang": "pt",
+  "text": "Ache a bola pequena!"
+ },
+ {
+  "file": "en-459dd1a9.mp3",
+  "lang": "en",
+  "text": "That's the red balloon!"
+ },
+ {
+  "file": "pt-b8c8e5bb.mp3",
+  "lang": "pt",
+  "text": "Esse é o balão vermelho!"
+ },
+ {
+  "file": "en-c668e214.mp3",
+  "lang": "en",
+  "text": "That's the blue balloon!"
+ },
+ {
+  "file": "pt-ebb7410d.mp3",
+  "lang": "pt",
+  "text": "Esse é o balão azul!"
+ },
+ {
+  "file": "en-68afe294.mp3",
+  "lang": "en",
+  "text": "That's the yellow balloon!"
+ },
+ {
+  "file": "pt-df8c62c8.mp3",
+  "lang": "pt",
+  "text": "Esse é o balão amarelo!"
+ },
+ {
+  "file": "en-12977fcd.mp3",
+  "lang": "en",
+  "text": "That's the green balloon!"
+ },
+ {
+  "file": "pt-104f9b65.mp3",
+  "lang": "pt",
+  "text": "Esse é o balão verde!"
+ },
+ {
+  "file": "en-031bc44a.mp3",
+  "lang": "en",
+  "text": "That's the orange balloon!"
+ },
+ {
+  "file": "pt-5c8a9e0c.mp3",
+  "lang": "pt",
+  "text": "Esse é o balão laranja!"
+ },
+ {
+  "file": "en-0d1b3b3e.mp3",
+  "lang": "en",
+  "text": "That's the purple balloon!"
+ },
+ {
+  "file": "pt-0440647d.mp3",
+  "lang": "pt",
+  "text": "Esse é o balão roxo!"
+ },
+ {
+  "file": "en-28d62dd8.mp3",
+  "lang": "en",
+  "text": "That's the pink balloon!"
+ },
+ {
+  "file": "pt-22dc296a.mp3",
+  "lang": "pt",
+  "text": "Esse é o balão rosa!"
+ },
+ {
+  "file": "en-2d47b8ce.mp3",
+  "lang": "en",
+  "text": "Grandpa's Fishing Dock"
+ },
+ {
+  "file": "pt-d18f70a5.mp3",
+  "lang": "pt",
+  "text": "Cais do Vovô"
+ },
+ {
+  "file": "en-9cd6f747.mp3",
+  "lang": "en",
+  "text": "Let's go fishing with Grandpa!"
+ },
+ {
+  "file": "pt-a9c07127.mp3",
+  "lang": "pt",
+  "text": "Vamos pescar com o vovô!"
+ },
+ {
+  "file": "en-28bd0ee4.mp3",
+  "lang": "en",
+  "text": "Hi Mari! It's Grandpa! Want to go fishing?"
+ },
+ {
+  "file": "pt-bc40903e.mp3",
+  "lang": "pt",
+  "text": "Oi Mari! É o vovô! Vamos pescar?"
+ },
+ {
+  "file": "en-878cbf6c.mp3",
+  "lang": "en",
+  "text": "And Mimi! Welcome to the dock!"
+ },
+ {
+  "file": "pt-6b4742d4.mp3",
+  "lang": "pt",
+  "text": "E a Mimi! Bem-vinda ao cais!"
+ },
+ {
+  "file": "en-9a2ccbbf.mp3",
+  "lang": "en",
+  "text": "I'll hold the fishing rod. You pick the fish!"
+ },
+ {
+  "file": "pt-40ae5422.mp3",
+  "lang": "pt",
+  "text": "Eu seguro a vara de pescar. Você escolhe o peixe!"
+ },
+ {
+  "file": "en-7bc26454.mp3",
+  "lang": "en",
+  "text": "What a great catch! Now the fish swim back home. Bye bye, fish!"
+ },
+ {
+  "file": "pt-a722e2b2.mp3",
+  "lang": "pt",
+  "text": "Que pescaria boa! Agora os peixinhos voltam para casa. Tchau, peixinhos!"
+ },
+ {
+  "file": "en-8c1f36cc.mp3",
+  "lang": "en",
+  "text": "Catch the red fish!"
+ },
+ {
+  "file": "pt-c97bcaa8.mp3",
+  "lang": "pt",
+  "text": "Pegue o peixe vermelho!"
+ },
+ {
+  "file": "en-cdc4682f.mp3",
+  "lang": "en",
+  "text": "Catch the blue fish!"
+ },
+ {
+  "file": "pt-2e9e8f4e.mp3",
+  "lang": "pt",
+  "text": "Pegue o peixe azul!"
+ },
+ {
+  "file": "en-03b6b20f.mp3",
+  "lang": "en",
+  "text": "Catch the yellow fish!"
+ },
+ {
+  "file": "pt-23d9c4cd.mp3",
+  "lang": "pt",
+  "text": "Pegue o peixe amarelo!"
+ },
+ {
+  "file": "en-611ce968.mp3",
+  "lang": "en",
+  "text": "Catch the green fish!"
+ },
+ {
+  "file": "pt-3a25bb9c.mp3",
+  "lang": "pt",
+  "text": "Pegue o peixe verde!"
+ },
+ {
+  "file": "en-0d4a8c59.mp3",
+  "lang": "en",
+  "text": "Catch the orange fish!"
+ },
+ {
+  "file": "pt-3246b92d.mp3",
+  "lang": "pt",
+  "text": "Pegue o peixe laranja!"
+ },
+ {
+  "file": "en-3ecf3df5.mp3",
+  "lang": "en",
+  "text": "Catch the purple fish!"
+ },
+ {
+  "file": "pt-6bfd87c2.mp3",
+  "lang": "pt",
+  "text": "Pegue o peixe roxo!"
+ },
+ {
+  "file": "en-c62c83eb.mp3",
+  "lang": "en",
+  "text": "Catch the pink fish!"
+ },
+ {
+  "file": "pt-5e2eb509.mp3",
+  "lang": "pt",
+  "text": "Pegue o peixe rosa!"
+ },
+ {
+  "file": "en-0d31f121.mp3",
+  "lang": "en",
+  "text": "Catch the big fish!"
+ },
+ {
+  "file": "pt-e4887c0b.mp3",
+  "lang": "pt",
+  "text": "Pegue o peixe grande!"
+ },
+ {
+  "file": "en-5fdaa183.mp3",
+  "lang": "en",
+  "text": "Catch the little fish!"
+ },
+ {
+  "file": "pt-3ccfc717.mp3",
+  "lang": "pt",
+  "text": "Pegue o peixe pequeno!"
+ },
+ {
+  "file": "en-cf4af94c.mp3",
+  "lang": "en",
+  "text": "Let's count the fish! Tap each one."
+ },
+ {
+  "file": "pt-06f04da6.mp3",
+  "lang": "pt",
+  "text": "Vamos contar os peixes! Toque em cada um."
+ },
+ {
+  "file": "en-605f0758.mp3",
+  "lang": "en",
+  "text": "Two fish! Great counting!"
+ },
+ {
+  "file": "pt-812a67ac.mp3",
+  "lang": "pt",
+  "text": "Dois peixes! Muito bem contado!"
+ },
+ {
+  "file": "en-43499d7e.mp3",
+  "lang": "en",
+  "text": "Three fish! Great counting!"
+ },
+ {
+  "file": "pt-6d92e70c.mp3",
+  "lang": "pt",
+  "text": "Três peixes! Muito bem contado!"
+ },
+ {
+  "file": "en-c48042fe.mp3",
+  "lang": "en",
+  "text": "Four fish! Great counting!"
+ },
+ {
+  "file": "pt-038dcfff.mp3",
+  "lang": "pt",
+  "text": "Quatro peixes! Muito bem contado!"
+ },
+ {
+  "file": "en-7b766166.mp3",
+  "lang": "en",
+  "text": "Five fish! Great counting!"
+ },
+ {
+  "file": "pt-0a8379c1.mp3",
+  "lang": "pt",
+  "text": "Cinco peixes! Muito bem contado!"
+ },
+ {
+  "file": "en-1a507810.mp3",
+  "lang": "en",
+  "text": "Which bucket has one fish?"
+ },
+ {
+  "file": "pt-113fd45d.mp3",
+  "lang": "pt",
+  "text": "Qual baldinho tem um peixe?"
+ },
+ {
+  "file": "en-d9b81ac6.mp3",
+  "lang": "en",
+  "text": "Which bucket has two fish?"
+ },
+ {
+  "file": "pt-4da45c71.mp3",
+  "lang": "pt",
+  "text": "Qual baldinho tem dois peixes?"
+ },
+ {
+  "file": "en-6a361514.mp3",
+  "lang": "en",
+  "text": "Which bucket has three fish?"
+ },
+ {
+  "file": "pt-76608601.mp3",
+  "lang": "pt",
+  "text": "Qual baldinho tem três peixes?"
+ },
+ {
+  "file": "en-5124621a.mp3",
+  "lang": "en",
+  "text": "Which bucket has four fish?"
+ },
+ {
+  "file": "pt-ed9e207c.mp3",
+  "lang": "pt",
+  "text": "Qual baldinho tem quatro peixes?"
+ },
+ {
+  "file": "en-c7ef0a8a.mp3",
+  "lang": "en",
+  "text": "Which bucket has five fish?"
+ },
+ {
+  "file": "pt-e24584a6.mp3",
+  "lang": "pt",
+  "text": "Qual baldinho tem cinco peixes?"
+ },
+ {
+  "file": "pt-11665744.mp3",
+  "lang": "pt",
+  "text": "Esse tem um!"
+ },
+ {
+  "file": "pt-c408d8d9.mp3",
+  "lang": "pt",
+  "text": "Esse tem dois!"
+ },
+ {
+  "file": "pt-9c05dc01.mp3",
+  "lang": "pt",
+  "text": "Esse tem três!"
+ },
+ {
+  "file": "pt-990ce4c2.mp3",
+  "lang": "pt",
+  "text": "Esse tem quatro!"
+ },
+ {
+  "file": "pt-ed3218d0.mp3",
+  "lang": "pt",
+  "text": "Esse tem cinco!"
+ },
+ {
+  "file": "en-03b43efc.mp3",
+  "lang": "en",
+  "text": "That's the red fish!"
+ },
+ {
+  "file": "pt-0c41199b.mp3",
+  "lang": "pt",
+  "text": "Esse é o peixe vermelho!"
+ },
+ {
+  "file": "en-f1f9727f.mp3",
+  "lang": "en",
+  "text": "That's the blue fish!"
+ },
+ {
+  "file": "pt-3b6eee6d.mp3",
+  "lang": "pt",
+  "text": "Esse é o peixe azul!"
+ },
+ {
+  "file": "en-484da3ff.mp3",
+  "lang": "en",
+  "text": "That's the yellow fish!"
+ },
+ {
+  "file": "pt-992711a8.mp3",
+  "lang": "pt",
+  "text": "Esse é o peixe amarelo!"
+ },
+ {
+  "file": "en-1c955c58.mp3",
+  "lang": "en",
+  "text": "That's the green fish!"
+ },
+ {
+  "file": "pt-c7c1d9c5.mp3",
+  "lang": "pt",
+  "text": "Esse é o peixe verde!"
+ },
+ {
+  "file": "en-ed0c8e69.mp3",
+  "lang": "en",
+  "text": "That's the orange fish!"
+ },
+ {
+  "file": "pt-681014ec.mp3",
+  "lang": "pt",
+  "text": "Esse é o peixe laranja!"
+ },
+ {
+  "file": "en-d04b64e5.mp3",
+  "lang": "en",
+  "text": "That's the purple fish!"
+ },
+ {
+  "file": "pt-d17cdf5d.mp3",
+  "lang": "pt",
+  "text": "Esse é o peixe roxo!"
+ },
+ {
+  "file": "en-79d33dfb.mp3",
+  "lang": "en",
+  "text": "That's the pink fish!"
+ },
+ {
+  "file": "pt-f2930d4a.mp3",
+  "lang": "pt",
+  "text": "Esse é o peixe rosa!"
+ },
+ {
+  "file": "en-f8c2abce.mp3",
+  "lang": "en",
+  "text": "Sunny Beach"
+ },
+ {
+  "file": "pt-9fd67add.mp3",
+  "lang": "pt",
+  "text": "Praia do Sol"
+ },
+ {
+  "file": "en-1deda49d.mp3",
+  "lang": "en",
+  "text": "Let's go to the beach!"
+ },
+ {
+  "file": "pt-4e22f0ce.mp3",
+  "lang": "pt",
+  "text": "Vamos para a praia!"
+ },
+ {
+  "file": "en-a6c096e5.mp3",
+  "lang": "en",
+  "text": "Hi Mari! It's Uncle Paulo!"
+ },
+ {
+  "file": "pt-d6c4063b.mp3",
+  "lang": "pt",
+  "text": "Oi Mari! É o tio Paulo!"
+ },
+ {
+  "file": "en-44529419.mp3",
+  "lang": "en",
+  "text": "And Aunt Aimee! Welcome to the beach!"
+ },
+ {
+  "file": "pt-2c565fca.mp3",
+  "lang": "pt",
+  "text": "E a tia Aimee! Bem-vinda à praia!"
+ },
+ {
+  "file": "en-e3144804.mp3",
+  "lang": "en",
+  "text": "The waves mixed up our beach toys. Let's find the ones that match!"
+ },
+ {
+  "file": "pt-bd075bda.mp3",
+  "lang": "pt",
+  "text": "As ondas misturaram nossos brinquedos de praia. Vamos achar os iguais!"
+ },
+ {
+  "file": "en-ef388058.mp3",
+  "lang": "en",
+  "text": "We found them all! What a sunny beach day. Thank you, Mari!"
+ },
+ {
+  "file": "pt-3a5217a7.mp3",
+  "lang": "pt",
+  "text": "Achamos todos! Que dia de praia lindo. Obrigada, Mari!"
+ },
+ {
+  "file": "en-bcd50513.mp3",
+  "lang": "en",
+  "text": "Find the starfish that matches!"
+ },
+ {
+  "file": "pt-f10ef769.mp3",
+  "lang": "pt",
+  "text": "Ache a estrela-do-mar igual!"
+ },
+ {
+  "file": "en-7005420b.mp3",
+  "lang": "en",
+  "text": "Find the shell that matches!"
+ },
+ {
+  "file": "pt-c7f4b31c.mp3",
+  "lang": "pt",
+  "text": "Ache a concha igual!"
+ },
+ {
+  "file": "en-12ef01a3.mp3",
+  "lang": "en",
+  "text": "Find the crab that matches!"
+ },
+ {
+  "file": "pt-6a121fb5.mp3",
+  "lang": "pt",
+  "text": "Ache o caranguejo igual!"
+ },
+ {
+  "file": "en-e84bd0bf.mp3",
+  "lang": "en",
+  "text": "Find the pail that matches!"
+ },
+ {
+  "file": "pt-d05c8709.mp3",
+  "lang": "pt",
+  "text": "Ache o baldinho igual!"
+ },
+ {
+  "file": "en-60d6a017.mp3",
+  "lang": "en",
+  "text": "Find the sandcastle that matches!"
+ },
+ {
+  "file": "pt-733615ba.mp3",
+  "lang": "pt",
+  "text": "Ache o castelo de areia igual!"
+ },
+ {
+  "file": "en-0b3b7a55.mp3",
+  "lang": "en",
+  "text": "Find the beach ball that matches!"
+ },
+ {
+  "file": "pt-41a0dab4.mp3",
+  "lang": "pt",
+  "text": "Ache a bola de praia igual!"
+ },
+ {
+  "file": "en-9c71d877.mp3",
+  "lang": "en",
+  "text": "Which pail is full?"
+ },
+ {
+  "file": "pt-6257d3e1.mp3",
+  "lang": "pt",
+  "text": "Qual baldinho está cheio?"
+ },
+ {
+  "file": "en-c9111be1.mp3",
+  "lang": "en",
+  "text": "Which pail is empty?"
+ },
+ {
+  "file": "pt-fd9b20b4.mp3",
+  "lang": "pt",
+  "text": "Qual baldinho está vazio?"
+ },
+ {
+  "file": "en-ca9e41fe.mp3",
+  "lang": "en",
+  "text": "Which umbrella is open?"
+ },
+ {
+  "file": "pt-e0aa8440.mp3",
+  "lang": "pt",
+  "text": "Qual guarda-sol está aberto?"
+ },
+ {
+  "file": "en-f9262a92.mp3",
+  "lang": "en",
+  "text": "Which umbrella is closed?"
+ },
+ {
+  "file": "pt-b2847b93.mp3",
+  "lang": "pt",
+  "text": "Qual guarda-sol está fechado?"
+ },
+ {
+  "file": "en-33552c1b.mp3",
+  "lang": "en",
+  "text": "That's the starfish!"
+ },
+ {
+  "file": "pt-558413e7.mp3",
+  "lang": "pt",
+  "text": "Essa é a estrela-do-mar!"
+ },
+ {
+  "file": "en-cb6849b3.mp3",
+  "lang": "en",
+  "text": "That's the shell!"
+ },
+ {
+  "file": "pt-91a997be.mp3",
+  "lang": "pt",
+  "text": "Essa é a concha!"
+ },
+ {
+  "file": "en-3037408b.mp3",
+  "lang": "en",
+  "text": "That's the crab!"
+ },
+ {
+  "file": "pt-447541af.mp3",
+  "lang": "pt",
+  "text": "Esse é o caranguejo!"
+ },
+ {
+  "file": "en-ea4b6a07.mp3",
+  "lang": "en",
+  "text": "That's the pail!"
+ },
+ {
+  "file": "pt-367074a3.mp3",
+  "lang": "pt",
+  "text": "Esse é o baldinho!"
+ },
+ {
+  "file": "en-1b060a3f.mp3",
+  "lang": "en",
+  "text": "That's the sandcastle!"
+ },
+ {
+  "file": "pt-f0d24a6c.mp3",
+  "lang": "pt",
+  "text": "Esse é o castelo de areia!"
+ },
+ {
+  "file": "en-4f477139.mp3",
+  "lang": "en",
+  "text": "That's the beach ball!"
+ },
+ {
+  "file": "pt-3a5aba76.mp3",
+  "lang": "pt",
+  "text": "Essa é a bola de praia!"
+ },
+ {
+  "file": "en-4745e3a0.mp3",
+  "lang": "en",
+  "text": "Nana Spera's Garden"
+ },
+ {
+  "file": "pt-15c3dbb0.mp3",
+  "lang": "pt",
+  "text": "Jardim da Nana Spera"
+ },
+ {
+  "file": "en-6cd2a7ff.mp3",
+  "lang": "en",
+  "text": "Let's go to Nana Spera's garden!"
+ },
+ {
+  "file": "pt-d3ff0e74.mp3",
+  "lang": "pt",
+  "text": "Vamos para o jardim da Nana Spera!"
+ },
+ {
+  "file": "en-7086c060.mp3",
+  "lang": "en",
+  "text": "Hi Mari! It's Nana Spera! Welcome to my garden."
+ },
+ {
+  "file": "pt-87e5a064.mp3",
+  "lang": "pt",
+  "text": "Oi Mari! É a Nana Spera! Bem-vinda ao meu jardim."
+ },
+ {
+  "file": "en-dee384ac.mp3",
+  "lang": "en",
+  "text": "Let's look for shapes and little bugs!"
+ },
+ {
+  "file": "pt-564ed042.mp3",
+  "lang": "pt",
+  "text": "Vamos procurar formas e bichinhos!"
+ },
+ {
+  "file": "en-227db58f.mp3",
+  "lang": "en",
+  "text": "What a beautiful garden! Thank you, Mari!"
+ },
+ {
+  "file": "pt-5da88715.mp3",
+  "lang": "pt",
+  "text": "Que jardim lindo! Obrigada, Mari!"
+ },
+ {
+  "file": "en-8b9a6f75.mp3",
+  "lang": "en",
+  "text": "Find the circle!"
+ },
+ {
+  "file": "pt-e18fe915.mp3",
+  "lang": "pt",
+  "text": "Ache o círculo!"
+ },
+ {
+  "file": "en-cb981a74.mp3",
+  "lang": "en",
+  "text": "Find the square!"
+ },
+ {
+  "file": "pt-1806316b.mp3",
+  "lang": "pt",
+  "text": "Ache o quadrado!"
+ },
+ {
+  "file": "en-d0854fdd.mp3",
+  "lang": "en",
+  "text": "Find the triangle!"
+ },
+ {
+  "file": "pt-9e3d633c.mp3",
+  "lang": "pt",
+  "text": "Ache o triângulo!"
+ },
+ {
+  "file": "en-3ecd9ccd.mp3",
+  "lang": "en",
+  "text": "Find the star!"
+ },
+ {
+  "file": "pt-58d7d484.mp3",
+  "lang": "pt",
+  "text": "Ache a estrela!"
+ },
+ {
+  "file": "en-50429801.mp3",
+  "lang": "en",
+  "text": "Find the heart!"
+ },
+ {
+  "file": "pt-8419b116.mp3",
+  "lang": "pt",
+  "text": "Ache o coração!"
+ },
+ {
+  "file": "en-23459b10.mp3",
+  "lang": "en",
+  "text": "Where is the butterfly?"
+ },
+ {
+  "file": "pt-5c21abd7.mp3",
+  "lang": "pt",
+  "text": "Cadê a borboleta?"
+ },
+ {
+  "file": "en-7c20fa8b.mp3",
+  "lang": "en",
+  "text": "Where is the ladybug?"
+ },
+ {
+  "file": "pt-ef3fe3e3.mp3",
+  "lang": "pt",
+  "text": "Cadê a joaninha?"
+ },
+ {
+  "file": "en-d56844e5.mp3",
+  "lang": "en",
+  "text": "Where is the bee?"
+ },
+ {
+  "file": "pt-10231014.mp3",
+  "lang": "pt",
+  "text": "Cadê a abelha?"
+ },
+ {
+  "file": "en-d1a78306.mp3",
+  "lang": "en",
+  "text": "Where is the snail?"
+ },
+ {
+  "file": "pt-d5cecdde.mp3",
+  "lang": "pt",
+  "text": "Cadê o caracol?"
+ },
+ {
+  "file": "en-27d2a775.mp3",
+  "lang": "en",
+  "text": "That's the circle!"
+ },
+ {
+  "file": "pt-0cbb47b9.mp3",
+  "lang": "pt",
+  "text": "Esse é o círculo!"
+ },
+ {
+  "file": "en-67d05274.mp3",
+  "lang": "en",
+  "text": "That's the square!"
+ },
+ {
+  "file": "pt-878f6d57.mp3",
+  "lang": "pt",
+  "text": "Esse é o quadrado!"
+ },
+ {
+  "file": "en-1e4447dd.mp3",
+  "lang": "en",
+  "text": "That's the triangle!"
+ },
+ {
+  "file": "pt-39d5c1f0.mp3",
+  "lang": "pt",
+  "text": "Esse é o triângulo!"
+ },
+ {
+  "file": "en-9a0d14cd.mp3",
+  "lang": "en",
+  "text": "That's the star!"
+ },
+ {
+  "file": "pt-ae9ac3c4.mp3",
+  "lang": "pt",
+  "text": "Essa é a estrela!"
+ },
+ {
+  "file": "en-f52c8001.mp3",
+  "lang": "en",
+  "text": "That's the heart!"
+ },
+ {
+  "file": "pt-f6b41312.mp3",
+  "lang": "pt",
+  "text": "Esse é o coração!"
+ },
+ {
+  "file": "en-6d370418.mp3",
+  "lang": "en",
+  "text": "That's the butterfly!"
+ },
+ {
+  "file": "pt-0b364f96.mp3",
+  "lang": "pt",
+  "text": "Essa é a borboleta!"
+ },
+ {
+  "file": "en-2ea20887.mp3",
+  "lang": "en",
+  "text": "That's the ladybug!"
+ },
+ {
+  "file": "pt-5c5fa36c.mp3",
+  "lang": "pt",
+  "text": "Essa é a joaninha!"
+ },
+ {
+  "file": "en-b5ec0079.mp3",
+  "lang": "en",
+  "text": "That's the bee!"
+ },
+ {
+  "file": "pt-86ad2bab.mp3",
+  "lang": "pt",
+  "text": "Essa é a abelha!"
+ },
+ {
+  "file": "en-676ea32e.mp3",
+  "lang": "en",
+  "text": "That's the snail!"
+ },
+ {
+  "file": "pt-a32a84d3.mp3",
+  "lang": "pt",
+  "text": "Esse é o caracol!"
+ },
+ {
+  "file": "enm-904e835a.mp3",
+  "lang": "enm",
+  "text": "Sunny Farm"
+ },
+ {
+  "file": "ptm-db8b7d3c.mp3",
+  "lang": "ptm",
+  "text": "Fazenda do Sol"
+ },
+ {
+  "file": "enm-8b49843d.mp3",
+  "lang": "enm",
+  "text": "Let's go to the farm!"
+ },
+ {
+  "file": "ptm-eb6b1a2d.mp3",
+  "lang": "ptm",
+  "text": "Vamos para a fazenda!"
+ },
+ {
+  "file": "enm-eb16cc02.mp3",
+  "lang": "enm",
+  "text": "Hi Mari! It's Nana!"
+ },
+ {
+  "file": "ptm-3fa023a9.mp3",
+  "lang": "ptm",
+  "text": "Oi Mari! É a Nana!"
+ },
+ {
+  "file": "enm-22a5cfb4.mp3",
+  "lang": "enm",
+  "text": "And Papa! Welcome to the farm!"
+ },
+ {
+  "file": "ptm-ba090c0a.mp3",
+  "lang": "ptm",
+  "text": "E o Papa! Bem-vinda à fazenda!"
+ },
+ {
+  "file": "enm-b7fae305.mp3",
+  "lang": "enm",
+  "text": "The animals are playing hide and seek. Let's find them!"
+ },
+ {
+  "file": "ptm-5b3e039e.mp3",
+  "lang": "ptm",
+  "text": "Os bichinhos estão brincando de esconde-esconde. Vamos achar eles!"
+ },
+ {
+  "file": "enm-aaa47fce.mp3",
+  "lang": "enm",
+  "text": "You found all the animals! Time for their dinner."
+ },
+ {
+  "file": "ptm-75f33841.mp3",
+  "lang": "ptm",
+  "text": "Você achou todos os bichinhos! Hora do jantar deles."
+ },
+ {
+  "file": "enm-40b1c827.mp3",
+  "lang": "enm",
+  "text": "Where is the cow?"
+ },
+ {
+  "file": "ptm-56398f77.mp3",
+  "lang": "ptm",
+  "text": "Cadê a vaca?"
+ },
+ {
+  "file": "enm-7e6f77fa.mp3",
+  "lang": "enm",
+  "text": "Where is the pig?"
+ },
+ {
+  "file": "ptm-90f3eb81.mp3",
+  "lang": "ptm",
+  "text": "Cadê o porco?"
+ },
+ {
+  "file": "enm-e8237deb.mp3",
+  "lang": "enm",
+  "text": "Where is the sheep?"
+ },
+ {
+  "file": "ptm-c67f7545.mp3",
+  "lang": "ptm",
+  "text": "Cadê a ovelha?"
+ },
+ {
+  "file": "enm-f3b542ee.mp3",
+  "lang": "enm",
+  "text": "Where is the chick?"
+ },
+ {
+  "file": "ptm-981659af.mp3",
+  "lang": "ptm",
+  "text": "Cadê o pintinho?"
+ },
+ {
+  "file": "enm-27288a6d.mp3",
+  "lang": "enm",
+  "text": "Where is the horse?"
+ },
+ {
+  "file": "ptm-430b4932.mp3",
+  "lang": "ptm",
+  "text": "Cadê o cavalo?"
+ },
+ {
+  "file": "enm-170817f7.mp3",
+  "lang": "enm",
+  "text": "Where is the duck?"
+ },
+ {
+  "file": "ptm-361abfdc.mp3",
+  "lang": "ptm",
+  "text": "Cadê o pato?"
+ },
+ {
+  "file": "enm-93c0df58.mp3",
+  "lang": "enm",
+  "text": "Where is the dog?"
+ },
+ {
+  "file": "ptm-3c13f2a1.mp3",
+  "lang": "ptm",
+  "text": "Cadê o cachorro?"
+ },
+ {
+  "file": "enm-b333ae9a.mp3",
+  "lang": "enm",
+  "text": "Where is the cat?"
+ },
+ {
+  "file": "ptm-0989db75.mp3",
+  "lang": "ptm",
+  "text": "Cadê o gato?"
+ },
+ {
+  "file": "enm-b19121e3.mp3",
+  "lang": "enm",
+  "text": "Who says moo?"
+ },
+ {
+  "file": "ptm-3b376d50.mp3",
+  "lang": "ptm",
+  "text": "Quem faz muuu?"
+ },
+ {
+  "file": "enm-76bb3f16.mp3",
+  "lang": "enm",
+  "text": "Who says oink oink?"
+ },
+ {
+  "file": "ptm-9745a328.mp3",
+  "lang": "ptm",
+  "text": "Quem faz óinc óinc?"
+ },
+ {
+  "file": "enm-f6bbddd8.mp3",
+  "lang": "enm",
+  "text": "Who says baa?"
+ },
+ {
+  "file": "ptm-e3c5a195.mp3",
+  "lang": "ptm",
+  "text": "Quem faz méé?"
+ },
+ {
+  "file": "enm-52f7e538.mp3",
+  "lang": "enm",
+  "text": "Who says peep peep?"
+ },
+ {
+  "file": "ptm-bb72066e.mp3",
+  "lang": "ptm",
+  "text": "Quem faz piu piu?"
+ },
+ {
+  "file": "enm-35d8e33d.mp3",
+  "lang": "enm",
+  "text": "Who says neigh?"
+ },
+ {
+  "file": "ptm-fa692607.mp3",
+  "lang": "ptm",
+  "text": "Quem faz hiiinn?"
+ },
+ {
+  "file": "enm-60b5e6fc.mp3",
+  "lang": "enm",
+  "text": "Who says quack quack?"
+ },
+ {
+  "file": "ptm-046e0f82.mp3",
+  "lang": "ptm",
+  "text": "Quem faz quá quá?"
+ },
+ {
+  "file": "enm-c3525da2.mp3",
+  "lang": "enm",
+  "text": "Who says woof woof?"
+ },
+ {
+  "file": "ptm-3aee9172.mp3",
+  "lang": "ptm",
+  "text": "Quem faz au au?"
+ },
+ {
+  "file": "enm-8b8c1c06.mp3",
+  "lang": "enm",
+  "text": "Who says meow?"
+ },
+ {
+  "file": "ptm-c7f0f3a0.mp3",
+  "lang": "ptm",
+  "text": "Quem faz miau?"
+ },
+ {
+  "file": "enm-fc5a5a4b.mp3",
+  "lang": "enm",
+  "text": "Moo!"
+ },
+ {
+  "file": "ptm-2c152377.mp3",
+  "lang": "ptm",
+  "text": "Muuu!"
+ },
+ {
+  "file": "enm-a5c65f7a.mp3",
+  "lang": "enm",
+  "text": "Oink oink!"
+ },
+ {
+  "file": "ptm-d3b09815.mp3",
+  "lang": "ptm",
+  "text": "Óinc óinc!"
+ },
+ {
+  "file": "enm-66f08f14.mp3",
+  "lang": "enm",
+  "text": "Baa!"
+ },
+ {
+  "file": "ptm-82b5e6d0.mp3",
+  "lang": "ptm",
+  "text": "Méé!"
+ },
+ {
+  "file": "enm-8079a568.mp3",
+  "lang": "enm",
+  "text": "Peep peep!"
+ },
+ {
+  "file": "ptm-e1557007.mp3",
+  "lang": "ptm",
+  "text": "Piu piu!"
+ },
+ {
+  "file": "enm-659ce741.mp3",
+  "lang": "enm",
+  "text": "Neigh!"
+ },
+ {
+  "file": "ptm-fc2f89cc.mp3",
+  "lang": "ptm",
+  "text": "Hiiinn!"
+ },
+ {
+  "file": "enm-2fc6c064.mp3",
+  "lang": "enm",
+  "text": "Quack quack!"
+ },
+ {
+  "file": "ptm-d3db20cb.mp3",
+  "lang": "ptm",
+  "text": "Quá quá!"
+ },
+ {
+  "file": "enm-00fd4cbe.mp3",
+  "lang": "enm",
+  "text": "Woof woof!"
+ },
+ {
+  "file": "ptm-cc5bcefb.mp3",
+  "lang": "ptm",
+  "text": "Au au!"
+ },
+ {
+  "file": "enm-2eff009e.mp3",
+  "lang": "enm",
+  "text": "Meow!"
+ },
+ {
+  "file": "ptm-58ccb45f.mp3",
+  "lang": "ptm",
+  "text": "Miau!"
+ },
+ {
+  "file": "enm-df8b60a3.mp3",
+  "lang": "enm",
+  "text": "That's the cow!"
+ },
+ {
+  "file": "ptm-a30fdfa0.mp3",
+  "lang": "ptm",
+  "text": "Essa é a vaca!"
+ },
+ {
+  "file": "enm-88fff6aa.mp3",
+  "lang": "enm",
+  "text": "That's the pig!"
+ },
+ {
+  "file": "ptm-67c83f10.mp3",
+  "lang": "ptm",
+  "text": "Esse é o porco!"
+ },
+ {
+  "file": "enm-01336f0f.mp3",
+  "lang": "enm",
+  "text": "That's the sheep!"
+ },
+ {
+  "file": "ptm-0fe98042.mp3",
+  "lang": "ptm",
+  "text": "Essa é a ovelha!"
+ },
+ {
+  "file": "enm-3844e7ce.mp3",
+  "lang": "enm",
+  "text": "That's the chick!"
+ },
+ {
+  "file": "ptm-32490f04.mp3",
+  "lang": "ptm",
+  "text": "Esse é o pintinho!"
+ },
+ {
+  "file": "enm-da549f45.mp3",
+  "lang": "enm",
+  "text": "That's the horse!"
+ },
+ {
+  "file": "ptm-e3d1ee59.mp3",
+  "lang": "ptm",
+  "text": "Esse é o cavalo!"
+ },
+ {
+  "file": "enm-d94130db.mp3",
+  "lang": "enm",
+  "text": "That's the duck!"
+ },
+ {
+  "file": "ptm-7bba9bdb.mp3",
+  "lang": "ptm",
+  "text": "Esse é o pato!"
+ },
+ {
+  "file": "enm-991b20b8.mp3",
+  "lang": "enm",
+  "text": "That's the dog!"
+ },
+ {
+  "file": "ptm-9fc0431e.mp3",
+  "lang": "ptm",
+  "text": "Esse é o cachorro!"
+ },
+ {
+  "file": "enm-0be0d392.mp3",
+  "lang": "enm",
+  "text": "That's the cat!"
+ },
+ {
+  "file": "ptm-8787476e.mp3",
+  "lang": "ptm",
+  "text": "Esse é o gato!"
+ },
+ {
+  "file": "enm-c9f45b0f.mp3",
+  "lang": "enm",
+  "text": "Yay!"
+ },
+ {
+  "file": "ptm-fabd9fb1.mp3",
+  "lang": "ptm",
+  "text": "Eba!"
+ },
+ {
+  "file": "enm-13867b1f.mp3",
+  "lang": "enm",
+  "text": "Great job, Mari!"
+ },
+ {
+  "file": "ptm-d485d5ba.mp3",
+  "lang": "ptm",
+  "text": "Muito bem, Mari!"
+ },
+ {
+  "file": "enm-43315e77.mp3",
+  "lang": "enm",
+  "text": "You did it!"
+ },
+ {
+  "file": "ptm-71bd33e3.mp3",
+  "lang": "ptm",
+  "text": "Você conseguiu!"
+ },
+ {
+  "file": "enm-003cabf1.mp3",
+  "lang": "enm",
+  "text": "Wow, you're so smart!"
+ },
+ {
+  "file": "ptm-9f0b3149.mp3",
+  "lang": "ptm",
+  "text": "Uau, que esperta!"
+ },
+ {
+  "file": "enm-85938518.mp3",
+  "lang": "enm",
+  "text": "Hooray!"
+ },
+ {
+  "file": "ptm-075eae9f.mp3",
+  "lang": "ptm",
+  "text": "Viva!"
+ },
+ {
+  "file": "enm-bb7a5b66.mp3",
+  "lang": "enm",
+  "text": "Let's try again!"
+ },
+ {
+  "file": "ptm-3b6d754c.mp3",
+  "lang": "ptm",
+  "text": "Vamos tentar de novo!"
+ },
+ {
+  "file": "enm-ede59aa0.mp3",
+  "lang": "enm",
+  "text": "Look, here it is!"
+ },
+ {
+  "file": "ptm-02935624.mp3",
+  "lang": "ptm",
+  "text": "Olha, está aqui!"
+ },
+ {
+  "file": "enm-0c98b7ae.mp3",
+  "lang": "enm",
+  "text": "Hi Mari!"
+ },
+ {
+  "file": "ptm-6c5c8dfa.mp3",
+  "lang": "ptm",
+  "text": "Oi Mari!"
+ },
+ {
+  "file": "enm-cad45285.mp3",
+  "lang": "enm",
+  "text": "I love you, Mari!"
+ },
+ {
+  "file": "ptm-f451b9e0.mp3",
+  "lang": "ptm",
+  "text": "Eu te amo, Mari!"
+ },
+ {
+  "file": "enm-656b347b.mp3",
+  "lang": "enm",
+  "text": "This is fun!"
+ },
+ {
+  "file": "ptm-bde20636.mp3",
+  "lang": "ptm",
+  "text": "Que divertido!"
+ },
+ {
+  "file": "enm-446795b3.mp3",
+  "lang": "enm",
+  "text": "You got a sticker!"
+ },
+ {
+  "file": "ptm-1c799d37.mp3",
+  "lang": "ptm",
+  "text": "Você ganhou uma figurinha!"
+ },
+ {
+  "file": "enm-b8a0df2e.mp3",
+  "lang": "enm",
+  "text": "Bye bye! See you soon!"
+ },
+ {
+  "file": "ptm-2167d27d.mp3",
+  "lang": "ptm",
+  "text": "Tchau tchau! Até logo!"
+ },
+ {
+  "file": "enm-8e40ae78.mp3",
+  "lang": "enm",
+  "text": "One!"
+ },
+ {
+  "file": "ptm-53cc4ded.mp3",
+  "lang": "ptm",
+  "text": "Um!"
+ },
+ {
+  "file": "enm-518125e6.mp3",
+  "lang": "enm",
+  "text": "Two!"
+ },
+ {
+  "file": "ptm-6ac39500.mp3",
+  "lang": "ptm",
+  "text": "Dois!"
+ },
+ {
+  "file": "enm-b09c11c8.mp3",
+  "lang": "enm",
+  "text": "Three!"
+ },
+ {
+  "file": "ptm-0fafedc0.mp3",
+  "lang": "ptm",
+  "text": "Três!"
+ },
+ {
+  "file": "enm-21ba04fa.mp3",
+  "lang": "enm",
+  "text": "Four!"
+ },
+ {
+  "file": "ptm-ac255c6b.mp3",
+  "lang": "ptm",
+  "text": "Quatro!"
+ },
+ {
+  "file": "enm-1c6cc586.mp3",
+  "lang": "enm",
+  "text": "Five!"
+ },
+ {
+  "file": "ptm-eb550f9f.mp3",
+  "lang": "ptm",
+  "text": "Cinco!"
+ },
+ {
+  "file": "enm-0ab5d44e.mp3",
+  "lang": "enm",
+  "text": "Corner Market"
+ },
+ {
+  "file": "ptm-969a48d6.mp3",
+  "lang": "ptm",
+  "text": "Mercadinho"
+ },
+ {
+  "file": "enm-e2c516c9.mp3",
+  "lang": "enm",
+  "text": "Let's go to the market!"
+ },
+ {
+  "file": "ptm-29f4f260.mp3",
+  "lang": "ptm",
+  "text": "Vamos para o mercadinho!"
+ },
+ {
+  "file": "enm-9e0b4aca.mp3",
+  "lang": "enm",
+  "text": "Hi Mari! It's Daddy!"
+ },
+ {
+  "file": "ptm-35c819b6.mp3",
+  "lang": "ptm",
+  "text": "Oi Mari! É o papai!"
+ },
+ {
+  "file": "enm-470aa177.mp3",
+  "lang": "enm",
+  "text": "Let's go shopping for a yummy fruit salad!"
+ },
+ {
+  "file": "ptm-092e702b.mp3",
+  "lang": "ptm",
+  "text": "Vamos fazer compras para uma salada de frutas gostosa!"
+ },
+ {
+  "file": "enm-4e398fc7.mp3",
+  "lang": "enm",
+  "text": "Our basket is full! Yummy fruit salad! Thank you, Mari!"
+ },
+ {
+  "file": "ptm-51871fa6.mp3",
+  "lang": "ptm",
+  "text": "A cesta está cheia! Que salada de frutas gostosa! Obrigado, Mari!"
+ },
+ {
+  "file": "enm-3403ab9b.mp3",
+  "lang": "enm",
+  "text": "Can you tap the apple?"
+ },
+ {
+  "file": "ptm-bda1b74c.mp3",
+  "lang": "ptm",
+  "text": "Toque na maçã!"
+ },
+ {
+  "file": "enm-3d2d0cc0.mp3",
+  "lang": "enm",
+  "text": "Can you tap the banana?"
+ },
+ {
+  "file": "ptm-5942f373.mp3",
+  "lang": "ptm",
+  "text": "Toque na banana!"
+ },
+ {
+  "file": "enm-96c62d79.mp3",
+  "lang": "enm",
+  "text": "Can you tap the orange?"
+ },
+ {
+  "file": "ptm-85d92d7d.mp3",
+  "lang": "ptm",
+  "text": "Toque na laranja!"
+ },
+ {
+  "file": "enm-456d159c.mp3",
+  "lang": "enm",
+  "text": "Can you tap the strawberry?"
+ },
+ {
+  "file": "ptm-62fcd911.mp3",
+  "lang": "ptm",
+  "text": "Toque no morango!"
+ },
+ {
+  "file": "enm-ca8080a3.mp3",
+  "lang": "enm",
+  "text": "Can you tap the pear?"
+ },
+ {
+  "file": "ptm-5c8e8eea.mp3",
+  "lang": "ptm",
+  "text": "Toque na pera!"
+ },
+ {
+  "file": "enm-42791361.mp3",
+  "lang": "enm",
+  "text": "Can you tap the watermelon?"
+ },
+ {
+  "file": "ptm-c0bac1ec.mp3",
+  "lang": "ptm",
+  "text": "Toque na melancia!"
+ },
+ {
+  "file": "enm-39edffce.mp3",
+  "lang": "enm",
+  "text": "Let's count the apples! Tap each one."
+ },
+ {
+  "file": "ptm-411470bf.mp3",
+  "lang": "ptm",
+  "text": "Vamos contar as maçãs! Toque em cada uma."
+ },
+ {
+  "file": "enm-31b15b9f.mp3",
+  "lang": "enm",
+  "text": "Let's count the bananas! Tap each one."
+ },
+ {
+  "file": "ptm-3ed1d478.mp3",
+  "lang": "ptm",
+  "text": "Vamos contar as bananas! Toque em cada uma."
+ },
+ {
+  "file": "enm-636ca848.mp3",
+  "lang": "enm",
+  "text": "Let's count the oranges! Tap each one."
+ },
+ {
+  "file": "ptm-3b7305da.mp3",
+  "lang": "ptm",
+  "text": "Vamos contar as laranjas! Toque em cada uma."
+ },
+ {
+  "file": "enm-de0bd7f2.mp3",
+  "lang": "enm",
+  "text": "Let's count the strawberries! Tap each one."
+ },
+ {
+  "file": "ptm-fff1a255.mp3",
+  "lang": "ptm",
+  "text": "Vamos contar os morangos! Toque em cada um."
+ },
+ {
+  "file": "enm-ce73bcb6.mp3",
+  "lang": "enm",
+  "text": "Let's count the pears! Tap each one."
+ },
+ {
+  "file": "ptm-8ed03e35.mp3",
+  "lang": "ptm",
+  "text": "Vamos contar as peras! Toque em cada uma."
+ },
+ {
+  "file": "enm-8d8c79d0.mp3",
+  "lang": "enm",
+  "text": "Let's count the watermelons! Tap each one."
+ },
+ {
+  "file": "ptm-cce201af.mp3",
+  "lang": "ptm",
+  "text": "Vamos contar as melancias! Toque em cada uma."
+ },
+ {
+  "file": "enm-f557ac7a.mp3",
+  "lang": "enm",
+  "text": "That's the apple!"
+ },
+ {
+  "file": "ptm-496fe2b3.mp3",
+  "lang": "ptm",
+  "text": "Essa é a maçã!"
+ },
+ {
+  "file": "enm-b16635a3.mp3",
+  "lang": "enm",
+  "text": "That's the banana!"
+ },
+ {
+  "file": "ptm-c4326104.mp3",
+  "lang": "ptm",
+  "text": "Essa é a banana!"
+ },
+ {
+  "file": "enm-69181dbe.mp3",
+  "lang": "enm",
+  "text": "That's the orange!"
+ },
+ {
+  "file": "ptm-e14d896c.mp3",
+  "lang": "ptm",
+  "text": "Essa é a laranja!"
+ },
+ {
+  "file": "enm-69d99187.mp3",
+  "lang": "enm",
+  "text": "That's the strawberry!"
+ },
+ {
+  "file": "ptm-86ae3e2c.mp3",
+  "lang": "ptm",
+  "text": "Esse é o morango!"
+ },
+ {
+  "file": "enm-d50b8564.mp3",
+  "lang": "enm",
+  "text": "That's the pear!"
+ },
+ {
+  "file": "ptm-45fc45c5.mp3",
+  "lang": "ptm",
+  "text": "Essa é a pera!"
+ },
+ {
+  "file": "enm-f4f09de2.mp3",
+  "lang": "enm",
+  "text": "That's the watermelon!"
+ },
+ {
+  "file": "ptm-05ea444b.mp3",
+  "lang": "ptm",
+  "text": "Essa é a melancia!"
+ },
+ {
+  "file": "enm-9c8975f6.mp3",
+  "lang": "enm",
+  "text": "Two apples! Great counting!"
+ },
+ {
+  "file": "ptm-f24fe602.mp3",
+  "lang": "ptm",
+  "text": "Duas maçãs! Muito bem contado!"
+ },
+ {
+  "file": "enm-47e1796c.mp3",
+  "lang": "enm",
+  "text": "Three apples! Great counting!"
+ },
+ {
+  "file": "ptm-2fe596f8.mp3",
+  "lang": "ptm",
+  "text": "Três maçãs! Muito bem contado!"
+ },
+ {
+  "file": "enm-73937cfa.mp3",
+  "lang": "enm",
+  "text": "Four apples! Great counting!"
+ },
+ {
+  "file": "ptm-6896ef49.mp3",
+  "lang": "ptm",
+  "text": "Quatro maçãs! Muito bem contado!"
+ },
+ {
+  "file": "enm-cd577356.mp3",
+  "lang": "enm",
+  "text": "Five apples! Great counting!"
+ },
+ {
+  "file": "ptm-b3155acd.mp3",
+  "lang": "ptm",
+  "text": "Cinco maçãs! Muito bem contado!"
+ },
+ {
+  "file": "enm-6b874863.mp3",
+  "lang": "enm",
+  "text": "Which basket has one apple?"
+ },
+ {
+  "file": "ptm-d7d8d94c.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem uma maçã?"
+ },
+ {
+  "file": "enm-5c6228ee.mp3",
+  "lang": "enm",
+  "text": "Which basket has two apples?"
+ },
+ {
+  "file": "ptm-63be3c93.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem duas maçãs?"
+ },
+ {
+  "file": "enm-2016aa00.mp3",
+  "lang": "enm",
+  "text": "Which basket has three apples?"
+ },
+ {
+  "file": "ptm-4c05a929.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem três maçãs?"
+ },
+ {
+  "file": "enm-5b11e198.mp3",
+  "lang": "enm",
+  "text": "Which basket has four apples?"
+ },
+ {
+  "file": "ptm-7f531312.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem quatro maçãs?"
+ },
+ {
+  "file": "enm-0021e1e0.mp3",
+  "lang": "enm",
+  "text": "Which basket has five apples?"
+ },
+ {
+  "file": "ptm-dbd0594e.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem cinco maçãs?"
+ },
+ {
+  "file": "enm-28c90c75.mp3",
+  "lang": "enm",
+  "text": "That one has one!"
+ },
+ {
+  "file": "ptm-759e8836.mp3",
+  "lang": "ptm",
+  "text": "Essa tem uma!"
+ },
+ {
+  "file": "enm-9ff9fa57.mp3",
+  "lang": "enm",
+  "text": "That one has two!"
+ },
+ {
+  "file": "ptm-c19b52fc.mp3",
+  "lang": "ptm",
+  "text": "Essa tem duas!"
+ },
+ {
+  "file": "enm-f3c5d3ed.mp3",
+  "lang": "enm",
+  "text": "That one has three!"
+ },
+ {
+  "file": "ptm-def87e9a.mp3",
+  "lang": "ptm",
+  "text": "Essa tem três!"
+ },
+ {
+  "file": "enm-81254785.mp3",
+  "lang": "enm",
+  "text": "That one has four!"
+ },
+ {
+  "file": "ptm-09d32931.mp3",
+  "lang": "ptm",
+  "text": "Essa tem quatro!"
+ },
+ {
+  "file": "enm-9386cbfd.mp3",
+  "lang": "enm",
+  "text": "That one has five!"
+ },
+ {
+  "file": "ptm-c94af1f1.mp3",
+  "lang": "ptm",
+  "text": "Essa tem cinco!"
+ },
+ {
+  "file": "enm-39295435.mp3",
+  "lang": "enm",
+  "text": "Two bananas! Great counting!"
+ },
+ {
+  "file": "ptm-98456dd5.mp3",
+  "lang": "ptm",
+  "text": "Duas bananas! Muito bem contado!"
+ },
+ {
+  "file": "enm-c6c8549b.mp3",
+  "lang": "enm",
+  "text": "Three bananas! Great counting!"
+ },
+ {
+  "file": "ptm-5df7d5e7.mp3",
+  "lang": "ptm",
+  "text": "Três bananas! Muito bem contado!"
+ },
+ {
+  "file": "enm-8b4e10f1.mp3",
+  "lang": "enm",
+  "text": "Four bananas! Great counting!"
+ },
+ {
+  "file": "ptm-fcf4532e.mp3",
+  "lang": "ptm",
+  "text": "Quatro bananas! Muito bem contado!"
+ },
+ {
+  "file": "enm-065d6295.mp3",
+  "lang": "enm",
+  "text": "Five bananas! Great counting!"
+ },
+ {
+  "file": "ptm-4e07a8d2.mp3",
+  "lang": "ptm",
+  "text": "Cinco bananas! Muito bem contado!"
+ },
+ {
+  "file": "enm-134cd088.mp3",
+  "lang": "enm",
+  "text": "Which basket has one banana?"
+ },
+ {
+  "file": "ptm-6a830e37.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem uma banana?"
+ },
+ {
+  "file": "enm-b85a68df.mp3",
+  "lang": "enm",
+  "text": "Which basket has two bananas?"
+ },
+ {
+  "file": "ptm-adcb903e.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem duas bananas?"
+ },
+ {
+  "file": "enm-ca57a651.mp3",
+  "lang": "enm",
+  "text": "Which basket has three bananas?"
+ },
+ {
+  "file": "ptm-c6228d48.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem três bananas?"
+ },
+ {
+  "file": "enm-11303549.mp3",
+  "lang": "enm",
+  "text": "Which basket has four bananas?"
+ },
+ {
+  "file": "ptm-e8bb7c4f.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem quatro bananas?"
+ },
+ {
+  "file": "enm-98eb99b1.mp3",
+  "lang": "enm",
+  "text": "Which basket has five bananas?"
+ },
+ {
+  "file": "ptm-53879beb.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem cinco bananas?"
+ },
+ {
+  "file": "enm-72aac9a2.mp3",
+  "lang": "enm",
+  "text": "Two oranges! Great counting!"
+ },
+ {
+  "file": "ptm-2cbf9e03.mp3",
+  "lang": "ptm",
+  "text": "Duas laranjas! Muito bem contado!"
+ },
+ {
+  "file": "enm-62ba6a24.mp3",
+  "lang": "enm",
+  "text": "Three oranges! Great counting!"
+ },
+ {
+  "file": "ptm-7ff13d51.mp3",
+  "lang": "ptm",
+  "text": "Três laranjas! Muito bem contado!"
+ },
+ {
+  "file": "enm-50f0391e.mp3",
+  "lang": "enm",
+  "text": "Four oranges! Great counting!"
+ },
+ {
+  "file": "ptm-9c5d059e.mp3",
+  "lang": "ptm",
+  "text": "Quatro laranjas! Muito bem contado!"
+ },
+ {
+  "file": "enm-6e79aa02.mp3",
+  "lang": "enm",
+  "text": "Five oranges! Great counting!"
+ },
+ {
+  "file": "ptm-7274d2aa.mp3",
+  "lang": "ptm",
+  "text": "Cinco laranjas! Muito bem contado!"
+ },
+ {
+  "file": "enm-142cf1c1.mp3",
+  "lang": "enm",
+  "text": "Which basket has one orange?"
+ },
+ {
+  "file": "ptm-436f2c69.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem uma laranja?"
+ },
+ {
+  "file": "enm-aec13730.mp3",
+  "lang": "enm",
+  "text": "Which basket has two oranges?"
+ },
+ {
+  "file": "ptm-3214d44c.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem duas laranjas?"
+ },
+ {
+  "file": "enm-a115c4f6.mp3",
+  "lang": "enm",
+  "text": "Which basket has three oranges?"
+ },
+ {
+  "file": "ptm-7e2e2792.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem três laranjas?"
+ },
+ {
+  "file": "enm-7b7990ee.mp3",
+  "lang": "enm",
+  "text": "Which basket has four oranges?"
+ },
+ {
+  "file": "ptm-297c73d7.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem quatro laranjas?"
+ },
+ {
+  "file": "enm-616805d6.mp3",
+  "lang": "enm",
+  "text": "Which basket has five oranges?"
+ },
+ {
+  "file": "ptm-a3336abb.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem cinco laranjas?"
+ },
+ {
+  "file": "enm-8a0f488a.mp3",
+  "lang": "enm",
+  "text": "Two strawberries! Great counting!"
+ },
+ {
+  "file": "ptm-4a36edcf.mp3",
+  "lang": "ptm",
+  "text": "Dois morangos! Muito bem contado!"
+ },
+ {
+  "file": "enm-1a6de088.mp3",
+  "lang": "enm",
+  "text": "Three strawberries! Great counting!"
+ },
+ {
+  "file": "ptm-ce309d0f.mp3",
+  "lang": "ptm",
+  "text": "Três morangos! Muito bem contado!"
+ },
+ {
+  "file": "enm-e0368a7e.mp3",
+  "lang": "enm",
+  "text": "Four strawberries! Great counting!"
+ },
+ {
+  "file": "ptm-c3de1e0c.mp3",
+  "lang": "ptm",
+  "text": "Quatro morangos! Muito bem contado!"
+ },
+ {
+  "file": "enm-ad422e6a.mp3",
+  "lang": "enm",
+  "text": "Five strawberries! Great counting!"
+ },
+ {
+  "file": "ptm-c7a0bbc0.mp3",
+  "lang": "ptm",
+  "text": "Cinco morangos! Muito bem contado!"
+ },
+ {
+  "file": "enm-eab66994.mp3",
+  "lang": "enm",
+  "text": "Which basket has one strawberry?"
+ },
+ {
+  "file": "ptm-7eba3cde.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem um morango?"
+ },
+ {
+  "file": "enm-c10af0e2.mp3",
+  "lang": "enm",
+  "text": "Which basket has two strawberries?"
+ },
+ {
+  "file": "ptm-b1017c68.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem dois morangos?"
+ },
+ {
+  "file": "enm-a482956c.mp3",
+  "lang": "enm",
+  "text": "Which basket has three strawberries?"
+ },
+ {
+  "file": "ptm-bf6cb420.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem três morangos?"
+ },
+ {
+  "file": "enm-35a50e24.mp3",
+  "lang": "enm",
+  "text": "Which basket has four strawberries?"
+ },
+ {
+  "file": "ptm-74c3c465.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem quatro morangos?"
+ },
+ {
+  "file": "enm-ab733fcc.mp3",
+  "lang": "enm",
+  "text": "Which basket has five strawberries?"
+ },
+ {
+  "file": "ptm-a4f4fe81.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem cinco morangos?"
+ },
+ {
+  "file": "ptm-c2133553.mp3",
+  "lang": "ptm",
+  "text": "Essa tem um!"
+ },
+ {
+  "file": "ptm-4f1b0086.mp3",
+  "lang": "ptm",
+  "text": "Essa tem dois!"
+ },
+ {
+  "file": "enm-49015adc.mp3",
+  "lang": "enm",
+  "text": "Two pears! Great counting!"
+ },
+ {
+  "file": "ptm-0c283f9c.mp3",
+  "lang": "ptm",
+  "text": "Duas peras! Muito bem contado!"
+ },
+ {
+  "file": "enm-7f5e3d42.mp3",
+  "lang": "enm",
+  "text": "Three pears! Great counting!"
+ },
+ {
+  "file": "ptm-4c63af9e.mp3",
+  "lang": "ptm",
+  "text": "Três peras! Muito bem contado!"
+ },
+ {
+  "file": "enm-e57766a0.mp3",
+  "lang": "enm",
+  "text": "Four pears! Great counting!"
+ },
+ {
+  "file": "ptm-7006cba7.mp3",
+  "lang": "ptm",
+  "text": "Quatro peras! Muito bem contado!"
+ },
+ {
+  "file": "enm-a7cd173c.mp3",
+  "lang": "enm",
+  "text": "Five pears! Great counting!"
+ },
+ {
+  "file": "ptm-d79c8eb3.mp3",
+  "lang": "ptm",
+  "text": "Cinco peras! Muito bem contado!"
+ },
+ {
+  "file": "enm-fe94b14b.mp3",
+  "lang": "enm",
+  "text": "Which basket has one pear?"
+ },
+ {
+  "file": "ptm-5f2a70ca.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem uma pera?"
+ },
+ {
+  "file": "enm-d8b7cac6.mp3",
+  "lang": "enm",
+  "text": "Which basket has two pears?"
+ },
+ {
+  "file": "ptm-a91a0035.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem duas peras?"
+ },
+ {
+  "file": "enm-cab3d4f8.mp3",
+  "lang": "enm",
+  "text": "Which basket has three pears?"
+ },
+ {
+  "file": "ptm-15945817.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem três peras?"
+ },
+ {
+  "file": "enm-11a1d990.mp3",
+  "lang": "enm",
+  "text": "Which basket has four pears?"
+ },
+ {
+  "file": "ptm-eb77fce0.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem quatro peras?"
+ },
+ {
+  "file": "enm-fda2b9d8.mp3",
+  "lang": "enm",
+  "text": "Which basket has five pears?"
+ },
+ {
+  "file": "ptm-4c0ac524.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem cinco peras?"
+ },
+ {
+  "file": "enm-2efd8666.mp3",
+  "lang": "enm",
+  "text": "Two watermelons! Great counting!"
+ },
+ {
+  "file": "ptm-fd03faf2.mp3",
+  "lang": "ptm",
+  "text": "Duas melancias! Muito bem contado!"
+ },
+ {
+  "file": "enm-22383478.mp3",
+  "lang": "enm",
+  "text": "Three watermelons! Great counting!"
+ },
+ {
+  "file": "ptm-bd76bde0.mp3",
+  "lang": "ptm",
+  "text": "Três melancias! Muito bem contado!"
+ },
+ {
+  "file": "enm-f6ca4c12.mp3",
+  "lang": "enm",
+  "text": "Four watermelons! Great counting!"
+ },
+ {
+  "file": "ptm-7142e961.mp3",
+  "lang": "ptm",
+  "text": "Quatro melancias! Muito bem contado!"
+ },
+ {
+  "file": "enm-aa43dbc6.mp3",
+  "lang": "enm",
+  "text": "Five watermelons! Great counting!"
+ },
+ {
+  "file": "ptm-3cd5d055.mp3",
+  "lang": "ptm",
+  "text": "Cinco melancias! Muito bem contado!"
+ },
+ {
+  "file": "enm-e14ae909.mp3",
+  "lang": "enm",
+  "text": "Which basket has one watermelon?"
+ },
+ {
+  "file": "ptm-8fd444a4.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem uma melancia?"
+ },
+ {
+  "file": "enm-bf12eb80.mp3",
+  "lang": "enm",
+  "text": "Which basket has two watermelons?"
+ },
+ {
+  "file": "ptm-24e7fc03.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem duas melancias?"
+ },
+ {
+  "file": "enm-12d7858e.mp3",
+  "lang": "enm",
+  "text": "Which basket has three watermelons?"
+ },
+ {
+  "file": "ptm-f157d271.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem três melancias?"
+ },
+ {
+  "file": "enm-cc3b80c6.mp3",
+  "lang": "enm",
+  "text": "Which basket has four watermelons?"
+ },
+ {
+  "file": "ptm-863b440a.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem quatro melancias?"
+ },
+ {
+  "file": "enm-53cafa6e.mp3",
+  "lang": "enm",
+  "text": "Which basket has five watermelons?"
+ },
+ {
+  "file": "ptm-1f1d90c6.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem cinco melancias?"
+ },
+ {
+  "file": "enm-5aafa52f.mp3",
+  "lang": "enm",
+  "text": "Grandpa's Fishing Dock"
+ },
+ {
+  "file": "ptm-44fd1ee2.mp3",
+  "lang": "ptm",
+  "text": "Cais do Vovô"
+ },
+ {
+  "file": "enm-f63b702e.mp3",
+  "lang": "enm",
+  "text": "Let's go fishing with Grandpa!"
+ },
+ {
+  "file": "ptm-243f3d34.mp3",
+  "lang": "ptm",
+  "text": "Vamos pescar com o vovô!"
+ },
+ {
+  "file": "enm-b2808681.mp3",
+  "lang": "enm",
+  "text": "Hi Mari! It's Grandpa! Want to go fishing?"
+ },
+ {
+  "file": "ptm-adfc3e79.mp3",
+  "lang": "ptm",
+  "text": "Oi Mari! É o vovô! Vamos pescar?"
+ },
+ {
+  "file": "enm-7c585679.mp3",
+  "lang": "enm",
+  "text": "And Mimi! Welcome to the dock!"
+ },
+ {
+  "file": "ptm-529c5fb3.mp3",
+  "lang": "ptm",
+  "text": "E a Mimi! Bem-vinda ao cais!"
+ },
+ {
+  "file": "enm-2e65b56c.mp3",
+  "lang": "enm",
+  "text": "I'll hold the fishing rod. You pick the fish!"
+ },
+ {
+  "file": "ptm-092f7eb7.mp3",
+  "lang": "ptm",
+  "text": "Eu seguro a vara de pescar. Você escolhe o peixe!"
+ },
+ {
+  "file": "enm-0131ab0f.mp3",
+  "lang": "enm",
+  "text": "What a great catch! Now the fish swim back home. Bye bye, fish!"
+ },
+ {
+  "file": "ptm-82b65a99.mp3",
+  "lang": "ptm",
+  "text": "Que pescaria boa! Agora os peixinhos voltam para casa. Tchau, peixinhos!"
+ },
+ {
+  "file": "enm-e8d74bb3.mp3",
+  "lang": "enm",
+  "text": "Catch the red fish!"
+ },
+ {
+  "file": "ptm-08369301.mp3",
+  "lang": "ptm",
+  "text": "Pegue o peixe vermelho!"
+ },
+ {
+  "file": "enm-f1a78d96.mp3",
+  "lang": "enm",
+  "text": "Catch the blue fish!"
+ },
+ {
+  "file": "ptm-f5884b33.mp3",
+  "lang": "ptm",
+  "text": "Pegue o peixe azul!"
+ },
+ {
+  "file": "enm-ef327ef6.mp3",
+  "lang": "enm",
+  "text": "Catch the yellow fish!"
+ },
+ {
+  "file": "ptm-94e6f946.mp3",
+  "lang": "ptm",
+  "text": "Pegue o peixe amarelo!"
+ },
+ {
+  "file": "enm-3dd826f3.mp3",
+  "lang": "enm",
+  "text": "Catch the green fish!"
+ },
+ {
+  "file": "ptm-2548db13.mp3",
+  "lang": "ptm",
+  "text": "Pegue o peixe verde!"
+ },
+ {
+  "file": "enm-9e16ffc8.mp3",
+  "lang": "enm",
+  "text": "Catch the orange fish!"
+ },
+ {
+  "file": "ptm-04f795d6.mp3",
+  "lang": "ptm",
+  "text": "Pegue o peixe laranja!"
+ },
+ {
+  "file": "enm-57fe6620.mp3",
+  "lang": "enm",
+  "text": "Catch the purple fish!"
+ },
+ {
+  "file": "ptm-d516f31b.mp3",
+  "lang": "ptm",
+  "text": "Pegue o peixe roxo!"
+ },
+ {
+  "file": "enm-feac362a.mp3",
+  "lang": "enm",
+  "text": "Catch the pink fish!"
+ },
+ {
+  "file": "ptm-5ac86da8.mp3",
+  "lang": "ptm",
+  "text": "Pegue o peixe rosa!"
+ },
+ {
+  "file": "enm-248adc42.mp3",
+  "lang": "enm",
+  "text": "Catch the big fish!"
+ },
+ {
+  "file": "ptm-10c81d82.mp3",
+  "lang": "ptm",
+  "text": "Pegue o peixe grande!"
+ },
+ {
+  "file": "enm-92dac666.mp3",
+  "lang": "enm",
+  "text": "Catch the little fish!"
+ },
+ {
+  "file": "ptm-6ae58f44.mp3",
+  "lang": "ptm",
+  "text": "Pegue o peixe pequeno!"
+ },
+ {
+  "file": "enm-5dbfaebf.mp3",
+  "lang": "enm",
+  "text": "Let's count the fish! Tap each one."
+ },
+ {
+  "file": "ptm-7bc5232b.mp3",
+  "lang": "ptm",
+  "text": "Vamos contar os peixes! Toque em cada um."
+ },
+ {
+  "file": "enm-c9ec8847.mp3",
+  "lang": "enm",
+  "text": "Two fish! Great counting!"
+ },
+ {
+  "file": "ptm-ad025b25.mp3",
+  "lang": "ptm",
+  "text": "Dois peixes! Muito bem contado!"
+ },
+ {
+  "file": "enm-cc888519.mp3",
+  "lang": "enm",
+  "text": "Three fish! Great counting!"
+ },
+ {
+  "file": "ptm-c364f465.mp3",
+  "lang": "ptm",
+  "text": "Três peixes! Muito bem contado!"
+ },
+ {
+  "file": "enm-58c1f463.mp3",
+  "lang": "enm",
+  "text": "Four fish! Great counting!"
+ },
+ {
+  "file": "ptm-faa9421e.mp3",
+  "lang": "ptm",
+  "text": "Quatro peixes! Muito bem contado!"
+ },
+ {
+  "file": "enm-f0f74527.mp3",
+  "lang": "enm",
+  "text": "Five fish! Great counting!"
+ },
+ {
+  "file": "ptm-aea3cb9a.mp3",
+  "lang": "ptm",
+  "text": "Cinco peixes! Muito bem contado!"
+ },
+ {
+  "file": "enm-fbc29c5d.mp3",
+  "lang": "enm",
+  "text": "Which bucket has one fish?"
+ },
+ {
+  "file": "ptm-2f6e6644.mp3",
+  "lang": "ptm",
+  "text": "Qual baldinho tem um peixe?"
+ },
+ {
+  "file": "enm-d360b297.mp3",
+  "lang": "enm",
+  "text": "Which bucket has two fish?"
+ },
+ {
+  "file": "ptm-8c6197b6.mp3",
+  "lang": "ptm",
+  "text": "Qual baldinho tem dois peixes?"
+ },
+ {
+  "file": "enm-8bf75585.mp3",
+  "lang": "enm",
+  "text": "Which bucket has three fish?"
+ },
+ {
+  "file": "ptm-41e20f4e.mp3",
+  "lang": "ptm",
+  "text": "Qual baldinho tem três peixes?"
+ },
+ {
+  "file": "enm-d5ae0ff5.mp3",
+  "lang": "enm",
+  "text": "Which bucket has four fish?"
+ },
+ {
+  "file": "ptm-9b5b0a37.mp3",
+  "lang": "ptm",
+  "text": "Qual baldinho tem quatro peixes?"
+ },
+ {
+  "file": "enm-b10eea6d.mp3",
+  "lang": "enm",
+  "text": "Which bucket has five fish?"
+ },
+ {
+  "file": "ptm-d0aa53db.mp3",
+  "lang": "ptm",
+  "text": "Qual baldinho tem cinco peixes?"
+ },
+ {
+  "file": "ptm-e178664f.mp3",
+  "lang": "ptm",
+  "text": "Esse tem um!"
+ },
+ {
+  "file": "ptm-7d2e4092.mp3",
+  "lang": "ptm",
+  "text": "Esse tem dois!"
+ },
+ {
+  "file": "ptm-e66c19ee.mp3",
+  "lang": "ptm",
+  "text": "Esse tem três!"
+ },
+ {
+  "file": "ptm-34772ab5.mp3",
+  "lang": "ptm",
+  "text": "Esse tem quatro!"
+ },
+ {
+  "file": "ptm-7ef380b5.mp3",
+  "lang": "ptm",
+  "text": "Esse tem cinco!"
+ },
+ {
+  "file": "enm-dd2d7ad5.mp3",
+  "lang": "enm",
+  "text": "That's the red fish!"
+ },
+ {
+  "file": "ptm-c572cec4.mp3",
+  "lang": "ptm",
+  "text": "Esse é o peixe vermelho!"
+ },
+ {
+  "file": "enm-3e0bce04.mp3",
+  "lang": "enm",
+  "text": "That's the blue fish!"
+ },
+ {
+  "file": "ptm-776d8c5a.mp3",
+  "lang": "ptm",
+  "text": "Esse é o peixe azul!"
+ },
+ {
+  "file": "enm-dbbec868.mp3",
+  "lang": "enm",
+  "text": "That's the yellow fish!"
+ },
+ {
+  "file": "ptm-60eb0b31.mp3",
+  "lang": "ptm",
+  "text": "Esse é o peixe amarelo!"
+ },
+ {
+  "file": "enm-915d90b5.mp3",
+  "lang": "enm",
+  "text": "That's the green fish!"
+ },
+ {
+  "file": "ptm-dd32d130.mp3",
+  "lang": "ptm",
+  "text": "Esse é o peixe verde!"
+ },
+ {
+  "file": "enm-639a6d42.mp3",
+  "lang": "enm",
+  "text": "That's the orange fish!"
+ },
+ {
+  "file": "ptm-c3845b41.mp3",
+  "lang": "ptm",
+  "text": "Esse é o peixe laranja!"
+ },
+ {
+  "file": "enm-8d8d93fe.mp3",
+  "lang": "enm",
+  "text": "That's the purple fish!"
+ },
+ {
+  "file": "ptm-365e5ece.mp3",
+  "lang": "ptm",
+  "text": "Esse é o peixe roxo!"
+ },
+ {
+  "file": "enm-9634c3a4.mp3",
+  "lang": "enm",
+  "text": "That's the pink fish!"
+ },
+ {
+  "file": "ptm-18a2fa9d.mp3",
+  "lang": "ptm",
+  "text": "Esse é o peixe rosa!"
+ },
+ {
+  "file": "enm-7c8549fd.mp3",
+  "lang": "enm",
+  "text": "Sunny Beach"
+ },
+ {
+  "file": "ptm-53b7e4ce.mp3",
+  "lang": "ptm",
+  "text": "Praia do Sol"
+ },
+ {
+  "file": "enm-28dd2a10.mp3",
+  "lang": "enm",
+  "text": "Let's go to the beach!"
+ },
+ {
+  "file": "ptm-bd5cd7fb.mp3",
+  "lang": "ptm",
+  "text": "Vamos para a praia!"
+ },
+ {
+  "file": "enm-29f8996c.mp3",
+  "lang": "enm",
+  "text": "Hi Mari! It's Uncle Paulo!"
+ },
+ {
+  "file": "ptm-60a8c32a.mp3",
+  "lang": "ptm",
+  "text": "Oi Mari! É o tio Paulo!"
+ },
+ {
+  "file": "enm-01d6a01e.mp3",
+  "lang": "enm",
+  "text": "And Aunt Aimee! Welcome to the beach!"
+ },
+ {
+  "file": "ptm-eda5712f.mp3",
+  "lang": "ptm",
+  "text": "E a tia Aimee! Bem-vinda à praia!"
+ },
+ {
+  "file": "enm-691fa5d9.mp3",
+  "lang": "enm",
+  "text": "The waves mixed up our beach toys. Let's find the ones that match!"
+ },
+ {
+  "file": "ptm-618d3d05.mp3",
+  "lang": "ptm",
+  "text": "As ondas misturaram nossos brinquedos de praia. Vamos achar os iguais!"
+ },
+ {
+  "file": "enm-71cbdfbb.mp3",
+  "lang": "enm",
+  "text": "We found them all! What a sunny beach day. Thank you, Mari!"
+ },
+ {
+  "file": "ptm-fbcc9b20.mp3",
+  "lang": "ptm",
+  "text": "Achamos todos! Que dia de praia lindo. Obrigada, Mari!"
+ },
+ {
+  "file": "enm-f3e0174c.mp3",
+  "lang": "enm",
+  "text": "Find the starfish that matches!"
+ },
+ {
+  "file": "ptm-b12b2756.mp3",
+  "lang": "ptm",
+  "text": "Ache a estrela-do-mar igual!"
+ },
+ {
+  "file": "enm-2eec41be.mp3",
+  "lang": "enm",
+  "text": "Find the shell that matches!"
+ },
+ {
+  "file": "ptm-1fd90d7b.mp3",
+  "lang": "ptm",
+  "text": "Ache a concha igual!"
+ },
+ {
+  "file": "enm-83498a90.mp3",
+  "lang": "enm",
+  "text": "Find the crab that matches!"
+ },
+ {
+  "file": "ptm-c8e42d66.mp3",
+  "lang": "ptm",
+  "text": "Ache o caranguejo igual!"
+ },
+ {
+  "file": "enm-cbd3911c.mp3",
+  "lang": "enm",
+  "text": "Find the pail that matches!"
+ },
+ {
+  "file": "ptm-105faa2e.mp3",
+  "lang": "ptm",
+  "text": "Ache o baldinho igual!"
+ },
+ {
+  "file": "enm-451df5cc.mp3",
+  "lang": "enm",
+  "text": "Find the sandcastle that matches!"
+ },
+ {
+  "file": "ptm-13033cd9.mp3",
+  "lang": "ptm",
+  "text": "Ache o castelo de areia igual!"
+ },
+ {
+  "file": "enm-f2571d8a.mp3",
+  "lang": "enm",
+  "text": "Find the beach ball that matches!"
+ },
+ {
+  "file": "ptm-9f8c9539.mp3",
+  "lang": "ptm",
+  "text": "Ache a bola de praia igual!"
+ },
+ {
+  "file": "enm-38c16408.mp3",
+  "lang": "enm",
+  "text": "Which pail is full?"
+ },
+ {
+  "file": "ptm-abaf4c84.mp3",
+  "lang": "ptm",
+  "text": "Qual baldinho está cheio?"
+ },
+ {
+  "file": "enm-12d3d6c4.mp3",
+  "lang": "enm",
+  "text": "Which pail is empty?"
+ },
+ {
+  "file": "ptm-e9b67fcd.mp3",
+  "lang": "ptm",
+  "text": "Qual baldinho está vazio?"
+ },
+ {
+  "file": "enm-c29d0add.mp3",
+  "lang": "enm",
+  "text": "Which umbrella is open?"
+ },
+ {
+  "file": "ptm-063fd1ff.mp3",
+  "lang": "ptm",
+  "text": "Qual guarda-sol está aberto?"
+ },
+ {
+  "file": "enm-b65628b5.mp3",
+  "lang": "enm",
+  "text": "Which umbrella is closed?"
+ },
+ {
+  "file": "ptm-78737e9a.mp3",
+  "lang": "ptm",
+  "text": "Qual guarda-sol está fechado?"
+ },
+ {
+  "file": "enm-b2b37fa2.mp3",
+  "lang": "enm",
+  "text": "That's the starfish!"
+ },
+ {
+  "file": "ptm-26b75f5c.mp3",
+  "lang": "ptm",
+  "text": "Essa é a estrela-do-mar!"
+ },
+ {
+  "file": "enm-2c93c720.mp3",
+  "lang": "enm",
+  "text": "That's the shell!"
+ },
+ {
+  "file": "ptm-c2cea05d.mp3",
+  "lang": "ptm",
+  "text": "Essa é a concha!"
+ },
+ {
+  "file": "enm-2536f6a6.mp3",
+  "lang": "enm",
+  "text": "That's the crab!"
+ },
+ {
+  "file": "ptm-2b32add0.mp3",
+  "lang": "ptm",
+  "text": "Esse é o caranguejo!"
+ },
+ {
+  "file": "enm-953a698a.mp3",
+  "lang": "enm",
+  "text": "That's the pail!"
+ },
+ {
+  "file": "ptm-89797340.mp3",
+  "lang": "ptm",
+  "text": "Esse é o baldinho!"
+ },
+ {
+  "file": "enm-a9fed3ca.mp3",
+  "lang": "enm",
+  "text": "That's the sandcastle!"
+ },
+ {
+  "file": "ptm-1b0163fb.mp3",
+  "lang": "ptm",
+  "text": "Esse é o castelo de areia!"
+ },
+ {
+  "file": "enm-d26c4674.mp3",
+  "lang": "enm",
+  "text": "That's the beach ball!"
+ },
+ {
+  "file": "ptm-03799087.mp3",
+  "lang": "ptm",
+  "text": "Essa é a bola de praia!"
+ }
+]
