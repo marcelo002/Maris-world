@@ -32,7 +32,7 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
 .talking .arm { animation: gesture 1s ease-in-out infinite alternate; }
 @keyframes gesture { from { transform: rotate(0) } to { transform: rotate(-30deg) } }
 .waving .arm { animation: wave .45s ease-in-out infinite alternate; }
-@keyframes wave { from { transform: rotate(-120deg) } to { transform: rotate(-160deg) } }
+@keyframes wave { from { transform: rotate(-150deg) } to { transform: rotate(-178deg) } }
 .bldg { transition: transform .2s; }
 .gear .ring { transition: stroke-dashoffset .2s; }
 .gear.holding .ring { transition: stroke-dashoffset 2s linear; stroke-dashoffset: 0; }
@@ -52,3 +52,48 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
 @keyframes blink { 0%, 93%, 100% { transform: scaleY(1) } 96% { transform: scaleY(.08) } }
 .lbl { opacity: 0; pointer-events: none; transition: opacity .25s; }
 .lbl.on { opacity: 1; }
+/* ---------- living world ---------- */
+.puff { transform-box: fill-box; transform-origin: center; animation: puff 3s ease-out infinite; }
+@keyframes puff { 0% { transform: translate(0, 0) scale(.4); opacity: .9 } 100% { transform: translate(18px, -70px) scale(1.5); opacity: 0 } }
+.blades { transform-box: fill-box; transform-origin: center; animation: spin 9s linear infinite; }
+.fast .blades { animation-duration: .7s; }
+@keyframes spin { to { transform: rotate(360deg) } }
+.drift { animation: drift 80s linear infinite; }
+@keyframes drift { from { transform: translateX(-300px) } to { transform: translateX(1750px) } }
+.twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { transform: scale(.5); opacity: .3 } 50% { transform: scale(1.1); opacity: 1 } }
+.waves { animation: waves 5s ease-in-out infinite alternate; }
+@keyframes waves { from { transform: translateX(-14px) } to { transform: translateX(14px) } }
+.wings { transform-box: fill-box; transform-origin: center; animation: flap .35s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: scaleX(1) } to { transform: scaleX(.35) } }
+.flutter { animation: flutter 4s ease-in-out infinite; }
+@keyframes flutter { 0%, 100% { transform: translate(0, 0) } 25% { transform: translate(30px, -24px) } 50% { transform: translate(-10px, -40px) } 75% { transform: translate(-30px, -10px) } }
+.sway, .lampsw { transform-box: fill-box; transform-origin: 50% 0%; }
+.sway { animation: sway 3s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-6deg) } to { transform: rotate(6deg) } }
+.mote { transform-box: fill-box; transform-origin: center; animation: mote 7s ease-in-out infinite; }
+@keyframes mote { 0%, 100% { transform: translate(0, 0); opacity: .2 } 50% { transform: translate(24px, -40px); opacity: .9 } }
+.kitebob { transform-box: fill-box; transform-origin: 50% 30%; animation: kite 3.5s ease-in-out infinite alternate; }
+@keyframes kite { from { transform: rotate(-8deg) translateY(0) } to { transform: rotate(8deg) translateY(-16px) } }
+.swing { transform-box: fill-box; transform-origin: 50% 0%; }
+.cl, .cr { transform-box: fill-box; transition: transform .6s cubic-bezier(.3, 1.3, .5, 1); }
+.cl { transform-origin: 0% 50%; } .cr { transform-origin: 100% 50%; }
+.open .cl, .open .cr { transform: scaleX(.45); }
+.doorL, .doorR { transform-box: fill-box; transition: transform .5s ease; }
+.doorL { transform-origin: 0% 50%; } .doorR { transform-origin: 100% 50%; }
+.open .doorL, .open .doorR { transform: scaleX(.12); }
+.lglow, .lbulb { transition: opacity .3s; }
+.off .lglow { opacity: 0; } .off .lbulb { opacity: .3; }
+.mouse { transform: translateY(40px); }
+/* ---------- characters that act ---------- */
+.guide.dance { animation: dance .55s ease-in-out 3; }
+@keyframes dance { 0%, 100% { transform: translateY(0) rotate(0) } 25% { transform: translateY(-26px) rotate(-5deg) } 50% { transform: translateY(0) rotate(0) } 75% { transform: translateY(-26px) rotate(5deg) } }
+.guide.dance .arm { animation: armsup .55s ease-in-out 3; }
+@keyframes armsup { 50% { transform: rotate(-150deg) } }
+.guide.think { animation: think 1.1s ease-in-out; }
+@keyframes think { 30%, 70% { transform: rotate(-5deg) } }
+.guide .arm { transition: transform .35s ease; }
+.guide.pointing .arm { transform: rotate(-95deg); animation: none; }
+.pointer { animation: point .6s ease-in-out infinite alternate; }
+@keyframes point { from { transform: translateY(0) } to { transform: translateY(-22px) } }
+.flystar, .bal, .ff, .drop, .fish, .z { transform-box: fill-box; }
