@@ -58,7 +58,7 @@
   W.mMarket = () => `
     <rect x="-112" y="-56" width="224" height="134" rx="8" ${F('#fff6dc')}/>
     <rect x="-88" y="-106" width="176" height="34" rx="10" ${F('#2EB8A6')}/>
-    <circle cx="0" cy="-88" r="11" fill="#fff"/><path d="M0 -99 Q3 -106 8 -107" stroke="#fff" stroke-width="3" fill="none"/>
+    <text y="-78" text-anchor="middle" font-size="31" font-weight="900" letter-spacing="9" fill="#fff" font-family="Nunito, sans-serif">123</text>
     <rect x="-124" y="-70" width="248" height="22" rx="8" ${F('#E8453C')}/>
     ${Array.from({ length: 6 }, (_, i) => `<path d="M${-124 + i * 41.3} -50 q20.6 28 41.3 0Z" ${F(i % 2 ? '#ffffff' : '#E8453C')}/>`).join('')}
     <rect x="-92" y="-6" width="96" height="58" rx="8" ${F('#bfe7ff')}/>

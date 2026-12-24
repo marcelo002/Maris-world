@@ -21,12 +21,13 @@ function linesFor(L) {
     sec.push(['When Mari taps another one', L.items.map(it => GENERIC.thats(it, it.id))]);
   }
   if (L.id === 'market') {
-    sec.push(['Find the fruit', L.items.map(P.find)]);
+    sec.push(['Find the number', L.digits.map(P.find)]);
+    sec.push(['How many?', L.items.map(P.howMany)]);
     sec.push(['Count along', L.items.map(P.along)]);
-    sec.push(['Finished counting', L.items.flatMap(it => [2, 3, 4, 5].map(n => P.alongDone(it, n)))]);
-    sec.push(['Which basket?', L.items.flatMap(it => [1, 2, 3, 4, 5].map(n => P.count(it, n)))]);
-    sec.push(['When Mari taps another basket', L.items.flatMap(it => [1, 2, 3, 4, 5].map(n => P.countHint(it, n)))]);
-    sec.push(['When Mari taps another fruit', L.items.map(it => GENERIC.thats(it, it.id))]);
+    sec.push(['Finished counting', L.items.flatMap(it => L.digits.slice(1).map(n => P.alongDone(it, n)))]);
+    sec.push(['Which basket?', L.items.flatMap(it => L.digits.slice(1).map(n => P.count(it, n)))]);
+    sec.push(['When Mari taps another basket', L.items.flatMap(it => L.digits.map(n => P.countHint(it, n)))]);
+    sec.push(['When Mari taps another number', L.digits.map(d => GENERIC.thats(L.digitName(d), L.digitName(d).id))]);
     sec.push(['Counting numbers', SHARED.count]);
   }
   if (L.id === 'library') {
