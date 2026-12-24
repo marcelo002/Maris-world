@@ -90,6 +90,46 @@
   "text": "Cinco!"
  },
  {
+  "file": "en-058ff149.mp3",
+  "lang": "en",
+  "text": "Six!"
+ },
+ {
+  "file": "pt-0530101a.mp3",
+  "lang": "pt",
+  "text": "Seis!"
+ },
+ {
+  "file": "en-88ff2dda.mp3",
+  "lang": "en",
+  "text": "Seven!"
+ },
+ {
+  "file": "pt-115c81cb.mp3",
+  "lang": "pt",
+  "text": "Sete!"
+ },
+ {
+  "file": "en-ed92263c.mp3",
+  "lang": "en",
+  "text": "Eight!"
+ },
+ {
+  "file": "pt-0282a39d.mp3",
+  "lang": "pt",
+  "text": "Oito!"
+ },
+ {
+  "file": "en-616b74e1.mp3",
+  "lang": "en",
+  "text": "Nine!"
+ },
+ {
+  "file": "pt-40432f70.mp3",
+  "lang": "pt",
+  "text": "Nove!"
+ },
+ {
   "file": "en-674943ce.mp3",
   "lang": "en",
   "text": "Yay!"
@@ -1680,84 +1720,204 @@
   "text": "Oi Mari! É o papai!"
  },
  {
-  "file": "en-64ee24ca.mp3",
+  "file": "en-55d3c3da.mp3",
   "lang": "en",
-  "text": "Let's go shopping for a yummy fruit salad!"
+  "text": "Let's go shopping and play with numbers! Can you help me count the fruit?"
  },
  {
-  "file": "pt-ef1a996c.mp3",
+  "file": "pt-eb575281.mp3",
   "lang": "pt",
-  "text": "Vamos fazer compras para uma salada de frutas gostosa!"
+  "text": "Vamos fazer compras e brincar com os números! Você me ajuda a contar as frutas?"
  },
  {
-  "file": "en-b7150a5c.mp3",
+  "file": "en-26fa8d44.mp3",
   "lang": "en",
-  "text": "Our basket is full! Yummy fruit salad! Thank you, Mari!"
+  "text": "We counted all the fruit! You know your numbers! Thank you, Mari!"
  },
  {
-  "file": "pt-da32c273.mp3",
+  "file": "pt-cdc424cd.mp3",
   "lang": "pt",
-  "text": "A cesta está cheia! Que salada de frutas gostosa! Obrigado, Mari!"
+  "text": "Contamos todas as frutas! Você sabe os números! Obrigado, Mari!"
  },
  {
-  "file": "en-95a60eaa.mp3",
+  "file": "en-dbace5be.mp3",
   "lang": "en",
-  "text": "Can you tap the apple?"
+  "text": "Find the number one!"
  },
  {
-  "file": "pt-80192c8b.mp3",
+  "file": "pt-5e83c8c7.mp3",
   "lang": "pt",
-  "text": "Toque na maçã!"
+  "text": "Ache o número um!"
  },
  {
-  "file": "en-1e7ac17f.mp3",
+  "file": "en-486c7a2c.mp3",
   "lang": "en",
-  "text": "Can you tap the banana?"
+  "text": "Find the number two!"
  },
  {
-  "file": "pt-8218694c.mp3",
+  "file": "pt-71df219a.mp3",
   "lang": "pt",
-  "text": "Toque na banana!"
+  "text": "Ache o número dois!"
  },
  {
-  "file": "en-dcc81522.mp3",
+  "file": "en-69c2f62a.mp3",
   "lang": "en",
-  "text": "Can you tap the orange?"
+  "text": "Find the number three!"
  },
  {
-  "file": "pt-179cdb94.mp3",
+  "file": "pt-cea91666.mp3",
   "lang": "pt",
-  "text": "Toque na laranja!"
+  "text": "Ache o número três!"
  },
  {
-  "file": "en-c44b8d77.mp3",
+  "file": "en-4f413688.mp3",
   "lang": "en",
-  "text": "Can you tap the strawberry?"
+  "text": "Find the number four!"
  },
  {
-  "file": "pt-4b40db78.mp3",
+  "file": "pt-831a580d.mp3",
   "lang": "pt",
-  "text": "Toque no morango!"
+  "text": "Ache o número quatro!"
  },
  {
-  "file": "en-ce496cd8.mp3",
+  "file": "en-1f8e84d8.mp3",
   "lang": "en",
-  "text": "Can you tap the pear?"
+  "text": "Find the number five!"
  },
  {
-  "file": "pt-f0f774cd.mp3",
+  "file": "pt-896f9ffd.mp3",
   "lang": "pt",
-  "text": "Toque na pera!"
+  "text": "Ache o número cinco!"
  },
  {
-  "file": "en-31ae797e.mp3",
+  "file": "en-3be199aa.mp3",
   "lang": "en",
-  "text": "Can you tap the watermelon?"
+  "text": "Find the number six!"
  },
  {
-  "file": "pt-b069e473.mp3",
+  "file": "pt-ad11f759.mp3",
   "lang": "pt",
-  "text": "Toque na melancia!"
+  "text": "Ache o número seis!"
+ },
+ {
+  "file": "en-a2ac8119.mp3",
+  "lang": "en",
+  "text": "Find the number seven!"
+ },
+ {
+  "file": "pt-dc23e3d0.mp3",
+  "lang": "pt",
+  "text": "Ache o número sete!"
+ },
+ {
+  "file": "en-3335e527.mp3",
+  "lang": "en",
+  "text": "Find the number eight!"
+ },
+ {
+  "file": "pt-6345995e.mp3",
+  "lang": "pt",
+  "text": "Ache o número oito!"
+ },
+ {
+  "file": "en-6c6402d8.mp3",
+  "lang": "en",
+  "text": "Find the number nine!"
+ },
+ {
+  "file": "pt-6dfdc2bf.mp3",
+  "lang": "pt",
+  "text": "Ache o número nove!"
+ },
+ {
+  "file": "en-b1309dbe.mp3",
+  "lang": "en",
+  "text": "That's the number one!"
+ },
+ {
+  "file": "pt-46057f9b.mp3",
+  "lang": "pt",
+  "text": "Esse é o número um!"
+ },
+ {
+  "file": "en-1df0322c.mp3",
+  "lang": "en",
+  "text": "That's the number two!"
+ },
+ {
+  "file": "pt-cb46f67e.mp3",
+  "lang": "pt",
+  "text": "Esse é o número dois!"
+ },
+ {
+  "file": "en-32796e2a.mp3",
+  "lang": "en",
+  "text": "That's the number three!"
+ },
+ {
+  "file": "pt-0c486f02.mp3",
+  "lang": "pt",
+  "text": "Esse é o número três!"
+ },
+ {
+  "file": "en-6d9bde88.mp3",
+  "lang": "en",
+  "text": "That's the number four!"
+ },
+ {
+  "file": "pt-5aaa0039.mp3",
+  "lang": "pt",
+  "text": "Esse é o número quatro!"
+ },
+ {
+  "file": "en-3de92cd8.mp3",
+  "lang": "en",
+  "text": "That's the number five!"
+ },
+ {
+  "file": "pt-653ac3c9.mp3",
+  "lang": "pt",
+  "text": "Esse é o número cinco!"
+ },
+ {
+  "file": "en-116551aa.mp3",
+  "lang": "en",
+  "text": "That's the number six!"
+ },
+ {
+  "file": "pt-80d78185.mp3",
+  "lang": "pt",
+  "text": "Esse é o número seis!"
+ },
+ {
+  "file": "en-6b62f919.mp3",
+  "lang": "en",
+  "text": "That's the number seven!"
+ },
+ {
+  "file": "pt-ab915d0c.mp3",
+  "lang": "pt",
+  "text": "Esse é o número sete!"
+ },
+ {
+  "file": "en-fbec5d27.mp3",
+  "lang": "en",
+  "text": "That's the number eight!"
+ },
+ {
+  "file": "pt-1f65a64a.mp3",
+  "lang": "pt",
+  "text": "Esse é o número oito!"
+ },
+ {
+  "file": "en-8abeaad8.mp3",
+  "lang": "en",
+  "text": "That's the number nine!"
+ },
+ {
+  "file": "pt-b733ae83.mp3",
+  "lang": "pt",
+  "text": "Esse é o número nove!"
  },
  {
   "file": "en-eb97b6e5.mp3",
@@ -1820,64 +1980,64 @@
   "text": "Vamos contar as melancias! Toque em cada uma."
  },
  {
-  "file": "en-1f09bf51.mp3",
+  "file": "en-22792725.mp3",
   "lang": "en",
-  "text": "That's the apple!"
+  "text": "How many apples are there?"
  },
  {
-  "file": "pt-561bcdd4.mp3",
+  "file": "pt-868a098c.mp3",
   "lang": "pt",
-  "text": "Essa é a maçã!"
+  "text": "Quantas maçãs tem aqui?"
  },
  {
-  "file": "en-711115ce.mp3",
+  "file": "en-b37b76de.mp3",
   "lang": "en",
-  "text": "That's the banana!"
+  "text": "How many bananas are there?"
  },
  {
-  "file": "pt-b4d045eb.mp3",
+  "file": "pt-7866415b.mp3",
   "lang": "pt",
-  "text": "Essa é a banana!"
+  "text": "Quantas bananas tem aqui?"
  },
  {
-  "file": "en-f5de6d8b.mp3",
+  "file": "en-e97c8801.mp3",
   "lang": "en",
-  "text": "That's the orange!"
+  "text": "How many oranges are there?"
  },
  {
-  "file": "pt-2b76a275.mp3",
+  "file": "pt-ebf4eaff.mp3",
   "lang": "pt",
-  "text": "Essa é a laranja!"
+  "text": "Quantas laranjas tem aqui?"
  },
  {
-  "file": "en-ea7e847a.mp3",
+  "file": "en-8b938b89.mp3",
   "lang": "en",
-  "text": "That's the strawberry!"
+  "text": "How many strawberries are there?"
  },
  {
-  "file": "pt-737fbdb5.mp3",
+  "file": "pt-f3b0fd5f.mp3",
   "lang": "pt",
-  "text": "Esse é o morango!"
+  "text": "Quantos morangos tem aqui?"
  },
  {
-  "file": "en-2ab7f779.mp3",
+  "file": "en-84a9c2d3.mp3",
   "lang": "en",
-  "text": "That's the pear!"
+  "text": "How many pears are there?"
  },
  {
-  "file": "pt-ba8c6002.mp3",
+  "file": "pt-f1c86e9a.mp3",
   "lang": "pt",
-  "text": "Essa é a pera!"
+  "text": "Quantas peras tem aqui?"
  },
  {
-  "file": "en-2f8471b3.mp3",
+  "file": "en-1b784a55.mp3",
   "lang": "en",
-  "text": "That's the watermelon!"
+  "text": "How many watermelons are there?"
  },
  {
-  "file": "pt-1d896684.mp3",
+  "file": "pt-16576394.mp3",
   "lang": "pt",
-  "text": "Essa é a melancia!"
+  "text": "Quantas melancias tem aqui?"
  },
  {
   "file": "en-92833bf9.mp3",
@@ -1920,14 +2080,44 @@
   "text": "Cinco maçãs! Muito bem contado!"
  },
  {
-  "file": "en-166a50b0.mp3",
+  "file": "en-ffb6e5fb.mp3",
   "lang": "en",
-  "text": "Which basket has one apple?"
+  "text": "Six apples! Great counting!"
  },
  {
-  "file": "pt-df5fd1e5.mp3",
+  "file": "pt-21152c92.mp3",
   "lang": "pt",
-  "text": "Qual cestinha tem uma maçã?"
+  "text": "Seis maçãs! Muito bem contado!"
+ },
+ {
+  "file": "en-7685e69a.mp3",
+  "lang": "en",
+  "text": "Seven apples! Great counting!"
+ },
+ {
+  "file": "pt-916cd769.mp3",
+  "lang": "pt",
+  "text": "Sete maçãs! Muito bem contado!"
+ },
+ {
+  "file": "en-4bf9fc50.mp3",
+  "lang": "en",
+  "text": "Eight apples! Great counting!"
+ },
+ {
+  "file": "pt-39e42d43.mp3",
+  "lang": "pt",
+  "text": "Oito maçãs! Muito bem contado!"
+ },
+ {
+  "file": "en-f858f633.mp3",
+  "lang": "en",
+  "text": "Nine apples! Great counting!"
+ },
+ {
+  "file": "pt-89080008.mp3",
+  "lang": "pt",
+  "text": "Nove maçãs! Muito bem contado!"
  },
  {
   "file": "en-d606c44b.mp3",
@@ -1968,6 +2158,46 @@
   "file": "pt-743a8e35.mp3",
   "lang": "pt",
   "text": "Qual cestinha tem cinco maçãs?"
+ },
+ {
+  "file": "en-8b1c4985.mp3",
+  "lang": "en",
+  "text": "Which basket has six apples?"
+ },
+ {
+  "file": "pt-72f874cb.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem seis maçãs?"
+ },
+ {
+  "file": "en-db916240.mp3",
+  "lang": "en",
+  "text": "Which basket has seven apples?"
+ },
+ {
+  "file": "pt-9b5d9472.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem sete maçãs?"
+ },
+ {
+  "file": "en-4aec343a.mp3",
+  "lang": "en",
+  "text": "Which basket has eight apples?"
+ },
+ {
+  "file": "pt-27ffa41c.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem oito maçãs?"
+ },
+ {
+  "file": "en-6c17c72f.mp3",
+  "lang": "en",
+  "text": "Which basket has nine apples?"
+ },
+ {
+  "file": "pt-fb1a6281.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem nove maçãs?"
  },
  {
   "file": "en-226a856a.mp3",
@@ -2020,6 +2250,46 @@
   "text": "Essa tem cinco!"
  },
  {
+  "file": "en-1ef32d5e.mp3",
+  "lang": "en",
+  "text": "That one has six!"
+ },
+ {
+  "file": "pt-3e2446b2.mp3",
+  "lang": "pt",
+  "text": "Essa tem seis!"
+ },
+ {
+  "file": "en-1dd6eb2d.mp3",
+  "lang": "en",
+  "text": "That one has seven!"
+ },
+ {
+  "file": "pt-1c34d0d3.mp3",
+  "lang": "pt",
+  "text": "Essa tem sete!"
+ },
+ {
+  "file": "en-3f33d6a3.mp3",
+  "lang": "en",
+  "text": "That one has eight!"
+ },
+ {
+  "file": "pt-feb67db5.mp3",
+  "lang": "pt",
+  "text": "Essa tem oito!"
+ },
+ {
+  "file": "en-e5021ebc.mp3",
+  "lang": "en",
+  "text": "That one has nine!"
+ },
+ {
+  "file": "pt-9876c638.mp3",
+  "lang": "pt",
+  "text": "Essa tem nove!"
+ },
+ {
   "file": "en-6baaf584.mp3",
   "lang": "en",
   "text": "Two bananas! Great counting!"
@@ -2060,14 +2330,44 @@
   "text": "Cinco bananas! Muito bem contado!"
  },
  {
-  "file": "en-f06d918d.mp3",
+  "file": "en-845ff60e.mp3",
   "lang": "en",
-  "text": "Which basket has one banana?"
+  "text": "Six bananas! Great counting!"
  },
  {
-  "file": "pt-dcc734be.mp3",
+  "file": "pt-c4db88a5.mp3",
   "lang": "pt",
-  "text": "Qual cestinha tem uma banana?"
+  "text": "Seis bananas! Muito bem contado!"
+ },
+ {
+  "file": "en-1b916e11.mp3",
+  "lang": "en",
+  "text": "Seven bananas! Great counting!"
+ },
+ {
+  "file": "pt-a6e124ce.mp3",
+  "lang": "pt",
+  "text": "Sete bananas! Muito bem contado!"
+ },
+ {
+  "file": "en-9392fc97.mp3",
+  "lang": "en",
+  "text": "Eight bananas! Great counting!"
+ },
+ {
+  "file": "pt-75a3451c.mp3",
+  "lang": "pt",
+  "text": "Oito bananas! Muito bem contado!"
+ },
+ {
+  "file": "en-c2c15dc6.mp3",
+  "lang": "en",
+  "text": "Nine bananas! Great counting!"
+ },
+ {
+  "file": "pt-e4de1f37.mp3",
+  "lang": "pt",
+  "text": "Nove bananas! Muito bem contado!"
  },
  {
   "file": "en-f3e801cc.mp3",
@@ -2110,6 +2410,46 @@
   "text": "Qual cestinha tem cinco bananas?"
  },
  {
+  "file": "en-9e91e0ee.mp3",
+  "lang": "en",
+  "text": "Which basket has six bananas?"
+ },
+ {
+  "file": "pt-c6295466.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem seis bananas?"
+ },
+ {
+  "file": "en-2aaf8091.mp3",
+  "lang": "en",
+  "text": "Which basket has seven bananas?"
+ },
+ {
+  "file": "pt-0daa022f.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem sete bananas?"
+ },
+ {
+  "file": "en-57aaf723.mp3",
+  "lang": "en",
+  "text": "Which basket has eight bananas?"
+ },
+ {
+  "file": "pt-7f2ed105.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem oito bananas?"
+ },
+ {
+  "file": "en-0787c538.mp3",
+  "lang": "en",
+  "text": "Which basket has nine bananas?"
+ },
+ {
+  "file": "pt-ffc20510.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem nove bananas?"
+ },
+ {
   "file": "en-b8116813.mp3",
   "lang": "en",
   "text": "Two oranges! Great counting!"
@@ -2150,14 +2490,44 @@
   "text": "Cinco laranjas! Muito bem contado!"
  },
  {
-  "file": "en-a9e5462c.mp3",
+  "file": "en-cf1649c9.mp3",
   "lang": "en",
-  "text": "Which basket has one orange?"
+  "text": "Six oranges! Great counting!"
  },
  {
-  "file": "pt-9a4980b6.mp3",
+  "file": "pt-376b6653.mp3",
   "lang": "pt",
-  "text": "Qual cestinha tem uma laranja?"
+  "text": "Seis laranjas! Muito bem contado!"
+ },
+ {
+  "file": "en-e8b5d7be.mp3",
+  "lang": "en",
+  "text": "Seven oranges! Great counting!"
+ },
+ {
+  "file": "pt-7d913fbe.mp3",
+  "lang": "pt",
+  "text": "Sete laranjas! Muito bem contado!"
+ },
+ {
+  "file": "en-5af2f3a0.mp3",
+  "lang": "en",
+  "text": "Eight oranges! Great counting!"
+ },
+ {
+  "file": "pt-85883048.mp3",
+  "lang": "pt",
+  "text": "Oito laranjas! Muito bem contado!"
+ },
+ {
+  "file": "en-13d7f5c1.mp3",
+  "lang": "en",
+  "text": "Nine oranges! Great counting!"
+ },
+ {
+  "file": "pt-295ea921.mp3",
+  "lang": "pt",
+  "text": "Nove laranjas! Muito bem contado!"
  },
  {
   "file": "en-4d9823d3.mp3",
@@ -2200,6 +2570,46 @@
   "text": "Qual cestinha tem cinco laranjas?"
  },
  {
+  "file": "en-d479d521.mp3",
+  "lang": "en",
+  "text": "Which basket has six oranges?"
+ },
+ {
+  "file": "pt-2bd7ffb4.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem seis laranjas?"
+ },
+ {
+  "file": "en-1d34bd36.mp3",
+  "lang": "en",
+  "text": "Which basket has seven oranges?"
+ },
+ {
+  "file": "pt-ea7e65b7.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem sete laranjas?"
+ },
+ {
+  "file": "en-cf5e8944.mp3",
+  "lang": "en",
+  "text": "Which basket has eight oranges?"
+ },
+ {
+  "file": "pt-fc3c8711.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem oito laranjas?"
+ },
+ {
+  "file": "en-5722337f.mp3",
+  "lang": "en",
+  "text": "Which basket has nine oranges?"
+ },
+ {
+  "file": "pt-f6ef0f3a.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem nove laranjas?"
+ },
+ {
   "file": "en-2aac1c7d.mp3",
   "lang": "en",
   "text": "Two strawberries! Great counting!"
@@ -2240,14 +2650,44 @@
   "text": "Cinco morangos! Muito bem contado!"
  },
  {
-  "file": "en-46371489.mp3",
+  "file": "en-5e7c7d17.mp3",
   "lang": "en",
-  "text": "Which basket has one strawberry?"
+  "text": "Six strawberries! Great counting!"
  },
  {
-  "file": "pt-a9e02393.mp3",
+  "file": "pt-d8e8d619.mp3",
   "lang": "pt",
-  "text": "Qual cestinha tem um morango?"
+  "text": "Seis morangos! Muito bem contado!"
+ },
+ {
+  "file": "en-d7f8061e.mp3",
+  "lang": "en",
+  "text": "Seven strawberries! Great counting!"
+ },
+ {
+  "file": "pt-4391442c.mp3",
+  "lang": "pt",
+  "text": "Sete morangos! Muito bem contado!"
+ },
+ {
+  "file": "en-43091b1c.mp3",
+  "lang": "en",
+  "text": "Eight strawberries! Great counting!"
+ },
+ {
+  "file": "pt-15a91eee.mp3",
+  "lang": "pt",
+  "text": "Oito morangos! Muito bem contado!"
+ },
+ {
+  "file": "en-67a6204f.mp3",
+  "lang": "en",
+  "text": "Nine strawberries! Great counting!"
+ },
+ {
+  "file": "pt-15010c5f.mp3",
+  "lang": "pt",
+  "text": "Nove morangos! Muito bem contado!"
  },
  {
   "file": "en-2a2d5857.mp3",
@@ -2288,6 +2728,46 @@
   "file": "pt-5a77d6fc.mp3",
   "lang": "pt",
   "text": "Qual cestinha tem cinco morangos?"
+ },
+ {
+  "file": "en-ebbd7e59.mp3",
+  "lang": "en",
+  "text": "Which basket has six strawberries?"
+ },
+ {
+  "file": "pt-c44a6fb2.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem seis morangos?"
+ },
+ {
+  "file": "en-b28d8eac.mp3",
+  "lang": "en",
+  "text": "Which basket has seven strawberries?"
+ },
+ {
+  "file": "pt-a784cd45.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem sete morangos?"
+ },
+ {
+  "file": "en-e2324c8e.mp3",
+  "lang": "en",
+  "text": "Which basket has eight strawberries?"
+ },
+ {
+  "file": "pt-2aef0cbf.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem oito morangos?"
+ },
+ {
+  "file": "en-9510f85b.mp3",
+  "lang": "en",
+  "text": "Which basket has nine strawberries?"
+ },
+ {
+  "file": "pt-48175b78.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem nove morangos?"
  },
  {
   "file": "pt-9e3623b8.mp3",
@@ -2340,14 +2820,44 @@
   "text": "Cinco peras! Muito bem contado!"
  },
  {
-  "file": "en-e25940e6.mp3",
+  "file": "en-af3d7b93.mp3",
   "lang": "en",
-  "text": "Which basket has one pear?"
+  "text": "Six pears! Great counting!"
  },
  {
-  "file": "pt-004ea263.mp3",
+  "file": "pt-7f01282c.mp3",
   "lang": "pt",
-  "text": "Qual cestinha tem uma pera?"
+  "text": "Seis peras! Muito bem contado!"
+ },
+ {
+  "file": "en-b106e440.mp3",
+  "lang": "en",
+  "text": "Seven pears! Great counting!"
+ },
+ {
+  "file": "pt-23aa23c7.mp3",
+  "lang": "pt",
+  "text": "Sete peras! Muito bem contado!"
+ },
+ {
+  "file": "en-e1bb5cb6.mp3",
+  "lang": "en",
+  "text": "Eight pears! Great counting!"
+ },
+ {
+  "file": "pt-3e623055.mp3",
+  "lang": "pt",
+  "text": "Oito peras! Muito bem contado!"
+ },
+ {
+  "file": "en-91eeafeb.mp3",
+  "lang": "en",
+  "text": "Nine pears! Great counting!"
+ },
+ {
+  "file": "pt-6b30df2e.mp3",
+  "lang": "pt",
+  "text": "Nove peras! Muito bem contado!"
  },
  {
   "file": "en-37d69e39.mp3",
@@ -2390,6 +2900,46 @@
   "text": "Qual cestinha tem cinco peras?"
  },
  {
+  "file": "en-09888b23.mp3",
+  "lang": "en",
+  "text": "Which basket has six pears?"
+ },
+ {
+  "file": "pt-7283659d.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem seis peras?"
+ },
+ {
+  "file": "en-bf382038.mp3",
+  "lang": "en",
+  "text": "Which basket has seven pears?"
+ },
+ {
+  "file": "pt-49686f40.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem sete peras?"
+ },
+ {
+  "file": "en-2e046e32.mp3",
+  "lang": "en",
+  "text": "Which basket has eight pears?"
+ },
+ {
+  "file": "pt-7602a2de.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem oito peras?"
+ },
+ {
+  "file": "en-e9b36cdd.mp3",
+  "lang": "en",
+  "text": "Which basket has nine pears?"
+ },
+ {
+  "file": "pt-bc0c563f.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem nove peras?"
+ },
+ {
   "file": "en-f899b533.mp3",
   "lang": "en",
   "text": "Two watermelons! Great counting!"
@@ -2430,14 +2980,44 @@
   "text": "Cinco melancias! Muito bem contado!"
  },
  {
-  "file": "en-c20b2688.mp3",
+  "file": "en-8bd56221.mp3",
   "lang": "en",
-  "text": "Which basket has one watermelon?"
+  "text": "Six watermelons! Great counting!"
  },
  {
-  "file": "pt-fcafec7d.mp3",
+  "file": "pt-ccd78bc2.mp3",
   "lang": "pt",
-  "text": "Qual cestinha tem uma melancia?"
+  "text": "Seis melancias! Muito bem contado!"
+ },
+ {
+  "file": "en-4f0d45b2.mp3",
+  "lang": "en",
+  "text": "Seven watermelons! Great counting!"
+ },
+ {
+  "file": "pt-9539fc01.mp3",
+  "lang": "pt",
+  "text": "Sete melancias! Muito bem contado!"
+ },
+ {
+  "file": "en-60dc1904.mp3",
+  "lang": "en",
+  "text": "Eight watermelons! Great counting!"
+ },
+ {
+  "file": "pt-40a55e6b.mp3",
+  "lang": "pt",
+  "text": "Oito melancias! Muito bem contado!"
+ },
+ {
+  "file": "en-6fc67319.mp3",
+  "lang": "en",
+  "text": "Nine watermelons! Great counting!"
+ },
+ {
+  "file": "pt-cc488030.mp3",
+  "lang": "pt",
+  "text": "Nove melancias! Muito bem contado!"
  },
  {
   "file": "en-a808b187.mp3",
@@ -2478,6 +3058,46 @@
   "file": "pt-e3f995bd.mp3",
   "lang": "pt",
   "text": "Qual cestinha tem cinco melancias?"
+ },
+ {
+  "file": "en-0210bcd5.mp3",
+  "lang": "en",
+  "text": "Which basket has six watermelons?"
+ },
+ {
+  "file": "pt-f23bae6b.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem seis melancias?"
+ },
+ {
+  "file": "en-054c63ce.mp3",
+  "lang": "en",
+  "text": "Which basket has seven watermelons?"
+ },
+ {
+  "file": "pt-b998e6ea.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem sete melancias?"
+ },
+ {
+  "file": "en-0e5e7164.mp3",
+  "lang": "en",
+  "text": "Which basket has eight watermelons?"
+ },
+ {
+  "file": "pt-49a08ba4.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem oito melancias?"
+ },
+ {
+  "file": "en-558e40b3.mp3",
+  "lang": "en",
+  "text": "Which basket has nine watermelons?"
+ },
+ {
+  "file": "pt-104bf539.mp3",
+  "lang": "pt",
+  "text": "Qual cestinha tem nove melancias?"
  },
  {
   "file": "en-8de65462.mp3",
@@ -4665,6 +5285,46 @@
   "text": "Cinco!"
  },
  {
+  "file": "enm-50d94fa0.mp3",
+  "lang": "enm",
+  "text": "Six!"
+ },
+ {
+  "file": "ptm-f588a55f.mp3",
+  "lang": "ptm",
+  "text": "Seis!"
+ },
+ {
+  "file": "enm-f53bd36f.mp3",
+  "lang": "enm",
+  "text": "Seven!"
+ },
+ {
+  "file": "ptm-2ee36aa2.mp3",
+  "lang": "ptm",
+  "text": "Sete!"
+ },
+ {
+  "file": "enm-fea93b35.mp3",
+  "lang": "enm",
+  "text": "Eight!"
+ },
+ {
+  "file": "ptm-ecef25c4.mp3",
+  "lang": "ptm",
+  "text": "Oito!"
+ },
+ {
+  "file": "enm-83b1e646.mp3",
+  "lang": "enm",
+  "text": "Nine!"
+ },
+ {
+  "file": "ptm-99e65d29.mp3",
+  "lang": "ptm",
+  "text": "Nove!"
+ },
+ {
   "file": "enm-0ab5d44e.mp3",
   "lang": "enm",
   "text": "Corner Market"
@@ -4695,84 +5355,204 @@
   "text": "Oi Mari! É o papai!"
  },
  {
-  "file": "enm-470aa177.mp3",
+  "file": "enm-b26b6efd.mp3",
   "lang": "enm",
-  "text": "Let's go shopping for a yummy fruit salad!"
+  "text": "Let's go shopping and play with numbers! Can you help me count the fruit?"
  },
  {
-  "file": "ptm-092e702b.mp3",
+  "file": "ptm-02790d6c.mp3",
   "lang": "ptm",
-  "text": "Vamos fazer compras para uma salada de frutas gostosa!"
+  "text": "Vamos fazer compras e brincar com os números! Você me ajuda a contar as frutas?"
  },
  {
-  "file": "enm-4e398fc7.mp3",
+  "file": "enm-9588e1a7.mp3",
   "lang": "enm",
-  "text": "Our basket is full! Yummy fruit salad! Thank you, Mari!"
+  "text": "We counted all the fruit! You know your numbers! Thank you, Mari!"
  },
  {
-  "file": "ptm-51871fa6.mp3",
+  "file": "ptm-67b93b1c.mp3",
   "lang": "ptm",
-  "text": "A cesta está cheia! Que salada de frutas gostosa! Obrigado, Mari!"
+  "text": "Contamos todas as frutas! Você sabe os números! Obrigado, Mari!"
  },
  {
-  "file": "enm-3403ab9b.mp3",
+  "file": "enm-f7aaff03.mp3",
   "lang": "enm",
-  "text": "Can you tap the apple?"
+  "text": "Find the number one!"
  },
  {
-  "file": "ptm-bda1b74c.mp3",
+  "file": "ptm-dc5a9556.mp3",
   "lang": "ptm",
-  "text": "Toque na maçã!"
+  "text": "Ache o número um!"
  },
  {
-  "file": "enm-3d2d0cc0.mp3",
+  "file": "enm-f78e1305.mp3",
   "lang": "enm",
-  "text": "Can you tap the banana?"
+  "text": "Find the number two!"
  },
  {
-  "file": "ptm-5942f373.mp3",
+  "file": "ptm-600f620b.mp3",
   "lang": "ptm",
-  "text": "Toque na banana!"
+  "text": "Ache o número dois!"
  },
  {
-  "file": "enm-96c62d79.mp3",
+  "file": "enm-0af58ebf.mp3",
   "lang": "enm",
-  "text": "Can you tap the orange?"
+  "text": "Find the number three!"
  },
  {
-  "file": "ptm-85d92d7d.mp3",
+  "file": "ptm-978fcfc7.mp3",
   "lang": "ptm",
-  "text": "Toque na laranja!"
+  "text": "Ache o número três!"
  },
  {
-  "file": "enm-456d159c.mp3",
+  "file": "enm-9e2d4e63.mp3",
   "lang": "enm",
-  "text": "Can you tap the strawberry?"
+  "text": "Find the number four!"
  },
  {
-  "file": "ptm-62fcd911.mp3",
+  "file": "ptm-df34abfc.mp3",
   "lang": "ptm",
-  "text": "Toque no morango!"
+  "text": "Ache o número quatro!"
  },
  {
-  "file": "enm-ca8080a3.mp3",
+  "file": "enm-fd94a06f.mp3",
   "lang": "enm",
-  "text": "Can you tap the pear?"
+  "text": "Find the number five!"
  },
  {
-  "file": "ptm-5c8e8eea.mp3",
+  "file": "ptm-664c7476.mp3",
   "lang": "ptm",
-  "text": "Toque na pera!"
+  "text": "Ache o número cinco!"
  },
  {
-  "file": "enm-42791361.mp3",
+  "file": "enm-1e1c78e7.mp3",
   "lang": "enm",
-  "text": "Can you tap the watermelon?"
+  "text": "Find the number six!"
  },
  {
-  "file": "ptm-c0bac1ec.mp3",
+  "file": "ptm-c04b3e48.mp3",
   "lang": "ptm",
-  "text": "Toque na melancia!"
+  "text": "Ache o número seis!"
+ },
+ {
+  "file": "enm-d24dced8.mp3",
+  "lang": "enm",
+  "text": "Find the number seven!"
+ },
+ {
+  "file": "ptm-76e89415.mp3",
+  "lang": "ptm",
+  "text": "Ache o número sete!"
+ },
+ {
+  "file": "enm-0cb3a06a.mp3",
+  "lang": "enm",
+  "text": "Find the number eight!"
+ },
+ {
+  "file": "ptm-3e0f137b.mp3",
+  "lang": "ptm",
+  "text": "Ache o número oito!"
+ },
+ {
+  "file": "enm-fddc8f3f.mp3",
+  "lang": "enm",
+  "text": "Find the number nine!"
+ },
+ {
+  "file": "ptm-8086998a.mp3",
+  "lang": "ptm",
+  "text": "Ache o número nove!"
+ },
+ {
+  "file": "enm-8b2e821f.mp3",
+  "lang": "enm",
+  "text": "That's the number one!"
+ },
+ {
+  "file": "ptm-43b7cd6a.mp3",
+  "lang": "ptm",
+  "text": "Esse é o número um!"
+ },
+ {
+  "file": "enm-9abfa5c1.mp3",
+  "lang": "enm",
+  "text": "That's the number two!"
+ },
+ {
+  "file": "ptm-d10e9a4f.mp3",
+  "lang": "ptm",
+  "text": "Esse é o número dois!"
+ },
+ {
+  "file": "enm-61115deb.mp3",
+  "lang": "enm",
+  "text": "That's the number three!"
+ },
+ {
+  "file": "ptm-889759a3.mp3",
+  "lang": "ptm",
+  "text": "Esse é o número três!"
+ },
+ {
+  "file": "enm-4e74d817.mp3",
+  "lang": "enm",
+  "text": "That's the number four!"
+ },
+ {
+  "file": "ptm-86d1c108.mp3",
+  "lang": "ptm",
+  "text": "Esse é o número quatro!"
+ },
+ {
+  "file": "enm-e45c9d03.mp3",
+  "lang": "enm",
+  "text": "That's the number five!"
+ },
+ {
+  "file": "ptm-3efd4c32.mp3",
+  "lang": "ptm",
+  "text": "Esse é o número cinco!"
+ },
+ {
+  "file": "enm-22a773cb.mp3",
+  "lang": "enm",
+  "text": "That's the number six!"
+ },
+ {
+  "file": "ptm-d2ae2014.mp3",
+  "lang": "ptm",
+  "text": "Esse é o número seis!"
+ },
+ {
+  "file": "enm-de4fa2ec.mp3",
+  "lang": "enm",
+  "text": "That's the number seven!"
+ },
+ {
+  "file": "ptm-7faee111.mp3",
+  "lang": "ptm",
+  "text": "Esse é o número sete!"
+ },
+ {
+  "file": "enm-8ee373d6.mp3",
+  "lang": "enm",
+  "text": "That's the number eight!"
+ },
+ {
+  "file": "ptm-d13b8be7.mp3",
+  "lang": "ptm",
+  "text": "Esse é o número oito!"
+ },
+ {
+  "file": "enm-983ec7c3.mp3",
+  "lang": "enm",
+  "text": "That's the number nine!"
+ },
+ {
+  "file": "ptm-0b3f5a7e.mp3",
+  "lang": "ptm",
+  "text": "Esse é o número nove!"
  },
  {
   "file": "enm-39edffce.mp3",
@@ -4835,64 +5615,64 @@
   "text": "Vamos contar as melancias! Toque em cada uma."
  },
  {
-  "file": "enm-f557ac7a.mp3",
+  "file": "enm-42324c34.mp3",
   "lang": "enm",
-  "text": "That's the apple!"
+  "text": "How many apples are there?"
  },
  {
-  "file": "ptm-496fe2b3.mp3",
+  "file": "ptm-f62588f9.mp3",
   "lang": "ptm",
-  "text": "Essa é a maçã!"
+  "text": "Quantas maçãs tem aqui?"
  },
  {
-  "file": "enm-b16635a3.mp3",
+  "file": "enm-6c26252d.mp3",
   "lang": "enm",
-  "text": "That's the banana!"
+  "text": "How many bananas are there?"
  },
  {
-  "file": "ptm-c4326104.mp3",
+  "file": "ptm-85dcf5ee.mp3",
   "lang": "ptm",
-  "text": "Essa é a banana!"
+  "text": "Quantas bananas tem aqui?"
  },
  {
-  "file": "enm-69181dbe.mp3",
+  "file": "enm-36416af2.mp3",
   "lang": "enm",
-  "text": "That's the orange!"
+  "text": "How many oranges are there?"
  },
  {
-  "file": "ptm-e14d896c.mp3",
+  "file": "ptm-3119dd78.mp3",
   "lang": "ptm",
-  "text": "Essa é a laranja!"
+  "text": "Quantas laranjas tem aqui?"
  },
  {
-  "file": "enm-69d99187.mp3",
+  "file": "enm-2ce2ab90.mp3",
   "lang": "enm",
-  "text": "That's the strawberry!"
+  "text": "How many strawberries are there?"
  },
  {
-  "file": "ptm-86ae3e2c.mp3",
+  "file": "ptm-46329ae0.mp3",
   "lang": "ptm",
-  "text": "Esse é o morango!"
+  "text": "Quantos morangos tem aqui?"
  },
  {
-  "file": "enm-d50b8564.mp3",
+  "file": "enm-46c5d20c.mp3",
   "lang": "enm",
-  "text": "That's the pear!"
+  "text": "How many pears are there?"
  },
  {
-  "file": "ptm-45fc45c5.mp3",
+  "file": "ptm-b43c7c17.mp3",
   "lang": "ptm",
-  "text": "Essa é a pera!"
+  "text": "Quantas peras tem aqui?"
  },
  {
-  "file": "enm-f4f09de2.mp3",
+  "file": "enm-831af38a.mp3",
   "lang": "enm",
-  "text": "That's the watermelon!"
+  "text": "How many watermelons are there?"
  },
  {
-  "file": "ptm-05ea444b.mp3",
+  "file": "ptm-08008a59.mp3",
   "lang": "ptm",
-  "text": "Essa é a melancia!"
+  "text": "Quantas melancias tem aqui?"
  },
  {
   "file": "enm-9c8975f6.mp3",
@@ -4935,14 +5715,44 @@
   "text": "Cinco maçãs! Muito bem contado!"
  },
  {
-  "file": "enm-6b874863.mp3",
+  "file": "enm-867c7884.mp3",
   "lang": "enm",
-  "text": "Which basket has one apple?"
+  "text": "Six apples! Great counting!"
  },
  {
-  "file": "ptm-d7d8d94c.mp3",
+  "file": "ptm-4b86510d.mp3",
   "lang": "ptm",
-  "text": "Qual cestinha tem uma maçã?"
+  "text": "Seis maçãs! Muito bem contado!"
+ },
+ {
+  "file": "enm-eda8d795.mp3",
+  "lang": "enm",
+  "text": "Seven apples! Great counting!"
+ },
+ {
+  "file": "ptm-b2a213ca.mp3",
+  "lang": "ptm",
+  "text": "Sete maçãs! Muito bem contado!"
+ },
+ {
+  "file": "enm-38d05827.mp3",
+  "lang": "enm",
+  "text": "Eight apples! Great counting!"
+ },
+ {
+  "file": "ptm-c07b775c.mp3",
+  "lang": "ptm",
+  "text": "Oito maçãs! Muito bem contado!"
+ },
+ {
+  "file": "enm-5e751816.mp3",
+  "lang": "enm",
+  "text": "Nine apples! Great counting!"
+ },
+ {
+  "file": "ptm-5c0d152f.mp3",
+  "lang": "ptm",
+  "text": "Nove maçãs! Muito bem contado!"
  },
  {
   "file": "enm-5c6228ee.mp3",
@@ -4983,6 +5793,46 @@
   "file": "ptm-dbd0594e.mp3",
   "lang": "ptm",
   "text": "Qual cestinha tem cinco maçãs?"
+ },
+ {
+  "file": "enm-8f263b38.mp3",
+  "lang": "enm",
+  "text": "Which basket has six apples?"
+ },
+ {
+  "file": "ptm-aa49edde.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem seis maçãs?"
+ },
+ {
+  "file": "enm-832ce58d.mp3",
+  "lang": "enm",
+  "text": "Which basket has seven apples?"
+ },
+ {
+  "file": "ptm-905491a3.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem sete maçãs?"
+ },
+ {
+  "file": "enm-35dd9cc3.mp3",
+  "lang": "enm",
+  "text": "Which basket has eight apples?"
+ },
+ {
+  "file": "ptm-09edbde5.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem oito maçãs?"
+ },
+ {
+  "file": "enm-65acd4d0.mp3",
+  "lang": "enm",
+  "text": "Which basket has nine apples?"
+ },
+ {
+  "file": "ptm-2fa025c8.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem nove maçãs?"
  },
  {
   "file": "enm-28c90c75.mp3",
@@ -5035,6 +5885,46 @@
   "text": "Essa tem cinco!"
  },
  {
+  "file": "enm-1dac3f05.mp3",
+  "lang": "enm",
+  "text": "That one has six!"
+ },
+ {
+  "file": "ptm-3d04f6fd.mp3",
+  "lang": "ptm",
+  "text": "Essa tem seis!"
+ },
+ {
+  "file": "enm-b07b4a66.mp3",
+  "lang": "enm",
+  "text": "That one has seven!"
+ },
+ {
+  "file": "ptm-b7c71c34.mp3",
+  "lang": "ptm",
+  "text": "Essa tem sete!"
+ },
+ {
+  "file": "enm-06f71d10.mp3",
+  "lang": "enm",
+  "text": "That one has eight!"
+ },
+ {
+  "file": "ptm-b0e939c2.mp3",
+  "lang": "ptm",
+  "text": "Essa tem oito!"
+ },
+ {
+  "file": "enm-bb8dc64d.mp3",
+  "lang": "enm",
+  "text": "That one has nine!"
+ },
+ {
+  "file": "ptm-2dafe60b.mp3",
+  "lang": "ptm",
+  "text": "Essa tem nove!"
+ },
+ {
   "file": "enm-39295435.mp3",
   "lang": "enm",
   "text": "Two bananas! Great counting!"
@@ -5075,14 +5965,44 @@
   "text": "Cinco bananas! Muito bem contado!"
  },
  {
-  "file": "enm-134cd088.mp3",
+  "file": "enm-599f5993.mp3",
   "lang": "enm",
-  "text": "Which basket has one banana?"
+  "text": "Six bananas! Great counting!"
  },
  {
-  "file": "ptm-6a830e37.mp3",
+  "file": "ptm-386e7a12.mp3",
   "lang": "ptm",
-  "text": "Qual cestinha tem uma banana?"
+  "text": "Seis bananas! Muito bem contado!"
+ },
+ {
+  "file": "enm-c7ea6508.mp3",
+  "lang": "enm",
+  "text": "Seven bananas! Great counting!"
+ },
+ {
+  "file": "ptm-f5a87f8d.mp3",
+  "lang": "ptm",
+  "text": "Sete bananas! Muito bem contado!"
+ },
+ {
+  "file": "enm-8fde14e2.mp3",
+  "lang": "enm",
+  "text": "Eight bananas! Great counting!"
+ },
+ {
+  "file": "ptm-3907e71b.mp3",
+  "lang": "ptm",
+  "text": "Oito bananas! Muito bem contado!"
+ },
+ {
+  "file": "enm-1f583055.mp3",
+  "lang": "enm",
+  "text": "Nine bananas! Great counting!"
+ },
+ {
+  "file": "ptm-adb8d318.mp3",
+  "lang": "ptm",
+  "text": "Nove bananas! Muito bem contado!"
  },
  {
   "file": "enm-b85a68df.mp3",
@@ -5125,6 +6045,46 @@
   "text": "Qual cestinha tem cinco bananas?"
  },
  {
+  "file": "enm-ea5fa6e9.mp3",
+  "lang": "enm",
+  "text": "Which basket has six bananas?"
+ },
+ {
+  "file": "ptm-e7a87bfb.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem seis bananas?"
+ },
+ {
+  "file": "enm-990ef7d6.mp3",
+  "lang": "enm",
+  "text": "Which basket has seven bananas?"
+ },
+ {
+  "file": "ptm-2c60b38e.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem sete bananas?"
+ },
+ {
+  "file": "enm-78295204.mp3",
+  "lang": "enm",
+  "text": "Which basket has eight bananas?"
+ },
+ {
+  "file": "ptm-dce8f984.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem oito bananas?"
+ },
+ {
+  "file": "enm-51d29f81.mp3",
+  "lang": "enm",
+  "text": "Which basket has nine bananas?"
+ },
+ {
+  "file": "ptm-19e048e1.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem nove bananas?"
+ },
+ {
   "file": "enm-72aac9a2.mp3",
   "lang": "enm",
   "text": "Two oranges! Great counting!"
@@ -5165,14 +6125,44 @@
   "text": "Cinco laranjas! Muito bem contado!"
  },
  {
-  "file": "enm-142cf1c1.mp3",
+  "file": "enm-e249b4dc.mp3",
   "lang": "enm",
-  "text": "Which basket has one orange?"
+  "text": "Six oranges! Great counting!"
  },
  {
-  "file": "ptm-436f2c69.mp3",
+  "file": "ptm-c0d478ea.mp3",
   "lang": "ptm",
-  "text": "Qual cestinha tem uma laranja?"
+  "text": "Seis laranjas! Muito bem contado!"
+ },
+ {
+  "file": "enm-c1ec9ec7.mp3",
+  "lang": "enm",
+  "text": "Seven oranges! Great counting!"
+ },
+ {
+  "file": "ptm-3d13711b.mp3",
+  "lang": "ptm",
+  "text": "Sete laranjas! Muito bem contado!"
+ },
+ {
+  "file": "enm-eba25dbd.mp3",
+  "lang": "enm",
+  "text": "Eight oranges! Great counting!"
+ },
+ {
+  "file": "ptm-3a09515d.mp3",
+  "lang": "ptm",
+  "text": "Oito laranjas! Muito bem contado!"
+ },
+ {
+  "file": "enm-edc500c2.mp3",
+  "lang": "enm",
+  "text": "Nine oranges! Great counting!"
+ },
+ {
+  "file": "ptm-8eac857c.mp3",
+  "lang": "ptm",
+  "text": "Nove laranjas! Muito bem contado!"
  },
  {
   "file": "enm-aec13730.mp3",
@@ -5215,6 +6205,46 @@
   "text": "Qual cestinha tem cinco laranjas?"
  },
  {
+  "file": "enm-66b20b0e.mp3",
+  "lang": "enm",
+  "text": "Which basket has six oranges?"
+ },
+ {
+  "file": "ptm-b5288c0b.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem seis laranjas?"
+ },
+ {
+  "file": "enm-aed63349.mp3",
+  "lang": "enm",
+  "text": "Which basket has seven oranges?"
+ },
+ {
+  "file": "ptm-799f71dc.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem sete laranjas?"
+ },
+ {
+  "file": "enm-75cd656b.mp3",
+  "lang": "enm",
+  "text": "Which basket has eight oranges?"
+ },
+ {
+  "file": "ptm-a08df776.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem oito laranjas?"
+ },
+ {
+  "file": "enm-0e54c7c6.mp3",
+  "lang": "enm",
+  "text": "Which basket has nine oranges?"
+ },
+ {
+  "file": "ptm-4d35c205.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem nove laranjas?"
+ },
+ {
   "file": "enm-8a0f488a.mp3",
   "lang": "enm",
   "text": "Two strawberries! Great counting!"
@@ -5255,14 +6285,44 @@
   "text": "Cinco morangos! Muito bem contado!"
  },
  {
-  "file": "enm-eab66994.mp3",
+  "file": "enm-fd78cdc0.mp3",
   "lang": "enm",
-  "text": "Which basket has one strawberry?"
+  "text": "Six strawberries! Great counting!"
  },
  {
-  "file": "ptm-7eba3cde.mp3",
+  "file": "ptm-c334c200.mp3",
   "lang": "ptm",
-  "text": "Qual cestinha tem um morango?"
+  "text": "Seis morangos! Muito bem contado!"
+ },
+ {
+  "file": "enm-f0d3ffa9.mp3",
+  "lang": "enm",
+  "text": "Seven strawberries! Great counting!"
+ },
+ {
+  "file": "ptm-f3f01871.mp3",
+  "lang": "ptm",
+  "text": "Sete morangos! Muito bem contado!"
+ },
+ {
+  "file": "enm-1ca20d53.mp3",
+  "lang": "enm",
+  "text": "Eight strawberries! Great counting!"
+ },
+ {
+  "file": "ptm-89838443.mp3",
+  "lang": "ptm",
+  "text": "Oito morangos! Muito bem contado!"
+ },
+ {
+  "file": "enm-780d772a.mp3",
+  "lang": "enm",
+  "text": "Nine strawberries! Great counting!"
+ },
+ {
+  "file": "ptm-a781ca6a.mp3",
+  "lang": "ptm",
+  "text": "Nove morangos! Muito bem contado!"
  },
  {
   "file": "enm-c10af0e2.mp3",
@@ -5303,6 +6363,46 @@
   "file": "ptm-a4f4fe81.mp3",
   "lang": "ptm",
   "text": "Qual cestinha tem cinco morangos?"
+ },
+ {
+  "file": "enm-b62e7fc4.mp3",
+  "lang": "enm",
+  "text": "Which basket has six strawberries?"
+ },
+ {
+  "file": "ptm-3f3a8391.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem seis morangos?"
+ },
+ {
+  "file": "enm-1c06f521.mp3",
+  "lang": "enm",
+  "text": "Which basket has seven strawberries?"
+ },
+ {
+  "file": "ptm-02829b0a.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem sete morangos?"
+ },
+ {
+  "file": "enm-1485b68f.mp3",
+  "lang": "enm",
+  "text": "Which basket has eight strawberries?"
+ },
+ {
+  "file": "ptm-ac2b966c.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem oito morangos?"
+ },
+ {
+  "file": "enm-0743d87c.mp3",
+  "lang": "enm",
+  "text": "Which basket has nine strawberries?"
+ },
+ {
+  "file": "ptm-9a80afbb.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem nove morangos?"
  },
  {
   "file": "ptm-c2133553.mp3",
@@ -5355,14 +6455,44 @@
   "text": "Cinco peras! Muito bem contado!"
  },
  {
-  "file": "enm-fe94b14b.mp3",
+  "file": "enm-ba8bc77a.mp3",
   "lang": "enm",
-  "text": "Which basket has one pear?"
+  "text": "Six pears! Great counting!"
  },
  {
-  "file": "ptm-5f2a70ca.mp3",
+  "file": "ptm-c9f413f3.mp3",
   "lang": "ptm",
-  "text": "Qual cestinha tem uma pera?"
+  "text": "Seis peras! Muito bem contado!"
+ },
+ {
+  "file": "enm-879bcf5d.mp3",
+  "lang": "enm",
+  "text": "Seven pears! Great counting!"
+ },
+ {
+  "file": "ptm-3038da54.mp3",
+  "lang": "ptm",
+  "text": "Sete peras! Muito bem contado!"
+ },
+ {
+  "file": "enm-3729208f.mp3",
+  "lang": "enm",
+  "text": "Eight pears! Great counting!"
+ },
+ {
+  "file": "ptm-48815bfa.mp3",
+  "lang": "ptm",
+  "text": "Oito peras! Muito bem contado!"
+ },
+ {
+  "file": "enm-7aec57fc.mp3",
+  "lang": "enm",
+  "text": "Nine pears! Great counting!"
+ },
+ {
+  "file": "ptm-bbfd3219.mp3",
+  "lang": "ptm",
+  "text": "Nove peras! Muito bem contado!"
  },
  {
   "file": "enm-d8b7cac6.mp3",
@@ -5405,6 +6535,46 @@
   "text": "Qual cestinha tem cinco peras?"
  },
  {
+  "file": "enm-4439eb30.mp3",
+  "lang": "enm",
+  "text": "Which basket has six pears?"
+ },
+ {
+  "file": "ptm-143e0334.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem seis peras?"
+ },
+ {
+  "file": "enm-af26598b.mp3",
+  "lang": "enm",
+  "text": "Which basket has seven pears?"
+ },
+ {
+  "file": "ptm-079c2905.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem sete peras?"
+ },
+ {
+  "file": "enm-2356fc51.mp3",
+  "lang": "enm",
+  "text": "Which basket has eight pears?"
+ },
+ {
+  "file": "ptm-3eb3ac1b.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem oito peras?"
+ },
+ {
+  "file": "enm-6c83aca8.mp3",
+  "lang": "enm",
+  "text": "Which basket has nine pears?"
+ },
+ {
+  "file": "ptm-9f983772.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem nove peras?"
+ },
+ {
   "file": "enm-2efd8666.mp3",
   "lang": "enm",
   "text": "Two watermelons! Great counting!"
@@ -5445,14 +6615,44 @@
   "text": "Cinco melancias! Muito bem contado!"
  },
  {
-  "file": "enm-e14ae909.mp3",
+  "file": "enm-93059cd0.mp3",
   "lang": "enm",
-  "text": "Which basket has one watermelon?"
+  "text": "Six watermelons! Great counting!"
  },
  {
-  "file": "ptm-8fd444a4.mp3",
+  "file": "ptm-9cc7fb95.mp3",
   "lang": "ptm",
-  "text": "Qual cestinha tem uma melancia?"
+  "text": "Seis melancias! Muito bem contado!"
+ },
+ {
+  "file": "enm-f2ca3e77.mp3",
+  "lang": "enm",
+  "text": "Seven watermelons! Great counting!"
+ },
+ {
+  "file": "ptm-438cd52a.mp3",
+  "lang": "ptm",
+  "text": "Sete melancias! Muito bem contado!"
+ },
+ {
+  "file": "enm-186b6425.mp3",
+  "lang": "enm",
+  "text": "Eight watermelons! Great counting!"
+ },
+ {
+  "file": "ptm-b1022014.mp3",
+  "lang": "ptm",
+  "text": "Oito melancias! Muito bem contado!"
+ },
+ {
+  "file": "enm-d4ec9b86.mp3",
+  "lang": "enm",
+  "text": "Nine watermelons! Great counting!"
+ },
+ {
+  "file": "ptm-7b3fc8f7.mp3",
+  "lang": "ptm",
+  "text": "Nove melancias! Muito bem contado!"
  },
  {
   "file": "enm-bf12eb80.mp3",
@@ -5493,6 +6693,46 @@
   "file": "ptm-1f1d90c6.mp3",
   "lang": "ptm",
   "text": "Qual cestinha tem cinco melancias?"
+ },
+ {
+  "file": "enm-13bbe766.mp3",
+  "lang": "enm",
+  "text": "Which basket has six watermelons?"
+ },
+ {
+  "file": "ptm-0535ae16.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem seis melancias?"
+ },
+ {
+  "file": "enm-cba9e55d.mp3",
+  "lang": "enm",
+  "text": "Which basket has seven watermelons?"
+ },
+ {
+  "file": "ptm-a3255dd3.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem sete melancias?"
+ },
+ {
+  "file": "enm-03cf121f.mp3",
+  "lang": "enm",
+  "text": "Which basket has eight watermelons?"
+ },
+ {
+  "file": "ptm-e3ceefed.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem oito melancias?"
+ },
+ {
+  "file": "enm-72c8ba1e.mp3",
+  "lang": "enm",
+  "text": "Which basket has nine watermelons?"
+ },
+ {
+  "file": "ptm-14992ab0.mp3",
+  "lang": "ptm",
+  "text": "Qual cestinha tem nove melancias?"
  },
  {
   "file": "enm-5aafa52f.mp3",

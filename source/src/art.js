@@ -255,10 +255,18 @@
     <rect x="-66" y="-74" width="132" height="148" rx="14" fill="#fff" opacity=".22"/>
     <text x="0" y="8" text-anchor="middle" dominant-baseline="middle" font-size="140" font-weight="900" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke" font-family="ui-rounded, 'Arial Rounded MT Bold', 'Chalkboard SE', 'Comic Sans MS', sans-serif">${L}</text>`;
   A.letterM = () => A.letter('M', '#9B5DE5');
+  /* a shop price tag with one digit on it */
+  A.priceTag = (n, c = '#3A7BE0') => `
+    <path d="M0 -84 Q-26 -124 6 -128 Q34 -126 14 -100" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-40 -100 L40 -100 Q48 -100 54 -93 L78 -62 Q84 -55 84 -46 L84 78 Q84 98 64 98 L-64 98 Q-84 98 -84 78 L-84 -46 Q-84 -55 -78 -62 L-54 -93 Q-48 -100 -40 -100Z" fill="${c}" ${S}/>
+    <rect x="-66" y="-52" width="132" height="134" rx="18" fill="#fff"/>
+    <circle cy="-77" r="10" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <text x="0" y="62" text-anchor="middle" font-size="134" font-weight="900" fill="${INK}" font-family="Nunito, ui-rounded, 'Arial Rounded MT Bold', sans-serif">${n}</text>`;
   A.basket = (fruit, n) => {
-    const rows = n <= 3 ? [n] : [3, n - 3];
+    const rows = [];
+    for (let left = n; left > 0; left -= 3) rows.push(Math.min(3, left));
     const pos = [];
-    rows.forEach((k, r) => { for (let i = 0; i < k; i++) pos.push([(i - (k - 1) / 2) * 66, -48 - r * 62]); });
+    rows.forEach((k, r) => { for (let i = 0; i < k; i++) pos.push([(i - (k - 1) / 2) * 66, -48 - r * 54]); });
     const f = pos.map(p => `<g transform="translate(${p[0]} ${p[1]}) scale(.33)">${A[fruit]()}</g>`).join('');
     return `${f}
       <path d="M-96 -16 L96 -16 L76 84 Q0 98 -76 84Z" fill="#d99a4e" ${S}/>

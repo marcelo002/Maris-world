@@ -19,7 +19,7 @@ function allLines() {
   const add = (...xs) => xs.flat(Infinity).forEach(x => x && out.push(x));
   const male = [];
   const thats = nm => GENERIC.thats(nm, nm.id || 'x');
-  const N15 = [1, 2, 3, 4, 5], N25 = [2, 3, 4, 5];
+  const N15 = [1, 2, 3, 4, 5], N25 = [2, 3, 4, 5], N29 = [2, 3, 4, 5, 6, 7, 8, 9];
   add(SHARED.welcome, SHARED.where, SHARED.stickers, SHARED.bedtime, SHARED.count);
   add(GENERIC.praise, GENERIC.tryAgain, GENERIC.here, GENERIC.guideTap, GENERIC.sticker, GENERIC.bye);
   const common = out.slice(); /* lines any host may say */
@@ -33,8 +33,8 @@ function allLines() {
         break;
       case 'farm': add(L.items.map(P.find), L.items.map(P.sound), L.items.map(P.animal), L.items.map(thats)); break;
       case 'market':
-        add(L.items.map(P.find), L.items.map(P.along), L.items.map(thats));
-        L.items.forEach(it => { add(N25.map(n => P.alongDone(it, n)), N15.map(n => P.count(it, n)), N15.map(n => P.countHint(it, n))); });
+        add(L.digits.map(P.find), L.digits.map(d => thats(L.digitName(d))), L.items.map(P.along), L.items.map(P.howMany));
+        L.items.forEach(it => { add(N29.map(n => P.alongDone(it, n)), N29.map(n => P.count(it, n)), L.digits.map(n => P.countHint(it, n))); });
         break;
       case 'library': add('MARI'.split('').map(P.name), L.letters.map(P.find), L.letters.map(x => thats(L.letterName(x)))); break;
       case 'park': add(L.colors.map(P.color), ['big', 'little'].map(P.size), L.colors.map(c => thats({ en: `${COLORS[c].en} balloon`, pt: `balão ${COLORS[c].pt.m}`, g: 'm' }))); break;

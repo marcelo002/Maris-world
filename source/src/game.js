@@ -582,19 +582,30 @@
       });
       return out;
     },
+    /* the numbers game: single digits only (1 to 9) */
     market(n) {
-      const L = LOCATIONS.market, out = [];
-      const fr = pickN(L.items, 5);
-      const maxN = n <= 2 ? 3 : 5;
-      const mkFind = it => ({ prompt: L.prompts.find(it), choices: shuffle([it, ...pickN(L.items, n - 1, [it])].map(o => choice(A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, o === it))) });
-      const mkCount = it => {
-        const nums = pickN([1, 2, 3, 4, 5].filter(k => k <= Math.max(maxN, n)), Math.min(n, 3));
-        const target = nums[0];
-        return { kind: 'count', item: it, prompt: L.prompts.count(it, target), choices: shuffle(nums.map(k => choice(A.basket(it.id, k), null, k === target, { count: k }))) };
+      const L = LOCATIONS.market, cols = ['#E8453C', '#3A7BE0', '#4CB944', '#9B5DE5', '#F58A2A', '#F25F8B', '#2EB8A6'];
+      const fr = pickN(L.items, 3), few = Math.min(n, 3);
+      const maxQty = n <= 2 ? 5 : n === 3 ? 7 : 9; /* all nine numerals from the start; how many things to count grows with her level */
+      const qty = pickN(L.digits.filter(k => k >= 2 && k <= maxQty), 3);
+      /* 6 and 9 look alike turned around, so they only meet at the top level */
+      const alike = (a, b) => n < 4 && a + b === 15 && a !== b && (a === 6 || a === 9);
+      const tags = (T, k, extra = {}) => {
+        const nums = [T], cs = shuffle(cols);
+        for (const d of shuffle(L.digits)) if (nums.length < k && !nums.includes(d) && !nums.some(x => alike(x, d))) nums.push(d);
+        return shuffle(nums).map((d, i) => choice(A.priceTag(d, cs[i]), L.digitName(d), d === T, d === T ? extra : {}));
       };
-      const mkAlong = it => { const k = 2 + rnd(n <= 2 ? 2 : 4); return { kind: 'along', item: it, n: k, prompt: L.prompts.along(it) }; };
-      out.push(mkFind(fr[0]), mkAlong(fr[1]), mkFind(fr[2]), mkCount(fr[3]), mkCount(fr[4]));
-      return out;
+      const mkFind = T => ({ prompt: L.prompts.find(T), choices: tags(T, n) });
+      const mkAlong = (it, k) => ({ kind: 'along', item: it, n: k, prompt: L.prompts.along(it) });
+      const mkHowMany = (it, k) => ({ prompt: L.prompts.howMany(it), group: { item: it, n: k }, choices: tags(k, few, { says: L.prompts.alongDone(it, k) }) });
+      const mkBasket = (it, T) => {
+        const nums = [T];
+        /* bigger piles must differ by two or more, so she can tell them apart */
+        for (const d of shuffle(L.digits.filter(x => x <= maxQty))) if (nums.length < few && nums.every(x => Math.abs(x - d) >= (Math.max(x, d) > 5 ? 2 : 1))) nums.push(d);
+        return { kind: 'count', item: it, prompt: L.prompts.count(it, T), choices: shuffle(nums).map(k => choice(A.basket(it.id, k), null, k === T, { count: k })) };
+      };
+      const [d1, d2] = pickN(L.digits, 2);
+      return [mkFind(d1), mkAlong(fr[0], qty[0]), mkFind(d2), mkHowMany(fr[1], qty[1]), mkBasket(fr[2], qty[2])];
     },
     library(n) {
       const L = LOCATIONS.library, out = [];
@@ -738,14 +749,23 @@
     if (q.kind === 'along') {
       const pos = Array.from({ length: q.n }, (_, k) => [600 + (k * 640) / Math.max(1, q.n - 1), 600 + (k % 2 ? -80 : 60)]);
       if (q.n === 1) pos[0] = [900, 600];
+      /* six or more: two rows, a little smaller */
+      const two = q.n > 5, top = Math.ceil(q.n / 2);
+      if (two) pos.forEach((p, k) => { const row = k < top ? 0 : 1, m = row ? q.n - top : top, i = row ? k - top : k; p[0] = 920 + (i - (m - 1) / 2) * 165; p[1] = row ? 700 : 430; });
       q.tapped = new Array(q.n).fill(false); q.count = 0;
-      layer.innerHTML = pos.map((p, k) => `<g transform="translate(${p[0]} ${p[1]}) scale(.95)"><g class="it choice pop-in" data-tap="cnt${k}" style="animation-delay:${k * 0.08}s">${hit(110)}<circle class="glowc" r="112" fill="#fff59d"/>${item(q.item.swim ? `<g class="swimfish">${A[q.item.id](PARTY[k % PARTY.length])}</g>` : A[q.item.id](), !q.item.swim)}<g class="badge"></g></g></g>`).join('');
+      layer.innerHTML = pos.map((p, k) => `<g transform="translate(${p[0]} ${p[1]}) scale(${two ? 0.7 : 0.95})"><g class="it choice pop-in" data-tap="cnt${k}" style="animation-delay:${k * 0.08}s">${hit(110)}<circle class="glowc" r="112" fill="#fff59d"/>${item(q.item.swim ? `<g class="swimfish">${A[q.item.id](PARTY[k % PARTY.length])}</g>` : A[q.item.id](), !q.item.swim)}<g class="badge"></g></g></g>`).join('');
       stage.querySelector('#labels').innerHTML = '';
       groundShadows(layer);
     } else {
       const pos = slotPositions(q.choices.length), s = q.choices.length === 4 ? 1.05 : 1.2;
       layer.innerHTML = q.choices.map((ch, k) => `<g transform="translate(${pos[k][0]} ${pos[k][1]}) scale(${s * (ch.scale || 1)})"><g class="it choice pop-in" data-tap="c${k}" style="animation-delay:${k * 0.08}s">${hit(118)}<circle class="glowc" r="120" fill="#fff59d"/>${item(ch.art, !ch.pop && !ch.swim)}</g></g>`).join('');
       if (q.sample) layer.insertAdjacentHTML('afterbegin', `<g transform="translate(910 330)"><g class="pop-in"><circle r="112" fill="#fff" opacity=".85"/><circle r="112" fill="none" stroke="#E0A21B" stroke-width="7" stroke-dasharray="20 12"/><g transform="scale(.72)">${q.sample}</g></g></g>`);
+      if (q.group) {
+        /* a pile to count, in rows of five */
+        const G = q.group, rows = G.n > 5 ? [5, G.n - 5] : [G.n], h = rows.length * 104 + 36, w = Math.max(...rows) * 104 + 50;
+        const fruit = rows.map((m, r) => Array.from({ length: m }, (_, i) => `<g transform="translate(${(i - (m - 1) / 2) * 104} ${(r - (rows.length - 1) / 2) * 104}) scale(.46)">${A[G.item.id]()}</g>`).join('')).join('');
+        layer.insertAdjacentHTML('afterbegin', `<g transform="translate(900 312)"><g class="pop-in"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="36" fill="#fff"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="36" fill="none" stroke="#3A9AD9" stroke-width="7" stroke-dasharray="20 12"/>${fruit}</g></g>`);
+      }
       groundShadows(layer);
       stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? `<g class="lbl" data-k="${k}">${pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: q.choices.length === 4 ? 24 : 27, pad: 16 })}</g>` : '').join('');
     }

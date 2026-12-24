@@ -5,9 +5,9 @@
   const na = g => (g === 'f' ? 'na' : 'no');
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const NUM = {
-    en: ['zero', 'one', 'two', 'three', 'four', 'five'],
-    m: ['zero', 'um', 'dois', 'três', 'quatro', 'cinco'],
-    f: ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco'],
+    en: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'],
+    m: ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'],
+    f: ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'],
   };
 
   const COLORS = {
@@ -63,7 +63,7 @@
     where: { id: 'map.where', en: 'Where do you want to go?', pt: 'Aonde você quer ir?' },
     stickers: { id: 'book.look', en: 'Look at all your stickers!', pt: 'Olha todas as suas figurinhas!' },
     bedtime: { id: 'bedtime', en: 'Time for a rest, Mari. Bye bye!', pt: 'Hora de descansar, Mari. Tchau tchau!' },
-    count: [1, 2, 3, 4, 5].map(n => ({ id: 'count.' + n, en: cap(NUM.en[n]) + '!', pt: cap(NUM.m[n]) + '!' })),
+    count: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ id: 'count.' + n, en: cap(NUM.en[n]) + '!', pt: cap(NUM.m[n]) + '!' })),
   };
 
   const LOCATIONS = {
@@ -123,8 +123,10 @@
       id: 'market', name: { en: 'Corner Market', pt: 'Mercadinho' }, to: { en: "Let's go to the market!", pt: 'Vamos para o mercadinho!' },
       guides: ['daddy'], sticker: { art: 'apple' },
       greet: [{ id: 'market.greet', en: "Hi Mari! It's Daddy!", pt: 'Oi Mari! É o papai!' }],
-      setup: [{ id: 'market.setup', en: "Let's go shopping for a yummy fruit salad!", pt: 'Vamos fazer compras para uma salada de frutas gostosa!' }],
-      end: [{ id: 'market.end', en: 'Our basket is full! Yummy fruit salad! Thank you, Mari!', pt: 'A cesta está cheia! Que salada de frutas gostosa! Obrigado, Mari!' }],
+      setup: [{ id: 'market.setup', en: "Let's go shopping and play with numbers! Can you help me count the fruit?", pt: 'Vamos fazer compras e brincar com os números! Você me ajuda a contar as frutas?' }],
+      end: [{ id: 'market.end', en: 'We counted all the fruit! You know your numbers! Thank you, Mari!', pt: 'Contamos todas as frutas! Você sabe os números! Obrigado, Mari!' }],
+      digits: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      digitName: n => ({ id: 'number.' + n, en: `number ${NUM.en[n]}`, pt: `número ${NUM.m[n]}`, g: 'm' }),
       items: [
         { id: 'apple', en: 'apple', enPl: 'apples', pt: 'maçã', ptPl: 'maçãs', g: 'f' },
         { id: 'banana', en: 'banana', enPl: 'bananas', pt: 'banana', ptPl: 'bananas', g: 'f' },
@@ -134,7 +136,8 @@
         { id: 'watermelon', en: 'watermelon', enPl: 'watermelons', pt: 'melancia', ptPl: 'melancias', g: 'f' },
       ],
       prompts: {
-        find: it => ({ id: `market.find.${it.id}`, en: `Can you tap the ${it.en}?`, pt: `Toque ${na(it.g)} ${it.pt}!` }),
+        find: n => ({ id: `market.find.${n}`, en: `Find the number ${NUM.en[n]}!`, pt: `Ache o número ${NUM.m[n]}!` }),
+        howMany: it => ({ id: `market.howmany.${it.id}`, en: `How many ${it.enPl} are there?`, pt: `${it.g === 'f' ? 'Quantas' : 'Quantos'} ${it.ptPl} tem aqui?` }),
         count: (it, n) => ({ id: `market.count.${it.id}.${n}`, en: `Which basket has ${NUM.en[n]} ${n === 1 ? it.en : it.enPl}?`, pt: `Qual cestinha tem ${NUM[it.g][n]} ${n === 1 ? it.pt : it.ptPl}?` }),
         countHint: (it, n) => ({ id: `market.has.${it.id}.${n}`, en: `That one has ${NUM.en[n]}!`, pt: `Essa tem ${NUM[it.g][n]}!` }),
         along: it => ({ id: `market.along.${it.id}`, en: `Let's count the ${it.enPl}! Tap each one.`, pt: `Vamos contar ${it.g === 'f' ? 'as' : 'os'} ${it.ptPl}! Toque em cada ${it.g === 'f' ? 'uma' : 'um'}.` }),
