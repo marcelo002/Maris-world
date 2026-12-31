@@ -88,16 +88,26 @@
       for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
       return lang + '-' + h.toString(16).padStart(8, '0') + '.mp3';
     }
+    /* fetch clips ahead of time, for lines that follow each other quickly (counting) */
+    const ready = {};
+    function preload(lines, who) {
+      for (const L of lines) for (const lg of langs()) {
+        const f = clipName(lg + (isMan(who) ? 'm' : ''), L[lg]);
+        if (!CLIPS.has(f) || ready[f] || !/^http/.test(location.protocol)) continue;
+        fetch('audio/' + f).then(r => (r.ok ? r.blob() : null)).then(b => { if (b) ready[f] = URL.createObjectURL(b); }).catch(() => {});
+      }
+    }
     function playClip(file, tok) {
       return new Promise(res => {
         let done = false;
         const fin = ok => { if (done) return; done = true; clearTimeout(to); aud.onended = aud.onerror = null; res(ok); };
         const to = setTimeout(() => fin(true), 15000);
         aud.onended = () => fin(true); aud.onerror = () => fin(false);
-        aud.src = 'audio/' + file;
+        aud.src = ready[file] || 'audio/' + file;
         aud.playbackRate = settings.rate / 0.9;
         const p = aud.play(); if (p && p.catch) p.catch(() => fin(false));
-        const chk = setInterval(() => { if (tok !== token) { clearInterval(chk); aud.pause(); fin(true); } else if (done) clearInterval(chk); }, 100);
+        /* done comes first: this clip may be over and the player already busy with the next one, which must not be paused */
+        const chk = setInterval(() => { if (done) clearInterval(chk); else if (tok !== token) { clearInterval(chk); aud.pause(); fin(true); } }, 100);
       });
     }
     /* grown-up men (Daddy, Papa, Grandpa, Uncle Paulo) have their own clips: Michael and Alex */
@@ -152,7 +162,7 @@
       /* iPad only lets sound play after a tap: play a tiny silent clip on the first tap to open the gate */
       if (aud && !aud.dataset.ok) { aud.dataset.ok = '1'; aud.src = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'; const p = aud.play(); if (p && p.catch) p.catch(() => {}); }
       if (!syn) return; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; syn.speak(u); } catch (e) { /* ignore */ } }
-    return { say, stop, unlock, voiceFor };
+    return { say, stop, unlock, voiceFor, preload };
   })();
 
   /* ---------- svg helpers ---------- */

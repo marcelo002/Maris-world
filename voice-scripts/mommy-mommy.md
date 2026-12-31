@@ -1,6 +1,6 @@
 # Mommy's lines for Mari's World
 
-194 lines. Start with the Story and Cheers sections; they are heard most often.
+200 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Mari's House (Casa da Mari)
 
@@ -191,7 +191,10 @@
 | 12 | `mommy/hide.at.bush` | Behind the bush! | Atrás do arbusto! |
 | 13 | `mommy/hide.at.sheet` | Behind the sheet! | Atrás do lençol! |
 | 14 | `mommy/hide.at.umbrella` | Behind the umbrella! | Atrás do guarda-chuva! |
-| 15 | `mommy/hide.at.barrow` | Behind the wheelbarrow! | Atrás do carrinho de mão! |
+| 15 | `mommy/hide.at.shelf` | Behind the bookshelf! | Atrás da estante! |
+| 16 | `mommy/hide.at.chair` | Behind the armchair! | Atrás da poltrona! |
+| 17 | `mommy/hide.at.kennel` | Behind the doghouse! | Atrás da casinha do cachorro! |
+| 18 | `mommy/hide.at.barrow` | Behind the wheelbarrow! | Atrás do carrinho de mão! |
 
 ### Hide and seek: clues
 
@@ -211,7 +214,10 @@
 | 12 | `mommy/hide.look.bush` | Look behind the bush! | Olha atrás do arbusto! |
 | 13 | `mommy/hide.look.sheet` | Look behind the sheet! | Olha atrás do lençol! |
 | 14 | `mommy/hide.look.umbrella` | Look behind the umbrella! | Olha atrás do guarda-chuva! |
-| 15 | `mommy/hide.look.barrow` | Look behind the wheelbarrow! | Olha atrás do carrinho de mão! |
+| 15 | `mommy/hide.look.shelf` | Look behind the bookshelf! | Olha atrás da estante! |
+| 16 | `mommy/hide.look.chair` | Look behind the armchair! | Olha atrás da poltrona! |
+| 17 | `mommy/hide.look.kennel` | Look behind the doghouse! | Olha atrás da casinha do cachorro! |
+| 18 | `mommy/hide.look.barrow` | Look behind the wheelbarrow! | Olha atrás do carrinho de mão! |
 
 ### Clean up
 
