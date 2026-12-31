@@ -5,7 +5,7 @@
    Only safe hiding places: never a fridge, a washing machine or anything with a door or lid that shuts. */
 (function (G) {
   G.MW_HIDESEEK = h => {
-    const { D, A, stage, settings, progress, saveProgress, wait, rnd, pick, pickN, shuffle, SFX, Speech, hit, place, candy, pill, langLines, newScene, alive, homeBtn, guideSvg, burst, restart, anim, svgEl, centerOf, setProgress, bumpJar, flyStar, act, balloonParty, Stickers, lg, FONT } = h;
+    const { D, A, stage, settings, progress, saveProgress, wait, rnd, pick, pickN, shuffle, SFX, Speech, hit, place, candy, newScene, alive, homeBtn, guideSvg, burst, restart, anim, svgEl, centerOf, setProgress, bumpJar, flyStar, act, balloonParty, Stickers, lg, FONT } = h;
     const { GUIDES, GENERIC, SHARED, LOCATIONS } = D, L = LOCATIONS.house, T = L.hide, S = A.S;
     const F = c => `fill="${c}" ${S}`;
     const P = A.polish;
@@ -316,23 +316,9 @@
       if (live(me)) Speech.say(GENERIC.sticker, 'mommy');
     }
 
-    /* ---------- the house: two big cards ---------- */
+    /* the play-again button */
     const icon = k => at(0, 0, k, `<circle cx="-10" cy="-10" r="62" fill="#dff3ff" stroke="#fff" stroke-width="20"/><path d="M38 38 L84 84" stroke="#fff" stroke-width="30" stroke-linecap="round"/>${at(-10, -6, 0.66, A.head(GUIDES.maxi.look))}`);
-    function menu() {
-      if (h.timeIsUp()) return h.bedtimeScreen();
-      const card = (x, key, art, name, i) => at(x, 520, 1, `<g class="it pop-in" data-tap="x:${key}" style="animation-delay:${0.1 + i * 0.12}s">${hit(200)}<rect x="-185" y="-193" width="370" height="400" rx="44" fill="#2a1640" opacity=".16"/><rect x="-185" y="-200" width="370" height="400" rx="44" fill="#fff"/><rect x="-161" y="-176" width="322" height="270" rx="28" fill="${i ? '#d6f1ff' : '#ffe3ec'}"/>${art}${pill(0, 146, langLines(name), { size: 32, pad: 6 }).replace(/<rect[^>]*>/g, '')}</g>`);
-      const tok = newScene(`${h.BACKGROUNDS.house()}${guideSvg('mommy', 190, 965, 1.3, false)}${guideSvg('mari', 390, 985, 1, false)}
-        ${card(660, 'things', at(-70, -86, 0.62, A.hat('#3A7BE0')) + at(72, -84, 0.62, A.ball('#E8453C')) + at(-66, 34, 0.6, A.cup('#F7C928')) + at(74, 30, 0.6, A.shoe('#4CB944')), T.things, 0)}
-        ${card(1080, 'hide', `<g class="hidwig">${at(0, -76, 0.95, A.head(GUIDES.maxi.look))}</g>` + at(0, 92, 0.74, SPOTS.sofa.cover()), T.name, 1)}${homeBtn()}`, h.BG_EDGE.house);
-      h.setTap((k, el) => {
-        if (menu.busy) return; menu.busy = true; SFX.pop(); restart(el, 'yay');
-        setTimeout(() => { menu.busy = false; if (!alive(tok)) return; if (k === 'hide') play(); else h.playLocation('house', 'things'); }, 180);
-      });
-      setTimeout(() => stage.querySelectorAll('.pop-in').forEach(e => alive(tok) && e.classList.remove('pop-in')), 1000);
-      act('waving', 2400, true);
-      Speech.say([...L.greet, T.pick], 'mommy');
-    }
 
-    return { menu, play, SPOTS, ROOMS, HOW, state: () => s };
+    return { play, SPOTS, ROOMS, wallpaper, HOW, state: () => s };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

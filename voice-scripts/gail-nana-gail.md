@@ -1,6 +1,6 @@
 # Nana Gail's lines for Mari's World
 
-101 lines. Start with the Story and Cheers sections; they are heard most often.
+146 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Story Tree Library (Biblioteca da Árvore)
 
@@ -122,6 +122,61 @@
 | 24 | `gail/hint.that.X` | That's the letter X! | Essa é a letra X! |
 | 25 | `gail/hint.that.Y` | That's the letter Y! | Essa é a letra Y! |
 | 26 | `gail/hint.that.Z` | That's the letter Z! | Essa é a letra Z! |
+
+### Dress up
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `gail/house.pick` | What do you want to play? | Do que você quer brincar? |
+| 2 | `gail/dress.intro` | Let's dress up like the pictures in my storybook! | Vamos nos vestir como nas figuras do meu livro! |
+| 3 | `gail/dress.rain` | It's raining! Let's get dressed for the rain. | Está chovendo! Vamos nos vestir para a chuva. |
+| 4 | `gail/dress.snow` | It's snowing! Let's get dressed for the snow. | Está nevando! Vamos nos vestir para a neve. |
+| 5 | `gail/dress.beach` | It's sunny! Let's get dressed for the beach. | Está sol! Vamos nos vestir para a praia. |
+| 6 | `gail/dress.royal` | Let's dress up for the castle! | Vamos nos vestir para o castelo! |
+| 7 | `gail/dress.pirate` | Let's dress up like a pirate! | Vamos nos vestir de pirata! |
+| 8 | `gail/dress.space` | Let's dress up like an astronaut! | Vamos nos vestir de astronauta! |
+| 9 | `gail/dress.fire` | Let's dress up like a firefighter! | Vamos nos vestir de bombeiro! |
+| 10 | `gail/dress.silly` | That's silly! Let's try another one. | Que engraçado! Vamos tentar outro. |
+| 11 | `gail/dress.free` | Now you choose! Put on anything you like! | Agora você escolhe! Pode vestir o que quiser! |
+| 12 | `gail/dress.photo` | Say cheese! | Digam xis! |
+| 13 | `gail/dress.end` | You both look wonderful! | Vocês estão lindos! |
+
+### Dress up: what Mari puts on
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `gail/dress.piece.rainhat` | Rain hat! | Chapéu de chuva! |
+| 2 | `gail/dress.piece.raincoat` | Raincoat! | Capa de chuva! |
+| 3 | `gail/dress.piece.rainboots` | Rain boots! | Botas de chuva! |
+| 4 | `gail/dress.piece.umbrella` | Umbrella! | Guarda-chuva! |
+| 5 | `gail/dress.piece.beanie` | Warm hat! | Gorro quentinho! |
+| 6 | `gail/dress.piece.coat` | Warm coat! | Casaco quentinho! |
+| 7 | `gail/dress.piece.snowboots` | Snow boots! | Botas de neve! |
+| 8 | `gail/dress.piece.scarf` | Scarf! | Cachecol! |
+| 9 | `gail/dress.piece.sunhat` | Sun hat! | Chapéu de sol! |
+| 10 | `gail/dress.piece.swimshirt` | Swim shirt! | Camiseta de praia! |
+| 11 | `gail/dress.piece.sandals` | Sandals! | Sandálias! |
+| 12 | `gail/dress.piece.sunglasses` | Sunglasses! | Óculos de sol! |
+| 13 | `gail/dress.piece.crown` | Crown! | Coroa! |
+| 14 | `gail/dress.piece.gown` | Royal clothes! | Roupa do castelo! |
+| 15 | `gail/dress.piece.slippers` | Sparkly shoes! | Sapatos brilhantes! |
+| 16 | `gail/dress.piece.wand` | Magic wand! | Varinha mágica! |
+| 17 | `gail/dress.piece.piratehat` | Pirate hat! | Chapéu de pirata! |
+| 18 | `gail/dress.piece.piratevest` | Pirate shirt! | Camisa de pirata! |
+| 19 | `gail/dress.piece.pirateboots` | Pirate boots! | Botas de pirata! |
+| 20 | `gail/dress.piece.eyepatch` | Eye patch! | Tapa-olho! |
+| 21 | `gail/dress.piece.helmet` | Space helmet! | Capacete espacial! |
+| 22 | `gail/dress.piece.spacesuit` | Space suit! | Roupa espacial! |
+| 23 | `gail/dress.piece.spaceboots` | Space boots! | Botas espaciais! |
+| 24 | `gail/dress.piece.jetpack` | Jet pack! | Mochila a jato! |
+| 25 | `gail/dress.piece.firehat` | Fire helmet! | Capacete de bombeiro! |
+| 26 | `gail/dress.piece.firecoat` | Firefighter coat! | Casaco de bombeiro! |
+| 27 | `gail/dress.piece.fireboots` | Fire boots! | Botas de bombeiro! |
+| 28 | `gail/dress.piece.hose` | Water hose! | Mangueira de água! |
+| 29 | `gail/dress.piece.bunnyears` | Bunny ears! | Orelhas de coelho! |
+| 30 | `gail/dress.piece.partyhat` | Party hat! | Chapéu de festa! |
+| 31 | `gail/dress.piece.heroshirt` | Superhero shirt! | Camisa de super-herói! |
+| 32 | `gail/dress.piece.cape` | Superhero cape! | Capa de super-herói! |
 
 ## Cheers and hints (used everywhere)
 

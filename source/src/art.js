@@ -458,11 +458,13 @@
       `<path d="${d}" ${k} stroke-dasharray="${len} 200" stroke="${darken(sleeve, 0.6)}" stroke-width="36"/><path d="${d}" ${k} stroke-dasharray="${len - 1} 200" stroke="${sleeve}" stroke-width="28"/>` +
       `<circle cx="${x2}" cy="${y2}" r="17" ${F(skin)}/><ellipse cx="${x2 + (x2 > x1 ? -11 : 11)}" cy="${y2 - 11}" rx="7" ry="9" ${F(skin)}/>`;
   }
+  /* p.wear (dress-up, see dragplay.js) adds drawings in layers: back, feet, body, face, head, hand */
   A.person = (p) => {
+    const W = p.wear || {};
     const kid = !!p.kid;
     const seat = !!p.wheelchair, R = kid ? 66 : 64, top = kid ? -168 : (seat ? -222 : -262), hip = kid ? -78 : (seat ? -88 : -128), wt = kid ? 40 : 46, wb = kid ? (p.dress ? 66 : 46) : (p.belly ? 64 : 58);
     const leg = kid ? 14 : 19, lx = kid ? 17 : 22, shoe = p.shoes || '#5b4a66';
-    let s = `<ellipse cx="0" cy="4" rx="${wb + 44}" ry="15" fill="#3b1f35" opacity=".16"/>`;
+    let s = `<ellipse cx="0" cy="4" rx="${wb + 44}" ry="15" fill="#3b1f35" opacity=".16"/>` + (W.back || '');
     if (seat) {
       /* black power wheelchair, seen from the front: backrest, big side wheels, seat */
       const ch = '#2E2D33', wx = wb + 30;
@@ -474,8 +476,9 @@
     if (p.shorts) s += `<path d="M${-lx - leg - 3} ${hip - 4} L${lx + leg + 3} ${hip - 4} L${lx + leg + 5} ${hip + 34} Q${lx} ${hip + 40} 2 ${hip + 30} Q${-lx} ${hip + 40} ${-lx - leg - 5} ${hip + 34}Z" ${F(p.pants)}/>`;
     const sw = kid ? 0.8 : 1;
     for (const sx of [-1, 1]) s += `<path d="M${sx * 5 * sw} -2 Q${sx * 4 * sw} ${-28 * sw} ${sx * 26 * sw} ${-28 * sw} Q${sx * 52 * sw} ${-28 * sw} ${sx * 56 * sw} ${-6 * sw} Q${sx * 57 * sw} 4 ${sx * 46 * sw} 4 L${sx * 12 * sw} 4 Q${sx * 5 * sw} 4 ${sx * 5 * sw} -2Z" ${F(shoe)}/>` + shine(sx * 30 * sw, -20 * sw, 9, 3.5, 0, 0.35);
+    if (W.feet) s += W.feet;
     if (p.backpack) s += `<rect x="${-wt - 12}" y="${top + 6}" width="${wt * 2 + 24}" height="${hip - top + 6}" rx="22" ${F(p.backpack)}/>`;
-    const sleeve = kid ? 36 : 55;
+    const sleeve = p.sleeve || (kid ? 36 : 55);
     s += limb(-wt + 8, top + 24, -wt - 22, top + 70, -wt - 16, hip + 4, p.cardigan || p.shirt, p.skin, sleeve);
     s += `<path d="M${-wt} ${top + 26} Q${-wt} ${top} ${-wt + 26} ${top} L${wt - 26} ${top} Q${wt} ${top} ${wt} ${top + 26} L${wb} ${hip + 4} Q${wb + 3} ${hip + 18} ${wb - 13} ${hip + 18} L${-wb + 13} ${hip + 18} Q${-wb - 3} ${hip + 18} ${-wb} ${hip + 4}Z" ${F(p.shirt)}/>`;
     s += shine(-wt * 0.5, top + 28, 14, 7, -30, 0.25);
@@ -522,10 +525,11 @@
       for (const sx of [-1, 1]) s += `<rect x="${sx > 0 ? wb - 8 : -wb - 40}" y="${hip - 8}" width="48" height="18" rx="9" ${F(ch)}/>`;
       s += `<rect x="${wb + 14}" y="${hip - 26}" width="26" height="20" rx="6" ${F('#3A3940')}/><path d="M${wb + 27} ${hip - 26} L${wb + 27} ${hip - 44}" stroke="#2E2D33" stroke-width="6" stroke-linecap="round"/><circle cx="${wb + 27}" cy="${hip - 48}" r="8" ${F('#56555E')}/>`;
     }
+    if (W.body) s += W.body;
     s += `<g class="arm">${limb(wt - 8, top + 24, wt + 22, top + 70, wt + 16, hip + 4, p.cardigan || p.shirt, p.skin, sleeve)}</g>`;
     s += `<rect x="-12" y="${top - 16}" width="24" height="22" fill="${darken(p.skin, 0.88)}"/>`;
     const Hc = top - R * (kid ? 0.84 : 0.88);
-    s += hairBack(p, Hc, R) + face(p, Hc, R) + hairFront(p, Hc, R);
+    s += hairBack(p, Hc, R) + face(p, Hc, R) + hairFront(p, Hc, R) + (W.face || '') + (W.head || '') + (W.hand || '');
     return `<g transform="scale(${kid ? (p.tall ? 1.04 : 0.9) : 0.88})">${s}</g>`;
   };
 

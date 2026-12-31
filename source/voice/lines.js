@@ -20,7 +20,7 @@ function allLines() {
   const male = [];
   const thats = nm => GENERIC.thats(nm, nm.id || 'x');
   const N16 = [1, 2, 3, 4, 5, 6], N29 = [2, 3, 4, 5, 6, 7, 8, 9];
-  add(SHARED.welcome, SHARED.where, SHARED.stickers, SHARED.bedtime, SHARED.count, SHARED.next, SHARED.missing, SHARED.pickSticker, SHARED.playStickers);
+  add(SHARED.welcome, SHARED.where, SHARED.stickers, SHARED.bedtime, SHARED.count, SHARED.next, SHARED.missing, SHARED.pickSticker, SHARED.playStickers, SHARED.pickGame);
   add(GENERIC.praise, GENERIC.tryAgain, GENERIC.here, GENERIC.guideTap, GENERIC.sticker, GENERIC.bye);
   const common = out.slice(); /* lines any host may say */
   for (const L of Object.values(LOCATIONS)) {
@@ -30,14 +30,17 @@ function allLines() {
       case 'house':
         add(L.items.map(P.and), L.items.map(P.find), L.items.filter(i => i.use).map(P.use), L.items.map(thats));
         L.items.filter(i => i.colorable).forEach(it => L.colors.forEach(c => add(P.color(it, c), thats({ en: `${COLORS[c].en} ${it.en}`, pt: `${it.pt} ${COLORS[c].pt[it.g]}`, g: it.g }))));
-        { const H = L.hide, W = Object.keys(H.places); add(H.pick, H.intro, H.ready, H.nobody, H.all, H.end, H.hiders.map(H.found), W.map(H.at), W.map(H.look)); }
+        { const H = L.hide, W = Object.keys(H.places); add(H.intro, H.ready, H.nobody, H.all, H.end, H.hiders.map(H.found), W.map(H.at), W.map(H.look)); }
+        { const C = L.tidy; add(C.intro, C.more, Object.values(C.homes), C.clean, C.end); }
         break;
       case 'farm': add(L.items.map(P.and), L.items.map(P.find), L.items.map(P.sound), L.items.map(P.animal), L.items.map(thats)); break;
       case 'market':
         add(L.digits.map(P.find), L.digits.map(d => thats(L.digitName(d))), L.items.map(P.along), L.items.map(P.howMany));
         L.items.forEach(it => { add(N29.map(n => P.alongDone(it, n)), N29.map(n => P.count(it, n)), L.digits.map(n => P.countHint(it, n))); });
         break;
-      case 'library': add(L.letters.map(P.and), 'MARI'.split('').map(P.name), L.letters.map(P.find), L.letters.map(x => thats(L.letterName(x)))); break;
+      case 'library': add(L.letters.map(P.and), 'MARI'.split('').map(P.name), L.letters.map(P.find), L.letters.map(x => thats(L.letterName(x))));
+        { const W = L.dress; add(W.intro, Object.values(W.looks), Object.entries(W.pieces).map(([k, p]) => W.piece(k, p)), W.silly, W.free, W.photo, W.end); }
+        break;
       case 'park': add(L.colors.map(P.and), L.colors.map(P.color), ['big', 'little'].map(P.size), L.colors.map(c => thats({ en: `${COLORS[c].en} balloon`, pt: `balão ${COLORS[c].pt.m}`, g: 'm' }))); break;
       case 'garden': add([...L.shapes, ...L.bugs].map(P.and), L.shapes.map(P.shape), L.bugs.map(P.bug), [...L.shapes, ...L.bugs].map(thats)); break;
       case 'lake':

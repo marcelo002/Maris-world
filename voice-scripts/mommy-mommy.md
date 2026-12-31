@@ -1,6 +1,6 @@
 # Mommy's lines for Mari's World
 
-186 lines. Start with the Story and Cheers sections; they are heard most often.
+194 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Mari's House (Casa da Mari)
 
@@ -212,6 +212,19 @@
 | 13 | `mommy/hide.look.sheet` | Look behind the sheet! | Olha atrás do lençol! |
 | 14 | `mommy/hide.look.umbrella` | Look behind the umbrella! | Olha atrás do guarda-chuva! |
 | 15 | `mommy/hide.look.barrow` | Look behind the wheelbarrow! | Olha atrás do carrinho de mão! |
+
+### Clean up
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `mommy/tidy.intro` | Oh my, what a mess! Can you help me clean up? | Nossa, que bagunça! Você me ajuda a arrumar? |
+| 2 | `mommy/tidy.more` | Look, there is more to clean up here! | Olha, tem mais bagunça aqui! |
+| 3 | `mommy/tidy.toys` | Toys go in the toy box! | Os brinquedos vão na caixa de brinquedos! |
+| 4 | `mommy/tidy.books` | Books go on the bookshelf! | Os livros vão na estante! |
+| 5 | `mommy/tidy.clothes` | Clothes go in the laundry basket! | As roupas vão no cesto de roupa! |
+| 6 | `mommy/tidy.shoes` | Shoes go on the shoe rack! | Os sapatos vão na sapateira! |
+| 7 | `mommy/tidy.clean` | All clean! | Tudo arrumado! |
+| 8 | `mommy/tidy.end` | The whole house is clean! Thank you for helping, Mari! | A casa está toda arrumada! Obrigada pela ajuda, Mari! |
 
 ## Cheers and hints (used everywhere)
 

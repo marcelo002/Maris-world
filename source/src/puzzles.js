@@ -25,8 +25,8 @@
     let S = null, idle = null;
     const live = s => s === S && alive(s.tok);
     /* the hand: taps on one spot, or drags from one spot to another. Never blocks her fingers. */
-    function hand(s) {
-      const d = s.demo && s.demo(); if (!d || !live(s)) return;
+    function hand(s) { const d = s.demo && s.demo(); if (d && live(s)) showHand(d); }
+    function showHand(d) {
       const old = stage.querySelector('.demo'); if (old) old.remove();
       const a = d[0], b = d[d.length - 1] !== a && d[d.length - 1];
       const g = svgEl(`<g class="demo" transform="translate(${a[0]} ${a[1]})"><g class="hd" style="opacity:0"><circle class="tapring" r="44" fill="#fff" opacity=".55"/><path d="M-12 4 Q-14 -8 -4 -10 Q6 -10 8 2 L12 34 Q24 26 34 32 Q46 34 48 44 Q60 46 60 60 L58 86 Q54 112 26 112 Q2 112 -10 92 L-34 62 Q-42 48 -28 44 Q-18 44 -6 56Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g></g>`);
@@ -316,6 +316,6 @@
       act('waving', 2400);
       if (hello) Speech.say(LOCATIONS.tent.greet, 'maxi');
     }
-    return { menu, play, GAMES, state: () => S };
+    return { menu, play, GAMES, showHand, state: () => S };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
