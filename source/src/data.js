@@ -70,6 +70,25 @@
     count: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ id: 'count.' + n, en: cap(NUM.en[n]) + '!', pt: cap(NUM.m[n]) + '!' })),
   };
 
+  /* hiding places at Mari's House */
+  const HIDE_PLACES = {
+    curtain: { en: 'behind the curtain', pt: 'atrás da cortina' },
+    door: { en: 'behind the door', pt: 'atrás da porta' },
+    sofa: { en: 'behind the sofa', pt: 'atrás do sofá' },
+    table: { en: 'under the table', pt: 'embaixo da mesa' },
+    box: { en: 'inside the box', pt: 'dentro da caixa' },
+    plant: { en: 'behind the plant', pt: 'atrás da planta' },
+    blanket: { en: 'under the blanket', pt: 'embaixo do cobertor' },
+    tent: { en: 'inside the tent', pt: 'dentro da barraca' },
+    basket: { en: 'behind the laundry basket', pt: 'atrás do cesto de roupa' },
+    bear: { en: 'behind the big teddy bear', pt: 'atrás do ursão' },
+    tree: { en: 'behind the tree', pt: 'atrás da árvore' },
+    bush: { en: 'behind the bush', pt: 'atrás do arbusto' },
+    sheet: { en: 'behind the sheet', pt: 'atrás do lençol' },
+    umbrella: { en: 'behind the umbrella', pt: 'atrás do guarda-chuva' },
+    barrow: { en: 'behind the wheelbarrow', pt: 'atrás do carrinho de mão' },
+  };
+
   const LOCATIONS = {
     house: {
       id: 'house', name: { en: "Mari's House", pt: 'Casa da Mari' }, to: { en: "Let's go home!", pt: 'Vamos para casa!' },
@@ -95,6 +114,21 @@
         and: it => ({ id: `house.and.${it.id}`, en: `And the ${it.en}!`, pt: `E ${art(it.g)} ${it.pt}!` }),
         color: (it, c) => ({ id: `house.color.${it.id}.${c}`, en: `Tap the ${COLORS[c].en} ${it.en}!`, pt: `Toque ${na(it.g)} ${it.pt} ${COLORS[c].pt[it.g]}!` }),
         use: it => ({ id: `house.use.${it.id}`, en: it.use.en, pt: it.use.pt }),
+      },
+      /* hide and seek (see hideseek.js). hiders: who can hide. Grandpa is left out on purpose, so nobody asks where he is. */
+      hide: {
+        name: { en: 'Hide and seek', pt: 'Esconde-esconde' }, things: { en: 'Find things', pt: 'Achar coisas' },
+        hiders: ['daddy', 'maxi', 'nana', 'papa', 'gail', 'spera', 'mimi', 'paulo', 'aimee'],
+        places: HIDE_PLACES,
+        pick: { id: 'house.pick', en: 'What do you want to play?', pt: 'Do que você quer brincar?' },
+        intro: { id: 'hide.intro', en: "Everybody is going to hide! Cover your eyes and count with me.", pt: 'Todo mundo vai se esconder! Feche os olhos e conte comigo.' },
+        ready: { id: 'hide.ready', en: 'Ready or not, here we come!', pt: 'Prontos ou não, lá vamos nós!' },
+        nobody: { id: 'hide.nobody', en: 'Nobody here!', pt: 'Não tem ninguém aqui!' },
+        all: { id: 'hide.all', en: 'You found everybody!', pt: 'Você achou todo mundo!' },
+        end: { id: 'hide.end', en: 'You are so good at hide and seek, Mari!', pt: 'Você é ótima no esconde-esconde, Mari!' },
+        found: w => ({ id: `hide.found.${w}`, en: `You found ${GUIDES[w].name.en}!`, pt: `Você achou ${art(GUIDES[w].g)} ${GUIDES[w].name.pt.replace(/^(Papai|Tio|Tia)/, x => x.toLowerCase())}!` }),
+        at: p => ({ id: `hide.at.${p}`, en: cap(HIDE_PLACES[p].en) + '!', pt: cap(HIDE_PLACES[p].pt) + '!' }),
+        look: p => ({ id: `hide.look.${p}`, en: `Look ${HIDE_PLACES[p].en}!`, pt: `Olha ${HIDE_PLACES[p].pt}!` }),
       },
     },
 

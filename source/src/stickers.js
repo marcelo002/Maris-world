@@ -99,7 +99,7 @@
     const owned = () => ALL.filter(has);
 
     /* ---------- after a game: choose one of three ---------- */
-    function reward(set, tok, cx, cy, onShow) {
+    function reward(set, tok, cx, cy, onShow, again) { /* again: {go, icon} adds a play-again button */
       return new Promise(res => {
         const fresh = ids => shuffle(ids.filter(id => !has(id)));
         const here = SETS[set].map(x => x[0]);
@@ -111,7 +111,7 @@
         h.setTap(k => {
           if (k === 'map') { SFX.pop(); return h.mapScreen(); }
           if (k === 'use') { SFX.sparkle(); return pickScene(); }
-          if (k === 'again') { SFX.pop(); return h.Puzzles.menu(); }
+          if (k === 'again') { SFX.pop(); return again ? again.go() : h.Puzzles.menu(); }
           if (done || !k.startsWith('win')) return;
           done = true;
           const id = opts[+k.slice(3)];
@@ -121,7 +121,7 @@
           g.innerHTML = `<g transform="translate(${cx} ${cy - 40})"><g class="it pop-in" data-tap="fun">${hit(180)}<circle r="176" fill="#fff6c9" stroke="#F7C928" stroke-width="14"/>${zoom(1.3, die(id))}</g></g>
             ${place(cx - 170, cy + 255, 1, hit(85) + candy(68, '#F25F8B', `<path d="M-32 4 L0 -30 L32 4 L32 34 L-32 34Z" fill="#fff"/><rect x="-9" y="10" width="18" height="24" rx="4" fill="#F25F8B"/>`), 'data-tap="x:map"')}
             ${place(cx + 170, cy + 255, 1, hit(85) + candy(68, '#4CB944', zoom(0.5, A.easel())), 'data-tap="x:use"')}
-            ${set === 'tent' ? place(cx, cy + 255, 1, hit(85) + candy(68, '#5C6BC0', zoom(0.42, A.puzzle())), 'data-tap="x:again"') : ''}`;
+            ${again || set === 'tent' ? place(cx, cy + 255, 1, hit(85) + candy(68, '#5C6BC0', again ? again.icon : zoom(0.42, A.puzzle())), 'data-tap="x:again"') : ''}`;
           res(id);
         });
       });
