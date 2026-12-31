@@ -1,6 +1,6 @@
 # Mommy's lines for Mari's World
 
-141 lines. Start with the Story and Cheers sections; they are heard most often.
+186 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Mari's House (Casa da Mari)
 
@@ -147,6 +147,71 @@
 | 44 | `mommy/hint.that.hat.green` | That's the green hat! | Esse é o chapéu verde! |
 | 45 | `mommy/hint.that.hat.pink` | That's the pink hat! | Esse é o chapéu rosa! |
 | 46 | `mommy/hint.that.hat.purple` | That's the purple hat! | Esse é o chapéu roxo! |
+
+### Hide and seek
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `mommy/house.pick` | What do you want to play? | Do que você quer brincar? |
+| 2 | `mommy/hide.intro` | Everybody is going to hide! Cover your eyes and count with me. | Todo mundo vai se esconder! Feche os olhos e conte comigo. |
+| 3 | `mommy/hide.ready` | Ready or not, here we come! | Prontos ou não, lá vamos nós! |
+| 4 | `mommy/hide.nobody` | Nobody here! | Não tem ninguém aqui! |
+| 5 | `mommy/hide.all` | You found everybody! | Você achou todo mundo! |
+| 6 | `mommy/hide.end` | You are so good at hide and seek, Mari! | Você é ótima no esconde-esconde, Mari! |
+
+### Hide and seek: who Mari found
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `mommy/hide.found.daddy` | You found Daddy! | Você achou o papai! |
+| 2 | `mommy/hide.found.maxi` | You found Maxi! | Você achou o Maxi! |
+| 3 | `mommy/hide.found.nana` | You found Nana! | Você achou a Nana! |
+| 4 | `mommy/hide.found.papa` | You found Papa! | Você achou o Papa! |
+| 5 | `mommy/hide.found.gail` | You found Nana Gail! | Você achou a Nana Gail! |
+| 6 | `mommy/hide.found.spera` | You found Nana Spera! | Você achou a Nana Spera! |
+| 7 | `mommy/hide.found.mimi` | You found Mimi! | Você achou a Mimi! |
+| 8 | `mommy/hide.found.paulo` | You found Uncle Paulo! | Você achou o tio Paulo! |
+| 9 | `mommy/hide.found.aimee` | You found Aunt Aimee! | Você achou a tia Aimee! |
+
+### Hide and seek: where they were
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `mommy/hide.at.curtain` | Behind the curtain! | Atrás da cortina! |
+| 2 | `mommy/hide.at.door` | Behind the door! | Atrás da porta! |
+| 3 | `mommy/hide.at.sofa` | Behind the sofa! | Atrás do sofá! |
+| 4 | `mommy/hide.at.table` | Under the table! | Embaixo da mesa! |
+| 5 | `mommy/hide.at.box` | Inside the box! | Dentro da caixa! |
+| 6 | `mommy/hide.at.plant` | Behind the plant! | Atrás da planta! |
+| 7 | `mommy/hide.at.blanket` | Under the blanket! | Embaixo do cobertor! |
+| 8 | `mommy/hide.at.tent` | Inside the tent! | Dentro da barraca! |
+| 9 | `mommy/hide.at.basket` | Behind the laundry basket! | Atrás do cesto de roupa! |
+| 10 | `mommy/hide.at.bear` | Behind the big teddy bear! | Atrás do ursão! |
+| 11 | `mommy/hide.at.tree` | Behind the tree! | Atrás da árvore! |
+| 12 | `mommy/hide.at.bush` | Behind the bush! | Atrás do arbusto! |
+| 13 | `mommy/hide.at.sheet` | Behind the sheet! | Atrás do lençol! |
+| 14 | `mommy/hide.at.umbrella` | Behind the umbrella! | Atrás do guarda-chuva! |
+| 15 | `mommy/hide.at.barrow` | Behind the wheelbarrow! | Atrás do carrinho de mão! |
+
+### Hide and seek: clues
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `mommy/hide.look.curtain` | Look behind the curtain! | Olha atrás da cortina! |
+| 2 | `mommy/hide.look.door` | Look behind the door! | Olha atrás da porta! |
+| 3 | `mommy/hide.look.sofa` | Look behind the sofa! | Olha atrás do sofá! |
+| 4 | `mommy/hide.look.table` | Look under the table! | Olha embaixo da mesa! |
+| 5 | `mommy/hide.look.box` | Look inside the box! | Olha dentro da caixa! |
+| 6 | `mommy/hide.look.plant` | Look behind the plant! | Olha atrás da planta! |
+| 7 | `mommy/hide.look.blanket` | Look under the blanket! | Olha embaixo do cobertor! |
+| 8 | `mommy/hide.look.tent` | Look inside the tent! | Olha dentro da barraca! |
+| 9 | `mommy/hide.look.basket` | Look behind the laundry basket! | Olha atrás do cesto de roupa! |
+| 10 | `mommy/hide.look.bear` | Look behind the big teddy bear! | Olha atrás do ursão! |
+| 11 | `mommy/hide.look.tree` | Look behind the tree! | Olha atrás da árvore! |
+| 12 | `mommy/hide.look.bush` | Look behind the bush! | Olha atrás do arbusto! |
+| 13 | `mommy/hide.look.sheet` | Look behind the sheet! | Olha atrás do lençol! |
+| 14 | `mommy/hide.look.umbrella` | Look behind the umbrella! | Olha atrás do guarda-chuva! |
+| 15 | `mommy/hide.look.barrow` | Look behind the wheelbarrow! | Olha atrás do carrinho de mão! |
 
 ## Cheers and hints (used everywhere)
 

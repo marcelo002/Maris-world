@@ -14,6 +14,11 @@ function linesFor(L) {
     sec.push(['What is it for?', L.items.filter(i => i.use).map(P.use)]);
     sec.push(['Colours', L.items.filter(i => i.colorable).flatMap(it => L.colors.map(c => P.color(it, c)))]);
     sec.push(['When Mari taps another one', [...L.items.map(it => GENERIC.thats(it, it.id)), ...L.items.filter(i => i.colorable).flatMap(it => L.colors.map(c => GENERIC.thats({ en: `${COLORS[c].en} ${it.en}`, pt: `${it.pt} ${COLORS[c].pt[it.g]}`, g: it.g }, `${it.id}.${c}`)))]]);
+    const H = L.hide, W = Object.keys(H.places);
+    sec.push(['Hide and seek', [H.pick, H.intro, H.ready, H.nobody, H.all, H.end]]);
+    sec.push(['Hide and seek: who Mari found', H.hiders.map(H.found)]);
+    sec.push(['Hide and seek: where they were', W.map(H.at)]);
+    sec.push(['Hide and seek: clues', W.map(H.look)]);
   }
   if (L.id === 'farm') {
     sec.push(['Find the animals', L.items.map(P.find)]);

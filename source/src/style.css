@@ -121,3 +121,9 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
 .openbin .lid { transform: rotate(-32deg) translateY(-8px); }
 .demo { pointer-events: none; }
 .home { transform-box: fill-box; }
+
+/* ---------- hide and seek ---------- */
+.hid { transform: translate(0, 0); }
+.hidwig { animation: hidwig 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes hidwig { 0%, 60%, 100% { transform: rotate(0) } 70%, 90% { transform: rotate(-4deg) } 80% { transform: rotate(4deg) } }
+.cov, .jump, .decoy, .handL, .handR { transform-box: fill-box; }
