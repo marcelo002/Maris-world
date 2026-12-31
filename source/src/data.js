@@ -86,6 +86,9 @@
     bush: { en: 'behind the bush', pt: 'atrás do arbusto' },
     sheet: { en: 'behind the sheet', pt: 'atrás do lençol' },
     umbrella: { en: 'behind the umbrella', pt: 'atrás do guarda-chuva' },
+    shelf: { en: 'behind the bookshelf', pt: 'atrás da estante' },
+    chair: { en: 'behind the armchair', pt: 'atrás da poltrona' },
+    kennel: { en: 'behind the doghouse', pt: 'atrás da casinha do cachorro' },
     barrow: { en: 'behind the wheelbarrow', pt: 'atrás do carrinho de mão' },
   };
 

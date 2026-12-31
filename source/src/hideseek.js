@@ -96,6 +96,21 @@
         back: () => '',
         cover: () => P(`<path d="M-96 -132 Q-90 -190 -40 -178 Q-6 -212 34 -180 Q86 -188 92 -132Z" ${F('#F58A2A')}/><path d="M96 -62 L166 -92" stroke="#a8693a" stroke-width="14" stroke-linecap="round"/><path d="M-128 -138 L124 -138 L92 -42 L-84 -42Z" ${F('#4CB944')}/><circle cx="-74" cy="-32" r="32" ${F('#4a4952')}/><circle cx="-74" cy="-32" r="12" ${F('#c9ccd6')}/><rect x="66" y="-46" width="16" height="46" rx="6" ${F('#a8693a')}/>`) + [[-50, -156, '#E8453C'], [0, -172, '#F7C928'], [48, -154, '#c0564b']].map(([x, y, c]) => `<ellipse cx="${x}" cy="${y}" rx="17" ry="9" fill="${c}" transform="rotate(${x} ${x} ${y})"/>`).join(''),
       },
+      shelf: {
+        w: 230, tall: 330, head: 0.78, at: [0, -210], peek: [142, 0], open: { transform: 'rotate(-5deg)' }, origin: '0% 100%',
+        back: () => '',
+        cover: () => P(`<rect x="-108" y="-326" width="216" height="326" rx="12" ${F('#c98a52')}/>`) + [-308, -208, -108].map((y, r) => `<rect x="-92" y="${y}" width="184" height="86" rx="6" fill="#8a5a3a"/>` + [0, 1, 2, 3, 4].map(b => `<rect x="${-84 + b * 26 + (r % 2) * 38}" y="${y + 14 + ((b * 7 + r * 5) % 3) * 7}" width="22" height="${72 - ((b * 7 + r * 5) % 3) * 7}" rx="4" fill="${['#E8453C', '#F7C928', '#3A7BE0', '#4CB944', '#F78FB3', '#9B5DE5'][(b + r * 2) % 6]}"/>`).join('')).join(''),
+      },
+      chair: {
+        w: 270, tall: 230, head: 0.84, at: [0, -116], peek: [0, -98], open: hop,
+        back: () => '',
+        cover: () => P(`<rect x="-92" y="-214" width="184" height="170" rx="46" ${F('#F58A2A')}/><rect x="-86" y="-100" width="172" height="74" rx="22" ${F('#ffab57')}/><rect x="-128" y="-140" width="64" height="124" rx="30" ${F('#F58A2A')}/><rect x="64" y="-140" width="64" height="124" rx="30" ${F('#F58A2A')}/><rect x="-108" y="-18" width="22" height="18" rx="5" ${F('#8a5a2b')}/><rect x="86" y="-18" width="22" height="18" rx="5" ${F('#8a5a2b')}/>`),
+      },
+      kennel: {
+        w: 260, tall: 230, head: 0.84, at: [0, -104], peek: [0, -122], open: hop,
+        back: () => '',
+        cover: () => P(`<rect x="-96" y="-130" width="192" height="130" rx="8" ${F('#5AA9E6')}/><path d="M-126 -112 L0 -224 L126 -112 Q128 -98 114 -98 L-114 -98 Q-128 -98 -126 -112Z" ${F('#E8453C')}/>`) + `<path d="M-46 0 L-46 -46 Q-46 -88 0 -88 Q46 -88 46 -46 L46 0Z" fill="#4a3350"/>` + at(0, -30, 0.42, A.dog()),
+      },
     };
 
     /* ---------- three rooms: [place, x, y, size], the ones at the back first ---------- */
@@ -105,23 +120,25 @@
       ${[720, 820, 940].map(y => `<path d="M-200 ${y} L1600 ${y}" stroke="#7a4a2a" stroke-width="2.5" opacity=".14"/>`).join('')}
       <ellipse cx="800" cy="850" rx="520" ry="110" fill="${rug}"/><ellipse cx="800" cy="850" rx="440" ry="84" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="20 14" opacity=".8"/>`;
     const ROOMS = [
-      { edge: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', bg: () => wallpaper('#fdeee2', '#f8dccd', '#f3c9bb', '#dba57a', '#cf9568', '#f4b8c4') + at(955, 330, 0.9, A.drawing()),
-        spots: [['door', 1235, 668, 0.98], ['curtain', 480, 668, 0.96], ['sofa', 835, 700, 1], ['table', 520, 945, 0.92], ['box', 860, 950, 1], ['plant', 1190, 945, 0.95]] },
-      { edge: 'linear-gradient(#e4ecff 50%, #b98a66 50%)', bg: () => wallpaper('#e4ecff', '#d3defa', '#ffffff', '#c99b76', '#b98a66', '#cdb8f0') + at(430, 320, 0.7, A.clock()) + at(670, 300, 0.6, A.moon()),
-        spots: [['blanket', 560, 700, 1], ['curtain', 905, 668, 0.94], ['tent', 1220, 690, 0.98], ['basket', 500, 950, 1], ['bear', 830, 945, 0.92], ['box', 1160, 950, 1]] },
+      { edge: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', bg: () => wallpaper('#fdeee2', '#f8dccd', '#f3c9bb', '#dba57a', '#cf9568', '#f4b8c4') + at(715, 330, 0.85, A.drawing()),
+        spots: [['curtain', 440, 668, 0.86], ['sofa', 715, 684, 0.8], ['shelf', 985, 672, 0.86], ['door', 1245, 668, 0.88], ['table', 480, 955, 0.78], ['box', 745, 960, 0.82], ['chair', 990, 960, 0.84], ['plant', 1230, 960, 0.8]] },
+      { edge: 'linear-gradient(#e4ecff 50%, #b98a66 50%)', bg: () => wallpaper('#e4ecff', '#d3defa', '#ffffff', '#c99b76', '#b98a66', '#cdb8f0') + at(430, 320, 0.7, A.clock()) + at(610, 300, 0.6, A.moon()),
+        spots: [['blanket', 520, 688, 0.84], ['curtain', 805, 668, 0.84], ['tent', 1040, 684, 0.8], ['door', 1275, 668, 0.86], ['basket', 470, 960, 0.84], ['bear', 725, 955, 0.8], ['chair', 990, 960, 0.84], ['box', 1245, 960, 0.82]] },
       { edge: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)', bg: () => `<defs>${lg('hsk', ['#78cdf5', '#dff5ff'])}${lg('hsg', ['#9fd66c', '#6dbf4c'])}</defs><rect x="-200" y="-300" width="1800" height="1000" fill="url(#hsk)"/>
           ${at(330, 210, 0.7, A.cloudSoft())}${at(880, 250, 0.5, A.cloudSoft())}${at(1180, 285, 0.62, A.sun())}${at(-200, 640, 1.5, A.fence(1220))}<rect x="-200" y="616" width="1800" height="640" fill="url(#hsg)"/>
           ${[[330, 800], [700, 790], [1010, 800], [1340, 830], [690, 975], [1040, 985]].map(p => at(p[0], p[1], 1, A.tuft('#4f9e38'))).join('')}`,
-        spots: [['tree', 480, 690, 0.94], ['bush', 820, 690, 1], ['sheet', 1190, 690, 1], ['barrow', 500, 945, 0.95], ['umbrella', 850, 950, 1], ['bush', 1200, 955, 0.9]] },
+        spots: [['tree', 440, 690, 0.86], ['bush', 715, 690, 0.8], ['tent', 970, 690, 0.82], ['sheet', 1235, 690, 0.86], ['barrow', 480, 955, 0.8], ['umbrella', 745, 960, 0.84], ['kennel', 995, 960, 0.84], ['bush', 1250, 960, 0.76]] },
     ];
 
     /* ---------- levels ---------- */
     const TOP = 5;
-    const raw = () => Math.min(TOP, Math.max(1, progress.level.p_hide || 2));
+    const raw = () => Math.min(TOP, Math.max(1, progress.level.p_hide || 3));
     const HOW = [null,
-      { n: 1, spots: 4, peek: 1 }, { n: 2, spots: 5, peek: 0.8 }, { n: 3, spots: 6, peek: 0.55 },
-      /* now and then somebody looks out, then hides again */
-      { n: 4, spots: 6, peek: 0, pop: 2600, up: 1000 }, { n: 5, spots: 6, peek: 0, pop: 4200, up: 700 }];
+      { n: 2, spots: 6, peek: 0.7, slips: 1, help: 9000 }, { n: 3, spots: 7, peek: 0.42, slips: 2, help: 12000 },
+      /* fully hidden: now and then somebody looks out, then hides again */
+      { n: 4, spots: 8, peek: 0, pop: 2600, up: 900, slips: 3, help: 15000 },
+      /* and when somebody is found, somebody else may run to a new place */
+      { n: 5, spots: 8, peek: 0, pop: 3600, up: 700, slips: 4, help: 18000, sneak: 0.6 }, { n: 6, spots: 8, peek: 0, pop: 5000, up: 550, slips: 4, help: 20000, sneak: 1 }];
     /* these stay out of the box, off the bed and so on: a power wheelchair needs room */
     const ROOMY = ['curtain', 'sofa', 'plant', 'tree', 'bush', 'sheet', 'tent'];
 
@@ -134,9 +151,9 @@
       sp.k = k; g.style.transition = `transform ${ms}ms cubic-bezier(.3,1.4,.5,1)`; g.style.transform = `translate(${px * k}px, ${py * k}px)`;
     };
 
+    const hiderSvg = (sp, i) => { const Q = SPOTS[sp.id], who = GUIDES[sp.who].look; return `<g class="hidwig" style="animation-delay:${-i * 0.7}s"><g transform="translate(${Q.at[0]} ${Q.at[1]}) scale(${Q.body || Q.head})">${Q.body ? A.person(who) : A.head(who)}</g></g>`; };
     function spotSvg(sp, i) {
-      const Q = SPOTS[sp.id], who = sp.who && GUIDES[sp.who].look;
-      const inner = who ? `<g class="hid"><g class="hidwig" style="animation-delay:${-i * 0.7}s"><g transform="translate(${Q.at[0]} ${Q.at[1]}) scale(${Q.body || Q.head})">${Q.body ? A.person(who) : A.head(who)}</g></g></g>` : '<g class="hid"></g>';
+      const Q = SPOTS[sp.id], inner = `<g class="hid">${sp.who ? hiderSvg(sp, i) : ''}</g>`;
       return at(sp.x, sp.y, sp.s, `<g class="it" data-tap="x:spot:${i}"><ellipse cy="-2" rx="${Q.w * 0.54}" ry="20" fill="url(#cshadow)"/><rect x="${-Q.w / 2 - 10}" y="${-Q.tall - 10}" width="${Q.w + 20}" height="${Q.tall + 20}" fill="#fff" fill-opacity="0.001"/>
         ${Q.back()}${inner}<g class="cov">${Q.cover()}</g>${Q.top ? Q.top() : ''}</g>`);
     }
@@ -152,6 +169,7 @@
     /* ---------- a game: three rooms ---------- */
     function play() {
       if (h.timeIsUp()) return h.bedtimeScreen();
+      Speech.preload([...SHARED.count.slice(0, 5), T.intro, T.ready]);
       s = { tok: null, i: 0, clean: 0, lvl: h.clampLevel(raw(), TOP), order: [0, 1, 2], left: [] };
       round();
     }
@@ -189,7 +207,7 @@
 
     /* everybody waves, then Mari covers her eyes and we count together. A tap goes straight to looking. */
     async function hideAndCount(me) {
-      const n = me.who.length, top = me.i === 0 ? 5 : 3, cast = stage.querySelector('#cast');
+      const n = me.who.length, top = 5, cast = stage.querySelector('#cast');
       cast.innerHTML = me.who.map((w, i) => at(800 + (i - (n - 1) / 2) * 175, 900, 0.95, `<g class="it pop-in" style="animation-delay:${i * 0.12}s">${A.person(GUIDES[w].look)}</g>`)).join('');
       cast.querySelectorAll('.it').forEach(g => g.classList.add('waving'));
       SFX.giggle();
@@ -232,7 +250,7 @@
       }
     }
 
-    const nudgeLater = () => { clearTimeout(idle); const me = s; idle = setTimeout(() => { if (live(me) && !me.locked) { clue(false); nudgeLater(); } }, 9000); };
+    const nudgeLater = () => { clearTimeout(idle); const me = s; idle = setTimeout(() => { if (live(me) && !me.locked) { clue(false); nudgeLater(); } }, HOW[me.lvl].help); };
     /* a clue: one hider comes further out and giggles, and Mommy says where to look */
     function clue(asked) {
       const c = s.spots.map((p, i) => i).filter(i => s.spots[i].who && !s.spots[i].open); if (!c.length) return;
@@ -249,6 +267,26 @@
       svgEl(`<g id="hsarrow" pointer-events="none" transform="translate(${p.x} ${y})"><g class="pointer"><path d="M-17 -62 L17 -62 L17 -30 L42 -30 L0 14 L-42 -30 L-17 -30Z" fill="#F7C928" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g></g>`);
     }
 
+    /* top levels: somebody still hiding runs to an empty place, so she has to keep watching */
+    async function sneak(me) {
+      const r = me.i;
+      await wait(1000);
+      if (!live(me) || me.i !== r || me.locked) return;
+      const from = me.spots.filter(p => p.who && !p.open && !p.helped && !GUIDES[p.who].look.wheelchair), to = me.spots.filter(p => !p.who && !p.open && !p.busy);
+      if (!from.length || !to.length) return;
+      const a = pick(from), b = pick(to), w = a.who, i = me.spots.indexOf(a), j = me.spots.indexOf(b);
+      shift(i, 0, 0); a.who = null; b.who = w; b.busy = true;
+      spotEl(i).querySelector('.hid').innerHTML = '';
+      const g = svgEl(`<g transform="translate(${a.x} ${a.y + 10})" pointer-events="none"><g class="runner"><g class="hopper"><g transform="scale(.66)">${A.person(GUIDES[w].look)}</g></g></g></g>`);
+      SFX.giggle(); [0, 1, 2, 3, 4].forEach(n => setTimeout(() => live(me) && SFX.step(n), n * 200));
+      anim(g.querySelector('.hopper'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-26px)' }, { transform: 'translateY(0)' }], { duration: 220, iterations: 6 });
+      anim(g.querySelector('.runner'), [{ transform: 'translate(0, 0)' }, { transform: `translate(${b.x - a.x}px, ${b.y - a.y}px)` }], { duration: 1200, fill: 'forwards' });
+      await wait(1220); g.remove();
+      if (!live(me) || me.i !== r) return;
+      const hid = spotEl(j).querySelector('.hid'); hid.innerHTML = hiderSvg(b, j); shift(j, 0, 0);
+      b.busy = false; restart(spotEl(j), 'wiggle');
+    }
+
     const DECOYS = [['cat', 'meow'], ['duck', 'quack'], ['ball', 'boing'], ['teddy', 'giggle'], ['sock', 'pop'], ['chick', 'tweet']];
     async function look(i, el) {
       const me = s, p = me.spots[i], Q = SPOTS[p.id];
@@ -263,7 +301,7 @@
         const d = svgEl(`<g transform="translate(${p.x} ${y})" pointer-events="none"><g class="decoy"><g transform="scale(.62)">${A[art]()}</g></g></g>`);
         anim(d.querySelector('.decoy'), [{ transform: 'translateY(60px) scale(.2)', opacity: 0 }, { transform: 'translateY(-50px) scale(1.1)', opacity: 1, offset: 0.25 }, { transform: 'translateY(-40px) scale(1)', opacity: 1, offset: 0.75 }, { transform: 'translateY(60px) scale(.2)', opacity: 0 }], { duration: 1500, fill: 'forwards' });
         setTimeout(() => { d.remove(); p.busy = false; }, 1500); setTimeout(() => SFX[sfx](), 150);
-        if (me.row >= 2) { me.row = 0; Speech.say(T.nobody, 'mommy').then(ok => { if (ok && live(me) && !me.locked) clue(true); }); } else Speech.say(T.nobody, 'mommy');
+        if (me.row >= (me.lvl >= 3 ? 3 : 2)) { me.row = 0; Speech.say(T.nobody, 'mommy').then(ok => { if (ok && live(me) && !me.locked) clue(true); }); } else Speech.say(T.nobody, 'mommy');
         return;
       }
       /* found! They jump out, wave, and their face lights up at the top. */
@@ -288,6 +326,7 @@
       const said = Speech.say([T.found(w), T.at(p.id)], 'mommy');
       if (!last) {
         setTimeout(() => { const a = j.isConnected && anim(jump, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.1)', opacity: 0 }], { duration: 350, fill: 'forwards' }, '50% 0%'); if (a) a.onfinish = () => j.remove(); else j.remove(); }, 2300);
+        if (Math.random() < (HOW[me.lvl].sneak || 0)) sneak(me);
         return;
       }
       await Promise.all([said, wait(1900)]);
@@ -296,7 +335,7 @@
 
     async function roundDone(me, j) {
       j.remove();
-      if (me.miss <= (me.lvl >= 4 ? 2 : 1)) me.clean++;
+      if (me.miss <= HOW[me.lvl].slips) me.clean++;
       const n = me.who.length;
       stage.querySelector('#cast').innerHTML = me.who.map((w, i) => at(800 + (i - (n - 1) / 2) * 180, 945, 1, `<g class="it pop-in" style="animation-delay:${i * 0.1}s">${A.person(GUIDES[w].look)}</g>`)).join('');
       setTimeout(() => stage.querySelectorAll('#cast .it').forEach(g => { g.classList.remove('pop-in'); g.classList.add('guide', 'dance'); }), 700);
