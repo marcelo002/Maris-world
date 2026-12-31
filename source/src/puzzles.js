@@ -1,0 +1,307 @@
+/* Mari's World: Maxi's Puzzle Tent. Six picture games that work with the sound all the way down.
+   No question is ever spoken: a little hand shows what to do, at the start and whenever she pauses.
+   Each game has its own level (1 to 5) that goes up when she plays a clean game. */
+(function (G) {
+  G.MW_PUZZLES = h => {
+    const { D, A, stage, progress, saveProgress, wait, rnd, pick, pickN, shuffle, SFX, Speech, hit, newScene, alive, homeBtn, guideSvg, burst, restart, anim, svgEl, centerOf, setProgress, bumpJar, flyStar, act, balloonParty, Stickers, sil, INK } = h;
+    const { COLORS, GENERIC, LOCATIONS } = D, C = Object.values(COLORS).map(c => c.hex);
+    const at = (x, y, s, inner, attrs = '') => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})" ${attrs}>${inner}</g>`;
+    const still = html => html.replace(/ class="[^"]*"/g, ''); /* copies must not wiggle on their own */
+    const CX = 820; /* middle of the play area; Maxi stands on the left */
+    const FRUIT = ['apple', 'banana', 'orange', 'strawberry', 'pear', 'watermelon'];
+    const FARM = ['cow', 'pig', 'sheep', 'chick', 'horse', 'dog', 'cat', 'duck'];
+    const SEA = ['starfish', 'crab', 'turtle', 'whale', 'fish'];
+    const GO = ['car', 'train', 'rocket', 'sailboat'];
+    const BUGS = ['butterfly', 'ladybug', 'bee', 'snail'];
+    const art = (id, c) => still(c ? A[id](c) : A[id]());
+    /* these look different when they face the other way */
+    const SIDED = ['snail', 'fish', 'car', 'whale', 'turtle', 'dino', 'unicorn', 'bee', 'duck'];
+
+    /* ---------- one game: three rounds ---------- */
+    const TOP = 5;
+    const raw = g => Math.min(TOP, Math.max(1, progress.level['p_' + g] || 2));
+    const levelOf = g => h.clampLevel(raw(g), TOP);
+    let S = null, idle = null;
+    const live = s => s === S && alive(s.tok);
+    /* the hand: taps on one spot, or drags from one spot to another. Never blocks her fingers. */
+    function hand(s) {
+      const d = s.demo && s.demo(); if (!d || !live(s)) return;
+      const old = stage.querySelector('.demo'); if (old) old.remove();
+      const [a, b] = d;
+      const g = svgEl(`<g class="demo" transform="translate(${a[0]} ${a[1]})"><g class="hd" style="opacity:0"><circle class="tapring" r="44" fill="#fff" opacity=".55"/><path d="M-12 4 Q-14 -8 -4 -10 Q6 -10 8 2 L12 34 Q24 26 34 32 Q46 34 48 44 Q60 46 60 60 L58 86 Q54 112 26 112 Q2 112 -10 92 L-34 62 Q-42 48 -28 44 Q-18 44 -6 56Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g></g>`);
+      const hd = g.querySelector('.hd'), dx = b ? b[0] - a[0] : 0, dy = b ? b[1] - a[1] : 0;
+      const T = (x, y, k = 1) => `translate(${x}px, ${y}px) scale(${k})`;
+      const an = b
+        ? hd.animate([{ transform: T(30, 40), opacity: 0 }, { transform: T(0, 0), opacity: 1, offset: 0.15 }, { transform: T(0, 0, 0.88), opacity: 1, offset: 0.25 }, { transform: T(dx, dy, 0.88), opacity: 1, offset: 0.75 }, { transform: T(dx, dy), opacity: 1, offset: 0.85 }, { transform: T(dx + 30, dy + 40), opacity: 0 }], { duration: 2300, iterations: 2, easing: 'ease-in-out' })
+        : hd.animate([{ transform: T(40, 50), opacity: 0 }, { transform: T(0, 0), opacity: 1, offset: 0.3 }, { transform: T(0, 0, 0.8), opacity: 1, offset: 0.5 }, { transform: T(0, 0), opacity: 1, offset: 0.7 }, { transform: T(40, 50), opacity: 0 }], { duration: 1500, iterations: 2 });
+      an.onfinish = () => g.remove();
+    }
+    function touch(s) { clearTimeout(idle); const d = stage.querySelector('.demo'); if (d) d.remove(); idle = setTimeout(() => { if (live(s) && !s.locked) { hand(s); touchLater(s); } }, 8000); }
+    const touchLater = s => { clearTimeout(idle); idle = setTimeout(() => { if (live(s) && !s.locked) { hand(s); touchLater(s); } }, 11000); };
+
+    function play(gid) {
+      if (h.timeIsUp()) return h.bedtimeScreen();
+      const tok = newScene(`${h.BACKGROUNDS.tent()}${guideSvg('maxi', 135, 975, 0.95, false)}<g id="pz"></g>${homeBtn()}<g id="prog" transform="translate(1318 92)"></g>`, h.BG_EDGE.tent);
+      S = { gid, tok, i: 0, clean: 0, lvl: levelOf(gid) };
+      setProgress(0, 3);
+      const s = S;
+      h.setTap((k, el) => { if (!live(s)) return; touch(s); if (!s.locked && s.tap) s.tap(k, el); });
+      round(s);
+    }
+    function round(s) {
+      s.locked = false; s.miss = 0; s.tap = null; s.demo = null; h.setDrag(null);
+      stage.querySelector('#pz').innerHTML = '';
+      GAMES[s.gid].build(s, stage.querySelector('#pz'));
+      SFX.whoosh();
+      setTimeout(() => stage.querySelectorAll('#pz .pop-in').forEach(e => e.classList.remove('pop-in')), 1000);
+      if (s.i === 0) setTimeout(() => { if (live(s) && !s.locked && !s.touched) hand(s); }, s.demoAt || 1000);
+      touchLater(s);
+    }
+    function miss(s, el) { s.miss++; SFX.soft(); if (el) restart(el, 'wiggle'); act('think', 1100); }
+    async function solved(s, x, y) {
+      s.locked = true; clearTimeout(idle); s.i++;
+      if (s.miss <= (s.allow || 0)) s.clean++;
+      act('dance', 1700); SFX.yay(); burst(x, y);
+      const n = s.i; flyStar(x, y, () => { if (live(s)) { setProgress(n, 3); bumpJar(); } });
+      Speech.say(pick(GENERIC.praise), 'maxi');
+      await wait(1900);
+      if (!live(s)) return;
+      if (s.i < 3) return round(s);
+      /* all three clean: up a level. None clean: down one. */
+      const lv = raw(s.gid);
+      progress.level['p_' + s.gid] = s.clean >= 2 ? Math.min(TOP, lv + 1) : s.clean === 0 ? Math.max(1, lv - 1) : lv;
+      progress.stickers.tent = (progress.stickers.tent || 0) + 1;
+      saveProgress();
+      stage.querySelector('#pz').innerHTML = '';
+      balloonParty(s.tok); SFX.yay();
+      Speech.say([...LOCATIONS.tent.end, D.SHARED.pickSticker], 'maxi');
+      await Stickers.reward('tent', s.tok, CX, 440);
+      if (live(s)) Speech.say(GENERIC.sticker, 'maxi');
+    }
+
+    /* ---------- dragging pieces to homes ----------
+       pieces: {html, x, y, s, home, w}   homes: {x, y, r, s, key}   A piece fits when keys match. */
+    function dragBoard(s, root, pieces, homes, o = {}) {
+      root.insertAdjacentHTML('beforeend', pieces.map((p, i) => at(p.x, p.y, p.s, `<g class="it pop-in" style="animation-delay:${i * 0.06}s">${o.noHit ? '' : hit(100)}${p.html}</g>`, `data-drag="${i}"`)).join(''));
+      const els = [...root.querySelectorAll('[data-drag]')];
+      const put = (i, x, y, k) => els[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})`);
+      let left = pieces.length;
+      const wrongs = {};
+      s.demo = () => { const i = pieces.findIndex(p => !p.done); if (i < 0) return null; const p = pieces[i], t = homes.find(q => q.key === p.key && !q.full); return t && [[p.x, p.y], [t.x, t.y]]; };
+      h.setDrag((el, p0) => {
+        const i = +el.dataset.drag, p = pieces[i];
+        if (!live(s) || s.locked || p.done || p.busy) return null;
+        s.touched = true; touch(s);
+        els[i].parentNode.appendChild(els[i]); SFX.pop();
+        const dx = p.x - p0.x, dy = p.y - p0.y, k = p.lift || p.s * 1.12;
+        put(i, p.x, p.y, k);
+        return {
+          move(q) { p.cx = q.x + dx; p.cy = q.y + dy; put(i, p.cx, p.cy, k); },
+          end(q, moved) {
+            touch(s);
+            if (!moved) { put(i, p.x, p.y, p.s); return restart(els[i].firstChild, 'yay'); }
+            const near = homes.filter(t => !t.full).map(t => [Math.hypot(t.x - p.cx, (t.y - p.cy) * (t.ry || 1)), t]).sort((a, b) => a[0] - b[0])[0];
+            if (near && near[0] < near[1].r && near[1].key === p.key) {
+              const t = near[1]; p.done = true; left--;
+              if (o.drop) o.drop(p, t, els[i], put, i); else { t.full = true; put(i, t.x, t.y, t.s); }
+              if (t.el) t.el.classList.remove('glow');
+              restart(els[i].firstChild, 'yay'); SFX.ding(); burst(t.x, t.y, 12, false);
+              if (!left) solved(s, t.x, t.y);
+              return;
+            }
+            /* not there: it slides back, and after two tries the right home lights up */
+            if (near && near[0] < near[1].r) {
+              miss(s, els[i].firstChild); wrongs[i] = (wrongs[i] || 0) + 1;
+              if (wrongs[i] >= 2) { const t = homes.find(x => x.key === p.key && !x.full); if (t && t.el) t.el.classList.add('glow'); }
+            } else SFX.soft();
+            p.busy = true; let n = 0; const fx = p.cx, fy = p.cy;
+            const step = () => { n++; const e = 1 - Math.pow(1 - n / 12, 3); put(i, fx + (p.x - fx) * e, fy + (p.y - fy) * e, p.s); if (n < 12) requestAnimationFrame(step); else p.busy = false; };
+            requestAnimationFrame(step);
+          },
+        };
+      });
+    }
+    const row = (n, y, gap, cx = CX) => Array.from({ length: n }, (_, i) => [cx + (i - (n - 1) / 2) * gap, y]);
+    const card = (w, hh, fill = '#fff', extra = '') => `<rect x="${-w / 2}" y="${-hh / 2 + 7}" width="${w}" height="${hh}" rx="26" fill="#2a1640" opacity=".16"/><rect x="${-w / 2}" y="${-hh / 2}" width="${w}" height="${hh}" rx="26" fill="${fill}" ${extra}/>`;
+    const glow = `<circle class="glowc" r="118" fill="#fff59d"/>`;
+
+    const GAMES = {
+      /* ---------- find the pairs ---------- */
+      memory: {
+        icon: () => at(-42, 0, 0.62, card(140, 176, '#F25F8B') + at(0, 0, 0.6, art('star'))) + at(46, 10, 0.62, card(140, 176) + at(0, 0, 0.62, art('cat'))),
+        build(s, root) {
+          const pairs = Math.min([2, 2, 3, 4, 5, 6][s.lvl] + (s.i === 2 ? 1 : 0), 6), n = pairs * 2;
+          /* top level: cards that look alike on purpose (same fish, other colours) */
+          const faces = s.lvl >= 5 ? shuffle(C).slice(0, pairs).map(c => art('fish', c)) : pickN([...FARM, ...FRUIT, ...BUGS, ...GO, 'dino', 'unicorn', 'robot'], pairs).map(k => art(k));
+          const deck = shuffle(faces.flatMap((_, i) => [i, i]));
+          const cols = { 4: 2, 6: 3, 8: 4, 10: 5, 12: 4 }[n], rows = Math.ceil(n / cols), k = Math.min(1.25, 1040 / (cols * 172), 740 / (rows * 214));
+          root.innerHTML = deck.map((f, i) => at(CX + ((i % cols) - (cols - 1) / 2) * 172 * k, 545 + (Math.floor(i / cols) - (rows - 1) / 2) * 214 * k, k,
+            `<g class="it pop-in" data-tap="x:${i}" style="animation-delay:${i * 0.04}s"><g class="back">${card(152, 192, '#F25F8B')}<rect x="-62" y="-82" width="124" height="164" rx="18" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="12 10" opacity=".8"/>${at(0, 0, 0.5, art('star'))}</g><g class="front" style="display:none">${card(152, 192)}${at(0, 0, 0.66, faces[f])}</g></g>`)).join('');
+          const els = [...root.querySelectorAll('[data-tap]')], open = deck.map(() => false), seen = new Set();
+          let first = null, busy = true, left = pairs;
+          const show = (i, up) => { els[i].querySelector('.front').style.display = up ? '' : 'none'; els[i].querySelector('.back').style.display = up ? 'none' : ''; };
+          const flip = (i, up) => { open[i] = up; const a = anim(els[i], [{ transform: 'scaleX(1)' }, { transform: 'scaleX(.05)' }], { duration: 130 }); setTimeout(() => { show(i, up); anim(els[i], [{ transform: 'scaleX(.05)' }, { transform: 'scaleX(1)' }], { duration: 150 }); }, 125); };
+          /* a quick peek at the start, shorter as she gets better */
+          const peek = [0, 2200, 1900, 1500, 1100, 900][s.lvl];
+          setTimeout(() => { if (live(s)) deck.forEach((_, i) => flip(i, true)); }, 700);
+          setTimeout(() => { if (live(s)) { deck.forEach((_, i) => flip(i, false)); setTimeout(() => { busy = false; }, 320); } }, 700 + peek);
+          s.demoAt = 1500 + peek; s.allow = Math.ceil(pairs / 2);
+          s.demo = () => { const i = open.findIndex((o, j) => !o && j !== first); const m = i >= 0 && els[i].parentNode.getAttribute('transform').match(/-?[\d.]+/g); return m && [[+m[0], +m[1]]]; };
+          s.tap = async (k) => {
+            const i = +k; if (busy || open[i]) return;
+            s.touched = true; flip(i, true); SFX.pop();
+            if (first === null) { first = i; return; }
+            const a = first; first = null; busy = true;
+            await wait(480); if (!live(s)) return;
+            if (deck[a] === deck[i]) {
+              left--; [a, i].forEach(x => restart(els[x], 'yay')); SFX.ding(); const p = centerOf(els[i]); burst(p.x, p.y, 14, false); busy = false;
+              if (!left) solved(s, p.x, p.y);
+            } else {
+              /* only counts as a slip if she had already seen where the match was */
+              if (seen.has(deck[a]) || seen.has(deck[i])) s.miss++;
+              seen.add(deck[a]); seen.add(deck[i]);
+              [a, i].forEach(x => restart(els[x], 'wiggle')); await wait(750); if (!live(s)) return;
+              flip(a, false); flip(i, false); SFX.soft(); await wait(280); busy = false;
+            }
+          };
+        },
+      },
+
+      /* ---------- drag each thing onto its shadow ---------- */
+      shadows: {
+        icon: () => at(-38, -8, 0.62, sil(art('dino'))) + at(44, 14, 0.62, art('dino')),
+        build(s, root) {
+          const n = [2, 3, 4, 5, 6, 6][s.lvl], pools = s.lvl >= 4 ? [FARM, [...SEA, 'duck', 'snail'], [...FRUIT, 'icecream'], [...GO, 'planet', 'robot', 'alien']] : [[...FARM, ...FRUIT, ...GO, ...BUGS, 'dino', 'unicorn', 'whale', 'turtle', 'crown', 'icecream']];
+          const ids = pickN(pick(pools), n), gap = Math.min(290, 1090 / n), k = Math.min(1.05, gap / 215);
+          /* top level: some shadows are turned around */
+          const turn = ids.map(() => (s.lvl >= 5 ? pick([0, 90, 180]) : 0));
+          const homes = row(n, 360, gap).map(([x, y], i) => ({ x, y, s: k, r: Math.max(110, gap * 0.55), key: ids[i] }));
+          root.innerHTML = homes.map((t, i) => at(t.x, t.y, k, `<g class="slot">${glow}<g transform="rotate(${turn[i]})">${sil(art(ids[i]))}</g></g>`)).join('');
+          root.querySelectorAll('.slot').forEach((e, i) => { homes[i].el = e; });
+          const order = shuffle(ids);
+          dragBoard(s, root, row(n, 740, gap).map(([x, y], i) => ({ x, y, s: k * 0.95, key: order[i], html: art(order[i]) })), homes, {
+            drop(p, t, el, put, i) { t.full = true; put(i, t.x, t.y, t.s); const r = turn[ids.indexOf(p.key)]; if (r) { const inner = el.firstChild; inner.innerHTML = `<g transform="rotate(${r})">${inner.innerHTML}</g>`; } t.el.style.opacity = 0; },
+          });
+        },
+      },
+
+      /* ---------- what comes next in the row? ---------- */
+      pattern: {
+        icon: () => [['#E8453C', -66], ['#3A7BE0', -14], ['#E8453C', 38]].map(([c, x]) => at(x, 0, 0.26, art('circle', c))).join('') + `<circle cx="86" r="22" fill="none" stroke="#8a8096" stroke-width="5" stroke-dasharray="9 7"/>`,
+        build(s, root) {
+          const kinds = [null, ['AB'], ['AB', 'AAB'], ['AAB', 'ABB', 'ABC'], ['ABC', 'AABB', 'ABCB'], ['ABCD', 'ABAC', 'AABC']][s.lvl], pat = pick(kinds);
+          const len = { 2: 6, 3: 7, 4: 8 }[pat.length], letters = [...new Set(pat)];
+          const mix = rnd(2) || s.lvl >= 5; /* the same thing in other colours, or different things */
+          const things = mix ? pickN(C, 5) : pickN([...FARM, ...FRUIT, ...BUGS, ...GO], 5);
+          const base = pick(['fish', 'balloon', 'star', 'heart', 'cup', 'hat']), draw = t => (mix ? at(0, base === 'balloon' ? -22 : 0, base === 'balloon' ? 0.8 : 1, art(base, t)) : art(t));
+          const seq = Array.from({ length: len }, (_, i) => things[letters.indexOf(pat[i % pat.length])]);
+          const hole = s.lvl >= 4 ? len - 1 - rnd(3) : len - 1, right = seq[hole];
+          const opts = shuffle([right, ...shuffle([...new Set([...letters.map((_, i) => things[i]), ...things])].filter(x => x !== right)).sort((a, b) => (seq.includes(b) ? 1 : 0) - (seq.includes(a) ? 1 : 0)).slice(0, [1, 1, 2, 2, 3, 3][s.lvl])]);
+          const gap = Math.min(170, 1080 / len), k = gap / 225, pos = row(len, 370, gap);
+          root.innerHTML = at(CX, 370, 1, card(gap * len + 40, 210, '#fff')) + pos.map(([x, y], i) => at(x, y, k, i === hole ? `<rect x="-98" y="-98" width="196" height="196" rx="34" fill="#f4effb" stroke="#9B5DE5" stroke-width="10" stroke-dasharray="24 18"/><g class="hole it"></g>` : `<g class="pop-in it" style="animation-delay:${i * 0.12}s">${draw(seq[i])}</g>`)).join('') +
+            row(opts.length, 700, 250).map(([x, y], i) => at(x, y, 1, `<g class="it pop-in" data-tap="x:${i}" style="animation-delay:${0.9 + i * 0.1}s">${hit(115)}<circle r="112" cy="7" fill="#2a1640" opacity=".14"/><circle r="112" fill="#fff"/>${glow}${at(0, 0, 0.8, draw(opts[i]))}</g>`)).join('');
+          const spots = row(opts.length, 700, 250); s.demoAt = 2200;
+          /* the hand only shows that these can be tapped; the answer lights up after two slips */
+          s.demo = () => [spots[0], pos[hole]];
+          s.tap = (i, el) => {
+            s.touched = true;
+            if (opts[+i] !== right) { miss(s, el); if (s.miss >= 2) root.querySelector(`[data-tap="x:${opts.indexOf(right)}"]`).classList.add('glow'); return; }
+            s.locked = true; el.style.opacity = 0; const g = root.querySelector('.hole'); g.innerHTML = draw(right); restart(g, 'yay');
+            /* run along the row so she sees the pattern */
+            root.querySelectorAll('.it:not([data-tap])').forEach((e, j) => setTimeout(() => live(s) && restart(e, 'yay'), j * 90));
+            solved(s, pos[hole][0], pos[hole][1]);
+          };
+        },
+      },
+
+      /* ---------- jigsaw ---------- */
+      jigsaw: {
+        icon: () => at(-6, 4, 0.78, art('puzzle')),
+        build(s, root) {
+          const [cols, rows] = [null, [2, 2], [3, 2], [3, 3], [4, 3], [4, 3]][s.lvl], W = 600, H = 450, pw = W / cols, ph = H / rows, X0 = 320, Y0 = 190;
+          const star = pickN(['dino', 'unicorn', 'whale', 'cow', 'cat', 'pig', 'robot', 'horse', 'dog', 'turtle'], 2), sky = pick([['#bfe9ff', '#8fd062'], ['#ffe3c2', '#f3cf86'], ['#e6d6ff', '#a6d98a']]);
+          const small = pickN(['butterfly', 'star', 'heart', 'balloon', 'moon', 'planet', 'flower', 'icecream'], 3);
+          const picture = `<rect width="${W}" height="${H}" fill="${sky[0]}"/>${at(100, 85, 0.7, art('sun'))}<path d="M0 290 Q150 240 320 280 Q470 230 600 270 L600 450 L0 450Z" fill="${sky[1]}"/>
+            ${at(300, 90, 0.55, art(small[0]))}${at(500, 95, 0.62, art(small[1]))}${at(180, 290, 1.3, art(star[0]))}${at(440, 300, 1.15, art(star[1]))}${at(560, 400, 0.4, art(small[2]))}${at(50, 400, 0.45, art('flower'))}${at(310, 410, 0.35, art('mushroom'))}`;
+          root.innerHTML = `<defs><g id="pic">${picture}</g></defs><rect x="${X0 - 14}" y="${Y0 - 14}" width="${W + 28}" height="${H + 28}" rx="22" fill="#fff"/><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" fill="#ece8f4"/>
+            <g transform="translate(${X0} ${Y0})" opacity="${[0, 0.35, 0.28, 0.2, 0.16, 0.1][s.lvl]}" pointer-events="none"><use href="#pic"/></g>
+            ${Array.from({ length: cols * rows }, (_, i) => `<rect class="slot" x="${X0 + (i % cols) * pw}" y="${Y0 + Math.floor(i / cols) * ph}" width="${pw}" height="${ph}" fill="none" stroke="#b9afc6" stroke-width="3" stroke-dasharray="10 8"/>`).join('')}`;
+          const homes = Array.from({ length: cols * rows }, (_, i) => ({ x: X0 + ((i % cols) + 0.5) * pw, y: Y0 + (Math.floor(i / cols) + 0.5) * ph, s: 1, r: Math.min(pw, ph) * 0.62, key: i }));
+          const k = Math.min(1, 165 / pw, 135 / ph);
+          const loose = shuffle([...[250, 400, 550, 700].flatMap(y => [[1040, y], [1230, y]]), [400, 790], [590, 790], [780, 790], [970, 850]]);
+          const free = cols * rows <= 6 ? shuffle([[1040, 270], [1230, 270], [1040, 450], [1230, 450], [1040, 630], [1230, 630]]) : loose;
+          const piece = i => `<svg x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" viewBox="${(i % cols) * pw} ${Math.floor(i / cols) * ph} ${pw} ${ph}" preserveAspectRatio="none"><use href="#pic"/></svg><rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" fill="#fff" fill-opacity="0.001" stroke="#fff" stroke-width="5"/>`;
+          s.allow = 1;
+          dragBoard(s, root, shuffle(homes.map((_, i) => i)).map((i, j) => ({ x: free[j][0], y: free[j][1], s: k, lift: 1, key: i, html: piece(i) })), homes, { noHit: true });
+        },
+      },
+
+      /* ---------- one of these is different ---------- */
+      odd: {
+        icon: () => [[-50, -44], [10, -44], [-50, 24], [10, 24]].map(([x, y], i) => at(x + 20, y + 10, 0.29, art('fish', i === 3 ? '#F25F8B' : '#3A7BE0'))).join(''),
+        build(s, root) {
+          const l = s.lvl, n = [0, 4, 6, 6, 9, 12][l] || 4, cols = { 4: 2, 6: 3, 9: 3, 12: 4 }[n], rows = n / cols;
+          const how = pick([null, ['kind'], ['kind', 'color'], ['color', 'flip'], ['flip', 'size'], ['flip', 'tilt', 'size', 'shade']][l]);
+          let a, b;
+          if (how === 'kind') { const [x, y] = pickN(pick([FARM, FRUIT, BUGS, GO]), 2); a = art(x); b = art(y); }
+          else if (how === 'color') { const [x, y] = pickN(C, 2), t = pick(['cup', 'hat', 'sock', 'fish', 'star', 'heart', 'shoe']); a = art(t, x); b = art(t, y); }
+          else if (how === 'shade') { const t = pick(['fish', 'cup', 'hat', 'heart']), x = pick(['#3A7BE0', '#4CB944', '#9B5DE5']); a = art(t, x); b = art(t, A.darken(x, 0.72)); }
+          else { a = art(pick(how === 'tilt' ? ['cup', 'hat', 'cow', 'cat', 'pig'] : SIDED)); b = `<g transform="${how === 'flip' ? 'scale(-1 1)' : how === 'size' ? 'scale(.68)' : 'rotate(28)'}">${a}</g>`; }
+          const T = rnd(n), g = Math.min(260, 720 / rows, 1040 / cols), k = g / 235;
+          const pos = Array.from({ length: n }, (_, i) => [CX + ((i % cols) - (cols - 1) / 2) * g * 1.12, 550 + (Math.floor(i / cols) - (rows - 1) / 2) * g]);
+          root.innerHTML = pos.map(([x, y], i) => at(x, y, k, `<g class="it pop-in" data-tap="x:${i}" style="animation-delay:${i * 0.05}s">${hit(112)}${card(216, 212, '#fff', 'opacity=".92"')}${glow}${at(0, 0, 0.86, i === T ? b : a)}</g>`)).join('');
+          /* the hand shows it can be tapped, not which one, until she has tried */
+          const start = rnd(n); s.demo = () => [pos[s.miss >= 2 ? T : start]];
+          s.tap = (i, el) => {
+            s.touched = true;
+            if (+i !== T) { miss(s, el); if (s.miss >= 2) root.querySelector(`[data-tap="x:${T}"]`).classList.add('glow'); return; }
+            restart(el, 'yay'); root.querySelectorAll('[data-tap]').forEach((e, j) => { if (j !== T) e.style.opacity = 0.35; });
+            solved(s, pos[T][0], pos[T][1]);
+          };
+        },
+      },
+
+      /* ---------- everything goes home: sort by colour, then by kind ---------- */
+      sort: {
+        icon: () => at(-46, 34, 0.36, tub('#E8453C')) + at(50, 34, 0.36, tub('#3A7BE0')) + at(-46, -34, 0.3, art('ball', '#E8453C')) + at(50, -34, 0.3, art('ball', '#3A7BE0')),
+        build(s, root) {
+          const l = s.lvl, n = [0, 4, 6, 6, 6, 9][l];
+          let bins, items;
+          if (l <= 3) {
+            const cs = pickN(['#E8453C', '#3A7BE0', '#F7C928', '#4CB944', '#9B5DE5'], l === 3 ? 3 : 2), one = pick(['ball', 'cup', 'hat', 'star']);
+            bins = cs.map(c => ({ key: c, c, sign: '' }));
+            items = Array.from({ length: n }, (_, i) => { const c = cs[i % cs.length]; return { key: c, html: art(l === 1 ? one : pick(['ball', 'cup', 'hat', 'sock', 'shoe', 'fish', 'heart', 'star']), c) }; });
+          } else {
+            const kinds = pickN([['farm', FARM.filter(k => k !== 'duck'), still(A.barn()), '#8fd062'], ['fruit', FRUIT, art('appleTree'), '#d99a4e'], ['sea', SEA, null, '#5AA9E6'], ['go', ['car', 'train', 'rocket'], null, '#8c95a6']], l === 4 ? 2 : 3);
+            bins = kinds.map(([key, , sign, c]) => ({ key, c, sign: sign ? at(key === 'fruit' ? 0 : -14, key === 'fruit' ? 8 : 9, key === 'fruit' ? 0.27 : 0.42, sign) : key === 'sea' ? `<path d="M-62 4 q15 -22 31 0 q15 22 31 0 q15 -22 31 0 q15 22 31 0" fill="none" stroke="#3a7be0" stroke-width="13" stroke-linecap="round"/>` : `<rect x="-60" y="-28" width="120" height="56" rx="10" fill="#6d7688"/><path d="M-48 0 L48 0" stroke="#fff" stroke-width="8" stroke-dasharray="20 14"/>` }));
+            items = kinds.flatMap(([key, pool]) => pickN(pool, n / kinds.length).map(id => ({ key, html: art(id, id === 'fish' ? '#F58A2A' : undefined) })));
+          }
+          const bx = row(bins.length, 800, bins.length === 2 ? 480 : 360);
+          root.innerHTML = bins.map((b, i) => at(bx[i][0], 800, 1.15, `<g class="slot">${glow.replace('118', '165')}<g class="pile"></g>${tub(b.c)}${b.sign ? `<g transform="translate(0 32)"><rect x="-76" y="-44" width="152" height="88" rx="16" fill="#fff"/>${b.sign}</g>` : ''}</g>`)).join('');
+          const homes = bins.map((b, i) => ({ x: bx[i][0], y: 790, r: bins.length === 2 ? 215 : 170, s: 1, key: b.key, el: root.querySelectorAll('.slot')[i], n: 0 }));
+          const top = items.length > 6 ? 5 : items.length, spots = items.length > 6 ? [...row(5, 260, 200), ...row(4, 460, 200)] : items.length === 6 ? [...row(3, 260, 290), ...row(3, 480, 290)] : row(top, 370, 250);
+          dragBoard(s, root, shuffle(items).map((it, i) => ({ x: spots[i][0], y: spots[i][1], s: items.length > 6 ? 0.8 : 0.95, key: it.key, html: it.html })), homes, {
+            drop(p, t, el) { el.remove(); t.el.querySelector('.pile').insertAdjacentHTML('beforeend', at([-58, 0, 58][t.n % 3], -66 - Math.floor(t.n / 3) * 40, 0.42, p.html)); t.n++; restartPile(t.el); },
+          });
+        },
+      },
+    };
+    const tub = c => `<path d="M-128 -40 L128 -40 L104 92 Q0 108 -104 92Z" fill="${c}" stroke="${A.darken(c, 0.62)}" stroke-width="5"/><path d="M-104 92 Q0 108 104 92 L108 70 Q0 86 -108 70Z" fill="#000" opacity=".1"/><rect x="-138" y="-56" width="276" height="28" rx="13" fill="${c}" stroke="${A.darken(c, 0.62)}" stroke-width="5"/><rect x="-126" y="-51" width="252" height="8" rx="4" fill="#fff" opacity=".4"/>`;
+    const restartPile = el => { SFX.pop(); anim(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.06, .92)' }, { transform: 'scale(1)' }], { duration: 300 }, '50% 100%'); };
+
+    /* ---------- pick a game: six big pictures ---------- */
+    function menu(hello) {
+      if (h.timeIsUp()) return h.bedtimeScreen();
+      clearTimeout(idle);
+      const ids = Object.keys(GAMES), cols = ['#F25F8B', '#4CB944', '#9B5DE5', '#F58A2A', '#3A7BE0', '#E0A21B'];
+      newScene(`${h.BACKGROUNDS.tent()}${guideSvg('maxi', 135, 975, 0.95, false)}
+        ${ids.map((id, i) => at(CX + ((i % 3) - 1) * 330 + 20, 345 + Math.floor(i / 3) * 350, 1.3, `<g class="it pop-in" data-tap="x:play:${id}" style="animation-delay:${i * 0.07}s">${hit(125)}${card(232, 236)}<rect x="-104" y="-106" width="208" height="164" rx="20" fill="${cols[i]}" opacity=".2"/>${at(0, -24, 1, GAMES[id].icon())}
+          ${Array.from({ length: TOP }, (_, k) => at((k - 2) * 37, 88, 0.17, k < raw(id) ? art('star', '#F7C928') : `<g opacity=".25">${art('star', '#9aa0b4')}</g>`)).join('')}</g>`)).join('')}
+        ${homeBtn()}`, h.BG_EDGE.tent);
+      h.setTap((k, el) => { SFX.pop(); restart(el, 'yay'); const t = k.slice(5); setTimeout(() => { if (stage.contains(el)) play(t); }, 180); });
+      act('waving', 2400);
+      if (hello) Speech.say(LOCATIONS.tent.greet, 'maxi');
+    }
+    return { menu, play, GAMES, state: () => S };
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

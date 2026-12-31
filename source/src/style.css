@@ -106,3 +106,18 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
 .frogj { transform-box: fill-box; transform-origin: 50% 100%; }
 
 .coco, .gullfly, .flag { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- stickers and puzzles ---------- */
+/* a flat dark shape, for shadows and picture clues */
+.sil * { fill: #6b5a85 !important; stroke: #6b5a85 !important; opacity: 1 !important; }
+.sil [fill="none"] { fill: none !important; }
+/* the white paper edge around a sticker */
+.edge * { fill: #fff !important; stroke: #fff !important; stroke-width: 20px !important; stroke-linejoin: round; stroke-linecap: round; opacity: 1 !important; }
+.edge [fill="none"] { fill: none !important; }
+.edge2 * { fill: #cfc6dc !important; stroke: #cfc6dc !important; }
+.edge2 [fill="none"] { fill: none !important; }
+[data-drag] { cursor: grab; }
+.lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .2s; }
+.openbin .lid { transform: rotate(-32deg) translateY(-8px); }
+.demo { pointer-events: none; }
+.home { transform-box: fill-box; }

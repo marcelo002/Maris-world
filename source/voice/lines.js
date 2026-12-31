@@ -19,8 +19,8 @@ function allLines() {
   const add = (...xs) => xs.flat(Infinity).forEach(x => x && out.push(x));
   const male = [];
   const thats = nm => GENERIC.thats(nm, nm.id || 'x');
-  const N15 = [1, 2, 3, 4, 5], N25 = [2, 3, 4, 5];
-  add(SHARED.welcome, SHARED.where, SHARED.stickers, SHARED.bedtime, SHARED.count);
+  const N16 = [1, 2, 3, 4, 5, 6], N29 = [2, 3, 4, 5, 6, 7, 8, 9];
+  add(SHARED.welcome, SHARED.where, SHARED.stickers, SHARED.bedtime, SHARED.count, SHARED.next, SHARED.missing, SHARED.pickSticker, SHARED.playStickers);
   add(GENERIC.praise, GENERIC.tryAgain, GENERIC.here, GENERIC.guideTap, GENERIC.sticker, GENERIC.bye);
   const common = out.slice(); /* lines any host may say */
   for (const L of Object.values(LOCATIONS)) {
@@ -28,25 +28,26 @@ function allLines() {
     add(L.name, L.to, L.greet, L.setup, L.end, L.nameIntro, L.nameDone);
     switch (L.id) {
       case 'house':
-        add(L.items.map(P.find), L.items.filter(i => i.use).map(P.use), L.items.map(thats));
+        add(L.items.map(P.and), L.items.map(P.find), L.items.filter(i => i.use).map(P.use), L.items.map(thats));
         L.items.filter(i => i.colorable).forEach(it => L.colors.forEach(c => add(P.color(it, c), thats({ en: `${COLORS[c].en} ${it.en}`, pt: `${it.pt} ${COLORS[c].pt[it.g]}`, g: it.g }))));
         break;
-      case 'farm': add(L.items.map(P.find), L.items.map(P.sound), L.items.map(P.animal), L.items.map(thats)); break;
+      case 'farm': add(L.items.map(P.and), L.items.map(P.find), L.items.map(P.sound), L.items.map(P.animal), L.items.map(thats)); break;
       case 'market':
-        add(L.items.map(P.find), L.items.map(P.along), L.items.map(thats));
-        L.items.forEach(it => { add(N25.map(n => P.alongDone(it, n)), N15.map(n => P.count(it, n)), N15.map(n => P.countHint(it, n))); });
+        add(L.digits.map(P.find), L.digits.map(d => thats(L.digitName(d))), L.items.map(P.along), L.items.map(P.howMany));
+        L.items.forEach(it => { add(N29.map(n => P.alongDone(it, n)), N29.map(n => P.count(it, n)), L.digits.map(n => P.countHint(it, n))); });
         break;
-      case 'library': add('MARI'.split('').map(P.name), L.letters.map(P.find), L.letters.map(x => thats(L.letterName(x)))); break;
-      case 'park': add(L.colors.map(P.color), ['big', 'little'].map(P.size), L.colors.map(c => thats({ en: `${COLORS[c].en} balloon`, pt: `balão ${COLORS[c].pt.m}`, g: 'm' }))); break;
-      case 'garden': add(L.shapes.map(P.shape), L.bugs.map(P.bug), [...L.shapes, ...L.bugs].map(thats)); break;
+      case 'library': add(L.letters.map(P.and), 'MARI'.split('').map(P.name), L.letters.map(P.find), L.letters.map(x => thats(L.letterName(x)))); break;
+      case 'park': add(L.colors.map(P.and), L.colors.map(P.color), ['big', 'little'].map(P.size), L.colors.map(c => thats({ en: `${COLORS[c].en} balloon`, pt: `balão ${COLORS[c].pt.m}`, g: 'm' }))); break;
+      case 'garden': add([...L.shapes, ...L.bugs].map(P.and), L.shapes.map(P.shape), L.bugs.map(P.bug), [...L.shapes, ...L.bugs].map(thats)); break;
       case 'lake':
-        add(L.colors.map(P.color), ['big', 'little'].map(P.size), P.along(L.fish), N25.map(n => P.alongDone(L.fish, n)), N15.map(n => P.count(L.fish, n)), N15.map(n => P.countHint(L.fish, n)));
+        add(L.colors.map(P.and), L.colors.map(P.color), ['big', 'little'].map(P.size), P.along(L.fish), N29.map(n => P.alongDone(L.fish, n)), N16.map(n => P.count(L.fish, n)), N16.map(n => P.countHint(L.fish, n)));
         add(L.colors.map(c => thats({ en: `${COLORS[c].en} fish`, pt: `peixe ${COLORS[c].pt.m}`, g: 'm' })));
         break;
       case 'beach': add(L.items.map(P.match), Object.keys(L.opposites).map(P.opp), L.items.map(thats)); break;
+      case 'tent': break; /* picture puzzles: only the hello and the ending are spoken */
       default: throw new Error('voice/lines.js does not know the place ' + L.id + ': add its lines here');
     }
-    if (L.guides.some(isMan)) male.push(...out.slice(start), GENERIC.praise, GENERIC.tryAgain, GENERIC.here, GENERIC.guideTap, GENERIC.sticker, GENERIC.bye, SHARED.count);
+    if (L.guides.some(isMan)) male.push(...out.slice(start), GENERIC.praise, GENERIC.tryAgain, GENERIC.here, GENERIC.guideTap, GENERIC.sticker, GENERIC.bye, SHARED.count, SHARED.next, SHARED.pickSticker);
   }
   const seen = new Set(), clips = [];
   const put = (lines, suffix) => { for (const l of lines.flat(Infinity)) for (const lang of ['en', 'pt']) {

@@ -1,6 +1,6 @@
 # Maxi's lines for Mari's World
 
-31 lines. Start with the Story and Cheers sections; they are heard most often.
+40 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Balloon Park (Parque dos Balões)
 
@@ -24,6 +24,18 @@
 | 6 | `maxi/park.color.purple` | Pop the purple balloon! | Estoure o balão roxo! |
 | 7 | `maxi/park.color.pink` | Pop the pink balloon! | Estoure o balão rosa! |
 
+### Pop two balloons (second one)
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `maxi/park.and.red` | And the red one! | E o vermelho! |
+| 2 | `maxi/park.and.blue` | And the blue one! | E o azul! |
+| 3 | `maxi/park.and.yellow` | And the yellow one! | E o amarelo! |
+| 4 | `maxi/park.and.green` | And the green one! | E o verde! |
+| 5 | `maxi/park.and.orange` | And the orange one! | E o laranja! |
+| 6 | `maxi/park.and.purple` | And the purple one! | E o roxo! |
+| 7 | `maxi/park.and.pink` | And the pink one! | E o rosa! |
+
 ### Big and little
 
 | # | File name | English | Português |
@@ -42,6 +54,15 @@
 | 5 | `maxi/hint.that.balloon.orange` | That's the orange balloon! | Esse é o balão laranja! |
 | 6 | `maxi/hint.that.balloon.purple` | That's the purple balloon! | Esse é o balão roxo! |
 | 7 | `maxi/hint.that.balloon.pink` | That's the pink balloon! | Esse é o balão rosa! |
+
+## Maxi's Puzzle Tent (Tenda do Maxi)
+
+### Story
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `maxi/tent.greet` | Hi Mari! Pick a puzzle! | Oi Mari! Escolha um jogo! |
+| 2 | `maxi/tent.end` | You solved it! High five! | Você conseguiu! Toca aqui! |
 
 ## Cheers and hints (used everywhere)
 

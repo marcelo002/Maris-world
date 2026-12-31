@@ -122,13 +122,28 @@ html, body { margin: 0; height: 100%; background: #7fd3f0; overflow: hidden; ove
 
 .coco, .gullfly, .flag { transform-box: fill-box; transform-origin: center; }
 
+/* ---------- stickers and puzzles ---------- */
+/* a flat dark shape, for shadows and picture clues */
+.sil * { fill: #6b5a85 !important; stroke: #6b5a85 !important; opacity: 1 !important; }
+.sil [fill="none"] { fill: none !important; }
+/* the white paper edge around a sticker */
+.edge * { fill: #fff !important; stroke: #fff !important; stroke-width: 20px !important; stroke-linejoin: round; stroke-linecap: round; opacity: 1 !important; }
+.edge [fill="none"] { fill: none !important; }
+.edge2 * { fill: #cfc6dc !important; stroke: #cfc6dc !important; }
+.edge2 [fill="none"] { fill: none !important; }
+[data-drag] { cursor: grab; }
+.lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .2s; }
+.openbin .lid { transform: rotate(-32deg) translateY(-8px); }
+.demo { pointer-events: none; }
+.home { transform-box: fill-box; }
+
 </style>
 </head>
 <body>
 <svg id="stage" viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
 <div id="overlay"></div>
 <script>
-window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352db83.mp3","en-03765db2.mp3","en-03b43efc.mp3","en-03b6b20f.mp3","en-044b7e8e.mp3","en-04cdb24e.mp3","en-05733b69.mp3","en-06c2c29f.mp3","en-06fcb883.mp3","en-0757719a.mp3","en-07a46534.mp3","en-09ece933.mp3","en-0a345119.mp3","en-0b3b7a55.mp3","en-0b519971.mp3","en-0d1b3b3e.mp3","en-0d31f121.mp3","en-0d4a8c59.mp3","en-0d70b675.mp3","en-0da10cb3.mp3","en-10b28546.mp3","en-1253827f.mp3","en-1254a8f5.mp3","en-12977fcd.mp3","en-12ef01a3.mp3","en-1362ef2a.mp3","en-1376ef12.mp3","en-1380004b.mp3","en-15467012.mp3","en-1608ba45.mp3","en-166a50b0.mp3","en-17562983.mp3","en-18a284e6.mp3","en-1a3a2718.mp3","en-1a507810.mp3","en-1b060a3f.mp3","en-1b315ef6.mp3","en-1c955c58.mp3","en-1deda49d.mp3","en-1e4447dd.mp3","en-1e7ac17f.mp3","en-1edb64cd.mp3","en-1f09bf51.mp3","en-1f677f3c.mp3","en-1f744b2f.mp3","en-20a1e851.mp3","en-21120a10.mp3","en-21324bd7.mp3","en-22520d59.mp3","en-226a856a.mp3","en-226e9386.mp3","en-227db58f.mp3","en-23459b10.mp3","en-2423411f.mp3","en-258e5619.mp3","en-2735ef08.mp3","en-27ce5e2e.mp3","en-27d2a775.mp3","en-2812fc57.mp3","en-28bd0ee4.mp3","en-28d62dd8.mp3","en-299ded52.mp3","en-2a2d5857.mp3","en-2a7d9f08.mp3","en-2aac1c7d.mp3","en-2ab7f779.mp3","en-2ab88b10.mp3","en-2b78db41.mp3","en-2bf9cfe6.mp3","en-2d47b8ce.mp3","en-2d9a0d86.mp3","en-2df0e803.mp3","en-2ea20887.mp3","en-2f5410b4.mp3","en-2f6f0825.mp3","en-2f8471b3.mp3","en-2fd05ceb.mp3","en-2fe4c95f.mp3","en-3037408b.mp3","en-31236edc.mp3","en-318d47df.mp3","en-31ae797e.mp3","en-33552c1b.mp3","en-345818b1.mp3","en-34faf38f.mp3","en-3678bbb4.mp3","en-36a7ca04.mp3","en-37d69e39.mp3","en-399e9d98.mp3","en-39ab698b.mp3","en-3a4ef36c.mp3","en-3ac1ec36.mp3","en-3cfde2db.mp3","en-3d0acc15.mp3","en-3dc43f55.mp3","en-3dd8fe67.mp3","en-3ecd9ccd.mp3","en-3ecf3df5.mp3","en-3f9af376.mp3","en-3fcbdcff.mp3","en-4025a485.mp3","en-4179d957.mp3","en-41974631.mp3","en-41bcbf44.mp3","en-42636356.mp3","en-43499d7e.mp3","en-44360b93.mp3","en-44529419.mp3","en-453a6bb1.mp3","en-453d6d6e.mp3","en-459dd1a9.mp3","en-45aff99d.mp3","en-45b8439b.mp3","en-46371489.mp3","en-46963119.mp3","en-46cc6ce7.mp3","en-46fb36ec.mp3","en-4745e3a0.mp3","en-4761a619.mp3","en-477e2b5e.mp3","en-4831d028.mp3","en-484da3ff.mp3","en-491e2d10.mp3","en-49e6875d.mp3","en-4c473f7c.mp3","en-4c618a74.mp3","en-4d08e359.mp3","en-4d7e6969.mp3","en-4d9823d3.mp3","en-4dfac2e6.mp3","en-4e196139.mp3","en-4f477139.mp3","en-4fff8466.mp3","en-50429801.mp3","en-5124621a.mp3","en-559c8b15.mp3","en-561714c8.mp3","en-56c41ba7.mp3","en-57c31b53.mp3","en-57f44d39.mp3","en-588097ff.mp3","en-5a14b21f.mp3","en-5a922ee6.mp3","en-5afced8f.mp3","en-5b3051d6.mp3","en-5d06df5d.mp3","en-5d5c62bb.mp3","en-5dade0ce.mp3","en-5e05ed7d.mp3","en-5e338c59.mp3","en-5e5c4203.mp3","en-5f260a37.mp3","en-5fdaa183.mp3","en-6033976a.mp3","en-605578d7.mp3","en-605f0758.mp3","en-60d6a017.mp3","en-611ce968.mp3","en-61987868.mp3","en-61a11b27.mp3","en-61a84ae9.mp3","en-62ced3e7.mp3","en-6372d1aa.mp3","en-63cd7d28.mp3","en-640c2510.mp3","en-64b0a21e.mp3","en-64ee24ca.mp3","en-651b9024.mp3","en-657c509a.mp3","en-658f74c3.mp3","en-674943ce.mp3","en-676ea32e.mp3","en-67d05274.mp3","en-68afe294.mp3","en-6958a35d.mp3","en-6a361514.mp3","en-6a3a2e75.mp3","en-6baaf584.mp3","en-6cd2a7ff.mp3","en-6d370418.mp3","en-6f96bc0d.mp3","en-7005420b.mp3","en-7086c060.mp3","en-70f78d49.mp3","en-711115ce.mp3","en-73c1b859.mp3","en-74c6a3f5.mp3","en-7555b983.mp3","en-7574dd6e.mp3","en-76f619d1.mp3","en-79d33dfb.mp3","en-7aad6ab5.mp3","en-7b4fcae1.mp3","en-7b590586.mp3","en-7b766166.mp3","en-7bc26454.mp3","en-7c20fa8b.mp3","en-7da485bc.mp3","en-7f4c3fdf.mp3","en-816019eb.mp3","en-81c77eb5.mp3","en-82c5c895.mp3","en-82ffc032.mp3","en-8386bfae.mp3","en-875d9598.mp3","en-876a618b.mp3","en-878cbf6c.mp3","en-890513b0.mp3","en-8a2d67ad.mp3","en-8a3c6c41.mp3","en-8a5de6c3.mp3","en-8b668338.mp3","en-8b9a6f75.mp3","en-8bc1a6f0.mp3","en-8c1f36cc.mp3","en-8cc8b031.mp3","en-8d7aa1c2.mp3","en-8de65462.mp3","en-8dfc811a.mp3","en-8f38d157.mp3","en-8f50b1fd.mp3","en-8f7bb744.mp3","en-8f9023e0.mp3","en-8f9db48e.mp3","en-91ccd005.mp3","en-92833bf9.mp3","en-92f3adf9.mp3","en-933a9176.mp3","en-936ef19d.mp3","en-93bfc634.mp3","en-93f0055b.mp3","en-9463520e.mp3","en-9541b63e.mp3","en-95a60eaa.mp3","en-96298c6d.mp3","en-962b9815.mp3","en-96a0c750.mp3","en-96b75a8b.mp3","en-9a0d14cd.mp3","en-9a2ccbbf.mp3","en-9afeab3a.mp3","en-9b3d6169.mp3","en-9c71d877.mp3","en-9c9b16d9.mp3","en-9cb24dfb.mp3","en-9cd6f747.mp3","en-a061c5c2.mp3","en-a2c7ff79.mp3","en-a35b8315.mp3","en-a3b3391f.mp3","en-a45f0ab8.mp3","en-a6c096e5.mp3","en-a6dbab8c.mp3","en-a808b187.mp3","en-a849c1d8.mp3","en-a8573ebf.mp3","en-a96fefb3.mp3","en-a9b2d5a0.mp3","en-a9e5462c.mp3","en-ab6cd8ce.mp3","en-ac179ff2.mp3","en-acec6c82.mp3","en-af601327.mp3","en-afabb40d.mp3","en-b181456c.mp3","en-b1ed8bbb.mp3","en-b206bbd9.mp3","en-b33b489a.mp3","en-b33f7af3.mp3","en-b42c3702.mp3","en-b444a968.mp3","en-b4853965.mp3","en-b5747fc5.mp3","en-b57a5791.mp3","en-b5b765b2.mp3","en-b5ec0079.mp3","en-b7150a5c.mp3","en-b7cfaad5.mp3","en-b8116813.mp3","en-b8adb9ce.mp3","en-b93b9180.mp3","en-b9ff7732.mp3","en-bb6fc1a4.mp3","en-bbd19292.mp3","en-bcd50513.mp3","en-bd92a171.mp3","en-be371ecb.mp3","en-be7d20cf.mp3","en-bf281ee0.mp3","en-c146638d.mp3","en-c20b2688.mp3","en-c31a5ec4.mp3","en-c3acae90.mp3","en-c3b5d93b.mp3","en-c44b8d77.mp3","en-c48042fe.mp3","en-c4bd5da9.mp3","en-c5a3f72a.mp3","en-c62c83eb.mp3","en-c668e214.mp3","en-c7ef0a8a.mp3","en-c8a9fde9.mp3","en-c9111be1.mp3","en-c914d71c.mp3","en-c9719199.mp3","en-c9973183.mp3","en-c9a3a05e.mp3","en-c9e8c1c5.mp3","en-ca9e41fe.mp3","en-cb6849b3.mp3","en-cb981a74.mp3","en-ccb5a9a7.mp3","en-cd7266f6.mp3","en-cdc4682f.mp3","en-ce496cd8.mp3","en-cf4af94c.mp3","en-cfb806c3.mp3","en-d010fafb.mp3","en-d04b64e5.mp3","en-d0854fdd.mp3","en-d0e0925c.mp3","en-d0e86139.mp3","en-d1a78306.mp3","en-d1a8873c.mp3","en-d1b5532f.mp3","en-d1b65661.mp3","en-d1fee253.mp3","en-d21999f2.mp3","en-d2978f19.mp3","en-d386b9be.mp3","en-d53b09c2.mp3","en-d56844e5.mp3","en-d606c44b.mp3","en-d60da38b.mp3","en-d7616ee2.mp3","en-d7a0ef7f.mp3","en-d80bb9ca.mp3","en-d8c952c8.mp3","en-d91bde55.mp3","en-d976f708.mp3","en-d9acc65a.mp3","en-d9b81ac6.mp3","en-da368e13.mp3","en-db67c65d.mp3","en-dba84f5c.mp3","en-dc5d464f.mp3","en-dcc81522.mp3","en-ddb9e341.mp3","en-de97e186.mp3","en-dedd5e9f.mp3","en-dee384ac.mp3","en-e11a470f.mp3","en-e16d585e.mp3","en-e19518b4.mp3","en-e2396aae.mp3","en-e25940e6.mp3","en-e3144804.mp3","en-e333d3e9.mp3","en-e5503f78.mp3","en-e6ca4b9f.mp3","en-e767950a.mp3","en-e7b32f69.mp3","en-e84bd0bf.mp3","en-e935867c.mp3","en-e94a65fb.mp3","en-e98ec2f6.mp3","en-ea4b6a07.mp3","en-ea7e847a.mp3","en-eabf948e.mp3","en-eb7e9383.mp3","en-eb97b6e5.mp3","en-ec8abfc8.mp3","en-ed0c8e69.mp3","en-ed5e3be3.mp3","en-ed98dfad.mp3","en-ef001607.mp3","en-ef388058.mp3","en-ef3b6ab3.mp3","en-f06d918d.mp3","en-f098a0c1.mp3","en-f0c65b8f.mp3","en-f1648321.mp3","en-f1f9727f.mp3","en-f3653e3d.mp3","en-f3b8487f.mp3","en-f3e801cc.mp3","en-f4382d18.mp3","en-f4391013.mp3","en-f52c8001.mp3","en-f5de6d8b.mp3","en-f72ee7b3.mp3","en-f771cda0.mp3","en-f78bab90.mp3","en-f899b533.mp3","en-f8c2abce.mp3","en-f9262a92.mp3","en-f9914424.mp3","en-fb8090d1.mp3","en-fbfc076f.mp3","en-fc7c4169.mp3","en-fe61eb33.mp3","en-fea52bae.mp3","en-fed8229f.mp3","en-ff26bbfd.mp3","en-ff403d6c.mp3","enm-0021e1e0.mp3","enm-003cabf1.mp3","enm-00fd4cbe.mp3","enm-0131ab0f.mp3","enm-01336f0f.mp3","enm-01d6a01e.mp3","enm-065d6295.mp3","enm-0ab5d44e.mp3","enm-0be0d392.mp3","enm-0c98b7ae.mp3","enm-11303549.mp3","enm-11a1d990.mp3","enm-12d3d6c4.mp3","enm-12d7858e.mp3","enm-134cd088.mp3","enm-13867b1f.mp3","enm-142cf1c1.mp3","enm-170817f7.mp3","enm-1a6de088.mp3","enm-1c6cc586.mp3","enm-2016aa00.mp3","enm-21ba04fa.mp3","enm-22383478.mp3","enm-22a5cfb4.mp3","enm-248adc42.mp3","enm-2536f6a6.mp3","enm-27288a6d.mp3","enm-28c90c75.mp3","enm-28dd2a10.mp3","enm-29f8996c.mp3","enm-2c93c720.mp3","enm-2e65b56c.mp3","enm-2eec41be.mp3","enm-2efd8666.mp3","enm-2eff009e.mp3","enm-2fc6c064.mp3","enm-31b15b9f.mp3","enm-3403ab9b.mp3","enm-35a50e24.mp3","enm-35d8e33d.mp3","enm-3844e7ce.mp3","enm-38c16408.mp3","enm-39295435.mp3","enm-39edffce.mp3","enm-3d2d0cc0.mp3","enm-3dd826f3.mp3","enm-3e0bce04.mp3","enm-40b1c827.mp3","enm-42791361.mp3","enm-43315e77.mp3","enm-446795b3.mp3","enm-451df5cc.mp3","enm-456d159c.mp3","enm-470aa177.mp3","enm-47e1796c.mp3","enm-49015adc.mp3","enm-4e398fc7.mp3","enm-50f0391e.mp3","enm-518125e6.mp3","enm-52f7e538.mp3","enm-53cafa6e.mp3","enm-57fe6620.mp3","enm-58c1f463.mp3","enm-5aafa52f.mp3","enm-5b11e198.mp3","enm-5c6228ee.mp3","enm-5dbfaebf.mp3","enm-60b5e6fc.mp3","enm-616805d6.mp3","enm-62ba6a24.mp3","enm-636ca848.mp3","enm-639a6d42.mp3","enm-656b347b.mp3","enm-659ce741.mp3","enm-66f08f14.mp3","enm-69181dbe.mp3","enm-691fa5d9.mp3","enm-69d99187.mp3","enm-6b874863.mp3","enm-6e79aa02.mp3","enm-71cbdfbb.mp3","enm-72aac9a2.mp3","enm-73937cfa.mp3","enm-76bb3f16.mp3","enm-7b7990ee.mp3","enm-7c585679.mp3","enm-7c8549fd.mp3","enm-7e6f77fa.mp3","enm-7f5e3d42.mp3","enm-8079a568.mp3","enm-81254785.mp3","enm-83498a90.mp3","enm-85938518.mp3","enm-88fff6aa.mp3","enm-8a0f488a.mp3","enm-8b49843d.mp3","enm-8b4e10f1.mp3","enm-8b8c1c06.mp3","enm-8bf75585.mp3","enm-8d8c79d0.mp3","enm-8d8d93fe.mp3","enm-8e40ae78.mp3","enm-904e835a.mp3","enm-915d90b5.mp3","enm-92dac666.mp3","enm-9386cbfd.mp3","enm-93c0df58.mp3","enm-953a698a.mp3","enm-9634c3a4.mp3","enm-96c62d79.mp3","enm-98eb99b1.mp3","enm-991b20b8.mp3","enm-9c8975f6.mp3","enm-9e0b4aca.mp3","enm-9e16ffc8.mp3","enm-9ff9fa57.mp3","enm-a115c4f6.mp3","enm-a482956c.mp3","enm-a5c65f7a.mp3","enm-a7cd173c.mp3","enm-a9fed3ca.mp3","enm-aa43dbc6.mp3","enm-aaa47fce.mp3","enm-ab733fcc.mp3","enm-ad422e6a.mp3","enm-aec13730.mp3","enm-b09c11c8.mp3","enm-b10eea6d.mp3","enm-b16635a3.mp3","enm-b19121e3.mp3","enm-b2808681.mp3","enm-b2b37fa2.mp3","enm-b333ae9a.mp3","enm-b65628b5.mp3","enm-b7fae305.mp3","enm-b85a68df.mp3","enm-b8a0df2e.mp3","enm-bb7a5b66.mp3","enm-bf12eb80.mp3","enm-c10af0e2.mp3","enm-c29d0add.mp3","enm-c3525da2.mp3","enm-c6c8549b.mp3","enm-c9ec8847.mp3","enm-c9f45b0f.mp3","enm-ca57a651.mp3","enm-ca8080a3.mp3","enm-cab3d4f8.mp3","enm-cad45285.mp3","enm-cbd3911c.mp3","enm-cc3b80c6.mp3","enm-cc888519.mp3","enm-cd577356.mp3","enm-ce73bcb6.mp3","enm-d26c4674.mp3","enm-d360b297.mp3","enm-d50b8564.mp3","enm-d5ae0ff5.mp3","enm-d8b7cac6.mp3","enm-d94130db.mp3","enm-da549f45.mp3","enm-dbbec868.mp3","enm-dd2d7ad5.mp3","enm-de0bd7f2.mp3","enm-df8b60a3.mp3","enm-e0368a7e.mp3","enm-e14ae909.mp3","enm-e2c516c9.mp3","enm-e57766a0.mp3","enm-e8237deb.mp3","enm-e8d74bb3.mp3","enm-eab66994.mp3","enm-eb16cc02.mp3","enm-ede59aa0.mp3","enm-ef327ef6.mp3","enm-f0f74527.mp3","enm-f1a78d96.mp3","enm-f2571d8a.mp3","enm-f3b542ee.mp3","enm-f3c5d3ed.mp3","enm-f3e0174c.mp3","enm-f4f09de2.mp3","enm-f557ac7a.mp3","enm-f63b702e.mp3","enm-f6bbddd8.mp3","enm-f6ca4c12.mp3","enm-fbc29c5d.mp3","enm-fc5a5a4b.mp3","enm-fda2b9d8.mp3","enm-fe94b14b.mp3","enm-feac362a.mp3","pt-004ea263.mp3","pt-00b111a6.mp3","pt-00d940fe.mp3","pt-014d0f51.mp3","pt-01c31ce5.mp3","pt-0252441b.mp3","pt-0316e8ef.mp3","pt-03813f66.mp3","pt-038dcfff.mp3","pt-03b4307a.mp3","pt-0440647d.mp3","pt-05c3e64c.mp3","pt-06b162d0.mp3","pt-06f04da6.mp3","pt-072f8534.mp3","pt-080e8f00.mp3","pt-08359b27.mp3","pt-09e27225.mp3","pt-0a10a205.mp3","pt-0a2da800.mp3","pt-0a8379c1.mp3","pt-0b1a9ef9.mp3","pt-0b364f96.mp3","pt-0b3d79b9.mp3","pt-0b5365ed.mp3","pt-0b5c7b25.mp3","pt-0b9f6112.mp3","pt-0c41199b.mp3","pt-0cbb47b9.mp3","pt-0d487509.mp3","pt-0f0d0220.mp3","pt-0f929b6b.mp3","pt-10231014.mp3","pt-104f9b65.mp3","pt-113fd45d.mp3","pt-11665744.mp3","pt-123ab2c5.mp3","pt-1514102b.mp3","pt-15c3dbb0.mp3","pt-15fa89ad.mp3","pt-16bca3ce.mp3","pt-1738ff40.mp3","pt-17610b37.mp3","pt-17982ae0.mp3","pt-179cdb94.mp3","pt-17a3f124.mp3","pt-1806316b.mp3","pt-1827d410.mp3","pt-1859578b.mp3","pt-187955b2.mp3","pt-18f56577.mp3","pt-196c2564.mp3","pt-19dec4d1.mp3","pt-19fefb88.mp3","pt-1a00a0c6.mp3","pt-1bd6c64e.mp3","pt-1c67d097.mp3","pt-1d896684.mp3","pt-1e06c05e.mp3","pt-1e2b4773.mp3","pt-1e6e2d60.mp3","pt-1f7260f0.mp3","pt-1f7f2ce3.mp3","pt-1f7f8056.mp3","pt-1f8dee22.mp3","pt-204c9aa3.mp3","pt-209bf0a6.mp3","pt-20e381d0.mp3","pt-226167b9.mp3","pt-22af6189.mp3","pt-22dc296a.mp3","pt-23d9c4cd.mp3","pt-26f4323f.mp3","pt-279b6f9b.mp3","pt-2827e443.mp3","pt-285e88e7.mp3","pt-293b6802.mp3","pt-2a09aa06.mp3","pt-2a2fd785.mp3","pt-2a72bd72.mp3","pt-2b261064.mp3","pt-2b400c73.mp3","pt-2b76a275.mp3","pt-2c565fca.mp3","pt-2d8132d2.mp3","pt-2dd742c3.mp3","pt-2e051467.mp3","pt-2e9e8f4e.mp3","pt-2f5ef268.mp3","pt-2fcd3533.mp3","pt-30d753ba.mp3","pt-31951efb.mp3","pt-32132338.mp3","pt-3223ac34.mp3","pt-32412d3e.mp3","pt-3246b92d.mp3","pt-324df931.mp3","pt-32b900df.mp3","pt-32d5cb25.mp3","pt-339512ae.mp3","pt-33a1dea1.mp3","pt-34950acd.mp3","pt-367074a3.mp3","pt-36ba2b5e.mp3","pt-379cccc0.mp3","pt-37e4aef5.mp3","pt-38029c63.mp3","pt-387ce95d.mp3","pt-39d5c1f0.mp3","pt-3a25bb9c.mp3","pt-3a5217a7.mp3","pt-3a5aba76.mp3","pt-3a5f4eea.mp3","pt-3b54dc16.mp3","pt-3b63827a.mp3","pt-3b6eee6d.mp3","pt-3b704e6d.mp3","pt-3bbb95a0.mp3","pt-3bd98518.mp3","pt-3bfde30f.mp3","pt-3ccfc717.mp3","pt-3e070964.mp3","pt-3e528943.mp3","pt-3e99e26a.mp3","pt-40ae5422.mp3","pt-40ced60e.mp3","pt-415c6cfe.mp3","pt-41723427.mp3","pt-41a0dab4.mp3","pt-42b885fe.mp3","pt-44376b62.mp3","pt-446a65c1.mp3","pt-447541af.mp3","pt-46334044.mp3","pt-463eeb99.mp3","pt-4663defc.mp3","pt-4670aaef.mp3","pt-46d7528c.mp3","pt-47652087.mp3","pt-4804f813.mp3","pt-4a18d7d9.mp3","pt-4ace01e8.mp3","pt-4aef4d5b.mp3","pt-4b018dac.mp3","pt-4b1f5174.mp3","pt-4b40db78.mp3","pt-4bd399ce.mp3","pt-4bf19fe0.mp3","pt-4c9d330d.mp3","pt-4cb4087d.mp3","pt-4ccd1929.mp3","pt-4da45c71.mp3","pt-4db08e06.mp3","pt-4e22f0ce.mp3","pt-4e324ec8.mp3","pt-4e3f1abb.mp3","pt-4fff9f62.mp3","pt-5030de44.mp3","pt-51aa8207.mp3","pt-52753b01.mp3","pt-52768d66.mp3","pt-529f8e91.mp3","pt-544c4099.mp3","pt-547696db.mp3","pt-54da4bee.mp3","pt-558413e7.mp3","pt-561bcdd4.mp3","pt-564ed042.mp3","pt-56507074.mp3","pt-57efdbc8.mp3","pt-5821a83b.mp3","pt-58d7d484.mp3","pt-5a43aacd.mp3","pt-5a77d6fc.mp3","pt-5a970003.mp3","pt-5aa08284.mp3","pt-5afa1d47.mp3","pt-5b040be1.mp3","pt-5b27ff2c.mp3","pt-5c21abd7.mp3","pt-5c5fa36c.mp3","pt-5c8a9e0c.mp3","pt-5da88715.mp3","pt-5e2eb509.mp3","pt-61afe9ab.mp3","pt-61e8e62f.mp3","pt-6257d3e1.mp3","pt-62ab00c5.mp3","pt-62b0e03b.mp3","pt-62da242b.mp3","pt-62e0dbf5.mp3","pt-62f5506e.mp3","pt-63e36ea7.mp3","pt-66b5654d.mp3","pt-66d75c37.mp3","pt-681014ec.mp3","pt-68fc89eb.mp3","pt-6a121fb5.mp3","pt-6b13890e.mp3","pt-6b4742d4.mp3","pt-6bfd87c2.mp3","pt-6d92e70c.mp3","pt-6d9a76d6.mp3","pt-6eca0f31.mp3","pt-6f640d2a.mp3","pt-6f95d1b0.mp3","pt-70cbf2fb.mp3","pt-70ffabc3.mp3","pt-72104953.mp3","pt-724df89e.mp3","pt-733615ba.mp3","pt-737fbdb5.mp3","pt-740ba52e.mp3","pt-743a8e35.mp3","pt-7604c867.mp3","pt-76608601.mp3","pt-77613fb6.mp3","pt-784fd2b3.mp3","pt-798adf8a.mp3","pt-7d96fba6.mp3","pt-7dafb0ed.mp3","pt-7f572193.mp3","pt-7f9a0780.mp3","pt-80192c8b.mp3","pt-807d4ce4.mp3","pt-812a67ac.mp3","pt-8218694c.mp3","pt-8276df21.mp3","pt-82c12216.mp3","pt-83c5a83f.mp3","pt-8419b116.mp3","pt-842a2a17.mp3","pt-859f8953.mp3","pt-85e17e42.mp3","pt-8643adec.mp3","pt-86ad2bab.mp3","pt-8768774c.mp3","pt-8775433f.mp3","pt-878f6d57.mp3","pt-87e5a064.mp3","pt-899776e9.mp3","pt-8a0f759e.mp3","pt-8a645246.mp3","pt-8aafb92a.mp3","pt-8d3231fa.mp3","pt-8f8698f8.mp3","pt-90bf40bf.mp3","pt-914da1e7.mp3","pt-91a997be.mp3","pt-93482419.mp3","pt-9379d351.mp3","pt-961957d0.mp3","pt-97f1cfe6.mp3","pt-983d97a4.mp3","pt-990ce4c2.mp3","pt-992711a8.mp3","pt-9a4980b6.mp3","pt-9b32ecf4.mp3","pt-9b97f4fd.mp3","pt-9bb7b753.mp3","pt-9c05dc01.mp3","pt-9c2ba460.mp3","pt-9e3623b8.mp3","pt-9e3d633c.mp3","pt-9fd67add.mp3","pt-a05d1899.mp3","pt-a17b4209.mp3","pt-a2556546.mp3","pt-a29d2059.mp3","pt-a2beae32.mp3","pt-a31156b5.mp3","pt-a32a84d3.mp3","pt-a35998d6.mp3","pt-a36664c9.mp3","pt-a3ea7d84.mp3","pt-a4a2cb87.mp3","pt-a6489f9f.mp3","pt-a65361ce.mp3","pt-a722e2b2.mp3","pt-a79c850f.mp3","pt-a801da6c.mp3","pt-a95f59c9.mp3","pt-a9c07127.mp3","pt-a9e02393.mp3","pt-aac59935.mp3","pt-ab77ba82.mp3","pt-abc587a0.mp3","pt-ac6333bc.mp3","pt-ad2104ef.mp3","pt-ae59f558.mp3","pt-ae66c14b.mp3","pt-ae9ac3c4.mp3","pt-aee6fd8b.mp3","pt-af6af4db.mp3","pt-af6eeff4.mp3","pt-b04bc8ff.mp3","pt-b0603bbd.mp3","pt-b069e473.mp3","pt-b0a86846.mp3","pt-b0c2ead6.mp3","pt-b15ba21d.mp3","pt-b1ba6d00.mp3","pt-b2847b93.mp3","pt-b2bcfc1a.mp3","pt-b3c0222c.mp3","pt-b4d045eb.mp3","pt-b6781704.mp3","pt-b6b2a702.mp3","pt-b77c4a94.mp3","pt-b88b595c.mp3","pt-b8c8e5bb.mp3","pt-ba5c9c87.mp3","pt-ba706e37.mp3","pt-ba8c6002.mp3","pt-bbfe9cb3.mp3","pt-bc40903e.mp3","pt-bc92ada4.mp3","pt-bd075bda.mp3","pt-be4686d0.mp3","pt-bff6cc0a.mp3","pt-bffb2873.mp3","pt-c3b8488d.mp3","pt-c408d8d9.mp3","pt-c47a724c.mp3","pt-c4ec0349.mp3","pt-c53ab5bd.mp3","pt-c551f099.mp3","pt-c6846429.mp3","pt-c6e44f25.mp3","pt-c70884d1.mp3","pt-c7c1d9c5.mp3","pt-c7f4b31c.mp3","pt-c85c083e.mp3","pt-c97bcaa8.mp3","pt-c9e447d9.mp3","pt-ca4b16e2.mp3","pt-ca57e2d5.mp3","pt-cae06a8a.mp3","pt-cb06af12.mp3","pt-cf46d4ff.mp3","pt-d02317bd.mp3","pt-d04da2b2.mp3","pt-d05c8709.mp3","pt-d17cdf5d.mp3","pt-d18f70a5.mp3","pt-d22f5baf.mp3","pt-d269388e.mp3","pt-d32c3ec4.mp3","pt-d39b36be.mp3","pt-d3e75eeb.mp3","pt-d3ff0e74.mp3","pt-d5cecdde.mp3","pt-d65c72e7.mp3","pt-d65d0bef.mp3","pt-d6c4063b.mp3","pt-d77da314.mp3","pt-d7f1bacc.mp3","pt-d91c7080.mp3","pt-da1bff7c.mp3","pt-da32c273.mp3","pt-daf764ff.mp3","pt-db25242d.mp3","pt-dc2b1ec9.mp3","pt-dc9f8393.mp3","pt-dcc734be.mp3","pt-dd033348.mp3","pt-dd4cb6f5.mp3","pt-df5fd1e5.mp3","pt-df8c62c8.mp3","pt-e0aa8440.mp3","pt-e18fe915.mp3","pt-e209b2cd.mp3","pt-e24584a6.mp3","pt-e26e2674.mp3","pt-e392bbbb.mp3","pt-e3d082d2.mp3","pt-e3f995bd.mp3","pt-e4887c0b.mp3","pt-e537e3c3.mp3","pt-e670b1dd.mp3","pt-e7d72176.mp3","pt-e8c65681.mp3","pt-e9446d94.mp3","pt-ea25fae5.mp3","pt-ea79736c.mp3","pt-ea92f45e.mp3","pt-eb3e8582.mp3","pt-ebb7410d.mp3","pt-ecdc9910.mp3","pt-ed3218d0.mp3","pt-ed9e207c.mp3","pt-ee73d11d.mp3","pt-ef1a996c.mp3","pt-ef3fe3e3.mp3","pt-efd08608.mp3","pt-f0d24a6c.mp3","pt-f0f774cd.mp3","pt-f10ef769.mp3","pt-f2930d4a.mp3","pt-f38b0e96.mp3","pt-f40e7f1d.mp3","pt-f5a50833.mp3","pt-f5be0dd0.mp3","pt-f6b41312.mp3","pt-f708e7f7.mp3","pt-f7f8dc2d.mp3","pt-f827c193.mp3","pt-fb21fb2f.mp3","pt-fc4b07dc.mp3","pt-fcafec7d.mp3","pt-fd73d0ac.mp3","pt-fd9b20b4.mp3","pt-febc5f4d.mp3","pt-fee984bc.mp3","pt-ff2d4fed.mp3","ptm-02935624.mp3","ptm-03799087.mp3","ptm-046e0f82.mp3","ptm-04f795d6.mp3","ptm-05ea444b.mp3","ptm-063fd1ff.mp3","ptm-075eae9f.mp3","ptm-08369301.mp3","ptm-092e702b.mp3","ptm-092f7eb7.mp3","ptm-0989db75.mp3","ptm-09d32931.mp3","ptm-0c283f9c.mp3","ptm-0fafedc0.mp3","ptm-0fe98042.mp3","ptm-105faa2e.mp3","ptm-10c81d82.mp3","ptm-13033cd9.mp3","ptm-15945817.mp3","ptm-18a2fa9d.mp3","ptm-1b0163fb.mp3","ptm-1c799d37.mp3","ptm-1f1d90c6.mp3","ptm-1fd90d7b.mp3","ptm-2167d27d.mp3","ptm-243f3d34.mp3","ptm-24e7fc03.mp3","ptm-2548db13.mp3","ptm-26b75f5c.mp3","ptm-297c73d7.mp3","ptm-29f4f260.mp3","ptm-2b32add0.mp3","ptm-2c152377.mp3","ptm-2cbf9e03.mp3","ptm-2f6e6644.mp3","ptm-2fe596f8.mp3","ptm-3214d44c.mp3","ptm-32490f04.mp3","ptm-34772ab5.mp3","ptm-35c819b6.mp3","ptm-361abfdc.mp3","ptm-365e5ece.mp3","ptm-3aee9172.mp3","ptm-3b376d50.mp3","ptm-3b6d754c.mp3","ptm-3b7305da.mp3","ptm-3c13f2a1.mp3","ptm-3cd5d055.mp3","ptm-3ed1d478.mp3","ptm-3fa023a9.mp3","ptm-411470bf.mp3","ptm-41e20f4e.mp3","ptm-430b4932.mp3","ptm-436f2c69.mp3","ptm-44fd1ee2.mp3","ptm-45fc45c5.mp3","ptm-496fe2b3.mp3","ptm-4a36edcf.mp3","ptm-4c05a929.mp3","ptm-4c0ac524.mp3","ptm-4c63af9e.mp3","ptm-4e07a8d2.mp3","ptm-4f1b0086.mp3","ptm-51871fa6.mp3","ptm-529c5fb3.mp3","ptm-53879beb.mp3","ptm-53b7e4ce.mp3","ptm-53cc4ded.mp3","ptm-56398f77.mp3","ptm-58ccb45f.mp3","ptm-5942f373.mp3","ptm-5ac86da8.mp3","ptm-5b3e039e.mp3","ptm-5c8e8eea.mp3","ptm-5df7d5e7.mp3","ptm-5f2a70ca.mp3","ptm-60a8c32a.mp3","ptm-60eb0b31.mp3","ptm-618d3d05.mp3","ptm-62fcd911.mp3","ptm-63be3c93.mp3","ptm-67c83f10.mp3","ptm-6896ef49.mp3","ptm-6a830e37.mp3","ptm-6ac39500.mp3","ptm-6ae58f44.mp3","ptm-6c5c8dfa.mp3","ptm-7006cba7.mp3","ptm-7142e961.mp3","ptm-71bd33e3.mp3","ptm-7274d2aa.mp3","ptm-74c3c465.mp3","ptm-759e8836.mp3","ptm-75f33841.mp3","ptm-776d8c5a.mp3","ptm-78737e9a.mp3","ptm-7bba9bdb.mp3","ptm-7bc5232b.mp3","ptm-7d2e4092.mp3","ptm-7e2e2792.mp3","ptm-7eba3cde.mp3","ptm-7ef380b5.mp3","ptm-7f531312.mp3","ptm-7ff13d51.mp3","ptm-82b5e6d0.mp3","ptm-82b65a99.mp3","ptm-85d92d7d.mp3","ptm-863b440a.mp3","ptm-86ae3e2c.mp3","ptm-8787476e.mp3","ptm-89797340.mp3","ptm-8c6197b6.mp3","ptm-8ed03e35.mp3","ptm-8fd444a4.mp3","ptm-90f3eb81.mp3","ptm-94e6f946.mp3","ptm-969a48d6.mp3","ptm-9745a328.mp3","ptm-981659af.mp3","ptm-98456dd5.mp3","ptm-9b5b0a37.mp3","ptm-9c5d059e.mp3","ptm-9f0b3149.mp3","ptm-9f8c9539.mp3","ptm-9fc0431e.mp3","ptm-a30fdfa0.mp3","ptm-a3336abb.mp3","ptm-a4f4fe81.mp3","ptm-a91a0035.mp3","ptm-abaf4c84.mp3","ptm-ac255c6b.mp3","ptm-ad025b25.mp3","ptm-adcb903e.mp3","ptm-adfc3e79.mp3","ptm-aea3cb9a.mp3","ptm-b1017c68.mp3","ptm-b12b2756.mp3","ptm-b3155acd.mp3","ptm-ba090c0a.mp3","ptm-bb72066e.mp3","ptm-bd5cd7fb.mp3","ptm-bd76bde0.mp3","ptm-bda1b74c.mp3","ptm-bde20636.mp3","ptm-bf6cb420.mp3","ptm-c0bac1ec.mp3","ptm-c19b52fc.mp3","ptm-c2133553.mp3","ptm-c2cea05d.mp3","ptm-c364f465.mp3","ptm-c3845b41.mp3","ptm-c3de1e0c.mp3","ptm-c4326104.mp3","ptm-c572cec4.mp3","ptm-c6228d48.mp3","ptm-c67f7545.mp3","ptm-c7a0bbc0.mp3","ptm-c7f0f3a0.mp3","ptm-c8e42d66.mp3","ptm-c94af1f1.mp3","ptm-cc5bcefb.mp3","ptm-cce201af.mp3","ptm-ce309d0f.mp3","ptm-d0aa53db.mp3","ptm-d3b09815.mp3","ptm-d3db20cb.mp3","ptm-d485d5ba.mp3","ptm-d516f31b.mp3","ptm-d79c8eb3.mp3","ptm-d7d8d94c.mp3","ptm-db8b7d3c.mp3","ptm-dbd0594e.mp3","ptm-dd32d130.mp3","ptm-def87e9a.mp3","ptm-e14d896c.mp3","ptm-e1557007.mp3","ptm-e178664f.mp3","ptm-e3c5a195.mp3","ptm-e3d1ee59.mp3","ptm-e66c19ee.mp3","ptm-e8bb7c4f.mp3","ptm-e9b67fcd.mp3","ptm-eb550f9f.mp3","ptm-eb6b1a2d.mp3","ptm-eb77fce0.mp3","ptm-eda5712f.mp3","ptm-f157d271.mp3","ptm-f24fe602.mp3","ptm-f451b9e0.mp3","ptm-f5884b33.mp3","ptm-fa692607.mp3","ptm-faa9421e.mp3","ptm-fabd9fb1.mp3","ptm-fbcc9b20.mp3","ptm-fc2f89cc.mp3","ptm-fcf4532e.mp3","ptm-fd03faf2.mp3","ptm-fff1a255.mp3"];
+window.MW_CLIPS=["en-0018884d.mp3","en-0210bcd5.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352db83.mp3","en-03765db2.mp3","en-03b43efc.mp3","en-03b6b20f.mp3","en-044b7e8e.mp3","en-04cdb24e.mp3","en-054c63ce.mp3","en-05733b69.mp3","en-058ff149.mp3","en-05adfe2f.mp3","en-068c651f.mp3","en-06c2c29f.mp3","en-06fcb883.mp3","en-0757719a.mp3","en-0787c538.mp3","en-07a46534.mp3","en-09888b23.mp3","en-09ece933.mp3","en-0a345119.mp3","en-0b3b7a55.mp3","en-0b519971.mp3","en-0d1b3b3e.mp3","en-0d31f121.mp3","en-0d4a8c59.mp3","en-0d70b675.mp3","en-0da10cb3.mp3","en-0e5e7164.mp3","en-10b28546.mp3","en-10d737b7.mp3","en-116551aa.mp3","en-1253827f.mp3","en-1254a8f5.mp3","en-12977fcd.mp3","en-12ef01a3.mp3","en-1362ef2a.mp3","en-1376ef12.mp3","en-1380004b.mp3","en-13d7f5c1.mp3","en-140d0646.mp3","en-15467012.mp3","en-15f2a067.mp3","en-1608ba45.mp3","en-17562983.mp3","en-175ece2b.mp3","en-1800409f.mp3","en-18a284e6.mp3","en-1a3a2718.mp3","en-1a507810.mp3","en-1aab48fe.mp3","en-1b060a3f.mp3","en-1b315ef6.mp3","en-1b784a55.mp3","en-1b916e11.mp3","en-1c955c58.mp3","en-1d34bd36.mp3","en-1dd6eb2d.mp3","en-1deda49d.mp3","en-1df0322c.mp3","en-1e4447dd.mp3","en-1edb64cd.mp3","en-1ef32d5e.mp3","en-1f677f3c.mp3","en-1f744b2f.mp3","en-1f8e84d8.mp3","en-201e624b.mp3","en-20a1e851.mp3","en-21120a10.mp3","en-21324bd7.mp3","en-21c4ed77.mp3","en-22520d59.mp3","en-226a856a.mp3","en-226e9386.mp3","en-22792725.mp3","en-227db58f.mp3","en-23459b10.mp3","en-2423411f.mp3","en-258e5619.mp3","en-26fa8d44.mp3","en-2735ef08.mp3","en-27ce5e2e.mp3","en-27d2a775.mp3","en-27ecd217.mp3","en-2812fc57.mp3","en-28134602.mp3","en-282fb804.mp3","en-28bd0ee4.mp3","en-28d62dd8.mp3","en-299ded52.mp3","en-2a2d5857.mp3","en-2a7d9f08.mp3","en-2aac1c7d.mp3","en-2aaf8091.mp3","en-2ab88b10.mp3","en-2b78db41.mp3","en-2bf9cfe6.mp3","en-2c22f25d.mp3","en-2d47b8ce.mp3","en-2d9a0d86.mp3","en-2df0e803.mp3","en-2df70f7f.mp3","en-2e046e32.mp3","en-2ea20887.mp3","en-2f5410b4.mp3","en-2f6f0825.mp3","en-2fd05ceb.mp3","en-2fe4c95f.mp3","en-2ffe27d0.mp3","en-3037408b.mp3","en-31236edc.mp3","en-318d47df.mp3","en-32796e2a.mp3","en-3335e527.mp3","en-33552c1b.mp3","en-33f16229.mp3","en-345818b1.mp3","en-34faf38f.mp3","en-35725c77.mp3","en-3678bbb4.mp3","en-36a7ca04.mp3","en-37d69e39.mp3","en-3808b727.mp3","en-399e9d98.mp3","en-39ab698b.mp3","en-3a4ef36c.mp3","en-3ac1ec36.mp3","en-3be199aa.mp3","en-3c02b7e2.mp3","en-3c0f83d5.mp3","en-3cfde2db.mp3","en-3d0acc15.mp3","en-3dc43f55.mp3","en-3dd8fe67.mp3","en-3de92cd8.mp3","en-3ecd9ccd.mp3","en-3ecf3df5.mp3","en-3f0ea2ea.mp3","en-3f33d6a3.mp3","en-3f9af376.mp3","en-3fcbdcff.mp3","en-4025a485.mp3","en-4160a664.mp3","en-4179d957.mp3","en-41974631.mp3","en-41bcbf44.mp3","en-42636356.mp3","en-43091b1c.mp3","en-43499d7e.mp3","en-4420d98e.mp3","en-44360b93.mp3","en-44529419.mp3","en-453a6bb1.mp3","en-453d6d6e.mp3","en-459dd1a9.mp3","en-45aff99d.mp3","en-45b8439b.mp3","en-45dc2596.mp3","en-46963119.mp3","en-46cc6ce7.mp3","en-46da94bd.mp3","en-46fb36ec.mp3","en-4745e3a0.mp3","en-4761a619.mp3","en-477e2b5e.mp3","en-4831d028.mp3","en-484da3ff.mp3","en-486c7a2c.mp3","en-491e2d10.mp3","en-49e6875d.mp3","en-4aec343a.mp3","en-4bef495a.mp3","en-4bf9fc50.mp3","en-4c473f7c.mp3","en-4c618a74.mp3","en-4d08e359.mp3","en-4d79556c.mp3","en-4d7e6969.mp3","en-4d9823d3.mp3","en-4dfac2e6.mp3","en-4e196139.mp3","en-4f0d45b2.mp3","en-4f413688.mp3","en-4f477139.mp3","en-4fff8466.mp3","en-50429801.mp3","en-50cdf056.mp3","en-5124621a.mp3","en-558e40b3.mp3","en-559c8b15.mp3","en-55d3c3da.mp3","en-561714c8.mp3","en-56c41ba7.mp3","en-5722337f.mp3","en-57aaf723.mp3","en-57c31b53.mp3","en-57f44d39.mp3","en-58602e37.mp3","en-588097ff.mp3","en-5a14b21f.mp3","en-5a922ee6.mp3","en-5af2f3a0.mp3","en-5afced8f.mp3","en-5b3051d6.mp3","en-5d06df5d.mp3","en-5d5c62bb.mp3","en-5dade0ce.mp3","en-5e05ed7d.mp3","en-5e338c59.mp3","en-5e5c4203.mp3","en-5e7c7d17.mp3","en-5f260a37.mp3","en-5fdaa183.mp3","en-6033976a.mp3","en-605578d7.mp3","en-605f0758.mp3","en-60d6a017.mp3","en-60dc1904.mp3","en-611ce968.mp3","en-616b74e1.mp3","en-61987868.mp3","en-61a11b27.mp3","en-61a84ae9.mp3","en-62ced3e7.mp3","en-6372d1aa.mp3","en-63798f99.mp3","en-63cd7d28.mp3","en-640c2510.mp3","en-64b0a21e.mp3","en-6515ce70.mp3","en-651b9024.mp3","en-657c509a.mp3","en-658f74c3.mp3","en-674943ce.mp3","en-676ea32e.mp3","en-67a6204f.mp3","en-67d05274.mp3","en-67d60cfc.mp3","en-68afe294.mp3","en-6958a35d.mp3","en-69ac3263.mp3","en-69c2f62a.mp3","en-6a361514.mp3","en-6a3a2e75.mp3","en-6b62f919.mp3","en-6baaf584.mp3","en-6c17c72f.mp3","en-6c6402d8.mp3","en-6cd2a7ff.mp3","en-6d370418.mp3","en-6d9bde88.mp3","en-6dff055f.mp3","en-6e1ecd0d.mp3","en-6f96bc0d.mp3","en-6fc67319.mp3","en-7005420b.mp3","en-7086c060.mp3","en-70f78d49.mp3","en-73c1b859.mp3","en-74c6a3f5.mp3","en-7555b983.mp3","en-7574dd6e.mp3","en-7685e69a.mp3","en-76f619d1.mp3","en-79d33dfb.mp3","en-7a16e492.mp3","en-7aad6ab5.mp3","en-7b4fcae1.mp3","en-7b562d2e.mp3","en-7b590586.mp3","en-7b766166.mp3","en-7bc26454.mp3","en-7c20fa8b.mp3","en-7da485bc.mp3","en-7f4c3fdf.mp3","en-816019eb.mp3","en-81c77eb5.mp3","en-82c5c895.mp3","en-82ffc032.mp3","en-8386bfae.mp3","en-845ff60e.mp3","en-84a9c2d3.mp3","en-85528c82.mp3","en-875d9598.mp3","en-876a618b.mp3","en-878cbf6c.mp3","en-88ff2dda.mp3","en-890513b0.mp3","en-8a2d67ad.mp3","en-8a3c6c41.mp3","en-8a5de6c3.mp3","en-8abeaad8.mp3","en-8b1c4985.mp3","en-8b668338.mp3","en-8b938b89.mp3","en-8b9a6f75.mp3","en-8bc1a6f0.mp3","en-8bd56221.mp3","en-8c1f36cc.mp3","en-8cc8b031.mp3","en-8d7aa1c2.mp3","en-8de65462.mp3","en-8dfc811a.mp3","en-8f38d157.mp3","en-8f50b1fd.mp3","en-8f7bb744.mp3","en-8f9023e0.mp3","en-8f9db48e.mp3","en-8fe2e873.mp3","en-9025ce60.mp3","en-91ccd005.mp3","en-91eeafeb.mp3","en-92833bf9.mp3","en-92f3adf9.mp3","en-933a9176.mp3","en-936ef19d.mp3","en-9392fc97.mp3","en-93bfc634.mp3","en-93f0055b.mp3","en-9463520e.mp3","en-9510f85b.mp3","en-9541b63e.mp3","en-96298c6d.mp3","en-962b9815.mp3","en-96a0c750.mp3","en-96b75a8b.mp3","en-97f43e2c.mp3","en-9972ed02.mp3","en-9a0d14cd.mp3","en-9a2ccbbf.mp3","en-9afeab3a.mp3","en-9b3d6169.mp3","en-9be77885.mp3","en-9c2a5e72.mp3","en-9c71d877.mp3","en-9c9b16d9.mp3","en-9cb24dfb.mp3","en-9cd6f747.mp3","en-9e91e0ee.mp3","en-a061c5c2.mp3","en-a2ac8119.mp3","en-a2c7ff79.mp3","en-a35b8315.mp3","en-a3b3391f.mp3","en-a3f8ce3e.mp3","en-a4059a31.mp3","en-a45f0ab8.mp3","en-a6c096e5.mp3","en-a6dbab8c.mp3","en-a808b187.mp3","en-a849c1d8.mp3","en-a8573ebf.mp3","en-a8580c57.mp3","en-a96fefb3.mp3","en-a9b2d5a0.mp3","en-a9fa5058.mp3","en-ab6cd8ce.mp3","en-ac179ff2.mp3","en-ac696584.mp3","en-acec6c82.mp3","en-af3d7b93.mp3","en-af601327.mp3","en-afabb40d.mp3","en-b00a2a43.mp3","en-b106e440.mp3","en-b1309dbe.mp3","en-b181456c.mp3","en-b19fb395.mp3","en-b1ed8bbb.mp3","en-b206bbd9.mp3","en-b28d8eac.mp3","en-b33b489a.mp3","en-b33f7af3.mp3","en-b37b76de.mp3","en-b3e55fb6.mp3","en-b42c3702.mp3","en-b444a968.mp3","en-b4853965.mp3","en-b50cb250.mp3","en-b5747fc5.mp3","en-b57a5791.mp3","en-b5b765b2.mp3","en-b5ec0079.mp3","en-b7cfaad5.mp3","en-b8116813.mp3","en-b8284bef.mp3","en-b8adb9ce.mp3","en-b93b9180.mp3","en-b9ff7732.mp3","en-bb6fc1a4.mp3","en-bbd19292.mp3","en-bcaf28a3.mp3","en-bcd50513.mp3","en-bd92a171.mp3","en-be371ecb.mp3","en-be77cf48.mp3","en-be7d20cf.mp3","en-bf281ee0.mp3","en-bf382038.mp3","en-bfe9efc8.mp3","en-c146638d.mp3","en-c164ba94.mp3","en-c2c15dc6.mp3","en-c31a5ec4.mp3","en-c3acae90.mp3","en-c3b5d93b.mp3","en-c42cdc01.mp3","en-c48042fe.mp3","en-c4bd5da9.mp3","en-c5a3f72a.mp3","en-c5b85a53.mp3","en-c62c83eb.mp3","en-c668e214.mp3","en-c7ef0a8a.mp3","en-c8081174.mp3","en-c8a9fde9.mp3","en-c9111be1.mp3","en-c914d71c.mp3","en-c9719199.mp3","en-c9973183.mp3","en-c9a3a05e.mp3","en-c9e8c1c5.mp3","en-c9fa727d.mp3","en-ca9e41fe.mp3","en-cb6849b3.mp3","en-cb981a74.mp3","en-cbfb4bcd.mp3","en-ccb5a9a7.mp3","en-cd7266f6.mp3","en-cdc4682f.mp3","en-cf1649c9.mp3","en-cf4af94c.mp3","en-cf5e8944.mp3","en-cfb806c3.mp3","en-d010fafb.mp3","en-d04b64e5.mp3","en-d0854fdd.mp3","en-d0e0925c.mp3","en-d0e86139.mp3","en-d1a78306.mp3","en-d1a8873c.mp3","en-d1b5532f.mp3","en-d1b65661.mp3","en-d1fee253.mp3","en-d21999f2.mp3","en-d2978f19.mp3","en-d386b9be.mp3","en-d479d521.mp3","en-d53b09c2.mp3","en-d56844e5.mp3","en-d606c44b.mp3","en-d60da38b.mp3","en-d7616ee2.mp3","en-d7a0ef7f.mp3","en-d7f8061e.mp3","en-d80bb9ca.mp3","en-d8359983.mp3","en-d8c952c8.mp3","en-d91bde55.mp3","en-d976f708.mp3","en-d9acc65a.mp3","en-d9b81ac6.mp3","en-d9cdafc5.mp3","en-da368e13.mp3","en-db67c65d.mp3","en-db916240.mp3","en-dba84f5c.mp3","en-dbace5be.mp3","en-dc5d464f.mp3","en-ddb9e341.mp3","en-de97e186.mp3","en-dedd5e9f.mp3","en-dee384ac.mp3","en-e047bd44.mp3","en-e072779e.mp3","en-e0bf5894.mp3","en-e11a470f.mp3","en-e16d585e.mp3","en-e19518b4.mp3","en-e1bb5cb6.mp3","en-e1be6841.mp3","en-e2324c8e.mp3","en-e2396aae.mp3","en-e3144804.mp3","en-e333d3e9.mp3","en-e5021ebc.mp3","en-e5503f78.mp3","en-e6ca4b9f.mp3","en-e767950a.mp3","en-e7b32f69.mp3","en-e84bd0bf.mp3","en-e8b5d7be.mp3","en-e935867c.mp3","en-e94a65fb.mp3","en-e97c8801.mp3","en-e98ec2f6.mp3","en-e9b36cdd.mp3","en-ea4b6a07.mp3","en-eabf948e.mp3","en-eb7e9383.mp3","en-eb97b6e5.mp3","en-ebbd7e59.mp3","en-ec8abfc8.mp3","en-ed0c8e69.mp3","en-ed5e3be3.mp3","en-ed92263c.mp3","en-ed98dfad.mp3","en-ef001607.mp3","en-ef388058.mp3","en-ef3b6ab3.mp3","en-ef4ceaf3.mp3","en-f098a0c1.mp3","en-f0c65b8f.mp3","en-f1648321.mp3","en-f1f9727f.mp3","en-f3653e3d.mp3","en-f3b8487f.mp3","en-f3e801cc.mp3","en-f4382d18.mp3","en-f4391013.mp3","en-f52c8001.mp3","en-f559049d.mp3","en-f72ee7b3.mp3","en-f771cda0.mp3","en-f78bab90.mp3","en-f858f633.mp3","en-f899b533.mp3","en-f8c2abce.mp3","en-f9262a92.mp3","en-f9914424.mp3","en-faf2fc74.mp3","en-fb8090d1.mp3","en-fbec5d27.mp3","en-fbfc076f.mp3","en-fc7c4169.mp3","en-fe61eb33.mp3","en-fea52bae.mp3","en-fed8229f.mp3","en-ff26bbfd.mp3","en-ff403d6c.mp3","en-ffb6e5fb.mp3","enm-0021e1e0.mp3","enm-003cabf1.mp3","enm-00fd4cbe.mp3","enm-0131ab0f.mp3","enm-01336f0f.mp3","enm-01cceb9e.mp3","enm-01d6a01e.mp3","enm-03cf121f.mp3","enm-065d6295.mp3","enm-06f71d10.mp3","enm-0743d87c.mp3","enm-0817595e.mp3","enm-0ab5d44e.mp3","enm-0af58ebf.mp3","enm-0be0d392.mp3","enm-0c98b7ae.mp3","enm-0cb3a06a.mp3","enm-0e54c7c6.mp3","enm-11303549.mp3","enm-11a1d990.mp3","enm-12d3d6c4.mp3","enm-12d7858e.mp3","enm-13867b1f.mp3","enm-13bbe766.mp3","enm-1485b68f.mp3","enm-170817f7.mp3","enm-186b6425.mp3","enm-1a6de088.mp3","enm-1c06f521.mp3","enm-1c6cc586.mp3","enm-1ca20d53.mp3","enm-1dac3f05.mp3","enm-1e1c78e7.mp3","enm-1f583055.mp3","enm-2016aa00.mp3","enm-21ba04fa.mp3","enm-22383478.mp3","enm-22a5cfb4.mp3","enm-22a773cb.mp3","enm-2356fc51.mp3","enm-248adc42.mp3","enm-2536f6a6.mp3","enm-27288a6d.mp3","enm-28c90c75.mp3","enm-28dd2a10.mp3","enm-29f8996c.mp3","enm-2c93c720.mp3","enm-2ce2ab90.mp3","enm-2e65b56c.mp3","enm-2eec41be.mp3","enm-2efd8666.mp3","enm-2eff009e.mp3","enm-2fc6c064.mp3","enm-2fc99948.mp3","enm-31b15b9f.mp3","enm-35a50e24.mp3","enm-35d8e33d.mp3","enm-35dd9cc3.mp3","enm-36416af2.mp3","enm-36892653.mp3","enm-3729208f.mp3","enm-3844e7ce.mp3","enm-38c16408.mp3","enm-38d05827.mp3","enm-39295435.mp3","enm-39edffce.mp3","enm-3dd826f3.mp3","enm-3e0bce04.mp3","enm-40b1c827.mp3","enm-42324c34.mp3","enm-43315e77.mp3","enm-4439eb30.mp3","enm-446795b3.mp3","enm-451df5cc.mp3","enm-46c5d20c.mp3","enm-47e1796c.mp3","enm-49015adc.mp3","enm-4c00768c.mp3","enm-4e74d817.mp3","enm-50d94fa0.mp3","enm-50f0391e.mp3","enm-518125e6.mp3","enm-51a77922.mp3","enm-51d29f81.mp3","enm-52f7e538.mp3","enm-53cafa6e.mp3","enm-57fe6620.mp3","enm-58c1f463.mp3","enm-599f5993.mp3","enm-5aafa52f.mp3","enm-5b11e198.mp3","enm-5c6228ee.mp3","enm-5dbfaebf.mp3","enm-5e751816.mp3","enm-60b5e6fc.mp3","enm-61115deb.mp3","enm-616805d6.mp3","enm-62ba6a24.mp3","enm-636ca848.mp3","enm-639a6d42.mp3","enm-656b347b.mp3","enm-659ce741.mp3","enm-65acd4d0.mp3","enm-66b20b0e.mp3","enm-66f08f14.mp3","enm-691fa5d9.mp3","enm-6b2d48fb.mp3","enm-6c26252d.mp3","enm-6c83aca8.mp3","enm-6e79aa02.mp3","enm-71181b9f.mp3","enm-71cbdfbb.mp3","enm-72aac9a2.mp3","enm-72c8ba1e.mp3","enm-73937cfa.mp3","enm-75cd656b.mp3","enm-76bb3f16.mp3","enm-780d772a.mp3","enm-78295204.mp3","enm-7aec57fc.mp3","enm-7b7990ee.mp3","enm-7c585679.mp3","enm-7c8549fd.mp3","enm-7e6f77fa.mp3","enm-7f5e3d42.mp3","enm-8079a568.mp3","enm-81254785.mp3","enm-831af38a.mp3","enm-832ce58d.mp3","enm-83498a90.mp3","enm-83b1e646.mp3","enm-84fe785b.mp3","enm-85938518.mp3","enm-867c7884.mp3","enm-879bcf5d.mp3","enm-88fff6aa.mp3","enm-8a0f488a.mp3","enm-8b2e821f.mp3","enm-8b428421.mp3","enm-8b49843d.mp3","enm-8b4e10f1.mp3","enm-8b8c1c06.mp3","enm-8bf75585.mp3","enm-8d8c79d0.mp3","enm-8d8d93fe.mp3","enm-8e40ae78.mp3","enm-8ee373d6.mp3","enm-8f263b38.mp3","enm-8fde14e2.mp3","enm-904e835a.mp3","enm-915d90b5.mp3","enm-92dac666.mp3","enm-93059cd0.mp3","enm-9386cbfd.mp3","enm-93c0df58.mp3","enm-953a698a.mp3","enm-9588e1a7.mp3","enm-9634c3a4.mp3","enm-983ec7c3.mp3","enm-98eb99b1.mp3","enm-990ef7d6.mp3","enm-991b20b8.mp3","enm-9abfa5c1.mp3","enm-9c8975f6.mp3","enm-9e0b4aca.mp3","enm-9e16ffc8.mp3","enm-9e2d4e63.mp3","enm-9ff9fa57.mp3","enm-a115c4f6.mp3","enm-a240f42d.mp3","enm-a2defe02.mp3","enm-a482956c.mp3","enm-a5c65f7a.mp3","enm-a6e928d2.mp3","enm-a763c978.mp3","enm-a7cd173c.mp3","enm-a91b8805.mp3","enm-a9fed3ca.mp3","enm-aa43dbc6.mp3","enm-aaa47fce.mp3","enm-ab733fcc.mp3","enm-ad422e6a.mp3","enm-aec13730.mp3","enm-aed63349.mp3","enm-af26598b.mp3","enm-b07b4a66.mp3","enm-b09c11c8.mp3","enm-b10eea6d.mp3","enm-b19121e3.mp3","enm-b26b6efd.mp3","enm-b2808681.mp3","enm-b2b37fa2.mp3","enm-b333ae9a.mp3","enm-b4310815.mp3","enm-b62e7fc4.mp3","enm-b65628b5.mp3","enm-b7fae305.mp3","enm-b85a68df.mp3","enm-b8a0df2e.mp3","enm-ba8bc77a.mp3","enm-bb7a5b66.mp3","enm-bb8dc64d.mp3","enm-bf12eb80.mp3","enm-c10af0e2.mp3","enm-c1ec9ec7.mp3","enm-c29d0add.mp3","enm-c3525da2.mp3","enm-c6c8549b.mp3","enm-c7ea6508.mp3","enm-c9ec8847.mp3","enm-c9f45b0f.mp3","enm-ca57a651.mp3","enm-cab3d4f8.mp3","enm-cad45285.mp3","enm-cba9e55d.mp3","enm-cbd3911c.mp3","enm-cc3b80c6.mp3","enm-cc888519.mp3","enm-cd577356.mp3","enm-ce73bcb6.mp3","enm-d24dced8.mp3","enm-d26c4674.mp3","enm-d360b297.mp3","enm-d4ec9b86.mp3","enm-d5ae0ff5.mp3","enm-d8b7cac6.mp3","enm-d94130db.mp3","enm-da1f8fe7.mp3","enm-da40acec.mp3","enm-da549f45.mp3","enm-dac58c1a.mp3","enm-dbbec868.mp3","enm-dc7f162b.mp3","enm-dd2d7ad5.mp3","enm-de0bd7f2.mp3","enm-de4fa2ec.mp3","enm-df8b60a3.mp3","enm-e0368a7e.mp3","enm-e249b4dc.mp3","enm-e2c516c9.mp3","enm-e45c9d03.mp3","enm-e57766a0.mp3","enm-e8237deb.mp3","enm-e8d74bb3.mp3","enm-ea5fa6e9.mp3","enm-eb16cc02.mp3","enm-eba25dbd.mp3","enm-eda8d795.mp3","enm-edc500c2.mp3","enm-ede59aa0.mp3","enm-ef327ef6.mp3","enm-f05e3b9c.mp3","enm-f0d3ffa9.mp3","enm-f0f74527.mp3","enm-f1a78d96.mp3","enm-f2571d8a.mp3","enm-f2ca3e77.mp3","enm-f3b542ee.mp3","enm-f3c5d3ed.mp3","enm-f3e0174c.mp3","enm-f53bd36f.mp3","enm-f63b702e.mp3","enm-f6bbddd8.mp3","enm-f6ca4c12.mp3","enm-f78e1305.mp3","enm-f7aaff03.mp3","enm-fb22237e.mp3","enm-fbc29c5d.mp3","enm-fc5a5a4b.mp3","enm-fd78cdc0.mp3","enm-fd94a06f.mp3","enm-fda2b9d8.mp3","enm-fddc8f3f.mp3","enm-fea93b35.mp3","enm-feac362a.mp3","pt-00b111a6.mp3","pt-00d940fe.mp3","pt-014d0f51.mp3","pt-01c31ce5.mp3","pt-0252441b.mp3","pt-0282a39d.mp3","pt-0316e8ef.mp3","pt-03813f66.mp3","pt-038dcfff.mp3","pt-03b4307a.mp3","pt-0440647d.mp3","pt-0530101a.mp3","pt-05c3e64c.mp3","pt-05efce68.mp3","pt-06b162d0.mp3","pt-06e192f8.mp3","pt-06f04da6.mp3","pt-07029762.mp3","pt-070f6355.mp3","pt-072f8534.mp3","pt-080e8f00.mp3","pt-08359b27.mp3","pt-09e27225.mp3","pt-0a10a205.mp3","pt-0a2da800.mp3","pt-0a8379c1.mp3","pt-0b1a9ef9.mp3","pt-0b364f96.mp3","pt-0b3d79b9.mp3","pt-0b5365ed.mp3","pt-0b5c7b25.mp3","pt-0b9f6112.mp3","pt-0c41199b.mp3","pt-0c486f02.mp3","pt-0cbb47b9.mp3","pt-0d487509.mp3","pt-0daa022f.mp3","pt-0e5d5d0e.mp3","pt-0f0d0220.mp3","pt-0f20b90e.mp3","pt-0f929b6b.mp3","pt-10231014.mp3","pt-104bf539.mp3","pt-104f9b65.mp3","pt-113fd45d.mp3","pt-115c81cb.mp3","pt-11665744.mp3","pt-123ab2c5.mp3","pt-1313f367.mp3","pt-15010c5f.mp3","pt-1514102b.mp3","pt-1584074e.mp3","pt-15a91eee.mp3","pt-15c3dbb0.mp3","pt-15fa89ad.mp3","pt-16576394.mp3","pt-16bca3ce.mp3","pt-16ef28da.mp3","pt-1738ff40.mp3","pt-17610b37.mp3","pt-17982ae0.mp3","pt-17a3f124.mp3","pt-1806316b.mp3","pt-1827d410.mp3","pt-1859578b.mp3","pt-187955b2.mp3","pt-18f56577.mp3","pt-196c2564.mp3","pt-19dec4d1.mp3","pt-19fefb88.mp3","pt-1a00a0c6.mp3","pt-1bd6c64e.mp3","pt-1c34d0d3.mp3","pt-1c67d097.mp3","pt-1e06c05e.mp3","pt-1e2b4773.mp3","pt-1e6e2d60.mp3","pt-1f65a64a.mp3","pt-1f7260f0.mp3","pt-1f7f2ce3.mp3","pt-1f7f8056.mp3","pt-1f8dee22.mp3","pt-204c9aa3.mp3","pt-209bf0a6.mp3","pt-20e381d0.mp3","pt-21152c92.mp3","pt-2254ecde.mp3","pt-226167b9.mp3","pt-22af6189.mp3","pt-22dc296a.mp3","pt-23aa23c7.mp3","pt-23d9c4cd.mp3","pt-241c673e.mp3","pt-26f4323f.mp3","pt-279b6f9b.mp3","pt-27ffa41c.mp3","pt-2827e443.mp3","pt-285e88e7.mp3","pt-28cc00bb.mp3","pt-293b6802.mp3","pt-295ea921.mp3","pt-2a09aa06.mp3","pt-2a2fd785.mp3","pt-2a72bd72.mp3","pt-2acdf162.mp3","pt-2aef0cbf.mp3","pt-2b261064.mp3","pt-2b400c73.mp3","pt-2b9403f4.mp3","pt-2bd7ffb4.mp3","pt-2c565fca.mp3","pt-2d8132d2.mp3","pt-2dd742c3.mp3","pt-2e051467.mp3","pt-2e9e8f4e.mp3","pt-2f5ef268.mp3","pt-2fcd3533.mp3","pt-30d753ba.mp3","pt-31951efb.mp3","pt-31af1e08.mp3","pt-32132338.mp3","pt-3223ac34.mp3","pt-32412d3e.mp3","pt-3246b92d.mp3","pt-324df931.mp3","pt-32b900df.mp3","pt-32d5cb25.mp3","pt-339512ae.mp3","pt-33a1dea1.mp3","pt-34950acd.mp3","pt-367074a3.mp3","pt-3694b4e3.mp3","pt-36ba2b5e.mp3","pt-376b6653.mp3","pt-379cccc0.mp3","pt-37e4aef5.mp3","pt-38029c63.mp3","pt-387ce95d.mp3","pt-39d5c1f0.mp3","pt-39e42d43.mp3","pt-3a25bb9c.mp3","pt-3a5217a7.mp3","pt-3a5aba76.mp3","pt-3a5f4eea.mp3","pt-3b54dc16.mp3","pt-3b63827a.mp3","pt-3b6eee6d.mp3","pt-3b704e6d.mp3","pt-3bbb95a0.mp3","pt-3bd98518.mp3","pt-3bfde30f.mp3","pt-3ccfc717.mp3","pt-3e070964.mp3","pt-3e2446b2.mp3","pt-3e528943.mp3","pt-3e623055.mp3","pt-3e99e26a.mp3","pt-40432f70.mp3","pt-40a55e6b.mp3","pt-40ae5422.mp3","pt-40ced60e.mp3","pt-415c6cfe.mp3","pt-41723427.mp3","pt-41a0dab4.mp3","pt-422d8d26.mp3","pt-42b885fe.mp3","pt-4391442c.mp3","pt-44376b62.mp3","pt-446a65c1.mp3","pt-447541af.mp3","pt-46057f9b.mp3","pt-463114a5.mp3","pt-46334044.mp3","pt-463eeb99.mp3","pt-4663defc.mp3","pt-4670aaef.mp3","pt-46d7528c.mp3","pt-47652087.mp3","pt-4804f813.mp3","pt-48175b78.mp3","pt-49686f40.mp3","pt-49a08ba4.mp3","pt-4a18d7d9.mp3","pt-4ace01e8.mp3","pt-4aef4d5b.mp3","pt-4b018dac.mp3","pt-4b1f5174.mp3","pt-4bd399ce.mp3","pt-4bf19fe0.mp3","pt-4c9d330d.mp3","pt-4cb4087d.mp3","pt-4ccd1929.mp3","pt-4da45c71.mp3","pt-4db08e06.mp3","pt-4e22f0ce.mp3","pt-4e324ec8.mp3","pt-4e3f1abb.mp3","pt-4fff9f62.mp3","pt-5030de44.mp3","pt-51aa8207.mp3","pt-51c5687f.mp3","pt-52753b01.mp3","pt-52768d66.mp3","pt-529f8e91.mp3","pt-544c4099.mp3","pt-547696db.mp3","pt-54da4bee.mp3","pt-558413e7.mp3","pt-564ed042.mp3","pt-56507074.mp3","pt-56e38a0a.mp3","pt-57efdbc8.mp3","pt-5821a83b.mp3","pt-58d7d484.mp3","pt-59b4a0c9.mp3","pt-5a43aacd.mp3","pt-5a77d6fc.mp3","pt-5a970003.mp3","pt-5aa08284.mp3","pt-5aaa0039.mp3","pt-5ae2c7f3.mp3","pt-5afa1d47.mp3","pt-5b040be1.mp3","pt-5b25ade0.mp3","pt-5b27ff2c.mp3","pt-5b8e499c.mp3","pt-5c21abd7.mp3","pt-5c5fa36c.mp3","pt-5c8a9e0c.mp3","pt-5da88715.mp3","pt-5e2eb509.mp3","pt-5e83c8c7.mp3","pt-5f18e839.mp3","pt-61afe9ab.mp3","pt-61e8e62f.mp3","pt-6257d3e1.mp3","pt-62ab00c5.mp3","pt-62b0e03b.mp3","pt-62da242b.mp3","pt-62e0dbf5.mp3","pt-62f41dac.mp3","pt-62f5506e.mp3","pt-62fc4568.mp3","pt-6345995e.mp3","pt-637efad3.mp3","pt-63e36ea7.mp3","pt-653ac3c9.mp3","pt-66b5654d.mp3","pt-66d75c37.mp3","pt-66e75805.mp3","pt-66eefde0.mp3","pt-67837382.mp3","pt-681014ec.mp3","pt-68fc89eb.mp3","pt-6a121fb5.mp3","pt-6b13890e.mp3","pt-6b30df2e.mp3","pt-6b4742d4.mp3","pt-6bfd87c2.mp3","pt-6d92e70c.mp3","pt-6d9a76d6.mp3","pt-6dfdc2bf.mp3","pt-6eca0f31.mp3","pt-6ef8adbe.mp3","pt-6f0579b1.mp3","pt-6f640d2a.mp3","pt-6f95d1b0.mp3","pt-70cbf2fb.mp3","pt-70ffabc3.mp3","pt-71df219a.mp3","pt-72104953.mp3","pt-724df89e.mp3","pt-7283659d.mp3","pt-72f874cb.mp3","pt-733615ba.mp3","pt-740ba52e.mp3","pt-743a8e35.mp3","pt-751cbaa3.mp3","pt-75a3451c.mp3","pt-7602a2de.mp3","pt-7604c867.mp3","pt-76608601.mp3","pt-7716cf6a.mp3","pt-77613fb6.mp3","pt-784fd2b3.mp3","pt-7866415b.mp3","pt-797ba341.mp3","pt-798adf8a.mp3","pt-7b0a09c3.mp3","pt-7d37a8e2.mp3","pt-7d66fb8f.mp3","pt-7d913fbe.mp3","pt-7d96fba6.mp3","pt-7dafb0ed.mp3","pt-7ee53f36.mp3","pt-7f01282c.mp3","pt-7f29d2f4.mp3","pt-7f2ed105.mp3","pt-7f572193.mp3","pt-7f9a0780.mp3","pt-807d4ce4.mp3","pt-80d78185.mp3","pt-812a67ac.mp3","pt-8276df21.mp3","pt-82c12216.mp3","pt-831a580d.mp3","pt-831b5f7c.mp3","pt-83c5a83f.mp3","pt-83db84d5.mp3","pt-8419b116.mp3","pt-842a2a17.mp3","pt-85883048.mp3","pt-859f8953.mp3","pt-85e17e42.mp3","pt-8643adec.mp3","pt-868a098c.mp3","pt-86ad2bab.mp3","pt-8768774c.mp3","pt-8775433f.mp3","pt-878f6d57.mp3","pt-87e5a064.mp3","pt-89080008.mp3","pt-896f9ffd.mp3","pt-899776e9.mp3","pt-8a0f759e.mp3","pt-8a645246.mp3","pt-8aafb92a.mp3","pt-8af69b3b.mp3","pt-8d3231fa.mp3","pt-8f8698f8.mp3","pt-90bf40bf.mp3","pt-90ebdc31.mp3","pt-914da1e7.mp3","pt-916cd769.mp3","pt-91a997be.mp3","pt-9307f0f4.mp3","pt-93482419.mp3","pt-9379d351.mp3","pt-9539fc01.mp3","pt-961957d0.mp3","pt-96fb2b4d.mp3","pt-97f1cfe6.mp3","pt-983d97a4.mp3","pt-9876c638.mp3","pt-990ce4c2.mp3","pt-992711a8.mp3","pt-9b32ecf4.mp3","pt-9b5d9472.mp3","pt-9b97f4fd.mp3","pt-9bb7b753.mp3","pt-9bbca2c6.mp3","pt-9c05dc01.mp3","pt-9c2ba460.mp3","pt-9e3623b8.mp3","pt-9e3d633c.mp3","pt-9fd67add.mp3","pt-a05d1899.mp3","pt-a17b4209.mp3","pt-a2556546.mp3","pt-a29609ed.mp3","pt-a29d2059.mp3","pt-a2beae32.mp3","pt-a2e3a5e2.mp3","pt-a31156b5.mp3","pt-a32a84d3.mp3","pt-a35998d6.mp3","pt-a36664c9.mp3","pt-a3ea7d84.mp3","pt-a4a2cb87.mp3","pt-a61c0499.mp3","pt-a6489f9f.mp3","pt-a65361ce.mp3","pt-a6e124ce.mp3","pt-a722e2b2.mp3","pt-a784cd45.mp3","pt-a79c850f.mp3","pt-a801da6c.mp3","pt-a95f59c9.mp3","pt-a9c07127.mp3","pt-aac59935.mp3","pt-aae16d11.mp3","pt-ab77ba82.mp3","pt-ab915d0c.mp3","pt-abc587a0.mp3","pt-ac6333bc.mp3","pt-ad11f759.mp3","pt-ad2104ef.mp3","pt-ae59f558.mp3","pt-ae66c14b.mp3","pt-ae9ac3c4.mp3","pt-aee6fd8b.mp3","pt-af1162f6.mp3","pt-af3f74f6.mp3","pt-af6af4db.mp3","pt-af6eeff4.mp3","pt-b04bc8ff.mp3","pt-b0603bbd.mp3","pt-b0a86846.mp3","pt-b0c2ead6.mp3","pt-b15ba21d.mp3","pt-b15c62f0.mp3","pt-b1ba6d00.mp3","pt-b2847b93.mp3","pt-b2bcfc1a.mp3","pt-b3c0222c.mp3","pt-b6781704.mp3","pt-b6b2a702.mp3","pt-b733ae83.mp3","pt-b77c4a94.mp3","pt-b81086ca.mp3","pt-b88b595c.mp3","pt-b8c8e5bb.mp3","pt-b998e6ea.mp3","pt-ba5c9c87.mp3","pt-ba706e37.mp3","pt-bbfe9cb3.mp3","pt-bc0c563f.mp3","pt-bc40903e.mp3","pt-bc92ada4.mp3","pt-bd075bda.mp3","pt-be4686d0.mp3","pt-bff6cc0a.mp3","pt-bffb2873.mp3","pt-c2b7717d.mp3","pt-c3b8488d.mp3","pt-c3fdf1bd.mp3","pt-c408d8d9.mp3","pt-c44a6fb2.mp3","pt-c47a724c.mp3","pt-c4db88a5.mp3","pt-c4ec0349.mp3","pt-c53ab5bd.mp3","pt-c551f099.mp3","pt-c6295466.mp3","pt-c6846429.mp3","pt-c6e44f25.mp3","pt-c70884d1.mp3","pt-c7c1d9c5.mp3","pt-c7f4b31c.mp3","pt-c85c083e.mp3","pt-c90d1f03.mp3","pt-c97bcaa8.mp3","pt-c9e447d9.mp3","pt-ca4b16e2.mp3","pt-ca57e2d5.mp3","pt-cae06a8a.mp3","pt-cb06af12.mp3","pt-cb46f67e.mp3","pt-cc488030.mp3","pt-ccd78bc2.mp3","pt-cdc424cd.mp3","pt-cea91666.mp3","pt-cf46d4ff.mp3","pt-d02317bd.mp3","pt-d04da2b2.mp3","pt-d05c8709.mp3","pt-d17cdf5d.mp3","pt-d18f70a5.mp3","pt-d22f5baf.mp3","pt-d269388e.mp3","pt-d327026f.mp3","pt-d32c3ec4.mp3","pt-d3949d8d.mp3","pt-d39b36be.mp3","pt-d3e75eeb.mp3","pt-d3ff0e74.mp3","pt-d5cecdde.mp3","pt-d65c72e7.mp3","pt-d65d0bef.mp3","pt-d6c4063b.mp3","pt-d77da314.mp3","pt-d7f1bacc.mp3","pt-d8e8d619.mp3","pt-d91c7080.mp3","pt-d98e2f5c.mp3","pt-da1bff7c.mp3","pt-daf764ff.mp3","pt-db25242d.mp3","pt-dc23e3d0.mp3","pt-dc2b1ec9.mp3","pt-dc9f8393.mp3","pt-dd033348.mp3","pt-dd4cb6f5.mp3","pt-df0ce5c6.mp3","pt-df8c62c8.mp3","pt-e0aa8440.mp3","pt-e18fe915.mp3","pt-e209b2cd.mp3","pt-e24584a6.mp3","pt-e26e2674.mp3","pt-e300201f.mp3","pt-e392bbbb.mp3","pt-e3d082d2.mp3","pt-e3f995bd.mp3","pt-e4887c0b.mp3","pt-e4de1f37.mp3","pt-e537e3c3.mp3","pt-e6358df9.mp3","pt-e670b1dd.mp3","pt-e6e63bcc.mp3","pt-e7d72176.mp3","pt-e8c65681.mp3","pt-e9446d94.mp3","pt-ea25fae5.mp3","pt-ea79736c.mp3","pt-ea7e65b7.mp3","pt-ea92f45e.mp3","pt-eb1175d8.mp3","pt-eb3e8582.mp3","pt-eb575281.mp3","pt-ebb7410d.mp3","pt-ebf4eaff.mp3","pt-ecdc9910.mp3","pt-ed3218d0.mp3","pt-ed9e207c.mp3","pt-ee73d11d.mp3","pt-ef3fe3e3.mp3","pt-efd08608.mp3","pt-f0d24a6c.mp3","pt-f10ef769.mp3","pt-f1c86e9a.mp3","pt-f23bae6b.mp3","pt-f2930d4a.mp3","pt-f2ecb197.mp3","pt-f38b0e96.mp3","pt-f3b0fd5f.mp3","pt-f40e7f1d.mp3","pt-f5a50833.mp3","pt-f5be0dd0.mp3","pt-f6b41312.mp3","pt-f6ef0f3a.mp3","pt-f708e7f7.mp3","pt-f722d1dd.mp3","pt-f7f8dc2d.mp3","pt-f813dae0.mp3","pt-f827c193.mp3","pt-f83482af.mp3","pt-fa4df0cb.mp3","pt-fafe0750.mp3","pt-fb1a6281.mp3","pt-fb21fb2f.mp3","pt-fc3c8711.mp3","pt-fc4b07dc.mp3","pt-fd73d0ac.mp3","pt-fd9b20b4.mp3","pt-feb67db5.mp3","pt-febc5f4d.mp3","pt-fee984bc.mp3","pt-fef141a9.mp3","pt-ff2d4fed.mp3","pt-ffc20510.mp3","ptm-02790d6c.mp3","ptm-02829b0a.mp3","ptm-02935624.mp3","ptm-03799087.mp3","ptm-046e0f82.mp3","ptm-04f795d6.mp3","ptm-0535ae16.mp3","ptm-063fd1ff.mp3","ptm-075eae9f.mp3","ptm-079c2905.mp3","ptm-08008a59.mp3","ptm-08369301.mp3","ptm-092f7eb7.mp3","ptm-0989db75.mp3","ptm-09d32931.mp3","ptm-09edbde5.mp3","ptm-0b3f5a7e.mp3","ptm-0c283f9c.mp3","ptm-0fafedc0.mp3","ptm-0fe98042.mp3","ptm-0ff77b33.mp3","ptm-105faa2e.mp3","ptm-10c81d82.mp3","ptm-13033cd9.mp3","ptm-143e0334.mp3","ptm-14992ab0.mp3","ptm-15945817.mp3","ptm-18a2fa9d.mp3","ptm-19e048e1.mp3","ptm-1b0163fb.mp3","ptm-1c799d37.mp3","ptm-1f1d90c6.mp3","ptm-1fd90d7b.mp3","ptm-2167d27d.mp3","ptm-243f3d34.mp3","ptm-24e7fc03.mp3","ptm-2548db13.mp3","ptm-26b75f5c.mp3","ptm-297c73d7.mp3","ptm-29f4f260.mp3","ptm-2b32add0.mp3","ptm-2c152377.mp3","ptm-2c60b38e.mp3","ptm-2c682e0a.mp3","ptm-2cbf9e03.mp3","ptm-2dafe60b.mp3","ptm-2ee36aa2.mp3","ptm-2f6e6644.mp3","ptm-2fa025c8.mp3","ptm-2fe596f8.mp3","ptm-3038da54.mp3","ptm-3119dd78.mp3","ptm-3214d44c.mp3","ptm-32490f04.mp3","ptm-34772ab5.mp3","ptm-35c819b6.mp3","ptm-361abfdc.mp3","ptm-365e5ece.mp3","ptm-386e7a12.mp3","ptm-3907e71b.mp3","ptm-3a09515d.mp3","ptm-3aee9172.mp3","ptm-3b376d50.mp3","ptm-3b6d754c.mp3","ptm-3b7305da.mp3","ptm-3c13f2a1.mp3","ptm-3cd5d055.mp3","ptm-3d04f6fd.mp3","ptm-3d13711b.mp3","ptm-3e0f137b.mp3","ptm-3eb3ac1b.mp3","ptm-3ed1d478.mp3","ptm-3efd4c32.mp3","ptm-3f3a8391.mp3","ptm-3fa023a9.mp3","ptm-411470bf.mp3","ptm-41e20f4e.mp3","ptm-430b4932.mp3","ptm-438cd52a.mp3","ptm-43b7cd6a.mp3","ptm-44fd1ee2.mp3","ptm-46329ae0.mp3","ptm-48815bfa.mp3","ptm-4a36edcf.mp3","ptm-4b86510d.mp3","ptm-4c05a929.mp3","ptm-4c0ac524.mp3","ptm-4c63af9e.mp3","ptm-4d35c205.mp3","ptm-4e07a8d2.mp3","ptm-4f1b0086.mp3","ptm-529c5fb3.mp3","ptm-53879beb.mp3","ptm-53b7e4ce.mp3","ptm-53cc4ded.mp3","ptm-561241e6.mp3","ptm-56398f77.mp3","ptm-58ccb45f.mp3","ptm-5ac86da8.mp3","ptm-5b3e039e.mp3","ptm-5c0d152f.mp3","ptm-5d2bc70a.mp3","ptm-5df7d5e7.mp3","ptm-5ef9fe30.mp3","ptm-600f620b.mp3","ptm-60a8c32a.mp3","ptm-60eb0b31.mp3","ptm-618d3d05.mp3","ptm-63be3c93.mp3","ptm-664c7476.mp3","ptm-67b93b1c.mp3","ptm-67c83f10.mp3","ptm-68727ea1.mp3","ptm-6896ef49.mp3","ptm-69c49053.mp3","ptm-6ac39500.mp3","ptm-6ae58f44.mp3","ptm-6c5c8dfa.mp3","ptm-7006cba7.mp3","ptm-7142e961.mp3","ptm-71bd33e3.mp3","ptm-7274d2aa.mp3","ptm-745f3e37.mp3","ptm-74c3c465.mp3","ptm-759e8836.mp3","ptm-75e0b49c.mp3","ptm-75f33841.mp3","ptm-76e89415.mp3","ptm-776d8c5a.mp3","ptm-78737e9a.mp3","ptm-799f71dc.mp3","ptm-7b3fc8f7.mp3","ptm-7bba9bdb.mp3","ptm-7bc5232b.mp3","ptm-7d2e4092.mp3","ptm-7e2e2792.mp3","ptm-7ef380b5.mp3","ptm-7f531312.mp3","ptm-7faee111.mp3","ptm-7ff13d51.mp3","ptm-8086998a.mp3","ptm-81754a22.mp3","ptm-82b5e6d0.mp3","ptm-82b65a99.mp3","ptm-85dcf5ee.mp3","ptm-863b440a.mp3","ptm-86d1c108.mp3","ptm-8787476e.mp3","ptm-889759a3.mp3","ptm-89797340.mp3","ptm-89838443.mp3","ptm-8c6197b6.mp3","ptm-8ce110dd.mp3","ptm-8eac857c.mp3","ptm-8ed03e35.mp3","ptm-905491a3.mp3","ptm-90f3eb81.mp3","ptm-94e6f946.mp3","ptm-969a48d6.mp3","ptm-9745a328.mp3","ptm-978fcfc7.mp3","ptm-97e54c33.mp3","ptm-981659af.mp3","ptm-98456dd5.mp3","ptm-99e65d29.mp3","ptm-9a80afbb.mp3","ptm-9b5b0a37.mp3","ptm-9c5d059e.mp3","ptm-9cc7fb95.mp3","ptm-9f0b3149.mp3","ptm-9f8c9539.mp3","ptm-9f983772.mp3","ptm-9fc0431e.mp3","ptm-a08df776.mp3","ptm-a30fdfa0.mp3","ptm-a3255dd3.mp3","ptm-a3336abb.mp3","ptm-a4f4fe81.mp3","ptm-a6b58eda.mp3","ptm-a781ca6a.mp3","ptm-a8c07df6.mp3","ptm-a91a0035.mp3","ptm-aa49edde.mp3","ptm-abaf4c84.mp3","ptm-ac255c6b.mp3","ptm-ac2b966c.mp3","ptm-ad025b25.mp3","ptm-adb8d318.mp3","ptm-adcb903e.mp3","ptm-adfc3e79.mp3","ptm-ae7753c4.mp3","ptm-aea3cb9a.mp3","ptm-b0e939c2.mp3","ptm-b1017c68.mp3","ptm-b1022014.mp3","ptm-b12b2756.mp3","ptm-b2a213ca.mp3","ptm-b3155acd.mp3","ptm-b43c7c17.mp3","ptm-b5288c0b.mp3","ptm-b7c71c34.mp3","ptm-ba090c0a.mp3","ptm-bb72066e.mp3","ptm-bbfd3219.mp3","ptm-bd5cd7fb.mp3","ptm-bd76bde0.mp3","ptm-bde20636.mp3","ptm-bf6cb420.mp3","ptm-bf959933.mp3","ptm-c04b3e48.mp3","ptm-c07b775c.mp3","ptm-c0d478ea.mp3","ptm-c19b52fc.mp3","ptm-c2133553.mp3","ptm-c2cea05d.mp3","ptm-c334c200.mp3","ptm-c364f465.mp3","ptm-c3845b41.mp3","ptm-c3de1e0c.mp3","ptm-c572cec4.mp3","ptm-c6228d48.mp3","ptm-c625086b.mp3","ptm-c67f7545.mp3","ptm-c7a0bbc0.mp3","ptm-c7f0f3a0.mp3","ptm-c8e42d66.mp3","ptm-c94af1f1.mp3","ptm-c95401bb.mp3","ptm-c9f413f3.mp3","ptm-cc5bcefb.mp3","ptm-cc628f78.mp3","ptm-cce201af.mp3","ptm-ce309d0f.mp3","ptm-cf04b2c8.mp3","ptm-d0aa53db.mp3","ptm-d10e9a4f.mp3","ptm-d13b8be7.mp3","ptm-d2ae2014.mp3","ptm-d3b09815.mp3","ptm-d3db20cb.mp3","ptm-d485d5ba.mp3","ptm-d516f31b.mp3","ptm-d79c8eb3.mp3","ptm-db5c9568.mp3","ptm-db8b7d3c.mp3","ptm-dbd0594e.mp3","ptm-dc5a9556.mp3","ptm-dce8f984.mp3","ptm-dd32d130.mp3","ptm-def87e9a.mp3","ptm-df34abfc.mp3","ptm-e1557007.mp3","ptm-e178664f.mp3","ptm-e3c5a195.mp3","ptm-e3ceefed.mp3","ptm-e3d1ee59.mp3","ptm-e5b68b51.mp3","ptm-e66c19ee.mp3","ptm-e7a87bfb.mp3","ptm-e8bb7c4f.mp3","ptm-e9b67fcd.mp3","ptm-eb550f9f.mp3","ptm-eb6b1a2d.mp3","ptm-eb77fce0.mp3","ptm-ecef25c4.mp3","ptm-eda5712f.mp3","ptm-f157d271.mp3","ptm-f24fe602.mp3","ptm-f3f01871.mp3","ptm-f451b9e0.mp3","ptm-f5884b33.mp3","ptm-f588a55f.mp3","ptm-f5a87f8d.mp3","ptm-f62588f9.mp3","ptm-fa692607.mp3","ptm-faa9421e.mp3","ptm-fabd9fb1.mp3","ptm-fbcc9b20.mp3","ptm-fc2f89cc.mp3","ptm-fcf4532e.mp3","ptm-fd03faf2.mp3","ptm-ffeb4e41.mp3","ptm-fff1a255.mp3"];
 /* Mari's World: all words, people and places.
    Edit this file to change names, looks, lines or items. */
 (function (G) {
@@ -136,9 +151,9 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
   const na = g => (g === 'f' ? 'na' : 'no');
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const NUM = {
-    en: ['zero', 'one', 'two', 'three', 'four', 'five'],
-    m: ['zero', 'um', 'dois', 'três', 'quatro', 'cinco'],
-    f: ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco'],
+    en: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'],
+    m: ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'],
+    f: ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'],
   };
 
   const COLORS = {
@@ -194,7 +209,11 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     where: { id: 'map.where', en: 'Where do you want to go?', pt: 'Aonde você quer ir?' },
     stickers: { id: 'book.look', en: 'Look at all your stickers!', pt: 'Olha todas as suas figurinhas!' },
     bedtime: { id: 'bedtime', en: 'Time for a rest, Mari. Bye bye!', pt: 'Hora de descansar, Mari. Tchau tchau!' },
-    count: [1, 2, 3, 4, 5].map(n => ({ id: 'count.' + n, en: cap(NUM.en[n]) + '!', pt: cap(NUM.m[n]) + '!' })),
+    next: { id: 'q.next', en: 'What comes next?', pt: 'O que vem depois?' },
+    missing: { id: 'q.missing', en: 'Which letter is missing?', pt: 'Que letra está faltando?' },
+    pickSticker: { id: 'sticker.pick', en: 'Pick a sticker!', pt: 'Escolha uma figurinha!' },
+    playStickers: { id: 'sticker.play', en: "Let's play with your stickers!", pt: 'Vamos brincar com as suas figurinhas!' },
+    count: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ id: 'count.' + n, en: cap(NUM.en[n]) + '!', pt: cap(NUM.m[n]) + '!' })),
   };
 
   const LOCATIONS = {
@@ -219,6 +238,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       ],
       prompts: {
         find: it => ({ id: `house.find.${it.id}`, en: `Can you find the ${it.en}?`, pt: `Você acha ${art(it.g)} ${it.pt}?` }),
+        and: it => ({ id: `house.and.${it.id}`, en: `And the ${it.en}!`, pt: `E ${art(it.g)} ${it.pt}!` }),
         color: (it, c) => ({ id: `house.color.${it.id}.${c}`, en: `Tap the ${COLORS[c].en} ${it.en}!`, pt: `Toque ${na(it.g)} ${it.pt} ${COLORS[c].pt[it.g]}!` }),
         use: it => ({ id: `house.use.${it.id}`, en: it.use.en, pt: it.use.pt }),
       },
@@ -245,6 +265,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       ],
       prompts: {
         find: it => ({ id: `farm.find.${it.id}`, en: `Where is the ${it.en}?`, pt: `Cadê ${art(it.g)} ${it.pt}?` }),
+        and: it => ({ id: `farm.and.${it.id}`, en: `And the ${it.en}!`, pt: `E ${art(it.g)} ${it.pt}!` }),
         sound: it => ({ id: `farm.sound.${it.id}`, en: `Who says ${it.sound.en}?`, pt: `Quem faz ${it.sound.pt}?` }),
         animal: it => ({ id: `farm.says.${it.id}`, en: cap(it.sound.en) + '!', pt: cap(it.sound.pt) + '!' }),
       },
@@ -254,8 +275,10 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       id: 'market', name: { en: 'Corner Market', pt: 'Mercadinho' }, to: { en: "Let's go to the market!", pt: 'Vamos para o mercadinho!' },
       guides: ['daddy'], sticker: { art: 'apple' },
       greet: [{ id: 'market.greet', en: "Hi Mari! It's Daddy!", pt: 'Oi Mari! É o papai!' }],
-      setup: [{ id: 'market.setup', en: "Let's go shopping for a yummy fruit salad!", pt: 'Vamos fazer compras para uma salada de frutas gostosa!' }],
-      end: [{ id: 'market.end', en: 'Our basket is full! Yummy fruit salad! Thank you, Mari!', pt: 'A cesta está cheia! Que salada de frutas gostosa! Obrigado, Mari!' }],
+      setup: [{ id: 'market.setup', en: "Let's go shopping and play with numbers! Can you help me count the fruit?", pt: 'Vamos fazer compras e brincar com os números! Você me ajuda a contar as frutas?' }],
+      end: [{ id: 'market.end', en: 'We counted all the fruit! You know your numbers! Thank you, Mari!', pt: 'Contamos todas as frutas! Você sabe os números! Obrigado, Mari!' }],
+      digits: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      digitName: n => ({ id: 'number.' + n, en: `number ${NUM.en[n]}`, pt: `número ${NUM.m[n]}`, g: 'm' }),
       items: [
         { id: 'apple', en: 'apple', enPl: 'apples', pt: 'maçã', ptPl: 'maçãs', g: 'f' },
         { id: 'banana', en: 'banana', enPl: 'bananas', pt: 'banana', ptPl: 'bananas', g: 'f' },
@@ -265,7 +288,8 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
         { id: 'watermelon', en: 'watermelon', enPl: 'watermelons', pt: 'melancia', ptPl: 'melancias', g: 'f' },
       ],
       prompts: {
-        find: it => ({ id: `market.find.${it.id}`, en: `Can you tap the ${it.en}?`, pt: `Toque ${na(it.g)} ${it.pt}!` }),
+        find: n => ({ id: `market.find.${n}`, en: `Find the number ${NUM.en[n]}!`, pt: `Ache o número ${NUM.m[n]}!` }),
+        howMany: it => ({ id: `market.howmany.${it.id}`, en: `How many ${it.enPl} are there?`, pt: `${it.g === 'f' ? 'Quantas' : 'Quantos'} ${it.ptPl} tem aqui?` }),
         count: (it, n) => ({ id: `market.count.${it.id}.${n}`, en: `Which basket has ${NUM.en[n]} ${n === 1 ? it.en : it.enPl}?`, pt: `Qual cestinha tem ${NUM[it.g][n]} ${n === 1 ? it.pt : it.ptPl}?` }),
         countHint: (it, n) => ({ id: `market.has.${it.id}.${n}`, en: `That one has ${NUM.en[n]}!`, pt: `Essa tem ${NUM[it.g][n]}!` }),
         along: it => ({ id: `market.along.${it.id}`, en: `Let's count the ${it.enPl}! Tap each one.`, pt: `Vamos contar ${it.g === 'f' ? 'as' : 'os'} ${it.ptPl}! Toque em cada ${it.g === 'f' ? 'uma' : 'um'}.` }),
@@ -285,6 +309,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       letterName: L => ({ en: `letter ${L}`, pt: `letra ${L}`, g: 'f' }),
       prompts: {
         find: L => ({ id: `library.find.${L}`, en: `Find the letter ${L}!`, pt: `Encontre a letra ${L}!` }),
+        and: L => ({ id: `library.and.${L}`, en: `And the letter ${L}!`, pt: `E a letra ${L}!` }),
         name: L => ({ id: `library.name.${L}`, en: `Find the ${L} for Mari!`, pt: `Ache o ${L} de Mari!` }),
       },
     },
@@ -304,6 +329,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       },
       prompts: {
         color: c => ({ id: `park.color.${c}`, en: `Pop the ${COLORS[c].en} balloon!`, pt: `Estoure o balão ${COLORS[c].pt.m}!` }),
+        and: c => ({ id: `park.and.${c}`, en: `And the ${COLORS[c].en} one!`, pt: `E o ${COLORS[c].pt.m}!` }),
         size: s => ({ id: `park.size.${s}`, en: `Find the ${s} ball!`, pt: s === 'big' ? 'Ache a bola grande!' : 'Ache a bola pequena!' }),
       },
     },
@@ -325,6 +351,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       },
       prompts: {
         color: c => ({ id: `lake.color.${c}`, en: `Catch the ${COLORS[c].en} fish!`, pt: `Pegue o peixe ${COLORS[c].pt.m}!` }),
+        and: c => ({ id: `lake.and.${c}`, en: `And the ${COLORS[c].en} one!`, pt: `E o ${COLORS[c].pt.m}!` }),
         size: s => ({ id: `lake.size.${s}`, en: `Catch the ${s} fish!`, pt: s === 'big' ? 'Pegue o peixe grande!' : 'Pegue o peixe pequeno!' }),
         count: (it, n) => ({ id: `lake.count.${n}`, en: `Which bucket has ${NUM.en[n]} fish?`, pt: `Qual baldinho tem ${NUM.m[n]} ${n === 1 ? 'peixe' : 'peixes'}?` }),
         countHint: (it, n) => ({ id: `lake.has.${n}`, en: `That one has ${NUM.en[n]}!`, pt: `Esse tem ${NUM.m[n]}!` }),
@@ -383,8 +410,17 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       ],
       prompts: {
         shape: it => ({ id: `garden.shape.${it.id}`, en: `Find the ${it.en}!`, pt: `Ache ${art(it.g)} ${it.pt}!` }),
+        and: it => ({ id: `garden.and.${it.id}`, en: `And the ${it.en}!`, pt: `E ${art(it.g)} ${it.pt}!` }),
         bug: it => ({ id: `garden.bug.${it.id}`, en: `Where is the ${it.en}?`, pt: `Cadê ${art(it.g)} ${it.pt}?` }),
       },
+    },
+
+    /* picture puzzles: nothing here needs sound or reading (see puzzles.js) */
+    tent: {
+      id: 'tent', puzzles: true, name: { en: "Maxi's Puzzle Tent", pt: 'Tenda do Maxi' }, to: { en: "Let's play puzzles with Maxi!", pt: 'Vamos brincar de quebra-cabeça com o Maxi!' },
+      guides: ['maxi'], sticker: { art: 'star' },
+      greet: [{ id: 'tent.greet', en: 'Hi Mari! Pick a puzzle!', pt: 'Oi Mari! Escolha um jogo!' }],
+      setup: [], end: [{ id: 'tent.end', en: 'You solved it! High five!', pt: 'Você conseguiu! Toca aqui!' }], prompts: {},
     },
   };
 
@@ -650,10 +686,18 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     <rect x="-66" y="-74" width="132" height="148" rx="14" fill="#fff" opacity=".22"/>
     <text x="0" y="8" text-anchor="middle" dominant-baseline="middle" font-size="140" font-weight="900" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke" font-family="ui-rounded, 'Arial Rounded MT Bold', 'Chalkboard SE', 'Comic Sans MS', sans-serif">${L}</text>`;
   A.letterM = () => A.letter('M', '#9B5DE5');
+  /* a shop price tag with one digit on it */
+  A.priceTag = (n, c = '#3A7BE0') => `
+    <path d="M0 -84 Q-26 -124 6 -128 Q34 -126 14 -100" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-40 -100 L40 -100 Q48 -100 54 -93 L78 -62 Q84 -55 84 -46 L84 78 Q84 98 64 98 L-64 98 Q-84 98 -84 78 L-84 -46 Q-84 -55 -78 -62 L-54 -93 Q-48 -100 -40 -100Z" fill="${c}" ${S}/>
+    <rect x="-66" y="-52" width="132" height="134" rx="18" fill="#fff"/>
+    <circle cy="-77" r="10" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <text x="0" y="62" text-anchor="middle" font-size="134" font-weight="900" fill="${INK}" font-family="Nunito, ui-rounded, 'Arial Rounded MT Bold', sans-serif">${n}</text>`;
   A.basket = (fruit, n) => {
-    const rows = n <= 3 ? [n] : [3, n - 3];
+    const rows = [];
+    for (let left = n; left > 0; left -= 3) rows.push(Math.min(3, left));
     const pos = [];
-    rows.forEach((k, r) => { for (let i = 0; i < k; i++) pos.push([(i - (k - 1) / 2) * 66, -48 - r * 62]); });
+    rows.forEach((k, r) => { for (let i = 0; i < k; i++) pos.push([(i - (k - 1) / 2) * 66, -48 - r * 54]); });
     const f = pos.map(p => `<g transform="translate(${p[0]} ${p[1]}) scale(.33)">${A[fruit]()}</g>`).join('');
     return `${f}
       <path d="M-96 -16 L96 -16 L76 84 Q0 98 -76 84Z" fill="#d99a4e" ${S}/>
@@ -1105,7 +1149,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
   W.mMarket = () => `
     <rect x="-112" y="-56" width="224" height="134" rx="8" ${F('#fff6dc')}/>
     <rect x="-88" y="-106" width="176" height="34" rx="10" ${F('#2EB8A6')}/>
-    <circle cx="0" cy="-88" r="11" fill="#fff"/><path d="M0 -99 Q3 -106 8 -107" stroke="#fff" stroke-width="3" fill="none"/>
+    <text y="-78" text-anchor="middle" font-size="31" font-weight="900" letter-spacing="9" fill="#fff" font-family="Nunito, sans-serif">123</text>
     <rect x="-124" y="-70" width="248" height="22" rx="8" ${F('#E8453C')}/>
     ${Array.from({ length: 6 }, (_, i) => `<path d="M${-124 + i * 41.3} -50 q20.6 28 41.3 0Z" ${F(i % 2 ? '#ffffff' : '#E8453C')}/>`).join('')}
     <rect x="-92" y="-6" width="96" height="58" rx="8" ${F('#bfe7ff')}/>
@@ -1129,7 +1173,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     ${at(-40, -62, 1, W.swing(110), 'swing')}${at(36, -62, 1, W.swing(110), 'swing sw2')}
     ${at(138, 14, 1, `<path d="M0 0 L0 66" stroke="#6b5a4a" stroke-width="3"/>${[[-14, -66, '#E8453C'], [14, -74, '#3A7BE0'], [0, -96, '#F7C928']].map(b => `<path d="M0 0 Q${b[0] / 2} ${b[1] / 2} ${b[0]} ${b[1] + 30}" stroke="#6b5a4a" stroke-width="2" fill="none"/><ellipse cx="${b[0]}" cy="${b[1]}" rx="22" ry="27" ${F(b[2])}/>${shine(b[0] - 7, b[1] - 9, 6, 9)}`).join('')}`, 'bob')}`;
 
-  W.butterfly = (c = '#9B5DE5') => `<g class="wings"><ellipse cx="-14" cy="-6" rx="14" ry="18" fill="${c}"/><ellipse cx="14" cy="-6" rx="14" ry="18" fill="${c}"/><ellipse cx="-11" cy="14" rx="9" ry="11" fill="${darken(c, 0.85)}"/><ellipse cx="11" cy="14" rx="9" ry="11" fill="${darken(c, 0.85)}"/></g><rect x="-3" y="-18" width="6" height="38" rx="3" fill="${INK}"/>`;
+  W.flutterby = (c = '#9B5DE5') => `<g class="wings"><ellipse cx="-14" cy="-6" rx="14" ry="18" fill="${c}"/><ellipse cx="14" cy="-6" rx="14" ry="18" fill="${c}"/><ellipse cx="-11" cy="14" rx="9" ry="11" fill="${darken(c, 0.85)}"/><ellipse cx="11" cy="14" rx="9" ry="11" fill="${darken(c, 0.85)}"/></g><rect x="-3" y="-18" width="6" height="38" rx="3" fill="${INK}"/>`;
   W.mGarden = () => `
     ${[-1, 1].map(sx => at(sx * 130 - (sx > 0 ? 0 : 60), 80, 0.7, W.fence(86))).join('')}
     <path d="M-92 80 L-92 -30 Q-92 -128 0 -128 Q92 -128 92 -30 L92 80" fill="none" stroke="#8a5a2b" stroke-width="18" stroke-linecap="round"/>
@@ -1137,7 +1181,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     ${[[-92, 30], [-92, -20], [-78, -82], [-40, -120], [0, -130], [40, -120], [78, -82], [92, -20], [92, 30]].map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="13" ${F(['#F78FB3', '#F7C928', '#E8453C', '#9B5DE5'][i % 4])}/><circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#fff6c0"/>`).join('')}
     <path d="M-70 80 Q0 64 70 80 L70 92 L-70 92Z" fill="#8a5a2b"/>
     ${[-54, -30, -6, 18, 42, 62].map((x, i) => at(x, 82, 1, W.flowerSmall(['#F78FB3', '#F7C928', '#E8453C', '#9B5DE5', '#3A7BE0', '#F58A2A'][i]))).join('')}
-    ${at(0, -40, 1, W.butterfly('#F78FB3'), 'flutter')}`;
+    ${at(0, -40, 1, W.flutterby('#F78FB3'), 'flutter')}`;
 
   /* ---------- scene pieces with moving parts ---------- */
   W.hayBale = () => `${at(40, -40, 1, `<ellipse cx="0" cy="0" rx="20" ry="17" fill="#b3a79a"/><circle cx="-14" cy="-14" r="9" fill="#b3a79a"/><circle cx="14" cy="-14" r="9" fill="#b3a79a"/><circle cx="-14" cy="-14" r="4.5" fill="#f2b8c4"/><circle cx="14" cy="-14" r="4.5" fill="#f2b8c4"/><circle cx="-7" cy="-2" r="3.5" fill="${INK}"/><circle cx="7" cy="-2" r="3.5" fill="${INK}"/><circle cx="0" cy="6" r="3.5" fill="#e07a90"/>`, 'mouse')}
@@ -1205,7 +1249,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     ${[[-12, -50], [10, -34], [4, -66], [-8, -22]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#fff39a" opacity=".5"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fffbd0"/>`).join('')}`;
   W.kite = () => `<path d="M0 -70 L50 0 L0 80 L-50 0Z" ${F('#F25F8B')}/><path d="M0 -70 L0 80 M-50 0 L50 0" stroke="#fff" stroke-width="4"/>
     <path d="M0 80 Q-30 120 0 150 Q30 180 0 210" fill="none" stroke="#6b5a4a" stroke-width="3"/>${[120, 160, 200].map((y, i) => `<path d="M-12 ${y} L0 ${y - 8} L12 ${y} L0 ${y + 8}Z" fill="${['#F7C928', '#3A7BE0', '#4CB944'][i]}"/>`).join('')}`;
-  W.duck = () => `<ellipse cx="10" cy="0" rx="46" ry="26" ${F('#ffffff')}/><circle cx="-24" cy="-30" r="22" ${F('#ffffff')}/>
+  W.pondDuck = () => `<ellipse cx="10" cy="0" rx="46" ry="26" ${F('#ffffff')}/><circle cx="-24" cy="-30" r="22" ${F('#ffffff')}/>
     <path d="M-44 -30 L-62 -24 L-44 -20Z" fill="#F58A2A"/><circle cx="-28" cy="-34" r="4" fill="${INK}"/><path d="M36 -10 Q60 -24 54 4" fill="#eef4f7" stroke="#b3aac4" stroke-width="3"/>`;
   W.birdhouse = () => `<rect x="-8" y="0" width="16" height="200" rx="5" ${F('#a8693a')}/>
     ${at(0, -30, 1, `<circle cx="0" cy="-6" r="20" fill="#7cc0ef"/><path d="M-20 -6 L-30 -2 L-20 2Z" fill="#F58A2A"/><circle cx="-6" cy="-10" r="3.5" fill="${INK}"/>`, 'bird')}
@@ -1293,6 +1337,15 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
   W.mBeach = () => `<ellipse cx="0" cy="40" rx="150" ry="34" fill="#f6e2a4"/>
     <rect x="-110" y="22" width="90" height="34" rx="6" fill="#F25F8B" transform="rotate(-8 -65 39)"/><path d="M-104 30 L-28 20 M-102 44 L-26 34" stroke="#fff" stroke-width="6"/>
     ${at(40, 40, 0.55, W.umbrellaOpen('#F7C928'))}${at(110, 50, 0.35, W.sandcastle())}${at(-30, 70, 0.26, W.beachball())}`;
+
+  /* Maxi's puzzle tent: striped big top on the map */
+  W.mTent = () => `
+    <path d="M-120 78 L-96 -30 L96 -30 L120 78Z" ${F('#fff6dc')}/>
+    ${[-1, 0, 1].map(i => `<path d="M${i * 64 - 16} -30 L${i * 64 + 16} -30 L${i * 76 + 19} 78 L${i * 76 - 19} 78Z" fill="#3A9AD9"/>`).join('')}
+    <path d="M-34 78 Q-30 0 0 -26 Q30 0 34 78Z" ${F('#4a2c5a')}/>
+    <path d="M-122 -24 Q-40 -60 0 -150 Q40 -60 122 -24Z" ${F('#F25F8B')}/><path d="M-46 -42 Q-14 -80 0 -150 Q14 -80 46 -42 Q0 -28 -46 -42Z" fill="#fff6dc"/>
+    ${Array.from({ length: 6 }, (_, i) => `<path d="M${-122 + i * 40.7} -24 q20.3 28 40.7 0Z" ${F(i % 2 ? '#F7C928' : '#F25F8B')}/>`).join('')}
+    <path d="M0 -150 L0 -190" stroke="#8a5a2b" stroke-width="6"/><path d="M2 -190 L46 -177 L2 -164Z" fill="#F7C928"/>`;
 
   /* map: a little pier with a hut, a rod and a rowboat */
   W.mDock = () => `
@@ -1382,7 +1435,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
         <path d="M-200 650 Q400 600 800 650 Q1100 620 1600 650 L1600 1300 L-200 1300Z" fill="url(#p2)"/>
         <path d="M520 1100 Q700 850 640 760 Q620 700 760 660" fill="none" stroke="#f1dfae" stroke-width="80" stroke-linecap="round" opacity=".9"/>
         <g transform="translate(1080 905)"><ellipse rx="250" ry="62" fill="url(#pond)" stroke="#3d8fc2" stroke-width="5"/><ellipse cx="-70" cy="-16" rx="80" ry="10" fill="#fff" opacity=".45"/>
-          ${sp(90, 6, 0.75, 'duck', `<g class="swim">${A.duck()}</g>`, 70)}</g>
+          ${sp(90, 6, 0.75, 'duck', `<g class="swim">${A.pondDuck()}</g>`, 70)}</g>
         ${tufts([[480, 930], [880, 990, 1.2], [1300, 1000], [760, 880, 0.8]], '#3f8f2c')}
         ${flowers([[400, 980], [620, 1000], [1340, 960]])}`,
 
@@ -1405,6 +1458,22 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
         <path d="M-200 840 L600 840 L640 870" fill="none" stroke="#e6bd8a" stroke-width="8"/>
         ${[40, 300, 600].map(x => `<rect x="${x - 16}" y="800" width="32" height="60" rx="8" ${F('#8a5a2b')}/>`).join('')}
         ${sp(565, 990, 0.55, 'rod', A.rod(), 120)}`,
+
+      /* inside Maxi's puzzle tent: quiet colours, so the puzzle pieces stand out */
+      tent: () => `<defs>${lg('tw', ['#6f7fd0', '#a9b6ee'])}${lg('tf', ['#e8c08e', '#cf9a63'])}</defs>
+        <rect x="-200" y="-300" width="1800" height="1300" fill="url(#tw)"/>
+        ${Array.from({ length: 10 }, (_, i) => `<path d="M700 -420 L${-420 + i * 230} 860 L${-305 + i * 230} 860Z" fill="#fff" opacity=".1"/>`).join('')}
+        <path d="M-200 40 Q150 170 480 60 Q800 170 1100 60 Q1350 150 1600 30" fill="none" stroke="#4b569c" stroke-width="5"/>
+        ${[[-60, 86], [90, 116], [260, 112], [420, 82], [580, 98], [760, 121], [930, 112], [1060, 78], [1200, 98], [1420, 96]].map((p, i) => `<path d="M${p[0] - 24} ${p[1] - 8} L${p[0] + 24} ${p[1] - 8} L${p[0]} ${p[1] + 40}Z" fill="${['#F25F8B', '#F7C928', '#4CB944', '#F58A2A'][i % 4]}" opacity=".9"/>`).join('')}
+        <path d="M-200 850 L1600 850 L1600 1300 L-200 1300Z" fill="url(#tf)"/><path d="M-200 850 L1600 850" stroke="#a87443" stroke-width="8"/>`,
+
+      /* outer space, a sticker scene */
+      space: () => `<defs>${lg('spc', ['#1b1f52', '#4a3a8c'])}</defs><rect x="-200" y="-300" width="1800" height="1600" fill="url(#spc)"/>
+        ${Array.from({ length: 46 }, (_, i) => `<circle cx="${(i * 233) % 1560 - 80}" cy="${(i * 149) % 760}" r="${2 + i % 4}" fill="#fff" opacity="${0.4 + (i % 5) * 0.12}"/>`).join('')}
+        ${[[320, 180], [900, 120], [1180, 420], [560, 420]].map((p, i) => at(p[0], p[1], 1, `<g class="twinkle" style="animation-delay:${-i * 0.6}s">${W.sparkleStar(18, '#ffe9a8')}</g>`)).join('')}
+        <circle cx="1090" cy="230" r="90" fill="#F58A2A"/><ellipse cx="1090" cy="230" rx="150" ry="30" fill="none" stroke="#ffd39a" stroke-width="16" transform="rotate(-16 1090 230)"/>
+        <path d="M-200 720 Q700 560 1600 720 L1600 1300 L-200 1300Z" fill="#d9d6e8"/>
+        ${[[260, 760, 70], [620, 720, 46], [960, 790, 84], [1240, 730, 50]].map(c => `<ellipse cx="${c[0]}" cy="${c[1]}" rx="${c[2]}" ry="${c[2] * 0.3}" fill="#b7b2cf"/>`).join('')}`,
 
       /* bright sunny beach */
       beach: () => `<defs>${lg('bsky', ['#62c4f2', '#d8f3ff'])}${lg('bsea', ['#47b5e6', '#2d93c9'])}${lg('bsand', ['#f8e6b0', '#efd08a'])}</defs>
@@ -1444,6 +1513,573 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
 
 </script>
 <script>
+/* Mari's World: stickers. New sticker art, the list of every sticker, the sticker book,
+   choosing one after a game, and the pictures she can decorate with them.
+   Everything here works without sound. */
+(function (G) {
+  const A = G.MW_ART, S = A.S, INK = '#3b2a3f';
+  const F = c => `fill="${c}" ${S}`;
+  const eye = (x, y, r = 7) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${x + r * 0.35}" cy="${y - r * 0.35}" r="${r * 0.35}" fill="#fff"/>`;
+  const smile = (x, y, w) => `<path d="M${x - w} ${y} Q${x} ${y + w} ${x + w} ${y}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+  const cheek = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="10" ry="6" fill="#ff8fa3" opacity=".6"/>`;
+  const arc = (r, c, w = 17) => `<path d="M${-r} 40 A${r} ${r} 0 0 1 ${r} 40" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  const wheel = (x, y, r = 20) => `<circle cx="${x}" cy="${y}" r="${r}" ${F('#4a4458')}/><circle cx="${x}" cy="${y}" r="${r * 0.4}" fill="#e6e1ee"/>`;
+
+  /* ---------- new sticker art (about 200 x 200, centred on 0,0) ---------- */
+  const N = {
+    crown: () => `<path d="M-80 60 L-92 -40 L-44 4 L0 -70 L44 4 L92 -40 L80 60Z" ${F('#F7C928')}/><rect x="-82" y="44" width="164" height="30" rx="8" ${F('#F58A2A')}/>
+      ${[[-92, -44, '#E8453C'], [0, -76, '#3A7BE0'], [92, -44, '#4CB944']].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="13" ${F(p[2])}/>`).join('')}<path d="M0 10 l14 16 -14 16 -14 -16Z" fill="#E8453C"/>`,
+    icecream: () => `<path d="M-46 0 L46 0 L0 98Z" ${F('#e3a857')}/><path d="M-30 30 L20 0 M-16 62 L38 18 M30 30 L-20 0 M16 62 L-38 18" stroke="#b97f35" stroke-width="4"/>
+      <circle cx="-28" cy="-22" r="34" ${F('#F78FB3')}/><circle cx="28" cy="-22" r="34" ${F('#8a5a3c')}/><circle cx="0" cy="-58" r="34" ${F('#fff6dc')}/><circle cx="4" cy="-94" r="11" ${F('#E8453C')}/>`,
+    cupcake: () => `<path d="M-64 10 L64 10 L48 88 Q0 98 -48 88Z" ${F('#3A9AD9')}/><path d="M-30 14 L-24 88 M0 14 L0 92 M30 14 L24 88" stroke="#fff" stroke-width="6" opacity=".6"/>
+      <path d="M-76 14 Q-90 -26 -52 -32 Q-50 -72 -8 -70 Q12 -92 30 -66 Q60 -62 54 -32 Q92 -24 76 14 Q0 34 -76 14Z" ${F('#F78FB3')}/><circle cx="6" cy="-84" r="13" ${F('#E8453C')}/>
+      ${[[-40, -8, '#F7C928'], [-10, -36, '#3A7BE0'], [24, -10, '#4CB944'], [34, -40, '#F7C928'], [-6, 6, '#fff'], [52, 0, '#9B5DE5']].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${p[2]}"/>`).join('')}`,
+    moon: () => `<path d="M30 -88 A90 90 0 1 0 82 48 A72 72 0 1 1 30 -88Z" ${F('#FFE28A')}/>${eye(-46, -2, 8)}${smile(-34, 26, 13)}${cheek(-62, 18)}
+      <path d="M58 -52 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2Z" fill="#fff" stroke="#e0b81e" stroke-width="4"/>`,
+    unicorn: () => `<path d="M-6 -70 L10 -118 L26 -66Z" ${F('#F7C928')}/><path d="M36 -72 Q98 -58 82 0 Q104 40 62 92 L22 92 Q46 20 20 -50Z" ${F('#F78FB3')}/><path d="M60 -40 Q80 0 56 60" fill="none" stroke="#9B5DE5" stroke-width="13" stroke-linecap="round"/>
+      <path d="M30 -78 L44 -104 L56 -66Z" ${F('#ffffff')}/><path d="M-12 92 Q-6 54 -34 52 Q-88 58 -86 22 Q-60 -8 -44 -44 Q-24 -84 22 -76 Q62 -64 58 -8 Q54 40 66 92Z" ${F('#ffffff')}/>${eye(-12, -18, 9)}${cheek(-24, 10)}<circle cx="-68" cy="20" r="4" fill="${INK}"/>${smile(-52, 34, 10)}
+      <path d="M14 -76 Q-22 -72 -20 -40 Q4 -46 24 -66Z" ${F('#9B5DE5')}/>`,
+    dino: () => `<path d="M10 -20 Q80 -10 96 66 Q70 40 48 62 L40 92 L16 92 L12 70 L-22 70 L-26 92 L-50 92 Q-62 40 -40 6Z" ${F('#5fbf5a')}/>
+      ${[[-10, -70, 0], [18, -44, 20], [42, -18, 35], [68, 14, 50]].map(p => `<path d="M-13 6 L0 -20 L13 6Z" transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})" fill="#F58A2A"/>`).join('')}
+      <path d="M-90 -44 Q-92 -84 -46 -84 Q10 -88 14 -30 Q14 20 -30 20 Q-44 4 -46 -16 Q-88 -10 -90 -44Z" ${F('#6fd069')}/>${eye(-34, -54, 9)}${cheek(-30, -30)}<circle cx="-78" cy="-50" r="4" fill="${INK}"/><path d="M-80 -30 Q-62 -20 -46 -30" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-46 22 Q-68 26 -64 42" fill="none" stroke="#3f8f3c" stroke-width="11" stroke-linecap="round"/><ellipse cx="-12" cy="46" rx="24" ry="22" fill="#d9f4c4"/>`,
+    rainbow: () => `${arc(88, '#E8453C')}${arc(72, '#F58A2A')}${arc(56, '#F7C928')}${arc(40, '#4CB944')}${arc(24, '#3A7BE0')}
+      ${[-60, 60].map(x => `<path d="M${x - 38} 62 Q${x - 48} 34 ${x - 18} 34 Q${x} 8 ${x + 20} 34 Q${x + 50} 34 ${x + 38} 62Z" ${F('#ffffff')}/>`).join('')}`,
+    car: () => `<path d="M-50 -10 Q-40 -60 -8 -60 L24 -60 Q46 -58 62 -10Z" ${F('#bfe7ff')}/><path d="M6 -60 L6 -10" stroke="#E8453C" stroke-width="9"/><path d="M-96 48 L-96 14 Q-94 -10 -66 -12 L62 -12 Q96 -6 98 26 L98 48Z" ${F('#E8453C')}/><circle cx="88" cy="16" r="9" fill="#FFE28A"/><rect x="-96" y="22" width="194" height="8" fill="#fff" opacity=".5"/>${wheel(-54, 50, 25)}${wheel(54, 50, 25)}`,
+    sailboat: () => `<rect x="-5" y="-94" width="10" height="130" rx="4" ${F('#a8693a')}/><path d="M10 -90 L82 22 L10 22Z" ${F('#ffffff')}/><path d="M-10 -70 L-66 22 L-10 22Z" ${F('#F7C928')}/><path d="M-90 36 L90 36 L62 84 L-62 84Z" ${F('#E8453C')}/><path d="M-78 52 L80 52" stroke="#fff" stroke-width="7" opacity=".7"/>`,
+    turtle: () => `<ellipse cx="-50" cy="52" rx="17" ry="24" ${F('#8fd06a')}/><ellipse cx="42" cy="52" rx="17" ry="24" ${F('#8fd06a')}/><path d="M70 30 L98 44 L70 48Z" ${F('#8fd06a')}/><circle cx="-78" cy="0" r="30" ${F('#8fd06a')}/><path d="M-66 40 Q-62 -56 4 -56 Q72 -56 76 40Z" ${F('#3f9b52')}/>
+      ${[[-28, -4, 15], [12, -24, 16], [44, 8, 14], [4, 18, 14]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#c3e88a"/>`).join('')}${eye(-86, -6, 7)}${smile(-86, 9, 8)}`,
+    whale: () => `<path d="M58 10 Q82 -30 62 -62 Q84 -62 90 -40 Q100 -60 112 -52 Q116 -10 82 34Z" ${F('#4a90d9')}/><path d="M-96 14 Q-92 -46 -20 -46 Q46 -44 72 6 Q92 20 80 40 Q40 78 -30 72 Q-96 66 -96 14Z" ${F('#5aa6ec')}/><path d="M-90 34 Q-30 60 50 52 Q10 74 -36 70 Q-80 64 -90 34Z" fill="#e6f4ff"/>${eye(-54, 2, 9)}${smile(-74, 24, 10)}${cheek(-38, 22)}<path d="M-20 -52 Q-22 -80 -44 -84 M-18 -52 Q-14 -82 8 -84" fill="none" stroke="#8fd3f7" stroke-width="9" stroke-linecap="round"/>`,
+    rocket: () => `<path d="M-22 60 Q0 120 22 60Z" fill="#F58A2A"/><path d="M-11 60 Q0 96 11 60Z" fill="#FFE28A"/><path d="M-34 12 Q-76 30 -70 74 L-30 54Z" ${F('#3A7BE0')}/><path d="M34 12 Q76 30 70 74 L30 54Z" ${F('#3A7BE0')}/><path d="M0 -100 Q52 -40 34 62 L-34 62 Q-52 -40 0 -100Z" ${F('#ffffff')}/><path d="M0 -100 Q24 -72 33 -42 L-33 -42 Q-24 -72 0 -100Z" ${F('#E8453C')}/><circle cy="-6" r="21" ${F('#8fd3f7')}/>`,
+    train: () => `<rect x="-90" y="-60" width="74" height="100" rx="10" ${F('#3A7BE0')}/><rect x="-74" y="-44" width="42" height="36" rx="7" ${F('#fff6dc')}/><rect x="-20" y="-20" width="106" height="60" rx="20" ${F('#E8453C')}/><path d="M34 -20 L28 -62 L66 -62 L60 -20Z" ${F('#F7C928')}/><path d="M80 40 L104 56 L70 56Z" ${F('#F7C928')}/><rect x="-96" y="-74" width="86" height="18" rx="8" ${F('#4CB944')}/>${wheel(-62, 52, 24)}${wheel(-4, 58, 18)}${wheel(46, 58, 18)}<circle cx="60" cy="-84" r="13" fill="#e9e6f2"/><circle cx="82" cy="-96" r="9" fill="#e9e6f2"/>`,
+    planet: () => `<circle r="62" ${F('#9B5DE5')}/><path d="M-56 -20 Q0 4 58 -18 M-60 12 Q0 36 60 14" fill="none" stroke="#c9a5f5" stroke-width="11"/><path d="M-60 -14 Q-112 26 -90 40 Q-40 56 40 14 Q112 -26 92 -42 Q82 -50 56 -36" fill="none" stroke="#F7C928" stroke-width="13" stroke-linecap="round"/>${eye(-16, -26)}${eye(18, -26)}${smile(1, -10, 10)}`,
+    robot: () => `<path d="M0 -88 L0 -62" stroke="#7f8a99" stroke-width="7"/><circle cy="-92" r="11" ${F('#E8453C')}/><rect x="-54" y="-66" width="108" height="72" rx="18" ${F('#9fd0ea')}/><rect x="-38" y="-52" width="76" height="42" rx="12" fill="#3b4a66"/><circle cx="-17" cy="-32" r="9" fill="#8df0c0"/><circle cx="17" cy="-32" r="9" fill="#8df0c0"/>
+      <rect x="-42" y="10" width="84" height="66" rx="14" ${F('#5AA9E6')}/><circle cx="-16" cy="40" r="9" fill="#F7C928"/><circle cx="14" cy="40" r="9" fill="#E8453C"/><rect x="-72" y="16" width="24" height="46" rx="12" ${F('#9fd0ea')}/><rect x="48" y="16" width="24" height="46" rx="12" ${F('#9fd0ea')}/><rect x="-32" y="74" width="24" height="22" rx="7" ${F('#7f8a99')}/><rect x="8" y="74" width="24" height="22" rx="7" ${F('#7f8a99')}/>`,
+    medal: () => `<path d="M-52 -96 L-16 -96 L14 -14 L-14 6Z" ${F('#3A7BE0')}/><path d="M52 -96 L16 -96 L-14 -14 L14 6Z" ${F('#E8453C')}/><circle cy="36" r="54" ${F('#F7C928')}/><circle cy="36" r="40" fill="#ffe79a"/><path d="M0 4 l10 21 23 3 -17 16 4 23 -20 -11 -20 11 4 -23 -17 -16 23 -3Z" fill="#F58A2A"/>`,
+    drum: () => `<path d="M-80 -20 L-70 62 Q0 92 70 62 L80 -20Z" ${F('#E8453C')}/><path d="M-76 0 L-46 72 L-14 14 L16 80 L46 10 L72 54" fill="none" stroke="#F7C928" stroke-width="7" stroke-linejoin="round"/><ellipse cy="-20" rx="80" ry="26" ${F('#fff6dc')}/><path d="M-20 -26 L-70 -86 M24 -22 L76 -84" stroke="#a8693a" stroke-width="9" stroke-linecap="round"/><circle cx="-18" cy="-24" r="10" ${F('#F7C928')}/><circle cx="22" cy="-20" r="10" ${F('#F7C928')}/>`,
+    gift: () => `<rect x="-68" y="-14" width="136" height="96" rx="10" ${F('#3FB8A8')}/><rect x="-80" y="-42" width="160" height="38" rx="9" ${F('#56cfbf')}/><rect x="-14" y="-42" width="28" height="124" ${F('#F25F8B')}/><path d="M0 -44 Q-66 -40 -56 -78 Q-34 -98 0 -44Z" ${F('#F25F8B')}/><path d="M0 -44 Q66 -40 56 -78 Q34 -98 0 -44Z" ${F('#F25F8B')}/>`,
+    alien: () => `<path d="M-20 -62 L-34 -92 M20 -62 L34 -92" stroke="#5aa64a" stroke-width="7" stroke-linecap="round"/><circle cx="-36" cy="-94" r="9" ${F('#F7C928')}/><circle cx="36" cy="-94" r="9" ${F('#F7C928')}/><path d="M-40 26 Q-40 86 -22 90 L22 90 Q40 86 40 26Z" ${F('#9B5DE5')}/><ellipse cy="-14" rx="62" ry="54" ${F('#9be06a')}/><circle cy="-24" r="26" fill="#fff"/><circle cy="-22" r="14" fill="${INK}"/><circle cx="5" cy="-28" r="5" fill="#fff"/>${smile(0, 14, 14)}${cheek(-40, 4)}${cheek(40, 4)}`,
+    puzzle: () => `<path d="M-70 -60 L-22 -60 Q-34 -96 0 -96 Q34 -96 22 -60 L70 -60 L70 -14 Q104 -26 104 6 Q104 38 70 26 L70 80 L-70 80Z" ${F('#F58A2A')}/>${eye(-20, 0, 8)}${eye(20, 0, 8)}${smile(0, 20, 13)}`,
+    /* the "play with stickers" button on the map */
+    easel: () => `<path d="M-46 92 L-14 -80 M46 92 L14 -80 M0 80 L0 -80" stroke="#a8693a" stroke-width="12" stroke-linecap="round"/><rect x="-86" y="-72" width="172" height="124" rx="12" ${F('#ffffff')}/><path d="M-78 16 Q-20 -10 78 14 L78 44 L-78 44Z" fill="#8fd062"/><circle cx="50" cy="-42" r="15" fill="#F7C928"/><path d="M-26 -30 l8 17 19 2 -14 13 4 18 -17 -9 -17 9 4 -18 -14 -13 19 -2Z" fill="#F25F8B"/><rect x="-92" y="50" width="184" height="16" rx="6" ${F('#c98a52')}/>`,
+  };
+  Object.keys(N).forEach(k => { A[k] = () => A.polish(N[k]()); });
+
+  G.MW_STICKERS = h => {
+    const { D, stage, progress, saveProgress, SFX, Speech, hit, place, candy, pill, banner, T, oneLine, langLines, LOC_COLOR, BG_EDGE, BACKGROUNDS, MAP_SPOTS, newScene, alive, homeBtn, burst, restart, anim, svgEl, centerOf, shuffle, pick, rnd } = h;
+    const { COLORS, GUIDES, SHARED } = D;
+    const zoom = (s, art, dy = 0) => `<g transform="translate(0 ${dy}) scale(${s})">${art}</g>`;
+    const col = c => COLORS[c].hex;
+    const person = id => () => zoom(GUIDES[id].look.kid ? 0.74 : 0.62, A.person(GUIDES[id].look), 98);
+    const face = id => () => zoom(1.15, A.head(GUIDES[id].look), 6);
+    const L = (x, c) => () => A.letter(x, c), B = c => () => zoom(0.82, A.balloon(col(c)), -26), fish = c => () => zoom(0.82, A.fish(col(c)), 8);
+
+    /* ten stickers for every place: [id, drawing]. The first one is what that place always gave. */
+    const SETS = {
+      house: [['teddy', A.teddy], ['hat', A.hat], ['shoe', A.shoe], ['sock', A.sock], ['ball', A.ball], ['cup', A.cup], ['book', A.book], ['crown', A.crown], ['clock', A.clock], ['mommy', person('mommy')]],
+      farm: ['cow', 'pig', 'sheep', 'chick', 'horse', 'duck', 'dog', 'cat'].map(k => [k, A[k]]).concat([['nana', person('nana')], ['papa', person('papa')]]),
+      market: ['apple', 'banana', 'orange', 'strawberry', 'pear', 'watermelon', 'icecream', 'cupcake'].map(k => [k, A[k]]).concat([['basket', () => zoom(0.8, A.basket('apple', 5), 26)], ['daddy', person('daddy')]]),
+      library: [['letterM', L('M', '#9B5DE5')], ['letterA', L('A', '#E8453C')], ['letterR', L('R', '#3A7BE0')], ['letterI', L('I', '#4CB944')], ['owl', () => zoom(1.5, A.owl(), 12)], ['moon', A.moon], ['unicorn', A.unicorn], ['dino', A.dino], ['fireflies', () => zoom(1.5, A.fireflyJar(), 74)], ['gail', person('gail')]],
+      park: [['balloonRed', B('red')], ['balloonYellow', B('yellow')], ['balloonBlue', B('blue')], ['balloonPurple', B('purple')], ['kite', () => zoom(0.68, A.kite(), -46)], ['rainbow', A.rainbow], ['sun', A.sun], ['cloud', A.cloud], ['car', A.car], ['maxi', person('maxi')]],
+      lake: [['fishOrange', fish('orange')], ['fishBlue', fish('blue')], ['fishPink', fish('pink')], ['fishYellow', fish('yellow')], ['frog', () => zoom(1.7, A.frog(), 44)], ['sailboat', A.sailboat], ['turtle', A.turtle], ['whale', () => zoom(0.92, A.whale(), 4)], ['mimi', person('mimi')], ['grandpa', person('grandpa')]],
+      beach: [['starfish', A.starfish], ['shell', A.shell], ['crab', () => zoom(0.85, A.crab(), 8)], ['pail', () => zoom(0.92, A.pail(), 24)], ['sandcastle', () => zoom(0.78, A.sandcastle(), 44)], ['beachball', A.beachball], ['umbrella', () => zoom(0.74, A.umbrellaOpen('#F25F8B'), 18)], ['palm', () => zoom(0.52, A.palm(), 84)], ['paulo', person('paulo')], ['aimee', person('aimee')]],
+      garden: [['butterfly', A.butterfly], ['ladybug', A.ladybug], ['bee', A.bee], ['snail', A.snail], ['flower', () => zoom(1.1, A.flower('#F78FB3'), 6)], ['mushroom', () => zoom(1.25, A.mushroom(), 68)], ['heart', A.heart], ['star', A.star], ['tree', () => zoom(0.76, A.tree(), 8)], ['spera', person('spera')]],
+      tent: ['puzzle', 'rocket', 'train', 'planet', 'robot', 'alien', 'medal', 'drum', 'gift'].map(k => [k, A[k]]).concat([['mari', person('mari')]]),
+      faces: ['mari', 'maxi', 'mommy', 'daddy', 'nana', 'papa', 'gail', 'spera', 'mimi', 'grandpa'].map(k => ['face_' + k, face(k)]),
+    };
+    const ART = {}, ALL = [];
+    Object.entries(SETS).forEach(([set, list]) => list.forEach(([id, f]) => { ART[id] = f; ALL.push(id); }));
+    const PAGES = Object.keys(SETS);
+    const pageColor = set => LOC_COLOR[set] || '#F25F8B';
+
+    /* a paper sticker: the drawing on its own white cut-out edge */
+    function die(id) {
+      const art = ART[id]();
+      const edge = art.replace(/<clipPath id="[^"]*">.*?<\/clipPath>/g, '').replace(/<g clip-path="[^"]*"><g transform="[^"]*">.*?<\/g><\/g>/g, '').replace(/ class="[^"]*"/g, '').replace(/ data-[a-z]+="[^"]*"/g, '');
+      return `<g class="edge edge2" transform="translate(3 6)">${edge}</g><g class="edge">${edge}</g>${art}`;
+    }
+    const shadowOf = id => `<g class="sil">${ART[id]().replace(/ class="[^"]*"/g, '')}</g>`;
+
+    /* ---------- what she owns ---------- */
+    const STARTERS = ['face_mari', 'star', 'heart'];
+    function reset() { progress.bag = {}; STARTERS.forEach(id => { progress.bag[id] = 1; }); }
+    if (!progress.bag) {
+      /* stickers won before this update turn into real ones, up to four per place */
+      reset();
+      Object.entries(progress.stickers).forEach(([set, n]) => (SETS[set] || []).slice(0, Math.min(4, n)).forEach(([id]) => { progress.bag[id] = 1; }));
+      saveProgress();
+    }
+    if (!progress.scenes) progress.scenes = {};
+    const has = id => !!progress.bag[id];
+    const owned = () => ALL.filter(has);
+
+    /* ---------- after a game: choose one of three ---------- */
+    function reward(set, tok, cx, cy, onShow) {
+      return new Promise(res => {
+        const fresh = ids => shuffle(ids.filter(id => !has(id)));
+        const here = SETS[set].map(x => x[0]);
+        /* new ones from this place, a family face now and then, then anything still missing, then favourites */
+        const opts = [...new Set([...fresh(here).slice(0, 2), ...fresh(SETS.faces.map(x => x[0])).slice(0, 1), ...fresh(here), ...fresh(ALL), ...shuffle(here)])].slice(0, 3);
+        const g = svgEl(`<g transform="translate(${cx} ${cy})">${opts.map((id, i) => `<g transform="translate(${(i - 1) * 285} 0)"><g class="it pop-in" data-tap="x:win${i}" style="animation-delay:${i * 0.15}s">${hit(135)}<circle r="126" cy="8" fill="#2a1640" opacity=".15"/><circle r="126" fill="#fff6c9" stroke="#F7C928" stroke-width="12"/>${zoom(0.86, die(id))}</g></g>`).join('')}</g>`, stage);
+        if (onShow) onShow();
+        let done = false;
+        h.setTap(k => {
+          if (k === 'map') { SFX.pop(); return h.mapScreen(); }
+          if (k === 'use') { SFX.sparkle(); return pickScene(); }
+          if (k === 'again') { SFX.pop(); return h.Puzzles.menu(); }
+          if (done || !k.startsWith('win')) return;
+          done = true;
+          const id = opts[+k.slice(3)];
+          progress.bag[id] = (progress.bag[id] || 0) + 1;
+          progress.last = id; saveProgress();
+          SFX.yay(); burst(cx, cy);
+          g.innerHTML = `<g transform="translate(${cx} ${cy - 40})"><g class="it pop-in" data-tap="fun">${hit(180)}<circle r="176" fill="#fff6c9" stroke="#F7C928" stroke-width="14"/>${zoom(1.3, die(id))}</g></g>
+            ${place(cx - 170, cy + 255, 1, hit(85) + candy(68, '#F25F8B', `<path d="M-32 4 L0 -30 L32 4 L32 34 L-32 34Z" fill="#fff"/><rect x="-9" y="10" width="18" height="24" rx="4" fill="#F25F8B"/>`), 'data-tap="x:map"')}
+            ${place(cx + 170, cy + 255, 1, hit(85) + candy(68, '#4CB944', zoom(0.5, A.easel())), 'data-tap="x:use"')}
+            ${set === 'tent' ? place(cx, cy + 255, 1, hit(85) + candy(68, '#5C6BC0', zoom(0.42, A.puzzle())), 'data-tap="x:again"') : ''}`;
+          res(id);
+        });
+      });
+    }
+
+    /* ---------- sticker book: ten pages of ten ---------- */
+    let page = 0;
+    const arrow = (x, y, dir, key, r = 46, c = '#9B5DE5') => place(x, y, 1, hit(r + 16) + candy(r, c, `<path d="M${-dir * 12} -20 L${dir * 14} 0 L${-dir * 12} 20" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`), `data-tap="x:${key}"`);
+    function book(p, quiet) {
+      if (typeof p === 'number') page = (p + PAGES.length) % PAGES.length;
+      else { const l = progress.last, i = PAGES.findIndex(s => SETS[s].some(x => x[0] === l)); if (i >= 0) page = i; }
+      const set = PAGES[page], c = pageColor(set), spot = MAP_SPOTS[set];
+      newScene(`<defs>${h.lg('sb', ['#f6efff', '#e9dcff'])}</defs><rect x="-200" y="-300" width="1800" height="1600" fill="url(#sb)"/>
+        <rect x="120" y="150" width="1160" height="640" rx="40" fill="#fff"/><rect x="138" y="168" width="1124" height="604" rx="30" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="16 12" opacity=".6"/>
+        <g transform="translate(700 74)">${pill(0, 0, [`${owned().length} / ${ALL.length}`], { size: 40, bg: c, fg: '#fff', pad: 90 })}<g transform="translate(-134 0) scale(.42)">${spot ? A[spot.art]() : A.head(GUIDES.mari.look)}</g></g>
+        ${SETS[set].map(([id], i) => { const x = 262 + (i % 5) * 219, y = 325 + Math.floor(i / 5) * 290; return `<g transform="translate(${x} ${y})"><g class="it" data-tap="x:${has(id) ? 'see:' + id : 'locked'}">${hit(115)}${has(id) ? zoom(0.95, die(id)) : `<g opacity=".2">${zoom(0.9, shadowOf(id))}</g>`}</g></g>`; }).join('')}
+        ${PAGES.map((s, i) => place(195 + i * 112, 870, 1, hit(54) + `<circle r="${i === page ? 50 : 42}" fill="${pageColor(s)}" opacity="${i === page ? 1 : 0.45}"/>${zoom(s === 'faces' ? 0.5 : 0.36, s === 'faces' ? A.head(GUIDES.mari.look) : ART[SETS[s][0][0]]())}`, `data-tap="x:page:${i}"`)).join('')}
+        ${arrow(64, 470, -1, 'page:' + (page - 1))}${arrow(1336, 470, 1, 'page:' + (page + 1))}
+        ${place(1310, 84, 1, `<g class="pulse it">${hit(80)}${candy(60, '#4CB944', zoom(0.44, A.easel()))}</g>`, 'data-tap="x:use"')}
+        ${homeBtn()}`, 'linear-gradient(#f6efff 50%, #e9dcff 50%)');
+      h.setTap((k, el) => {
+        if (k.startsWith('page:')) { SFX.whoosh(); return book(+k.slice(5), true); }
+        if (k === 'use') { SFX.sparkle(); return pickScene(); }
+        if (k === 'locked') { SFX.soft(); return restart(el, 'wiggle'); }
+        restart(el, 'yay'); SFX.boing(); const q = centerOf(el); burst(q.x, q.y, 14, false);
+      });
+      if (!quiet) Speech.say(SHARED.stickers);
+    }
+
+    /* ---------- choose a picture to decorate ---------- */
+    const SCENE_IDS = ['house', 'farm', 'beach', 'park', 'garden', 'lake', 'space', 'market', 'library', 'tent'];
+    function pickScene() {
+      newScene(`<defs>${h.lg('ps', ['#dff4ff', '#b9e4fb'])}</defs><rect x="-200" y="-300" width="1800" height="1600" fill="url(#ps)"/>
+        ${banner(oneLine(T.scenes), '#4CB944', 720, 76, 40, 960)}
+        ${SCENE_IDS.map((id, i) => { const x = 180 + (i % 5) * 260, y = 370 + Math.floor(i / 5) * 350, n = (progress.scenes[id] || []).length, m = MAP_SPOTS[id];
+          return `<g transform="translate(${x} ${y})"><g class="it" data-tap="x:go:${id}">${hit(125)}<rect x="-112" y="-142" width="224" height="292" rx="30" fill="#2a1640" opacity=".12"/><rect x="-112" y="-150" width="224" height="292" rx="30" fill="#fff"/><rect x="-98" y="-136" width="196" height="196" rx="22" fill="${id === 'space' ? '#39327a' : LOC_COLOR[id]}" opacity="${id === 'space' ? 1 : 0.28}"/>
+            ${zoom({ space: 0.85, house: 0.72, farm: 0.58, park: 0.6, garden: 0.56, lake: 0.48, beach: 0.62 }[id] || 0.7, id === 'space' ? A.rocket() : A[m.art](), -26)}
+            ${(progress.scenes[id] || []).slice(-3).map((s, j) => ART[s.s] ? `<g transform="translate(${(j - Math.min(n, 3) / 2 + 0.5) * 62} 100) scale(.28)">${die(s.s)}</g>` : '').join('')}</g></g>`; }).join('')}
+        ${homeBtn()}`, 'linear-gradient(#dff4ff 50%, #b9e4fb 50%)');
+      h.setTap(k => { SFX.whoosh(); decorate(k.slice(3)); });
+      Speech.say(SHARED.playStickers);
+    }
+
+    /* ---------- decorating: drag stickers in, move them, make them big, little or turn ---------- */
+    const MAX_ON = 30, PER = 7, TRAY_Y = 905;
+    let trayPage = 0;
+    function decorate(scene) {
+      if (h.timeIsUp()) return h.bedtimeScreen();
+      const list = progress.scenes[scene] = (progress.scenes[scene] || []).filter(s => ART[s.s]);
+      const mine = owned().sort((a, b) => (b === progress.last) - (a === progress.last));
+      const pages = Math.ceil(mine.length / PER);
+      trayPage = progress.last ? 0 : Math.min(trayPage, pages - 1);
+      let sel = null;
+      const btn = (y, key, c, icon) => place(1330, y, 1, hit(58) + candy(44, c, icon), `data-tap="x:${key}"`);
+      const tok = newScene(`${BACKGROUNDS[scene]()}<g id="placed"></g>
+        <rect x="60" y="${TRAY_Y - 82}" width="1280" height="170" rx="50" fill="#2a1640" opacity=".14"/><rect x="60" y="${TRAY_Y - 90}" width="1280" height="170" rx="50" fill="#fff" opacity=".95"/><g id="tray"></g>
+        ${homeBtn()}
+        ${btn(80, 'scenes', '#4CB944', zoom(0.32, A.easel()))}
+        ${btn(210, 'big', '#F58A2A', `<path d="M0 -22 L0 22 M-22 0 L22 0" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`)}
+        ${btn(320, 'small', '#F58A2A', `<path d="M-22 0 L22 0" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`)}
+        ${btn(430, 'turn', '#3A7BE0', `<path d="M18 -14 A22 22 0 1 0 22 8" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M8 -20 L26 -24 L24 -4Z" fill="#fff"/>`)}
+        ${btn(540, 'flip', '#3A7BE0', `<path d="M-6 -22 L-28 18 L-6 18Z" fill="#fff"/><path d="M6 -22 L28 18 L6 18Z" fill="#fff" opacity=".55"/>`)}
+        <g id="bin" transform="translate(1330 680)"><g class="it">${hit(70)}<rect x="-32" y="-30" width="64" height="74" rx="12" fill="#8c95a6"/><path d="M-14 -14 L-14 28 M0 -14 L0 28 M14 -14 L14 28" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g class="lid"><rect x="-42" y="-46" width="84" height="16" rx="8" fill="#6d7688"/><rect x="-14" y="-58" width="28" height="14" rx="6" fill="#6d7688"/></g></g></g>`, BG_EDGE[scene]);
+      const layer = stage.querySelector('#placed'), bin = stage.querySelector('#bin');
+      const tf = s => `translate(${s.x.toFixed(0)} ${s.y.toFixed(0)}) rotate(${s.r || 0}) scale(${((s.f ? -1 : 1) * s.k).toFixed(3)} ${s.k.toFixed(3)})`;
+      const els = new Map();
+      const keep = () => saveProgress();
+      function draw(s) {
+        const g = svgEl(`<g class="it">${hit(95)}${die(s.s)}</g>`, layer);
+        g.setAttribute('data-drag', 'on'); g.setAttribute('transform', tf(s)); g._s = s; els.set(s, g); return g;
+      }
+      const remove = s => { const i = list.indexOf(s); if (i >= 0) list.splice(i, 1); const g = els.get(s); if (g) g.remove(); els.delete(s); if (sel === s) sel = null; };
+      function add(id, x, y) {
+        const s = { s: id, x, y, k: 0.8, r: 0, f: 0 };
+        list.push(s); while (list.length > MAX_ON) remove(list[0]);
+        draw(s); sel = s; return s;
+      }
+      function toFront(s) { list.splice(list.indexOf(s), 1); list.push(s); layer.appendChild(els.get(s)); sel = s; }
+      const wobble = s => { const g = els.get(s); if (g) restart(g.firstChild, 'yay'); };
+      list.forEach(draw);
+      const tray = stage.querySelector('#tray');
+      function drawTray() {
+        tray.innerHTML = mine.slice(trayPage * PER, trayPage * PER + PER).map((id, i) => `<g transform="translate(${235 + i * 155} ${TRAY_Y - 4}) scale(.68)" data-drag="new:${id}"><g class="it">${hit(108)}${die(id)}</g></g>`).join('') +
+          (pages > 1 ? arrow(112, TRAY_Y - 5, -1, 'tray:-1', 34, '#F25F8B') + arrow(1288, TRAY_Y - 5, 1, 'tray:1', 34, '#F25F8B') : '');
+      }
+      drawTray();
+      const clampPt = p => ({ x: Math.max(40, Math.min(1260, p.x)), y: Math.max(60, p.y) });
+      h.setDrag((el, p0) => {
+        const d = el.dataset.drag;
+        let s = d === 'on' ? el._s : null, dx = 0, dy = 0;
+        const id = s ? null : d.slice(4);
+        if (s) { dx = s.x - p0.x; dy = s.y - p0.y; toFront(s); }
+        return {
+          move(p) {
+            if (!s) { s = add(id, p.x, p.y); SFX.pop(); }
+            s.x = p.x + dx; s.y = p.y + dy; els.get(s).setAttribute('transform', tf(s));
+            bin.firstChild.classList.toggle('openbin', Math.hypot(p.x - 1330, p.y - 680) < 95);
+          },
+          end(p, moved) {
+            bin.firstChild.classList.remove('openbin');
+            if (!moved) {
+              /* a tap: from the tray it hops into the picture, in the picture it dances */
+              if (!s) { s = add(id, 330 + rnd(800), 300 + rnd(380)); burst(s.x, s.y, 14, false); }
+              SFX.boing(); wobble(s); return keep();
+            }
+            if (Math.hypot(p.x - 1330, p.y - 680) < 95 || p.y > TRAY_Y - 95) { remove(s); SFX.whoosh(); return keep(); }
+            Object.assign(s, clampPt(s)); els.get(s).setAttribute('transform', tf(s));
+            SFX.tick(3); wobble(s); keep();
+          },
+        };
+      });
+      h.setTap((k, el) => {
+        if (k === 'scenes') { SFX.pop(); return pickScene(); }
+        if (k.startsWith('tray:')) { trayPage = (trayPage + +k.slice(5) + pages) % pages; SFX.whoosh(); return drawTray(); }
+        /* the buttons change the sticker she touched last */
+        restart(el, 'yay');
+        const s = sel || list[list.length - 1]; if (!s) return SFX.soft();
+        sel = s;
+        if (k === 'big') s.k = Math.min(2.4, s.k * 1.2);
+        if (k === 'small') s.k = Math.max(0.35, s.k / 1.2);
+        if (k === 'turn') s.r = ((s.r || 0) + 30) % 360;
+        if (k === 'flip') s.f = s.f ? 0 : 1;
+        SFX.tick(k === 'small' ? 1 : 5); els.get(s).setAttribute('transform', tf(s)); wobble(s); keep();
+      });
+      return tok;
+    }
+
+    return { reward, book, pickScene, decorate, die, ART, SETS, ALL, reset, count: () => owned().length, total: ALL.length };
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Mari's World: Maxi's Puzzle Tent. Six picture games that work with the sound all the way down.
+   No question is ever spoken: a little hand shows what to do, at the start and whenever she pauses.
+   Each game has its own level (1 to 5) that goes up when she plays a clean game. */
+(function (G) {
+  G.MW_PUZZLES = h => {
+    const { D, A, stage, progress, saveProgress, wait, rnd, pick, pickN, shuffle, SFX, Speech, hit, newScene, alive, homeBtn, guideSvg, burst, restart, anim, svgEl, centerOf, setProgress, bumpJar, flyStar, act, balloonParty, Stickers, sil, INK } = h;
+    const { COLORS, GENERIC, LOCATIONS } = D, C = Object.values(COLORS).map(c => c.hex);
+    const at = (x, y, s, inner, attrs = '') => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})" ${attrs}>${inner}</g>`;
+    const still = html => html.replace(/ class="[^"]*"/g, ''); /* copies must not wiggle on their own */
+    const CX = 820; /* middle of the play area; Maxi stands on the left */
+    const FRUIT = ['apple', 'banana', 'orange', 'strawberry', 'pear', 'watermelon'];
+    const FARM = ['cow', 'pig', 'sheep', 'chick', 'horse', 'dog', 'cat', 'duck'];
+    const SEA = ['starfish', 'crab', 'turtle', 'whale', 'fish'];
+    const GO = ['car', 'train', 'rocket', 'sailboat'];
+    const BUGS = ['butterfly', 'ladybug', 'bee', 'snail'];
+    const art = (id, c) => still(c ? A[id](c) : A[id]());
+    /* these look different when they face the other way */
+    const SIDED = ['snail', 'fish', 'car', 'whale', 'turtle', 'dino', 'unicorn', 'bee', 'duck'];
+
+    /* ---------- one game: three rounds ---------- */
+    const TOP = 5;
+    const raw = g => Math.min(TOP, Math.max(1, progress.level['p_' + g] || 2));
+    const levelOf = g => h.clampLevel(raw(g), TOP);
+    let S = null, idle = null;
+    const live = s => s === S && alive(s.tok);
+    /* the hand: taps on one spot, or drags from one spot to another. Never blocks her fingers. */
+    function hand(s) {
+      const d = s.demo && s.demo(); if (!d || !live(s)) return;
+      const old = stage.querySelector('.demo'); if (old) old.remove();
+      const [a, b] = d;
+      const g = svgEl(`<g class="demo" transform="translate(${a[0]} ${a[1]})"><g class="hd" style="opacity:0"><circle class="tapring" r="44" fill="#fff" opacity=".55"/><path d="M-12 4 Q-14 -8 -4 -10 Q6 -10 8 2 L12 34 Q24 26 34 32 Q46 34 48 44 Q60 46 60 60 L58 86 Q54 112 26 112 Q2 112 -10 92 L-34 62 Q-42 48 -28 44 Q-18 44 -6 56Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g></g>`);
+      const hd = g.querySelector('.hd'), dx = b ? b[0] - a[0] : 0, dy = b ? b[1] - a[1] : 0;
+      const T = (x, y, k = 1) => `translate(${x}px, ${y}px) scale(${k})`;
+      const an = b
+        ? hd.animate([{ transform: T(30, 40), opacity: 0 }, { transform: T(0, 0), opacity: 1, offset: 0.15 }, { transform: T(0, 0, 0.88), opacity: 1, offset: 0.25 }, { transform: T(dx, dy, 0.88), opacity: 1, offset: 0.75 }, { transform: T(dx, dy), opacity: 1, offset: 0.85 }, { transform: T(dx + 30, dy + 40), opacity: 0 }], { duration: 2300, iterations: 2, easing: 'ease-in-out' })
+        : hd.animate([{ transform: T(40, 50), opacity: 0 }, { transform: T(0, 0), opacity: 1, offset: 0.3 }, { transform: T(0, 0, 0.8), opacity: 1, offset: 0.5 }, { transform: T(0, 0), opacity: 1, offset: 0.7 }, { transform: T(40, 50), opacity: 0 }], { duration: 1500, iterations: 2 });
+      an.onfinish = () => g.remove();
+    }
+    function touch(s) { clearTimeout(idle); const d = stage.querySelector('.demo'); if (d) d.remove(); idle = setTimeout(() => { if (live(s) && !s.locked) { hand(s); touchLater(s); } }, 8000); }
+    const touchLater = s => { clearTimeout(idle); idle = setTimeout(() => { if (live(s) && !s.locked) { hand(s); touchLater(s); } }, 11000); };
+
+    function play(gid) {
+      if (h.timeIsUp()) return h.bedtimeScreen();
+      const tok = newScene(`${h.BACKGROUNDS.tent()}${guideSvg('maxi', 135, 975, 0.95, false)}<g id="pz"></g>${homeBtn()}<g id="prog" transform="translate(1318 92)"></g>`, h.BG_EDGE.tent);
+      S = { gid, tok, i: 0, clean: 0, lvl: levelOf(gid) };
+      setProgress(0, 3);
+      const s = S;
+      h.setTap((k, el) => { if (!live(s)) return; touch(s); if (!s.locked && s.tap) s.tap(k, el); });
+      round(s);
+    }
+    function round(s) {
+      s.locked = false; s.miss = 0; s.tap = null; s.demo = null; h.setDrag(null);
+      stage.querySelector('#pz').innerHTML = '';
+      GAMES[s.gid].build(s, stage.querySelector('#pz'));
+      SFX.whoosh();
+      setTimeout(() => stage.querySelectorAll('#pz .pop-in').forEach(e => e.classList.remove('pop-in')), 1000);
+      if (s.i === 0) setTimeout(() => { if (live(s) && !s.locked && !s.touched) hand(s); }, s.demoAt || 1000);
+      touchLater(s);
+    }
+    function miss(s, el) { s.miss++; SFX.soft(); if (el) restart(el, 'wiggle'); act('think', 1100); }
+    async function solved(s, x, y) {
+      s.locked = true; clearTimeout(idle); s.i++;
+      if (s.miss <= (s.allow || 0)) s.clean++;
+      act('dance', 1700); SFX.yay(); burst(x, y);
+      const n = s.i; flyStar(x, y, () => { if (live(s)) { setProgress(n, 3); bumpJar(); } });
+      Speech.say(pick(GENERIC.praise), 'maxi');
+      await wait(1900);
+      if (!live(s)) return;
+      if (s.i < 3) return round(s);
+      /* all three clean: up a level. None clean: down one. */
+      const lv = raw(s.gid);
+      progress.level['p_' + s.gid] = s.clean >= 2 ? Math.min(TOP, lv + 1) : s.clean === 0 ? Math.max(1, lv - 1) : lv;
+      progress.stickers.tent = (progress.stickers.tent || 0) + 1;
+      saveProgress();
+      stage.querySelector('#pz').innerHTML = '';
+      balloonParty(s.tok); SFX.yay();
+      Speech.say([...LOCATIONS.tent.end, D.SHARED.pickSticker], 'maxi');
+      await Stickers.reward('tent', s.tok, CX, 440);
+      if (live(s)) Speech.say(GENERIC.sticker, 'maxi');
+    }
+
+    /* ---------- dragging pieces to homes ----------
+       pieces: {html, x, y, s, home, w}   homes: {x, y, r, s, key}   A piece fits when keys match. */
+    function dragBoard(s, root, pieces, homes, o = {}) {
+      root.insertAdjacentHTML('beforeend', pieces.map((p, i) => at(p.x, p.y, p.s, `<g class="it pop-in" style="animation-delay:${i * 0.06}s">${o.noHit ? '' : hit(100)}${p.html}</g>`, `data-drag="${i}"`)).join(''));
+      const els = [...root.querySelectorAll('[data-drag]')];
+      const put = (i, x, y, k) => els[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})`);
+      let left = pieces.length;
+      const wrongs = {};
+      s.demo = () => { const i = pieces.findIndex(p => !p.done); if (i < 0) return null; const p = pieces[i], t = homes.find(q => q.key === p.key && !q.full); return t && [[p.x, p.y], [t.x, t.y]]; };
+      h.setDrag((el, p0) => {
+        const i = +el.dataset.drag, p = pieces[i];
+        if (!live(s) || s.locked || p.done || p.busy) return null;
+        s.touched = true; touch(s);
+        els[i].parentNode.appendChild(els[i]); SFX.pop();
+        const dx = p.x - p0.x, dy = p.y - p0.y, k = p.lift || p.s * 1.12;
+        put(i, p.x, p.y, k);
+        return {
+          move(q) { p.cx = q.x + dx; p.cy = q.y + dy; put(i, p.cx, p.cy, k); },
+          end(q, moved) {
+            touch(s);
+            if (!moved) { put(i, p.x, p.y, p.s); return restart(els[i].firstChild, 'yay'); }
+            const near = homes.filter(t => !t.full).map(t => [Math.hypot(t.x - p.cx, (t.y - p.cy) * (t.ry || 1)), t]).sort((a, b) => a[0] - b[0])[0];
+            if (near && near[0] < near[1].r && near[1].key === p.key) {
+              const t = near[1]; p.done = true; left--;
+              if (o.drop) o.drop(p, t, els[i], put, i); else { t.full = true; put(i, t.x, t.y, t.s); }
+              if (t.el) t.el.classList.remove('glow');
+              restart(els[i].firstChild, 'yay'); SFX.ding(); burst(t.x, t.y, 12, false);
+              if (!left) solved(s, t.x, t.y);
+              return;
+            }
+            /* not there: it slides back, and after two tries the right home lights up */
+            if (near && near[0] < near[1].r) {
+              miss(s, els[i].firstChild); wrongs[i] = (wrongs[i] || 0) + 1;
+              if (wrongs[i] >= 2) { const t = homes.find(x => x.key === p.key && !x.full); if (t && t.el) t.el.classList.add('glow'); }
+            } else SFX.soft();
+            p.busy = true; let n = 0; const fx = p.cx, fy = p.cy;
+            const step = () => { n++; const e = 1 - Math.pow(1 - n / 12, 3); put(i, fx + (p.x - fx) * e, fy + (p.y - fy) * e, p.s); if (n < 12) requestAnimationFrame(step); else p.busy = false; };
+            requestAnimationFrame(step);
+          },
+        };
+      });
+    }
+    const row = (n, y, gap, cx = CX) => Array.from({ length: n }, (_, i) => [cx + (i - (n - 1) / 2) * gap, y]);
+    const card = (w, hh, fill = '#fff', extra = '') => `<rect x="${-w / 2}" y="${-hh / 2 + 7}" width="${w}" height="${hh}" rx="26" fill="#2a1640" opacity=".16"/><rect x="${-w / 2}" y="${-hh / 2}" width="${w}" height="${hh}" rx="26" fill="${fill}" ${extra}/>`;
+    const glow = `<circle class="glowc" r="118" fill="#fff59d"/>`;
+
+    const GAMES = {
+      /* ---------- find the pairs ---------- */
+      memory: {
+        icon: () => at(-42, 0, 0.62, card(140, 176, '#F25F8B') + at(0, 0, 0.6, art('star'))) + at(46, 10, 0.62, card(140, 176) + at(0, 0, 0.62, art('cat'))),
+        build(s, root) {
+          const pairs = Math.min([2, 2, 3, 4, 5, 6][s.lvl] + (s.i === 2 ? 1 : 0), 6), n = pairs * 2;
+          /* top level: cards that look alike on purpose (same fish, other colours) */
+          const faces = s.lvl >= 5 ? shuffle(C).slice(0, pairs).map(c => art('fish', c)) : pickN([...FARM, ...FRUIT, ...BUGS, ...GO, 'dino', 'unicorn', 'robot'], pairs).map(k => art(k));
+          const deck = shuffle(faces.flatMap((_, i) => [i, i]));
+          const cols = { 4: 2, 6: 3, 8: 4, 10: 5, 12: 4 }[n], rows = Math.ceil(n / cols), k = Math.min(1.25, 1040 / (cols * 172), 740 / (rows * 214));
+          root.innerHTML = deck.map((f, i) => at(CX + ((i % cols) - (cols - 1) / 2) * 172 * k, 545 + (Math.floor(i / cols) - (rows - 1) / 2) * 214 * k, k,
+            `<g class="it pop-in" data-tap="x:${i}" style="animation-delay:${i * 0.04}s"><g class="back">${card(152, 192, '#F25F8B')}<rect x="-62" y="-82" width="124" height="164" rx="18" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="12 10" opacity=".8"/>${at(0, 0, 0.5, art('star'))}</g><g class="front" style="display:none">${card(152, 192)}${at(0, 0, 0.66, faces[f])}</g></g>`)).join('');
+          const els = [...root.querySelectorAll('[data-tap]')], open = deck.map(() => false), seen = new Set();
+          let first = null, busy = true, left = pairs;
+          const show = (i, up) => { els[i].querySelector('.front').style.display = up ? '' : 'none'; els[i].querySelector('.back').style.display = up ? 'none' : ''; };
+          const flip = (i, up) => { open[i] = up; const a = anim(els[i], [{ transform: 'scaleX(1)' }, { transform: 'scaleX(.05)' }], { duration: 130 }); setTimeout(() => { show(i, up); anim(els[i], [{ transform: 'scaleX(.05)' }, { transform: 'scaleX(1)' }], { duration: 150 }); }, 125); };
+          /* a quick peek at the start, shorter as she gets better */
+          const peek = [0, 2200, 1900, 1500, 1100, 900][s.lvl];
+          setTimeout(() => { if (live(s)) deck.forEach((_, i) => flip(i, true)); }, 700);
+          setTimeout(() => { if (live(s)) { deck.forEach((_, i) => flip(i, false)); setTimeout(() => { busy = false; }, 320); } }, 700 + peek);
+          s.demoAt = 1500 + peek; s.allow = Math.ceil(pairs / 2);
+          s.demo = () => { const i = open.findIndex((o, j) => !o && j !== first); const m = i >= 0 && els[i].parentNode.getAttribute('transform').match(/-?[\d.]+/g); return m && [[+m[0], +m[1]]]; };
+          s.tap = async (k) => {
+            const i = +k; if (busy || open[i]) return;
+            s.touched = true; flip(i, true); SFX.pop();
+            if (first === null) { first = i; return; }
+            const a = first; first = null; busy = true;
+            await wait(480); if (!live(s)) return;
+            if (deck[a] === deck[i]) {
+              left--; [a, i].forEach(x => restart(els[x], 'yay')); SFX.ding(); const p = centerOf(els[i]); burst(p.x, p.y, 14, false); busy = false;
+              if (!left) solved(s, p.x, p.y);
+            } else {
+              /* only counts as a slip if she had already seen where the match was */
+              if (seen.has(deck[a]) || seen.has(deck[i])) s.miss++;
+              seen.add(deck[a]); seen.add(deck[i]);
+              [a, i].forEach(x => restart(els[x], 'wiggle')); await wait(750); if (!live(s)) return;
+              flip(a, false); flip(i, false); SFX.soft(); await wait(280); busy = false;
+            }
+          };
+        },
+      },
+
+      /* ---------- drag each thing onto its shadow ---------- */
+      shadows: {
+        icon: () => at(-38, -8, 0.62, sil(art('dino'))) + at(44, 14, 0.62, art('dino')),
+        build(s, root) {
+          const n = [2, 3, 4, 5, 6, 6][s.lvl], pools = s.lvl >= 4 ? [FARM, [...SEA, 'duck', 'snail'], [...FRUIT, 'icecream'], [...GO, 'planet', 'robot', 'alien']] : [[...FARM, ...FRUIT, ...GO, ...BUGS, 'dino', 'unicorn', 'whale', 'turtle', 'crown', 'icecream']];
+          const ids = pickN(pick(pools), n), gap = Math.min(290, 1090 / n), k = Math.min(1.05, gap / 215);
+          /* top level: some shadows are turned around */
+          const turn = ids.map(() => (s.lvl >= 5 ? pick([0, 90, 180]) : 0));
+          const homes = row(n, 360, gap).map(([x, y], i) => ({ x, y, s: k, r: Math.max(110, gap * 0.55), key: ids[i] }));
+          root.innerHTML = homes.map((t, i) => at(t.x, t.y, k, `<g class="slot">${glow}<g transform="rotate(${turn[i]})">${sil(art(ids[i]))}</g></g>`)).join('');
+          root.querySelectorAll('.slot').forEach((e, i) => { homes[i].el = e; });
+          const order = shuffle(ids);
+          dragBoard(s, root, row(n, 740, gap).map(([x, y], i) => ({ x, y, s: k * 0.95, key: order[i], html: art(order[i]) })), homes, {
+            drop(p, t, el, put, i) { t.full = true; put(i, t.x, t.y, t.s); const r = turn[ids.indexOf(p.key)]; if (r) { const inner = el.firstChild; inner.innerHTML = `<g transform="rotate(${r})">${inner.innerHTML}</g>`; } t.el.style.opacity = 0; },
+          });
+        },
+      },
+
+      /* ---------- what comes next in the row? ---------- */
+      pattern: {
+        icon: () => [['#E8453C', -66], ['#3A7BE0', -14], ['#E8453C', 38]].map(([c, x]) => at(x, 0, 0.26, art('circle', c))).join('') + `<circle cx="86" r="22" fill="none" stroke="#8a8096" stroke-width="5" stroke-dasharray="9 7"/>`,
+        build(s, root) {
+          const kinds = [null, ['AB'], ['AB', 'AAB'], ['AAB', 'ABB', 'ABC'], ['ABC', 'AABB', 'ABCB'], ['ABCD', 'ABAC', 'AABC']][s.lvl], pat = pick(kinds);
+          const len = { 2: 6, 3: 7, 4: 8 }[pat.length], letters = [...new Set(pat)];
+          const mix = rnd(2) || s.lvl >= 5; /* the same thing in other colours, or different things */
+          const things = mix ? pickN(C, 5) : pickN([...FARM, ...FRUIT, ...BUGS, ...GO], 5);
+          const base = pick(['fish', 'balloon', 'star', 'heart', 'cup', 'hat']), draw = t => (mix ? at(0, base === 'balloon' ? -22 : 0, base === 'balloon' ? 0.8 : 1, art(base, t)) : art(t));
+          const seq = Array.from({ length: len }, (_, i) => things[letters.indexOf(pat[i % pat.length])]);
+          const hole = s.lvl >= 4 ? len - 1 - rnd(3) : len - 1, right = seq[hole];
+          const opts = shuffle([right, ...shuffle([...new Set([...letters.map((_, i) => things[i]), ...things])].filter(x => x !== right)).sort((a, b) => (seq.includes(b) ? 1 : 0) - (seq.includes(a) ? 1 : 0)).slice(0, [1, 1, 2, 2, 3, 3][s.lvl])]);
+          const gap = Math.min(170, 1080 / len), k = gap / 225, pos = row(len, 370, gap);
+          root.innerHTML = at(CX, 370, 1, card(gap * len + 40, 210, '#fff')) + pos.map(([x, y], i) => at(x, y, k, i === hole ? `<rect x="-98" y="-98" width="196" height="196" rx="34" fill="#f4effb" stroke="#9B5DE5" stroke-width="10" stroke-dasharray="24 18"/><g class="hole it"></g>` : `<g class="pop-in it" style="animation-delay:${i * 0.12}s">${draw(seq[i])}</g>`)).join('') +
+            row(opts.length, 700, 250).map(([x, y], i) => at(x, y, 1, `<g class="it pop-in" data-tap="x:${i}" style="animation-delay:${0.9 + i * 0.1}s">${hit(115)}<circle r="112" cy="7" fill="#2a1640" opacity=".14"/><circle r="112" fill="#fff"/>${glow}${at(0, 0, 0.8, draw(opts[i]))}</g>`)).join('');
+          const spots = row(opts.length, 700, 250); s.demoAt = 2200;
+          /* the hand only shows that these can be tapped; the answer lights up after two slips */
+          s.demo = () => [spots[0], pos[hole]];
+          s.tap = (i, el) => {
+            s.touched = true;
+            if (opts[+i] !== right) { miss(s, el); if (s.miss >= 2) root.querySelector(`[data-tap="x:${opts.indexOf(right)}"]`).classList.add('glow'); return; }
+            s.locked = true; el.style.opacity = 0; const g = root.querySelector('.hole'); g.innerHTML = draw(right); restart(g, 'yay');
+            /* run along the row so she sees the pattern */
+            root.querySelectorAll('.it:not([data-tap])').forEach((e, j) => setTimeout(() => live(s) && restart(e, 'yay'), j * 90));
+            solved(s, pos[hole][0], pos[hole][1]);
+          };
+        },
+      },
+
+      /* ---------- jigsaw ---------- */
+      jigsaw: {
+        icon: () => at(-6, 4, 0.78, art('puzzle')),
+        build(s, root) {
+          const [cols, rows] = [null, [2, 2], [3, 2], [3, 3], [4, 3], [4, 3]][s.lvl], W = 600, H = 450, pw = W / cols, ph = H / rows, X0 = 320, Y0 = 190;
+          const star = pickN(['dino', 'unicorn', 'whale', 'cow', 'cat', 'pig', 'robot', 'horse', 'dog', 'turtle'], 2), sky = pick([['#bfe9ff', '#8fd062'], ['#ffe3c2', '#f3cf86'], ['#e6d6ff', '#a6d98a']]);
+          const small = pickN(['butterfly', 'star', 'heart', 'balloon', 'moon', 'planet', 'flower', 'icecream'], 3);
+          const picture = `<rect width="${W}" height="${H}" fill="${sky[0]}"/>${at(100, 85, 0.7, art('sun'))}<path d="M0 290 Q150 240 320 280 Q470 230 600 270 L600 450 L0 450Z" fill="${sky[1]}"/>
+            ${at(300, 90, 0.55, art(small[0]))}${at(500, 95, 0.62, art(small[1]))}${at(180, 290, 1.3, art(star[0]))}${at(440, 300, 1.15, art(star[1]))}${at(560, 400, 0.4, art(small[2]))}${at(50, 400, 0.45, art('flower'))}${at(310, 410, 0.35, art('mushroom'))}`;
+          root.innerHTML = `<defs><g id="pic">${picture}</g></defs><rect x="${X0 - 14}" y="${Y0 - 14}" width="${W + 28}" height="${H + 28}" rx="22" fill="#fff"/><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" fill="#ece8f4"/>
+            <g transform="translate(${X0} ${Y0})" opacity="${[0, 0.35, 0.28, 0.2, 0.16, 0.1][s.lvl]}" pointer-events="none"><use href="#pic"/></g>
+            ${Array.from({ length: cols * rows }, (_, i) => `<rect class="slot" x="${X0 + (i % cols) * pw}" y="${Y0 + Math.floor(i / cols) * ph}" width="${pw}" height="${ph}" fill="none" stroke="#b9afc6" stroke-width="3" stroke-dasharray="10 8"/>`).join('')}`;
+          const homes = Array.from({ length: cols * rows }, (_, i) => ({ x: X0 + ((i % cols) + 0.5) * pw, y: Y0 + (Math.floor(i / cols) + 0.5) * ph, s: 1, r: Math.min(pw, ph) * 0.62, key: i }));
+          const k = Math.min(1, 165 / pw, 135 / ph);
+          const loose = shuffle([...[250, 400, 550, 700].flatMap(y => [[1040, y], [1230, y]]), [400, 790], [590, 790], [780, 790], [970, 850]]);
+          const free = cols * rows <= 6 ? shuffle([[1040, 270], [1230, 270], [1040, 450], [1230, 450], [1040, 630], [1230, 630]]) : loose;
+          const piece = i => `<svg x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" viewBox="${(i % cols) * pw} ${Math.floor(i / cols) * ph} ${pw} ${ph}" preserveAspectRatio="none"><use href="#pic"/></svg><rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" fill="#fff" fill-opacity="0.001" stroke="#fff" stroke-width="5"/>`;
+          s.allow = 1;
+          dragBoard(s, root, shuffle(homes.map((_, i) => i)).map((i, j) => ({ x: free[j][0], y: free[j][1], s: k, lift: 1, key: i, html: piece(i) })), homes, { noHit: true });
+        },
+      },
+
+      /* ---------- one of these is different ---------- */
+      odd: {
+        icon: () => [[-50, -44], [10, -44], [-50, 24], [10, 24]].map(([x, y], i) => at(x + 20, y + 10, 0.29, art('fish', i === 3 ? '#F25F8B' : '#3A7BE0'))).join(''),
+        build(s, root) {
+          const l = s.lvl, n = [0, 4, 6, 6, 9, 12][l] || 4, cols = { 4: 2, 6: 3, 9: 3, 12: 4 }[n], rows = n / cols;
+          const how = pick([null, ['kind'], ['kind', 'color'], ['color', 'flip'], ['flip', 'size'], ['flip', 'tilt', 'size', 'shade']][l]);
+          let a, b;
+          if (how === 'kind') { const [x, y] = pickN(pick([FARM, FRUIT, BUGS, GO]), 2); a = art(x); b = art(y); }
+          else if (how === 'color') { const [x, y] = pickN(C, 2), t = pick(['cup', 'hat', 'sock', 'fish', 'star', 'heart', 'shoe']); a = art(t, x); b = art(t, y); }
+          else if (how === 'shade') { const t = pick(['fish', 'cup', 'hat', 'heart']), x = pick(['#3A7BE0', '#4CB944', '#9B5DE5']); a = art(t, x); b = art(t, A.darken(x, 0.72)); }
+          else { a = art(pick(how === 'tilt' ? ['cup', 'hat', 'cow', 'cat', 'pig'] : SIDED)); b = `<g transform="${how === 'flip' ? 'scale(-1 1)' : how === 'size' ? 'scale(.68)' : 'rotate(28)'}">${a}</g>`; }
+          const T = rnd(n), g = Math.min(260, 720 / rows, 1040 / cols), k = g / 235;
+          const pos = Array.from({ length: n }, (_, i) => [CX + ((i % cols) - (cols - 1) / 2) * g * 1.12, 550 + (Math.floor(i / cols) - (rows - 1) / 2) * g]);
+          root.innerHTML = pos.map(([x, y], i) => at(x, y, k, `<g class="it pop-in" data-tap="x:${i}" style="animation-delay:${i * 0.05}s">${hit(112)}${card(216, 212, '#fff', 'opacity=".92"')}${glow}${at(0, 0, 0.86, i === T ? b : a)}</g>`)).join('');
+          /* the hand shows it can be tapped, not which one, until she has tried */
+          const start = rnd(n); s.demo = () => [pos[s.miss >= 2 ? T : start]];
+          s.tap = (i, el) => {
+            s.touched = true;
+            if (+i !== T) { miss(s, el); if (s.miss >= 2) root.querySelector(`[data-tap="x:${T}"]`).classList.add('glow'); return; }
+            restart(el, 'yay'); root.querySelectorAll('[data-tap]').forEach((e, j) => { if (j !== T) e.style.opacity = 0.35; });
+            solved(s, pos[T][0], pos[T][1]);
+          };
+        },
+      },
+
+      /* ---------- everything goes home: sort by colour, then by kind ---------- */
+      sort: {
+        icon: () => at(-46, 34, 0.36, tub('#E8453C')) + at(50, 34, 0.36, tub('#3A7BE0')) + at(-46, -34, 0.3, art('ball', '#E8453C')) + at(50, -34, 0.3, art('ball', '#3A7BE0')),
+        build(s, root) {
+          const l = s.lvl, n = [0, 4, 6, 6, 6, 9][l];
+          let bins, items;
+          if (l <= 3) {
+            const cs = pickN(['#E8453C', '#3A7BE0', '#F7C928', '#4CB944', '#9B5DE5'], l === 3 ? 3 : 2), one = pick(['ball', 'cup', 'hat', 'star']);
+            bins = cs.map(c => ({ key: c, c, sign: '' }));
+            items = Array.from({ length: n }, (_, i) => { const c = cs[i % cs.length]; return { key: c, html: art(l === 1 ? one : pick(['ball', 'cup', 'hat', 'sock', 'shoe', 'fish', 'heart', 'star']), c) }; });
+          } else {
+            const kinds = pickN([['farm', FARM.filter(k => k !== 'duck'), still(A.barn()), '#8fd062'], ['fruit', FRUIT, art('appleTree'), '#d99a4e'], ['sea', SEA, null, '#5AA9E6'], ['go', ['car', 'train', 'rocket'], null, '#8c95a6']], l === 4 ? 2 : 3);
+            bins = kinds.map(([key, , sign, c]) => ({ key, c, sign: sign ? at(key === 'fruit' ? 0 : -14, key === 'fruit' ? 8 : 9, key === 'fruit' ? 0.27 : 0.42, sign) : key === 'sea' ? `<path d="M-62 4 q15 -22 31 0 q15 22 31 0 q15 -22 31 0 q15 22 31 0" fill="none" stroke="#3a7be0" stroke-width="13" stroke-linecap="round"/>` : `<rect x="-60" y="-28" width="120" height="56" rx="10" fill="#6d7688"/><path d="M-48 0 L48 0" stroke="#fff" stroke-width="8" stroke-dasharray="20 14"/>` }));
+            items = kinds.flatMap(([key, pool]) => pickN(pool, n / kinds.length).map(id => ({ key, html: art(id, id === 'fish' ? '#F58A2A' : undefined) })));
+          }
+          const bx = row(bins.length, 800, bins.length === 2 ? 480 : 360);
+          root.innerHTML = bins.map((b, i) => at(bx[i][0], 800, 1.15, `<g class="slot">${glow.replace('118', '165')}<g class="pile"></g>${tub(b.c)}${b.sign ? `<g transform="translate(0 32)"><rect x="-76" y="-44" width="152" height="88" rx="16" fill="#fff"/>${b.sign}</g>` : ''}</g>`)).join('');
+          const homes = bins.map((b, i) => ({ x: bx[i][0], y: 790, r: bins.length === 2 ? 215 : 170, s: 1, key: b.key, el: root.querySelectorAll('.slot')[i], n: 0 }));
+          const top = items.length > 6 ? 5 : items.length, spots = items.length > 6 ? [...row(5, 260, 200), ...row(4, 460, 200)] : items.length === 6 ? [...row(3, 260, 290), ...row(3, 480, 290)] : row(top, 370, 250);
+          dragBoard(s, root, shuffle(items).map((it, i) => ({ x: spots[i][0], y: spots[i][1], s: items.length > 6 ? 0.8 : 0.95, key: it.key, html: it.html })), homes, {
+            drop(p, t, el) { el.remove(); t.el.querySelector('.pile').insertAdjacentHTML('beforeend', at([-58, 0, 58][t.n % 3], -66 - Math.floor(t.n / 3) * 40, 0.42, p.html)); t.n++; restartPile(t.el); },
+          });
+        },
+      },
+    };
+    const tub = c => `<path d="M-128 -40 L128 -40 L104 92 Q0 108 -104 92Z" fill="${c}" stroke="${A.darken(c, 0.62)}" stroke-width="5"/><path d="M-104 92 Q0 108 104 92 L108 70 Q0 86 -108 70Z" fill="#000" opacity=".1"/><rect x="-138" y="-56" width="276" height="28" rx="13" fill="${c}" stroke="${A.darken(c, 0.62)}" stroke-width="5"/><rect x="-126" y="-51" width="252" height="8" rx="4" fill="#fff" opacity=".4"/>`;
+    const restartPile = el => { SFX.pop(); anim(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.06, .92)' }, { transform: 'scale(1)' }], { duration: 300 }, '50% 100%'); };
+
+    /* ---------- pick a game: six big pictures ---------- */
+    function menu(hello) {
+      if (h.timeIsUp()) return h.bedtimeScreen();
+      clearTimeout(idle);
+      const ids = Object.keys(GAMES), cols = ['#F25F8B', '#4CB944', '#9B5DE5', '#F58A2A', '#3A7BE0', '#E0A21B'];
+      newScene(`${h.BACKGROUNDS.tent()}${guideSvg('maxi', 135, 975, 0.95, false)}
+        ${ids.map((id, i) => at(CX + ((i % 3) - 1) * 330 + 20, 345 + Math.floor(i / 3) * 350, 1.3, `<g class="it pop-in" data-tap="x:play:${id}" style="animation-delay:${i * 0.07}s">${hit(125)}${card(232, 236)}<rect x="-104" y="-106" width="208" height="164" rx="20" fill="${cols[i]}" opacity=".2"/>${at(0, -24, 1, GAMES[id].icon())}
+          ${Array.from({ length: TOP }, (_, k) => at((k - 2) * 37, 88, 0.17, k < raw(id) ? art('star', '#F7C928') : `<g opacity=".25">${art('star', '#9aa0b4')}</g>`)).join('')}</g>`)).join('')}
+        ${homeBtn()}`, h.BG_EDGE.tent);
+      h.setTap((k, el) => { SFX.pop(); restart(el, 'yay'); const t = k.slice(5); setTimeout(() => { if (stage.contains(el)) play(t); }, 180); });
+      act('waving', 2400);
+      if (hello) Speech.say(LOCATIONS.tent.greet, 'maxi');
+    }
+    return { menu, play, GAMES, state: () => S };
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* Mari's World: game logic. */
 (function () {
   'use strict';
@@ -1464,7 +2100,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     get(k, d) { try { const v = JSON.parse(localStorage.getItem('mw_' + k)); return v == null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('mw_' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
   };
-  const settings = Object.assign({ lang: 'both', limit: 0, rate: 0.9 }, store.get('settings', {}));
+  const settings = Object.assign({ lang: 'both', limit: 0, rate: 0.9, quiet: false, hard: 'auto' }, store.get('settings', {}));
   const progress = Object.assign({ stickers: {}, level: {}, visits: {} }, store.get('progress', {}));
   const saveSettings = () => store.set('settings', settings);
   const saveProgress = () => store.set('progress', progress);
@@ -1478,7 +2114,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     } catch (e) { actx = null; }
   }
   function tone(f1, f2, dur, type = 'sine', vol = 0.2, delay = 0) {
-    if (!actx) return;
+    if (!actx || settings.quiet) return;
     const t = actx.currentTime + delay, o = actx.createOscillator(), g = actx.createGain();
     o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -1577,6 +2213,8 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       if (!Array.isArray(lines)) lines = [lines];
       const tok = ++token;
       if (syn) syn.cancel();
+      /* sound off: nothing is spoken, just a short beat so the pictures can be seen */
+      if (settings.quiet) { setTalking(null); await wait(Math.min(1100, 350 + lines.length * 250)); return tok === token; }
       await wait(70);
       for (const L of lines) {
         if (tok !== token) return false;
@@ -1646,6 +2284,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     tapPlace: { en: 'Tap a place to play!', pt: 'Toque em um lugar para brincar!' },
     world: { en: "Mari's World", pt: 'Mundo da Mari' },
     play: { en: 'Tap to play', pt: 'Toque para jogar' },
+    scenes: { en: 'Pick a picture', pt: 'Escolha um cenário' },
     book: { en: 'Sticker Book', pt: 'Livro de Figurinhas' },
     earned: { en: 'Sticker earned!', pt: 'Você ganhou uma figurinha!' },
     notYet: { en: 'Not yet', pt: 'Ainda não' },
@@ -1775,6 +2414,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
   function showLabel(k) { const l = stage.querySelector(`.lbl[data-k="${k}"]`); if (l) l.classList.add('on'); }
 
   /* ---------- scene chrome ---------- */
+  const muteBtn = () => `<g class="it" data-tap="mute">${hit(62)}${candy(38, settings.quiet ? '#9aa0b4' : '#3A7BE0', settings.quiet ? speakerIcon.replace(/<path d="M15[^>]*>/, '') + '<path d="M10 -10 L24 8 M24 -10 L10 8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' : speakerIcon)}</g>`;
   const homeBtn = () => place(84, 80, 1, hit(70) + candy(50, '#F25F8B', `<path d="M-24 2 L0 -22 L24 2 L24 24 L-24 24Z" fill="#fff"/><rect x="-7" y="8" width="14" height="16" rx="3" fill="#F25F8B"/>`), 'data-tap="home"');
   const fun = (x, y, s, inner) => place(x, y, s, hit(90) + item(inner), 'data-tap="fun"');
   const sunAt = (x, y, s) => `<circle cx="${x}" cy="${y}" r="${230 * s}" fill="url(#sunglow)"/>` + fun(x, y, s, A.sun());
@@ -1818,19 +2458,23 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     garden: () => SCENES.garden(),
     lake: () => SCENES.lake(),
     beach: () => SCENES.beach(),
+    tent: () => SCENES.tent(),
+    space: () => SCENES.space(),
   };
 
-  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)', lake: 'linear-gradient(#ffd7a8 50%, #a8703f 50%)', beach: 'linear-gradient(#62c4f2 50%, #efd08a 50%)' };
-  const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a', lake: '#2E8BC0', beach: '#E0A21B' };
+  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)', lake: 'linear-gradient(#ffd7a8 50%, #a8703f 50%)', beach: 'linear-gradient(#62c4f2 50%, #efd08a 50%)', tent: 'linear-gradient(#6f7fd0 50%, #cf9a63 50%)', space: 'linear-gradient(#1b1f52 50%, #d9d6e8 50%)' };
+  const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a', lake: '#2E8BC0', beach: '#E0A21B', tent: '#5C6BC0' };
 
   /* ---------- screens ---------- */
+  /* screens with their own taps (data-tap="x:...") or dragging (data-drag="...") set these after newScene */
+  let tapCtl = null, dragCtl = null, drag = null;
   let sceneTok = 0, cur = null, sessionStart = Date.now(), bedtimeShown = false;
   function newScene(html, bg = '#7fd3f0') {
     document.documentElement.style.background = bg; document.body.style.background = bg;
     sceneTok++;
     Speech.stop();
     if (cur && cur.timer) clearTimeout(cur.timer);
-    cur = null;
+    cur = null; tapCtl = null; dragCtl = null; drag = null;
     stage.classList.remove('show'); void stage.getBoundingClientRect();
     stage.innerHTML = DEFS + html + '<g id="fx"></g>' + GRAIN;
     groundShadows(stage);
@@ -1863,6 +2507,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     garden: { x: 700, y: 840, art: 'mGarden', s: 0.8, walk: [585, 925], hosts: [[818, 920]] },
     beach: { x: 170, y: 470, art: 'mBeach', s: 0.8, walk: [365, 590], hosts: [[300, 530], [332, 537]] },
     lake: { x: 1225, y: 500, art: 'mDock', s: 0.62, walk: [1075, 600], hosts: [[1100, 545], [1135, 553]] },
+    tent: { x: 700, y: 200, art: 'mTent', s: 0.72, walk: [815, 300], via: [855, 465], hosts: [[806, 262]] },
   };
   const HUB = [700, 650];
   let lastLoc = null, walking = false;
@@ -1884,7 +2529,8 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
   function mapScreen(fromTitle) {
     if (timeIsUp()) return bedtimeScreen();
     walking = false;
-    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30, 30, -20][i]));
+    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house' && id !== 'tent').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30, 30, -20][i]));
+    roads.push(road(862, 462, 805, 300, 20));
     const start = lastLoc ? MAP_SPOTS[lastLoc].walk : MAP_SPOTS.house.walk;
     const tok = newScene(`<rect x="-200" y="-300" width="1800" height="1600" fill="url(#sea)" data-tap="sp:sea"/>
       <g class="waves" pointer-events="none">${Array.from({ length: 16 }, (_, i) => { const x = (i * 211) % 1700 - 150, y = [40, 140, 520, 900, 980, 300, 760][i % 7] + (i % 3) * 30; return `<path d="M${x} ${y} q18 -12 36 0 q18 12 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`; }).join('')}</g>
@@ -1898,7 +2544,7 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#f3e2b0" stroke-width="32" stroke-linecap="round"/>`).join('')}
       <ellipse cx="${HUB[0]}" cy="${HUB[1]}" rx="70" ry="30" fill="#f3e2b0"/>
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 22" stroke-linecap="round" opacity=".7"/>`).join('')}
-      ${[[560, 250, 0.26], [860, 250, 0.3], [480, 600, 0.22], [930, 610, 0.24], [1300, 690, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
+      ${[[600, 330, 0.2], [900, 240, 0.26], [480, 600, 0.22], [930, 610, 0.24], [1300, 690, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
       ${[[240, 220, 0.24], [1180, 200, 0.24], [470, 880, 0.22], [930, 900, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.pine()}</g>`)).join('')}
       ${tufts([[230, 620], [560, 420], [880, 680], [470, 890], [940, 895], [600, 700, 0.8], [1150, 380, 0.8], [800, 380, 0.8]], '#4f9e38')}
       ${sp(520, 220, 0.42, 'windmill', A.windmill(), 120, true)}
@@ -1912,6 +2558,8 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       <g transform="translate(${start[0]} ${start[1]})"><g id="walker"><g class="hopper">${guideSvg('mari', 0, 0, 0.42, false)}</g></g></g>
       ${drift(60, 0.5, 70, -15)}${drift(170, 0.35, 95, -60)}
       ${place(1320, 905, 0.85, hit(80) + item(A.stickerBook()), 'data-tap="book"')}
+      ${place(1165, 900, 0.74, hit(85) + item(A.easel()), 'data-tap="decorate"')}
+      <g id="mute" transform="translate(1345 178)">${muteBtn()}</g>
       <g transform="translate(1345 60)"><g class="gear" data-tap="gear">${A.gear()}</g></g>`, 'linear-gradient(#7fd6f4 50%, #3aa9e0 50%)');
     const hosts = () => stage.querySelectorAll('.mhost');
     const timer = setInterval(() => {
@@ -1932,6 +2580,8 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     const from = lastLoc ? MAP_SPOTS[lastLoc].walk : MAP_SPOTS.house.walk, to = MAP_SPOTS[id].walk;
     const pts = [from];
     if ((lastLoc || 'house') !== id) pts.push(HUB);
+    const via = [MAP_SPOTS[lastLoc || 'house'].via, MAP_SPOTS[id].via];
+    if (pts.length > 1) { if (via[0]) pts.splice(1, 0, via[0]); if (via[1]) pts.push(via[1]); }
     pts.push(to);
     let len = 0; const segs = [];
     for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); len += d; }
@@ -1946,25 +2596,6 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     clearInterval(steps); if (hopA) hopA.cancel();
     lastLoc = id;
   }
-  async function stickerScreen() {
-    const ids = Object.keys(LOCATIONS);
-    const tok = newScene(`<defs>${lg('sb', ['#f6efff', '#e9dcff'])}</defs><rect x="-200" y="-300" width="1800" height="1600" fill="url(#sb)"/>
-      <rect x="140" y="150" width="1120" height="800" rx="40" fill="#fff"/><rect x="160" y="170" width="1080" height="760" rx="30" fill="none" stroke="#e3d4fb" stroke-width="5" stroke-dasharray="16 12"/>
-      ${banner(oneLine(T.book), '#9B5DE5', 700, 70, 44)}
-      ${ids.map((id, i) => {
-        const n = progress.stickers[id] || 0, x = 290 + (i % 4) * 274, y = 380 + Math.floor(i / 4) * 330, L = LOCATIONS[id];
-        const art = A[L.sticker.art]();
-        return `<g transform="translate(${x} ${y}) scale(.84)"><g class="it" data-tap="stk:${id}">${hit(140)}
-          <circle r="125" fill="${n ? '#fff6c9' : '#f2f0f5'}" stroke="${n ? '#F7C928' : '#d5cfdc'}" stroke-width="10" stroke-dasharray="${n ? '0' : '18 12'}"/>
-          <g transform="scale(.9)" ${n ? '' : 'opacity=".18" filter="url(#gray)"'}>${art}</g>
-          ${n > 1 ? `<circle cx="92" cy="-92" r="34" fill="#F25F8B" stroke="#fff" stroke-width="5"/><text x="92" y="-80" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" ${FONT}>×${n}</text>` : ''}
-        </g></g>${pill(x, y + 136, n ? langLines(L.name) : [oneLine(T.notYet)], { size: 19, bg: n ? LOC_COLOR[id] : '#ece8f1', fg: n ? '#fff' : '#8a8096', sub: '#ffffffdd' })}`;
-      }).join('')}
-      ${homeBtn()}`, 'linear-gradient(#f6efff 50%, #e9dcff 50%)');
-    Speech.say(SHARED.stickers);
-    return tok;
-  }
-
   function timeIsUp() { return settings.limit > 0 && Date.now() - sessionStart > settings.limit * 60000; }
   function bedtimeScreen() {
     bedtimeShown = true;
@@ -1979,11 +2610,29 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
   }
 
   /* ---------- question building ---------- */
-  function levelOf(id) { return Math.min(4, Math.max(2, progress.level[id] || 2)); }
+  /* levels 2 to 6: how many choices, and from 4 up also trickier questions. Grown-ups can hold it down or push it up. */
+  const TOP = 6;
+  const clampLevel = (v, max) => { const m = max || TOP, lo = Math.round(m / 2); return settings.hard === 'easy' ? Math.min(v, lo) : settings.hard === 'hard' ? Math.max(v, m - 1) : v; };
+  const rawLevel = id => Math.min(TOP, Math.max(2, progress.level[id] || 3));
+  const levelOf = id => clampLevel(rawLevel(id));
+  /* pictures for the clue bubble: a dark shape (she still has to work it out) or the real thing */
+  const sil = art => `<g class="sil">${art}</g>`;
+  const splash = hex => `<path d="M-70 -20 Q-90 -70 -40 -64 Q-10 -104 26 -66 Q84 -84 74 -26 Q108 14 62 40 Q50 92 4 66 Q-46 96 -58 44 Q-104 24 -70 -20Z" fill="${hex}" stroke="${darken(hex, 0.7)}" stroke-width="5"/>`;
+  const sizeClue = s => `<circle cx="${s === 'big' ? -22 : -30}" cy="0" r="66" fill="${s === 'big' ? '#F58A2A' : 'none'}" stroke="#b9afc6" stroke-width="6" stroke-dasharray="${s === 'big' ? 0 : '14 10'}"/><circle cx="74" cy="42" r="24" fill="${s === 'big' ? 'none' : '#F58A2A'}" stroke="#b9afc6" stroke-width="6" stroke-dasharray="${s === 'big' ? '9 7' : 0}"/>`;
+  const dots = k => { const rows = k <= 3 ? [k] : k <= 6 ? [Math.ceil(k / 2), Math.floor(k / 2)] : [3, 3, k - 6]; return rows.map((m, r) => Array.from({ length: m }, (_, i) => `<circle cx="${(i - (m - 1) / 2) * 52}" cy="${(r - (rows.length - 1) / 2) * 52}" r="20" fill="#E8453C"/>`).join('')).join(''); };
+  /* "find the cow, and the pig": two or three things to remember at once */
+  function multi(n, pool, mk, first, and) {
+    const all = pickN(pool, Math.min(n, pool.length)), T = all.slice(0, n >= 6 ? 3 : 2);
+    const choices = shuffle(all.map(o => Object.assign(mk(o), { correct: T.includes(o), and: and(o) })));
+    return { kind: 'multi', prompt: first(T[0]), more: T.slice(1).map(and), choices, clue: T.map(o => mk(o).clue) };
+  }
   const colorList = ids => ids.map(c => COLORS[c]);
   const choice = (art, name, correct, extra = {}) => Object.assign({ art, name, correct }, extra);
 
-  function slotPositions(n) {
+  /* top: something is shown above the choices (a sample, a pile, a row), so they sit lower */
+  function slotPositions(n, top) {
+    if (top && n === 4) return [[560, 650], [790, 650], [1020, 650], [1250, 650]];
+    if (n > 4) { const a = Math.ceil(n / 2), y = top ? [560, 800] : [420, 735]; return Array.from({ length: n }, (_, i) => { const r = i < a ? 0 : 1, m = r ? n - a : a; return [910 + ((r ? i - a : i) - (m - 1) / 2) * 290, y[r]]; }); }
     if (n === 2) return [[720, 600], [1110, 600]];
     if (n === 3) return [[600, 610], [900, 610], [1200, 610]];
     return [[720, 420], [1120, 420], [720, 735], [1120, 735]];
@@ -1991,56 +2640,71 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
 
   const ROUNDS = {
     house(n) {
-      const L = LOCATIONS.house, items = L.items, out = [];
-      const order = shuffle(['find', 'color', 'use', 'color', 'find']);
-      const used = [];
+      const L = LOCATIONS.house, items = L.items, out = [], used = [];
+      const thing = (o, ok) => choice(A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, ok, { clue: sil(A[o.id]()) });
+      const painted = (it, c, ok) => choice(A[it.id](COLORS[c].hex), { en: `${COLORS[c].en} ${it.en}`, pt: `${it.pt} ${COLORS[c].pt[it.g]}`, g: it.g, id: `${it.id}.${c}` }, ok);
+      const order = shuffle(n >= 4 ? ['two', 'mix', 'use', 'mix', 'two'] : ['find', 'color', 'use', 'color', 'find']);
       for (const t of order) {
-        if (t === 'color') {
+        if (t === 'two') { out.push(multi(n, items, o => thing(o, false), L.prompts.find, L.prompts.and)); continue; }
+        if (t === 'color' || t === 'mix') {
           const it = pick(items.filter(i => i.colorable && !used.includes(i)));
           used.push(it);
-          const cols = pickN(L.colors, n); const target = cols[0];
-          out.push({
-            prompt: L.prompts.color(it, target),
-            choices: shuffle(cols.map(c => choice(A[it.id](COLORS[c].hex), { en: `${COLORS[c].en} ${it.en}`, pt: `${it.pt} ${COLORS[c].pt[it.g]}`, g: it.g, id: `${it.id}.${c}` }, c === target))),
-          });
+          const cols = pickN(L.colors, n), target = cols[0];
+          let choices = cols.map(c => painted(it, c, c === target));
+          if (t === 'mix') {
+            /* the right thing in the wrong colour, and the right colour on the wrong thing */
+            const others = pickN(items.filter(i => i.colorable), 3, [it]), same = Math.ceil((n - 1) / 2);
+            choices = [painted(it, target, true), ...cols.slice(1, 1 + same).map(c => painted(it, c, false)), ...others.slice(0, n - 1 - same).map(o => painted(o, target, false))];
+          }
+          out.push({ prompt: L.prompts.color(it, target), choices: shuffle(choices), clue: [splash(COLORS[target].hex), sil(A[it.id]())] });
         } else {
           const pool = t === 'use' ? items.filter(i => i.use) : items;
           const it = pick(pool.filter(i => !used.includes(i)));
           used.push(it);
-          const others = pickN(items, n - 1, [it]);
           out.push({
-            prompt: t === 'use' ? L.prompts.use(it) : L.prompts.find(it),
-            choices: shuffle([it, ...others].map(o => choice(A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, o === it))),
+            prompt: t === 'use' ? L.prompts.use(it) : L.prompts.find(it), clue: [sil(A[it.id]())],
+            choices: shuffle([it, ...pickN(items, n - 1, [it])].map(o => thing(o, o === it))),
           });
         }
       }
       return out;
     },
     farm(n) {
-      const L = LOCATIONS.farm, out = [];
-      const targets = pickN(L.items, 5);
-      ['find', 'find', 'sound', 'find', 'sound'].forEach((t, i) => {
-        const it = targets[i], others = pickN(L.items, n - 1, [it]);
-        out.push({
-          prompt: t === 'sound' ? L.prompts.sound(it) : L.prompts.find(it),
-          choices: shuffle([it, ...others].map(o => choice(A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, o === it, { says: L.prompts.animal(o) }))),
-        });
+      const L = LOCATIONS.farm, targets = pickN(L.items, 5);
+      const beast = (o, ok) => choice(A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, ok, { says: L.prompts.animal(o), clue: sil(A[o.id]()) });
+      return (n >= 4 ? ['two', 'sound', 'two', 'sound', 'two'] : ['find', 'find', 'sound', 'find', 'sound']).map((t, i) => {
+        if (t === 'two') return multi(n, L.items, o => beast(o, false), L.prompts.find, L.prompts.and);
+        const it = targets[i];
+        return { prompt: t === 'sound' ? L.prompts.sound(it) : L.prompts.find(it), clue: [sil(A[it.id]())], choices: shuffle([it, ...pickN(L.items, n - 1, [it])].map(o => beast(o, o === it))) };
       });
-      return out;
     },
+    /* the numbers game: single digits only (1 to 9) */
     market(n) {
-      const L = LOCATIONS.market, out = [];
-      const fr = pickN(L.items, 5);
-      const maxN = n <= 2 ? 3 : 5;
-      const mkFind = it => ({ prompt: L.prompts.find(it), choices: shuffle([it, ...pickN(L.items, n - 1, [it])].map(o => choice(A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, o === it))) });
-      const mkCount = it => {
-        const nums = pickN([1, 2, 3, 4, 5].filter(k => k <= Math.max(maxN, n)), Math.min(n, 3));
-        const target = nums[0];
-        return { kind: 'count', item: it, prompt: L.prompts.count(it, target), choices: shuffle(nums.map(k => choice(A.basket(it.id, k), null, k === target, { count: k }))) };
+      const L = LOCATIONS.market, cols = ['#E8453C', '#3A7BE0', '#4CB944', '#9B5DE5', '#F58A2A', '#F25F8B', '#2EB8A6'];
+      const fr = pickN(L.items, 3), few = Math.min(n, 3), some = Math.min(n, 4);
+      const maxQty = n <= 2 ? 5 : n === 3 ? 7 : 9; /* all nine numerals from the start; how many things to count grows with her level */
+      const qty = pickN(L.digits.filter(k => k >= (n >= 5 ? 4 : 2) && k <= maxQty), 3);
+      /* 6 and 9 look alike turned around, so they only meet from level 4 */
+      const alike = (a, b) => n < 4 && a + b === 15 && a !== b && (a === 6 || a === 9);
+      const tags = (T, k, extra = {}) => {
+        const nums = [T], cs = shuffle(cols);
+        for (const d of shuffle(L.digits)) if (nums.length < k && !nums.includes(d) && !nums.some(x => alike(x, d))) nums.push(d);
+        return shuffle(nums).map((d, i) => choice(A.priceTag(d, cs[i]), L.digitName(d), d === T, d === T ? extra : {}));
       };
-      const mkAlong = it => { const k = 2 + rnd(n <= 2 ? 2 : 4); return { kind: 'along', item: it, n: k, prompt: L.prompts.along(it) }; };
-      out.push(mkFind(fr[0]), mkAlong(fr[1]), mkFind(fr[2]), mkCount(fr[3]), mkCount(fr[4]));
-      return out;
+      const mkFind = T => ({ prompt: L.prompts.find(T), choices: tags(T, n), clue: [dots(T)] });
+      const mkAlong = (it, k) => ({ kind: 'along', item: it, n: k, prompt: L.prompts.along(it) });
+      const mkHowMany = (it, k) => ({ prompt: L.prompts.howMany(it), group: { item: it, n: k }, choices: tags(k, some, { says: L.prompts.alongDone(it, k) }) });
+      /* three numbers in a row: which one comes next? */
+      const mkNext = () => { const a = 1 + rnd(6); return { prompt: SHARED.next, strip: [a, a + 1, a + 2].map(d => A.priceTag(d, '#9B5DE5')).concat(null), choices: tags(a + 3, some) }; };
+      const mkBasket = (it, T) => {
+        const nums = [T];
+        /* bigger piles must differ by two or more, so she can tell them apart */
+        for (const d of shuffle(L.digits.filter(x => x <= maxQty))) if (nums.length < few && nums.every(x => Math.abs(x - d) >= (Math.max(x, d) > 5 ? 2 : 1))) nums.push(d);
+        return { kind: 'count', item: it, prompt: L.prompts.count(it, T), clue: [A.priceTag(T, '#3A7BE0')], choices: shuffle(nums).map(k => choice(A.basket(it.id, k), null, k === T, { count: k })) };
+      };
+      const [d1, d2] = pickN(L.digits, 2);
+      if (n >= 5) return [mkFind(d1), mkHowMany(fr[0], qty[0]), mkNext(), mkBasket(fr[2], qty[2]), mkNext()];
+      return [mkFind(d1), mkAlong(fr[0], qty[0]), n >= 4 ? mkNext() : mkFind(d2), mkHowMany(fr[1], qty[1]), mkBasket(fr[2], qty[2])];
     },
     library(n) {
       const L = LOCATIONS.library, out = [];
@@ -2048,85 +2712,90 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       const mk = (T, prompt, extra = {}) => {
         const others = pickN(L.letters, n - 1, [T]);
         const cs = shuffle(cols);
-        return Object.assign({ prompt, choices: shuffle([T, ...others]).map((x, i) => choice(A.letter(x, cs[i]), Object.assign({ id: x }, L.letterName(x)), x === T)) }, extra);
+        return Object.assign({ prompt, clue: [A.letter(T, '#8a8096')], choices: shuffle([T, ...others]).map((x, i) => choice(A.letter(x, cs[i]), Object.assign({ id: x }, L.letterName(x)), x === T)) }, extra);
       };
+      const mkTwo = () => { const cs = shuffle(cols); let i = 0; return multi(n, L.letters, x => choice(A.letter(x, cs[i++ % cs.length]), Object.assign({ id: x }, L.letterName(x)), false, { clue: A.letter(x, '#8a8096') }), L.prompts.find, L.prompts.and); };
+      const mkNext = () => { const a = rnd(23), T = L.letters[a + 3]; return mk(T, SHARED.next, { clue: null, strip: [0, 1, 2].map(i => A.letter(L.letters[a + i], '#9B5DE5')).concat(null) }); };
       const nameRound = (progress.visits.library || 1) % 2 === 1;
       if (nameRound) {
-        'MARI'.split('').forEach((T, i) => out.push(mk(T, L.prompts.name(T), i === 0 ? { intro: L.nameIntro } : i === 3 ? { outro: L.nameDone } : {})));
-        out.push(mk(pick(L.letters.filter(x => !'MARI'.includes(x))), L.prompts.find('')));
-        out[4].prompt = L.prompts.find(out[4].choices.find(c => c.correct).name.id);
-      } else {
-        pickN(L.letters, 5).forEach(T => out.push(mk(T, L.prompts.find(T))));
-      }
+        /* from level 4 her name is on the shelf with one letter gone */
+        const name = 'MARI'.split('');
+        (n >= 4 ? shuffle(name) : name).forEach((T, i) => out.push(mk(T, n >= 4 ? SHARED.missing : L.prompts.name(T), Object.assign({}, n >= 4 ? { clue: null, strip: name.map(x => (x === T ? null : A.letter(x, '#F25F8B'))) } : {}, i === 0 ? { intro: L.nameIntro } : i === 3 ? { outro: L.nameDone } : {}))));
+        const T = pick(L.letters.filter(x => !'MARI'.includes(x)));
+        out.push(n >= 4 ? mkTwo() : mk(T, L.prompts.find(T)));
+      } else if (n >= 4) out.push(mkTwo(), mkNext(), mkTwo(), mkNext(), mkTwo());
+      else pickN(L.letters, 5).forEach(T => out.push(mk(T, L.prompts.find(T))));
       return out;
     },
     park(n) {
-      const L = LOCATIONS.park, out = [];
-      ['color', 'size', 'color', 'color', 'size'].forEach(t => {
-        if (t === 'size') {
-          const s = pick(['big', 'little']), c = COLORS[pick(L.colors)].hex;
-          out.push({
-            prompt: L.prompts.size(s), kind: 'size',
-            choices: shuffle(['big', 'little'].map(k => choice(A.ball(c), Object.assign({ id: k }, L.sizes[k]), k === s, { scale: k === 'big' ? 1.45 : 0.6 }))),
-          });
-        } else {
-          const cols = pickN(L.colors, n), target = cols[0];
-          out.push({
-            prompt: L.prompts.color(target),
-            choices: shuffle(cols.map(c => choice(A.balloon(COLORS[c].hex), { en: `${COLORS[c].en} balloon`, pt: `balão ${COLORS[c].pt.m}`, g: 'm', id: `balloon.${c}` }, c === target, { pop: true }))),
-          });
-        }
+      const L = LOCATIONS.park;
+      const bal = (c, ok) => choice(A.balloon(COLORS[c].hex), { en: `${COLORS[c].en} balloon`, pt: `balão ${COLORS[c].pt.m}`, g: 'm', id: `balloon.${c}` }, ok, { pop: true, clue: splash(COLORS[c].hex) });
+      return (n >= 4 ? ['two', 'size', 'two', 'size', 'two'] : ['color', 'size', 'color', 'color', 'size']).map(t => {
+        if (t === 'two') return multi(n, L.colors, c => bal(c, false), L.prompts.color, L.prompts.and);
+        if (t === 'size') return sizeRound(n, L, (s, c) => A.ball(c), {});
+        const cols = pickN(L.colors, n), target = cols[0];
+        return { prompt: L.prompts.color(target), clue: [splash(COLORS[target].hex)], choices: shuffle(cols.map(c => bal(c, c === target))) };
       });
-      return out;
     },
     beach(n) {
-      const L = LOCATIONS.beach, out = [], items = pickN(L.items, 3);
+      const L = LOCATIONS.beach, out = [], items = pickN(L.items, 3), O = L.opposites;
       const nm = o => ({ en: o.en, pt: o.pt, g: o.g, id: o.id });
+      const tint = { starfish: ['#F58A2A', '#9B5DE5', '#F25F8B', '#4CB944'], shell: ['#F7A8C0', '#8fcaf2', '#F7C928', '#9fd36a'], crab: ['#E8453C', '#3A7BE0', '#F58A2A', '#9B5DE5'], pail: ['#3A9AD9', '#E8453C', '#4CB944', '#F7C928'] };
       const mkMatch = it => ({ prompt: L.prompts.match(it), sample: A[it.id](), choices: shuffle([it, ...pickN(L.items, n - 1, [it])].map(o => choice(A[o.id](), nm(o), o === it))) });
-      const mkOpp = pair => { const k = pick(pair), O = L.opposites; return { prompt: L.prompts.opp(k), kind: 'size', choices: shuffle(pair.map(x => choice(A[O[x].art](), Object.assign({ id: x }, O[x]), x === k))) }; };
-      out.push(mkMatch(items[0]), mkOpp(['full', 'empty']), mkMatch(items[1]), mkOpp(['open', 'closed']), mkMatch(items[2]));
+      /* harder: the same thing in other colours too, so she has to look closely */
+      const mkClose = it => {
+        const cs = shuffle(tint[it.id]), more = pickN(L.items, Math.max(0, n - 4), [it]);
+        return { kind: 'close', prompt: L.prompts.match(it), sample: A[it.id](cs[0]), choices: shuffle([...cs.map((c, i) => choice(A[it.id](c), nm(it), i === 0)), ...more.map(o => choice(A[o.id](), nm(o), false))]) };
+      };
+      const mkOpp = pair => { const k = pick(pair), all = n >= 4 ? ['full', 'empty', 'open', 'closed'] : pair; return { prompt: L.prompts.opp(k), kind: 'size', clue: [A[O[k].art]()], choices: shuffle(all.map(x => choice(A[O[x].art](), Object.assign({ id: x }, O[x]), x === k))) }; };
+      const close = pickN(L.items.filter(i => tint[i.id]), 3), m = i => (n >= 4 ? mkClose(close[i]) : mkMatch(items[i]));
+      out.push(m(0), mkOpp(['full', 'empty']), m(1), mkOpp(['open', 'closed']), m(2));
       return out;
     },
     lake(n) {
-      const L = LOCATIONS.lake, out = [], F = L.fish;
+      const L = LOCATIONS.lake, F = L.fish;
       const fishArt = c => `<g class="swimfish">${A.fish(c)}</g>`;
-      const mkColor = () => { const cols = pickN(L.colors, n), target = cols[0]; return { prompt: L.prompts.color(target), choices: shuffle(cols.map(c => choice(fishArt(COLORS[c].hex), { en: `${COLORS[c].en} fish`, pt: `peixe ${COLORS[c].pt.m}`, g: 'm', id: `fish.${c}` }, c === target, { swim: true }))) }; };
-      const mkSize = () => { const s = pick(['big', 'little']), c = COLORS[pick(L.colors)].hex; return { prompt: L.prompts.size(s), kind: 'size', choices: shuffle(['big', 'little'].map(k => choice(fishArt(c), Object.assign({ id: k }, L.sizes[k]), k === s, { swim: true, scale: k === 'big' ? 1.4 : 0.6 }))) }; };
-      const mkCount = () => { const nums = pickN([1, 2, 3, 4, 5].filter(k => k <= (n <= 2 ? 3 : 5)), Math.min(n, 3)), target = nums[0]; return { kind: 'count', item: F, prompt: L.prompts.count(F, target), choices: shuffle(nums.map(k => choice(A.fishBucket(k), null, k === target, { count: k }))) }; };
-      const mkAlong = () => ({ kind: 'along', item: F, n: 2 + rnd(n <= 2 ? 2 : 4), prompt: L.prompts.along(F) });
+      const one = (c, ok) => choice(fishArt(COLORS[c].hex), { en: `${COLORS[c].en} fish`, pt: `peixe ${COLORS[c].pt.m}`, g: 'm', id: `fish.${c}` }, ok, { swim: true, clue: splash(COLORS[c].hex) });
+      const mkColor = () => { if (n >= 4) return multi(n, L.colors, c => one(c, false), L.prompts.color, L.prompts.and); const cols = pickN(L.colors, n), target = cols[0]; return { prompt: L.prompts.color(target), clue: [splash(COLORS[target].hex)], choices: shuffle(cols.map(c => one(c, c === target))) }; };
+      const mkCount = () => { const nums = pickN([1, 2, 3, 4, 5, 6].filter(k => k <= (n <= 2 ? 3 : n === 3 ? 5 : 6)), Math.min(n, 4)), target = nums[0]; return { kind: 'count', item: F, prompt: L.prompts.count(F, target), clue: [A.priceTag(target, '#3A7BE0')], choices: shuffle(nums.map(k => choice(A.fishBucket(k), null, k === target, { count: k }))) }; };
+      const mkAlong = () => ({ kind: 'along', item: F, n: n <= 2 ? 2 + rnd(2) : n === 3 ? 3 + rnd(3) : 5 + rnd(5), prompt: L.prompts.along(F) });
       /* Grandpa asks the fish questions, Mimi does the counting (speakers alternate) */
-      out.push(mkColor(), mkAlong(), mkSize(), mkCount(), mkColor());
-      return out;
+      return [mkColor(), mkAlong(), sizeRound(n, L, (s, c) => fishArt(c), { swim: true }), mkCount(), mkColor()];
     },
     garden(n) {
-      const L = LOCATIONS.garden, out = [];
-      const cols = ['#E8453C', '#3A7BE0', '#4CB944', '#9B5DE5', '#F58A2A', '#F78FB3', '#F7C928'];
-      const sh = pickN(L.shapes, 3), bg = pickN(L.bugs, 2);
-      [['shape', sh[0]], ['bug', bg[0]], ['shape', sh[1]], ['bug', bg[1]], ['shape', sh[2]]].forEach(([t, it]) => {
-        const pool = t === 'shape' ? L.shapes : L.bugs;
-        const cs = shuffle(cols);
-        out.push({
-          prompt: L.prompts[t](it),
-          choices: shuffle([it, ...pickN(pool, n - 1, [it])].map((o, i) => choice(t === 'shape' ? A[o.id](cs[i]) : A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, o === it))),
-        });
+      const L = LOCATIONS.garden, cols = ['#E8453C', '#3A7BE0', '#4CB944', '#9B5DE5', '#F58A2A', '#F78FB3', '#F7C928'];
+      const sh = pickN(L.shapes, 3), bg = pickN(L.bugs, 2), all = [...L.shapes, ...L.bugs];
+      const mk = (o, ok) => choice(A[o.id](L.shapes.includes(o) ? pick(cols) : undefined), { en: o.en, pt: o.pt, g: o.g, id: o.id }, ok, { clue: sil(A[o.id]()) });
+      return [['shape', sh[0]], ['bug', bg[0]], ['shape', sh[1]], ['bug', bg[1]], ['shape', sh[2]]].map(([t, it], i) => {
+        if (n >= 4 && i % 2 === 0) return multi(n, all, o => mk(o, false), o => L.prompts[L.shapes.includes(o) ? 'shape' : 'bug'](o), L.prompts.and);
+        const own = t === 'shape' ? L.shapes : L.bugs, near = pickN(own, n - 1, [it]);
+        const others = near.concat(pickN(all, n - 1 - near.length, own));
+        return { prompt: L.prompts[t](it), clue: [sil(A[it.id]())], choices: shuffle([it, ...others].map(o => mk(o, o === it))) };
       });
-      return out;
     },
   };
+  /* big or little: two sizes at first, then three with one in the middle */
+  function sizeRound(n, L, art, extra) {
+    const s = pick(['big', 'little']), c = COLORS[pick(L.colors)].hex;
+    const mk = (k, scale) => choice(art(k, c), k === 'mid' ? null : Object.assign({ id: k }, L.sizes[k]), k === s, Object.assign({ scale }, extra));
+    return { prompt: L.prompts.size(s), kind: 'size', clue: [sizeClue(s)], choices: shuffle(n >= 4 ? [mk('big', 1.15), mk('mid', 0.75), mk('little', 0.45)] : [mk('big', 1.4), mk('little', 0.6)]) };
+  }
 
   /* ---------- playing a location ---------- */
   async function playLocation(id) {
     const L = LOCATIONS[id];
+    if (L.puzzles) { progress.visits[id] = (progress.visits[id] || 0) + 1; saveProgress(); return Puzzles.menu(true); }
     progress.visits[id] = (progress.visits[id] || 0) + 1; saveProgress();
     const guides = L.guides;
     const gHtml = (guides.length === 1 ? guideSvg(guides[0], 190, 965, 1.3, false) + guideSvg('mari', D.GUIDES[guides[0]].look.wheelchair ? 425 : 390, 985, 1.0, false)
       : guideSvg(guides[0], 120, 960, 1.1, false) + guideSvg(guides[1], 280, 980, 1.15, false) + guideSvg('mari', 430, 995, 0.9, false));
-    const tok = newScene(`${BACKGROUNDS[id]()}${gHtml}<g id="choices"></g><g id="labels"></g>${homeBtn()}<g id="prog" transform="translate(1318 92)"></g><g id="qcard"></g>`, BG_EDGE[id]);
+    const tok = newScene(`${BACKGROUNDS[id]()}${gHtml}<g id="choices"></g><g id="labels"></g>${homeBtn()}<g id="prog" transform="translate(1318 92)"></g><g id="clue" transform="translate(240 330)" pointer-events="none"></g><g id="qcard"></g>`, BG_EDGE[id]);
     cur = { id, L, tok, qs: ROUNDS[id](levelOf(id)), i: 0, streak: progress['streak_' + id] || 0 };
     const c = cur;
     setProgress(0, c.qs.length);
     act('waving', 2600, true);
     /* played here before: a fast-forward button skips the hello and goes straight to the first question */
+    if (settings.quiet) { await wait(900); return alive(tok) && skipIntro(c); }
     if (progress.visits[id] > 1) {
       svgEl(`<g id="skip" transform="translate(900 600)"><g class="it pulse" data-tap="skip">${hit(110)}<circle r="96" cy="8" fill="#2a1640" opacity=".18"/><circle r="92" fill="#3A9AD9"/><circle r="92" fill="none" stroke="#24719f" stroke-width="7"/><circle r="74" fill="#55b0e8"/><path d="M-50 -38 L0 0 L-50 38Z M2 -38 L52 0 L2 38Z" fill="#fff" stroke="#24719f" stroke-width="5" stroke-linejoin="round"/></g></g>`, stage);
     }
@@ -2175,8 +2844,21 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     el.appendChild(g);
   }
 
+  /* everything the host asks for: the first thing, then "and the..." for the ones still missing */
+  const askLines = q => { if (q.kind !== 'multi') return [q.prompt]; const left = q.choices.filter(x => x.correct && !x.found); return left.length === 1 + q.more.length ? [q.prompt, ...q.more] : left.map(x => x.and); };
+  const cardText = q => { const ls = askLines(q); return { en: ls.map(l => l.en).join(' '), pt: ls.map(l => l.pt).join(' ') }; };
+  /* the host thinks of what to find: helps when the sound is off, or when she is stuck */
+  function showClue(q) {
+    const g = stage.querySelector('#clue'); if (!g || g.innerHTML) return;
+    if (q.kind === 'along') { showPointer(stage.querySelector('#choices .choice')); return; }
+    if (!q.clue) return;
+    const k = q.clue.length, w = [0, 220, 350, 400][k], sc = [0, 0.8, 0.66, 0.54][k];
+    g.innerHTML = `<g class="it pop-in"><circle cx="-34" cy="168" r="13" fill="#fff"/><circle cx="-14" cy="134" r="20" fill="#fff"/><rect x="${-w / 2}" y="-108" width="${w}" height="216" rx="100" fill="#fff"/><rect x="${-w / 2 + 8}" y="-100" width="${w - 16}" height="200" rx="92" fill="none" stroke="#cdbfe0" stroke-width="5" stroke-dasharray="16 12"/>${q.clue.map((h, i) => `<g transform="translate(${(i - (k - 1) / 2) * (w - 40) / k} 0) scale(${sc})">${h}</g>`).join('')}</g>`;
+  }
+
   async function askQuestion(c) {
     if (!alive(c.tok)) return;
+    const old = stage.querySelector('#clue'); if (old) old.innerHTML = '';
     if (c.i >= c.qs.length) return finishLocation(c);
     const q = c.qs[c.i];
     c.q = q; c.misses = 0; c.locked = false; c.reprompts = 0;
@@ -2184,25 +2866,40 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     if (q.kind === 'along') {
       const pos = Array.from({ length: q.n }, (_, k) => [600 + (k * 640) / Math.max(1, q.n - 1), 600 + (k % 2 ? -80 : 60)]);
       if (q.n === 1) pos[0] = [900, 600];
+      /* six or more: two rows, a little smaller */
+      const two = q.n > 5, top = Math.ceil(q.n / 2);
+      if (two) pos.forEach((p, k) => { const row = k < top ? 0 : 1, m = row ? q.n - top : top, i = row ? k - top : k; p[0] = 920 + (i - (m - 1) / 2) * 165; p[1] = row ? 700 : 430; });
       q.tapped = new Array(q.n).fill(false); q.count = 0;
-      layer.innerHTML = pos.map((p, k) => `<g transform="translate(${p[0]} ${p[1]}) scale(.95)"><g class="it choice pop-in" data-tap="cnt${k}" style="animation-delay:${k * 0.08}s">${hit(110)}<circle class="glowc" r="112" fill="#fff59d"/>${item(q.item.swim ? `<g class="swimfish">${A[q.item.id](PARTY[k % PARTY.length])}</g>` : A[q.item.id](), !q.item.swim)}<g class="badge"></g></g></g>`).join('');
+      layer.innerHTML = pos.map((p, k) => `<g transform="translate(${p[0]} ${p[1]}) scale(${two ? 0.7 : 0.95})"><g class="it choice pop-in" data-tap="cnt${k}" style="animation-delay:${k * 0.08}s">${hit(110)}<circle class="glowc" r="112" fill="#fff59d"/>${item(q.item.swim ? `<g class="swimfish">${A[q.item.id](PARTY[k % PARTY.length])}</g>` : A[q.item.id](), !q.item.swim)}<g class="badge"></g></g></g>`).join('');
       stage.querySelector('#labels').innerHTML = '';
       groundShadows(layer);
     } else {
-      const pos = slotPositions(q.choices.length), s = q.choices.length === 4 ? 1.05 : 1.2;
+      const N = q.choices.length, top = !!(q.sample || q.group || q.strip), pos = slotPositions(N, top), s = N <= 3 ? 1.2 : top ? (N === 4 ? 0.9 : 0.78) : N === 4 ? 1.05 : 0.98;
       layer.innerHTML = q.choices.map((ch, k) => `<g transform="translate(${pos[k][0]} ${pos[k][1]}) scale(${s * (ch.scale || 1)})"><g class="it choice pop-in" data-tap="c${k}" style="animation-delay:${k * 0.08}s">${hit(118)}<circle class="glowc" r="120" fill="#fff59d"/>${item(ch.art, !ch.pop && !ch.swim)}</g></g>`).join('');
       if (q.sample) layer.insertAdjacentHTML('afterbegin', `<g transform="translate(910 330)"><g class="pop-in"><circle r="112" fill="#fff" opacity=".85"/><circle r="112" fill="none" stroke="#E0A21B" stroke-width="7" stroke-dasharray="20 12"/><g transform="scale(.72)">${q.sample}</g></g></g>`);
+      if (q.strip) {
+        /* a row with something missing at the end or in the middle */
+        const m = q.strip.length, w = m * 124 + 40;
+        layer.insertAdjacentHTML('afterbegin', `<g transform="translate(900 312)"><g class="pop-in"><rect x="${-w / 2}" y="-84" width="${w}" height="168" rx="36" fill="#fff"/><rect x="${-w / 2}" y="-84" width="${w}" height="168" rx="36" fill="none" stroke="#9B5DE5" stroke-width="7" stroke-dasharray="20 12"/>${q.strip.map((h, i) => `<g transform="translate(${(i - (m - 1) / 2) * 124} 0) scale(.58)">${h || `<rect x="-84" y="-92" width="168" height="184" rx="24" fill="#f4effb" stroke="#9B5DE5" stroke-width="9" stroke-dasharray="22 16"/><text y="48" text-anchor="middle" font-size="130" font-weight="900" fill="#9B5DE5" ${FONT}>?</text>`}</g>`).join('')}</g></g>`);
+      }
+      if (q.group) {
+        /* a pile to count, in rows of five */
+        const G = q.group, rows = G.n > 5 ? [5, G.n - 5] : [G.n], h = rows.length * 104 + 36, w = Math.max(...rows) * 104 + 50;
+        const fruit = rows.map((m, r) => Array.from({ length: m }, (_, i) => `<g transform="translate(${(i - (m - 1) / 2) * 104} ${(r - (rows.length - 1) / 2) * 104}) scale(.46)">${A[G.item.id]()}</g>`).join('')).join('');
+        layer.insertAdjacentHTML('afterbegin', `<g transform="translate(900 312)"><g class="pop-in"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="36" fill="#fff"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="36" fill="none" stroke="#3A9AD9" stroke-width="7" stroke-dasharray="20 12"/>${fruit}</g></g>`);
+      }
       groundShadows(layer);
-      stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? `<g class="lbl" data-k="${k}">${pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: q.choices.length === 4 ? 24 : 27, pad: 16 })}</g>` : '').join('');
+      stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? `<g class="lbl" data-k="${k}">${pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: N > 4 ? 20 : N === 4 ? 24 : 27, pad: 16 })}</g>` : '').join('');
     }
-    setCard(q.prompt);
+    setCard(cardText(q));
     /* once the items have popped in, drop the class so a later wiggle doesn't replay the pop */
     setTimeout(() => layer.querySelectorAll('.pop-in').forEach(e => e.classList.remove('pop-in')), 900);
     SFX.whoosh();
-    if (q.intro) { setCard(q.intro); if (!(await Speech.say(q.intro, speakerFor(c))) || !alive(c.tok)) return; setCard(q.prompt); }
+    if (q.intro) { setCard(q.intro); if (!(await Speech.say(q.intro, speakerFor(c))) || !alive(c.tok)) return; setCard(cardText(q)); }
     if (c.q !== q) return;
-    await Speech.say(q.prompt, speakerFor(c));
-    scheduleReprompt(c, q);
+    if (settings.quiet) showClue(q);
+    await Speech.say(askLines(q), speakerFor(c));
+    if (c.q === q && alive(c.tok)) scheduleReprompt(c, q);
   }
 
   function scheduleReprompt(c, q) {
@@ -2211,7 +2908,8 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       if (!alive(c.tok) || c.q !== q || c.locked || c.reprompts >= 3) return;
       c.reprompts++;
       stage.querySelectorAll('#choices .choice').forEach(el => restart(el, 'wiggle'));
-      await Speech.say(q.prompt, speakerFor(c));
+      showClue(q);
+      await Speech.say(askLines(q), speakerFor(c));
       scheduleReprompt(c, q);
     }, 8000);
   }
@@ -2224,9 +2922,21 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
   async function onChoice(k) {
     const c = cur; if (!c || c.locked) return;
     const q = c.q, ch = q.choices[k], el = choiceEl(k), who = speakerFor(c);
-    if (!ch || !el) return;
+    if (!ch || !el || ch.found) return;
     showLabel(k);
     scheduleReprompt(c, q);
+    if (ch.correct && q.kind === 'multi') {
+      ch.found = true;
+      if (q.choices.some(x => x.correct && !x.found)) {
+        /* found one: it gets a tick, and the host asks for the rest */
+        calm(); el.classList.remove('glow'); const ptr = el.querySelector('.pointer'); if (ptr) ptr.parentNode.remove();
+        restart(el, 'yay'); SFX.ding(); const p = centerOf(el); burst(p.x, p.y, 14, false);
+        el.insertAdjacentHTML('beforeend', `<g transform="translate(78 -78)"><circle r="32" fill="#4CB944" stroke="#fff" stroke-width="6"/><path d="M-14 1 L-4 12 L15 -11" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`);
+        setCard(cardText(q));
+        await Speech.say([GENERIC.thats(ch.name, ch.name.id), ...askLines(q)], who);
+        return;
+      }
+    }
     if (ch.correct) {
       c.locked = true; clearTimeout(c.timer);
       calm();
@@ -2250,18 +2960,19 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       /* no red X and no words to read: the thing shakes its head, the host thinks, then points */
       c.misses++;
       restart(el, 'wiggle'); SFX.soft();
-      const right = q.choices.findIndex(x => x.correct);
+      const right = q.choices.findIndex(x => x.correct && !x.found);
+      showClue(q);
       const lines = [];
       if (ch.says) lines.push(ch.says);
       if (q.kind === 'count') lines.push(c.L.prompts.countHint(q.item, ch.count));
-      else if (q.kind !== 'size') lines.push(GENERIC.thats(ch.name, ch.name.id));
+      else if (q.kind !== 'size' && q.kind !== 'close') lines.push(GENERIC.thats(ch.name, ch.name.id));
       if (c.misses >= 2) {
         const r = choiceEl(right); if (r) { r.classList.add('glow'); showPointer(r); }
         act('pointing', 0);
         lines.push(GENERIC.here);
       } else {
         act('think', 1200);
-        lines.push(GENERIC.tryAgain, q.prompt);
+        lines.push(GENERIC.tryAgain, ...askLines(q));
       }
       await Speech.say(lines, who);
     }
@@ -2299,10 +3010,10 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     const id = c.id;
     if (firstTry) {
       c.streak++;
-      if (c.streak >= 3) { progress.level[id] = Math.min(4, levelOf(id) + 1); c.streak = 0; }
+      if (c.streak >= 2) { progress.level[id] = Math.min(TOP, rawLevel(id) + 1); c.streak = 0; }
     } else {
       c.streak = 0;
-      if (c.misses >= 2) progress.level[id] = Math.max(2, levelOf(id) - 1);
+      if (c.misses >= 2) progress.level[id] = Math.max(2, rawLevel(id) - 1);
     }
     progress['streak_' + id] = c.streak;
     saveProgress();
@@ -2311,20 +3022,21 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
   async function finishLocation(c) {
     const L = c.L;
     progress.stickers[c.id] = (progress.stickers[c.id] || 0) + 1; saveProgress();
-    const layer = stage.querySelector('#choices');
-    layer.innerHTML = `<g transform="translate(900 560)"><g class="it pop-in" data-tap="home">${hit(200)}
-      <circle r="190" fill="#fff6c9" stroke="#F7C928" stroke-width="14"/>${item(A[L.sticker.art]())}</g></g>`;
-    stage.querySelector('#labels').innerHTML = '';
+    stage.querySelector('#choices').innerHTML = ''; stage.querySelector('#labels').innerHTML = '';
+    const clue = stage.querySelector('#clue'); if (clue) clue.innerHTML = '';
     setCard(L.end[0]); setProgress(c.qs.length, c.qs.length);
-    SFX.yay(); burst(900, 560); setTimeout(() => alive(c.tok) && burst(700, 400), 500); setTimeout(() => alive(c.tok) && burst(1100, 400), 900);
+    SFX.yay(); setTimeout(() => alive(c.tok) && burst(700, 400), 500); setTimeout(() => alive(c.tok) && burst(1100, 400), 900);
     bumpJar(); balloonParty(c.tok);
     act('dance', 2400, true);
     setTimeout(() => alive(c.tok) && act('waving', 0, true), 2500);
-    await Speech.say([...L.end, GENERIC.sticker], L.guides[0]);
+    /* she chooses her own sticker, then goes to play with it or back to the map */
+    Speech.say([...L.end, SHARED.pickSticker], L.guides[0]);
+    await Stickers.reward(c.id, c.tok, 900, 520, () => setCard(SHARED.pickSticker));
     if (!alive(c.tok)) return;
-    await Speech.say(GENERIC.bye, L.guides[L.guides.length - 1]);
+    setCard(GENERIC.sticker);
+    await Speech.say([GENERIC.sticker, GENERIC.bye], L.guides[L.guides.length - 1]);
     if (!alive(c.tok)) return;
-    await wait(2200);
+    await wait(6000);
     if (alive(c.tok)) mapScreen();
   }
   /* a full jar lets loose a bunch of balloons; Mari can pop them */
@@ -2359,8 +3071,10 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
       <div class="row"><span>Language</span>${btn('lang', 'en', 'English')}${btn('lang', 'pt', 'Português')}${btn('lang', 'both', 'Both / Ambos')}</div>
       <div class="row"><span>Play time</span>${btn('limit', 0, 'No limit')}${btn('limit', 10, '10 min')}${btn('limit', 15, '15 min')}${btn('limit', 20, '20 min')}</div>
       <div class="row"><span>Voice speed</span>${btn('rate', 0.75, 'Slow')}${btn('rate', 0.9, 'Normal')}${btn('rate', 1, 'Fast')}</div>
+      <div class="row"><span>Difficulty</span>${btn('hard', 'easy', 'Easy')}${btn('hard', 'auto', 'Grows with Mari')}${btn('hard', 'hard', 'Hard')}</div>
+      <div class="row"><span>Sound</span>${btn('quiet', false, 'On')}${btn('quiet', true, 'Off, show picture clues')}</div>
       <div class="row"><span>Test voice</span><button data-act="test">Play a sample</button></div>
-      <p class="note">Stickers earned: ${Object.values(progress.stickers).reduce((a, b) => a + b, 0)}. Choices per question adapt from 2 to 4.<br>
+      <p class="note">Stickers collected: ${Stickers.count()} of ${Stickers.total}. Each place adapts on its own, from 2 choices up to 6 with two or three things to find. Maxi's Puzzle Tent never needs sound.<br>
       Tip: on iPad, use Settings &gt; Accessibility &gt; Guided Access to keep Mari inside the game. For nicer voices, download an "Enhanced" English and Portuguese voice in Settings &gt; Accessibility &gt; Spoken Content &gt; Voices.</p>
       <div class="row"><button data-act="reset" class="danger">Reset progress</button><button data-act="close" class="primary">Back to the game</button></div>
     </div>`;
@@ -2370,14 +3084,14 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.set) {
       const g = b.dataset.set, v = b.dataset.val;
-      settings[g] = g === 'lang' ? v : Number(v);
+      settings[g] = g === 'lang' || g === 'hard' ? v : g === 'quiet' ? v === 'true' : Number(v);
       saveSettings();
       if (g === 'limit') { sessionStart = Date.now(); bedtimeShown = false; }
       openSettings();
     } else if (b.dataset.act === 'test') {
       Speech.say(SHARED.welcome);
     } else if (b.dataset.act === 'reset') {
-      if (b.dataset.confirm) { progress.stickers = {}; progress.level = {}; progress.visits = {}; Object.keys(progress).filter(k => k.startsWith('streak_')).forEach(k => delete progress[k]); saveProgress(); openSettings(); }
+      if (b.dataset.confirm) { progress.stickers = {}; progress.level = {}; progress.visits = {}; progress.scenes = {}; Stickers.reset(); Object.keys(progress).filter(k => k.startsWith('streak_')).forEach(k => delete progress[k]); saveProgress(); openSettings(); }
       else { b.dataset.confirm = '1'; b.textContent = 'Tap again to reset'; }
     } else if (b.dataset.act === 'close') {
       overlay.classList.remove('open'); overlay.innerHTML = '';
@@ -2396,6 +3110,10 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     e.preventDefault();
     audioInit();
     lastPt = svgPoint(e);
+    if (dragCtl) {
+      const d = e.target.closest('[data-drag]'), h = d && dragCtl(d, lastPt);
+      if (h) { drag = { h, x: lastPt.x, y: lastPt.y, moved: false }; return; }
+    }
     const t = e.target.closest('[data-tap]');
     if (!t) { const p = svgPoint(e); burst(p.x, p.y, 8, false); SFX.sparkle(); return; }
     const key = t.dataset.tap;
@@ -2403,8 +3121,16 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     const now = Date.now(); if (key === lastKey && now - lastTap < 250) return; lastTap = now; lastKey = key;
     handleTap(key, t);
   });
-  window.addEventListener('pointerup', endHold);
-  window.addEventListener('pointercancel', endHold);
+  /* dragging: the scene's handler gets move(point) and end(point, moved) */
+  window.addEventListener('pointermove', e => {
+    if (!drag || !e.isPrimary) return;
+    const p = svgPoint(e);
+    if (!drag.moved && Math.hypot(p.x - drag.x, p.y - drag.y) < 14) return;
+    drag.moved = true; drag.h.move(p);
+  });
+  const endDrag = e => { endHold(); if (!drag || !e.isPrimary) return; const d = drag; drag = null; d.h.end(svgPoint(e), d.moved); };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('gesturestart', e => e.preventDefault());
 
@@ -2471,10 +3197,16 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     if (key === 'skip') { if (cur) { cur.skipped = true; Speech.stop(); act('waving', 1, true); SFX.whoosh(); skipIntro(cur); } return; }
     if (key === 'repeat') {
       restart(el, 'yay'); SFX.pop();
-      if (cur && cur.q && !cur.locked) { stage.querySelectorAll('#choices .choice').forEach(x => restart(x, 'wiggle')); Speech.say(cur.q.prompt, speakerFor(cur)); scheduleReprompt(cur, cur.q); }
+      if (cur && cur.q && !cur.locked) { stage.querySelectorAll('#choices .choice').forEach(x => restart(x, 'wiggle')); showClue(cur.q); Speech.say(askLines(cur.q), speakerFor(cur)); scheduleReprompt(cur, cur.q); }
       return;
     }
-    if (key === 'book') { SFX.sparkle(); return stickerScreen(); }
+    if (key.startsWith('x:')) { if (tapCtl) tapCtl(key.slice(2), el); return; }
+    if (key === 'book') { SFX.sparkle(); return Stickers.book(); }
+    if (key === 'decorate') { SFX.sparkle(); return Stickers.pickScene(); }
+    if (key === 'mute') {
+      settings.quiet = !settings.quiet; saveSettings(); if (settings.quiet) Speech.stop();
+      stage.querySelector('#mute').innerHTML = muteBtn(); SFX.ding(); return;
+    }
     if (key === 'fun') { restart(el, 'wiggle'); funSfx(); const p = centerOf(el); burst(p.x, p.y, 8, false); return; }
     if (key === 'guide:mari') { restart(el, 'yay'); SFX.giggle(); return; }
     if (key.startsWith('guide:')) {
@@ -2484,17 +3216,18 @@ window.MW_CLIPS=["en-0018884d.mp3","en-031bc44a.mp3","en-033377c5.mp3","en-0352d
     }
     if (key.startsWith('sp:')) { const f = SURPRISE[key.slice(3)]; if (f && !el.dataset.busy) { el.dataset.busy = '1'; setTimeout(() => delete el.dataset.busy, 900); f(el, lastPt || centerOf(el)); } return; }
     if (key === 'pop') { const p = centerOf(el); burst(p.x, p.y, 16, false); SFX.pop(); const g = el.parentNode; if (g) g.remove(); return; }
-    if (key.startsWith('stk:')) {
-      const id = key.slice(4); restart(el, 'wiggle'); SFX.sparkle();
-      Speech.say(LOCATIONS[id].name);
-      return;
-    }
     if (key.startsWith('cnt')) return onCount(Number(key.slice(3)));
     if (key.startsWith('c')) return onChoice(Number(key.slice(1)));
   }
 
+  const kit = { D, A, stage, settings, progress, saveProgress, store, wait, rnd, pick, pickN, shuffle, SFX, Speech, hit, place, item, lg, banner, pill, candy, oneLine, langLines, T, INK, FONT, LOC_COLOR, BG_EDGE, BACKGROUNDS, MAP_SPOTS,
+    newScene, alive, homeBtn, guideSvg, burst, restart, anim, svgEl, centerOf, setProgress, bumpJar, flyStar, act, balloonParty, mapScreen, timeIsUp: () => timeIsUp(), bedtimeScreen: () => bedtimeScreen(), sil, clampLevel, showPointer,
+    setTap: f => { tapCtl = f; }, setDrag: f => { dragCtl = f; } };
+  const Stickers = window.MW_STICKERS(kit);
+  const Puzzles = kit.Puzzles = window.MW_PUZZLES(Object.assign(kit, { Stickers }));
+
   /* expose a tiny API for testing */
-  window.MW = { ask: askQuestion, mapScreen, playLocation, stickerScreen, titleScreen, settings, progress, ROUNDS, Speech, state: () => cur };
+  window.MW = { ask: askQuestion, mapScreen, playLocation, titleScreen, Stickers, Puzzles, finishLocation, levelOf, settings, progress, ROUNDS, Speech, state: () => cur };
   titleScreen();
 })();
 

@@ -5,9 +5,9 @@
   const na = g => (g === 'f' ? 'na' : 'no');
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const NUM = {
-    en: ['zero', 'one', 'two', 'three', 'four', 'five'],
-    m: ['zero', 'um', 'dois', 'três', 'quatro', 'cinco'],
-    f: ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco'],
+    en: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'],
+    m: ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'],
+    f: ['zero', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'],
   };
 
   const COLORS = {
@@ -63,7 +63,11 @@
     where: { id: 'map.where', en: 'Where do you want to go?', pt: 'Aonde você quer ir?' },
     stickers: { id: 'book.look', en: 'Look at all your stickers!', pt: 'Olha todas as suas figurinhas!' },
     bedtime: { id: 'bedtime', en: 'Time for a rest, Mari. Bye bye!', pt: 'Hora de descansar, Mari. Tchau tchau!' },
-    count: [1, 2, 3, 4, 5].map(n => ({ id: 'count.' + n, en: cap(NUM.en[n]) + '!', pt: cap(NUM.m[n]) + '!' })),
+    next: { id: 'q.next', en: 'What comes next?', pt: 'O que vem depois?' },
+    missing: { id: 'q.missing', en: 'Which letter is missing?', pt: 'Que letra está faltando?' },
+    pickSticker: { id: 'sticker.pick', en: 'Pick a sticker!', pt: 'Escolha uma figurinha!' },
+    playStickers: { id: 'sticker.play', en: "Let's play with your stickers!", pt: 'Vamos brincar com as suas figurinhas!' },
+    count: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ id: 'count.' + n, en: cap(NUM.en[n]) + '!', pt: cap(NUM.m[n]) + '!' })),
   };
 
   const LOCATIONS = {
@@ -88,6 +92,7 @@
       ],
       prompts: {
         find: it => ({ id: `house.find.${it.id}`, en: `Can you find the ${it.en}?`, pt: `Você acha ${art(it.g)} ${it.pt}?` }),
+        and: it => ({ id: `house.and.${it.id}`, en: `And the ${it.en}!`, pt: `E ${art(it.g)} ${it.pt}!` }),
         color: (it, c) => ({ id: `house.color.${it.id}.${c}`, en: `Tap the ${COLORS[c].en} ${it.en}!`, pt: `Toque ${na(it.g)} ${it.pt} ${COLORS[c].pt[it.g]}!` }),
         use: it => ({ id: `house.use.${it.id}`, en: it.use.en, pt: it.use.pt }),
       },
@@ -114,6 +119,7 @@
       ],
       prompts: {
         find: it => ({ id: `farm.find.${it.id}`, en: `Where is the ${it.en}?`, pt: `Cadê ${art(it.g)} ${it.pt}?` }),
+        and: it => ({ id: `farm.and.${it.id}`, en: `And the ${it.en}!`, pt: `E ${art(it.g)} ${it.pt}!` }),
         sound: it => ({ id: `farm.sound.${it.id}`, en: `Who says ${it.sound.en}?`, pt: `Quem faz ${it.sound.pt}?` }),
         animal: it => ({ id: `farm.says.${it.id}`, en: cap(it.sound.en) + '!', pt: cap(it.sound.pt) + '!' }),
       },
@@ -123,8 +129,10 @@
       id: 'market', name: { en: 'Corner Market', pt: 'Mercadinho' }, to: { en: "Let's go to the market!", pt: 'Vamos para o mercadinho!' },
       guides: ['daddy'], sticker: { art: 'apple' },
       greet: [{ id: 'market.greet', en: "Hi Mari! It's Daddy!", pt: 'Oi Mari! É o papai!' }],
-      setup: [{ id: 'market.setup', en: "Let's go shopping for a yummy fruit salad!", pt: 'Vamos fazer compras para uma salada de frutas gostosa!' }],
-      end: [{ id: 'market.end', en: 'Our basket is full! Yummy fruit salad! Thank you, Mari!', pt: 'A cesta está cheia! Que salada de frutas gostosa! Obrigado, Mari!' }],
+      setup: [{ id: 'market.setup', en: "Let's go shopping and play with numbers! Can you help me count the fruit?", pt: 'Vamos fazer compras e brincar com os números! Você me ajuda a contar as frutas?' }],
+      end: [{ id: 'market.end', en: 'We counted all the fruit! You know your numbers! Thank you, Mari!', pt: 'Contamos todas as frutas! Você sabe os números! Obrigado, Mari!' }],
+      digits: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      digitName: n => ({ id: 'number.' + n, en: `number ${NUM.en[n]}`, pt: `número ${NUM.m[n]}`, g: 'm' }),
       items: [
         { id: 'apple', en: 'apple', enPl: 'apples', pt: 'maçã', ptPl: 'maçãs', g: 'f' },
         { id: 'banana', en: 'banana', enPl: 'bananas', pt: 'banana', ptPl: 'bananas', g: 'f' },
@@ -134,7 +142,8 @@
         { id: 'watermelon', en: 'watermelon', enPl: 'watermelons', pt: 'melancia', ptPl: 'melancias', g: 'f' },
       ],
       prompts: {
-        find: it => ({ id: `market.find.${it.id}`, en: `Can you tap the ${it.en}?`, pt: `Toque ${na(it.g)} ${it.pt}!` }),
+        find: n => ({ id: `market.find.${n}`, en: `Find the number ${NUM.en[n]}!`, pt: `Ache o número ${NUM.m[n]}!` }),
+        howMany: it => ({ id: `market.howmany.${it.id}`, en: `How many ${it.enPl} are there?`, pt: `${it.g === 'f' ? 'Quantas' : 'Quantos'} ${it.ptPl} tem aqui?` }),
         count: (it, n) => ({ id: `market.count.${it.id}.${n}`, en: `Which basket has ${NUM.en[n]} ${n === 1 ? it.en : it.enPl}?`, pt: `Qual cestinha tem ${NUM[it.g][n]} ${n === 1 ? it.pt : it.ptPl}?` }),
         countHint: (it, n) => ({ id: `market.has.${it.id}.${n}`, en: `That one has ${NUM.en[n]}!`, pt: `Essa tem ${NUM[it.g][n]}!` }),
         along: it => ({ id: `market.along.${it.id}`, en: `Let's count the ${it.enPl}! Tap each one.`, pt: `Vamos contar ${it.g === 'f' ? 'as' : 'os'} ${it.ptPl}! Toque em cada ${it.g === 'f' ? 'uma' : 'um'}.` }),
@@ -154,6 +163,7 @@
       letterName: L => ({ en: `letter ${L}`, pt: `letra ${L}`, g: 'f' }),
       prompts: {
         find: L => ({ id: `library.find.${L}`, en: `Find the letter ${L}!`, pt: `Encontre a letra ${L}!` }),
+        and: L => ({ id: `library.and.${L}`, en: `And the letter ${L}!`, pt: `E a letra ${L}!` }),
         name: L => ({ id: `library.name.${L}`, en: `Find the ${L} for Mari!`, pt: `Ache o ${L} de Mari!` }),
       },
     },
@@ -173,6 +183,7 @@
       },
       prompts: {
         color: c => ({ id: `park.color.${c}`, en: `Pop the ${COLORS[c].en} balloon!`, pt: `Estoure o balão ${COLORS[c].pt.m}!` }),
+        and: c => ({ id: `park.and.${c}`, en: `And the ${COLORS[c].en} one!`, pt: `E o ${COLORS[c].pt.m}!` }),
         size: s => ({ id: `park.size.${s}`, en: `Find the ${s} ball!`, pt: s === 'big' ? 'Ache a bola grande!' : 'Ache a bola pequena!' }),
       },
     },
@@ -194,6 +205,7 @@
       },
       prompts: {
         color: c => ({ id: `lake.color.${c}`, en: `Catch the ${COLORS[c].en} fish!`, pt: `Pegue o peixe ${COLORS[c].pt.m}!` }),
+        and: c => ({ id: `lake.and.${c}`, en: `And the ${COLORS[c].en} one!`, pt: `E o ${COLORS[c].pt.m}!` }),
         size: s => ({ id: `lake.size.${s}`, en: `Catch the ${s} fish!`, pt: s === 'big' ? 'Pegue o peixe grande!' : 'Pegue o peixe pequeno!' }),
         count: (it, n) => ({ id: `lake.count.${n}`, en: `Which bucket has ${NUM.en[n]} fish?`, pt: `Qual baldinho tem ${NUM.m[n]} ${n === 1 ? 'peixe' : 'peixes'}?` }),
         countHint: (it, n) => ({ id: `lake.has.${n}`, en: `That one has ${NUM.en[n]}!`, pt: `Esse tem ${NUM.m[n]}!` }),
@@ -252,8 +264,17 @@
       ],
       prompts: {
         shape: it => ({ id: `garden.shape.${it.id}`, en: `Find the ${it.en}!`, pt: `Ache ${art(it.g)} ${it.pt}!` }),
+        and: it => ({ id: `garden.and.${it.id}`, en: `And the ${it.en}!`, pt: `E ${art(it.g)} ${it.pt}!` }),
         bug: it => ({ id: `garden.bug.${it.id}`, en: `Where is the ${it.en}?`, pt: `Cadê ${art(it.g)} ${it.pt}?` }),
       },
+    },
+
+    /* picture puzzles: nothing here needs sound or reading (see puzzles.js) */
+    tent: {
+      id: 'tent', puzzles: true, name: { en: "Maxi's Puzzle Tent", pt: 'Tenda do Maxi' }, to: { en: "Let's play puzzles with Maxi!", pt: 'Vamos brincar de quebra-cabeça com o Maxi!' },
+      guides: ['maxi'], sticker: { art: 'star' },
+      greet: [{ id: 'tent.greet', en: 'Hi Mari! Pick a puzzle!', pt: 'Oi Mari! Escolha um jogo!' }],
+      setup: [], end: [{ id: 'tent.end', en: 'You solved it! High five!', pt: 'Você conseguiu! Toca aqui!' }], prompts: {},
     },
   };
 

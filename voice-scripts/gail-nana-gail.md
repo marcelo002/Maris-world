@@ -1,6 +1,6 @@
 # Nana Gail's lines for Mari's World
 
-73 lines. Start with the Story and Cheers sections; they are heard most often.
+101 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Story Tree Library (Biblioteca da Árvore)
 
@@ -53,6 +53,44 @@
 | 24 | `gail/library.find.X` | Find the letter X! | Encontre a letra X! |
 | 25 | `gail/library.find.Y` | Find the letter Y! | Encontre a letra Y! |
 | 26 | `gail/library.find.Z` | Find the letter Z! | Encontre a letra Z! |
+
+### Find two letters (second one)
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `gail/library.and.A` | And the letter A! | E a letra A! |
+| 2 | `gail/library.and.B` | And the letter B! | E a letra B! |
+| 3 | `gail/library.and.C` | And the letter C! | E a letra C! |
+| 4 | `gail/library.and.D` | And the letter D! | E a letra D! |
+| 5 | `gail/library.and.E` | And the letter E! | E a letra E! |
+| 6 | `gail/library.and.F` | And the letter F! | E a letra F! |
+| 7 | `gail/library.and.G` | And the letter G! | E a letra G! |
+| 8 | `gail/library.and.H` | And the letter H! | E a letra H! |
+| 9 | `gail/library.and.I` | And the letter I! | E a letra I! |
+| 10 | `gail/library.and.J` | And the letter J! | E a letra J! |
+| 11 | `gail/library.and.K` | And the letter K! | E a letra K! |
+| 12 | `gail/library.and.L` | And the letter L! | E a letra L! |
+| 13 | `gail/library.and.M` | And the letter M! | E a letra M! |
+| 14 | `gail/library.and.N` | And the letter N! | E a letra N! |
+| 15 | `gail/library.and.O` | And the letter O! | E a letra O! |
+| 16 | `gail/library.and.P` | And the letter P! | E a letra P! |
+| 17 | `gail/library.and.Q` | And the letter Q! | E a letra Q! |
+| 18 | `gail/library.and.R` | And the letter R! | E a letra R! |
+| 19 | `gail/library.and.S` | And the letter S! | E a letra S! |
+| 20 | `gail/library.and.T` | And the letter T! | E a letra T! |
+| 21 | `gail/library.and.U` | And the letter U! | E a letra U! |
+| 22 | `gail/library.and.V` | And the letter V! | E a letra V! |
+| 23 | `gail/library.and.W` | And the letter W! | E a letra W! |
+| 24 | `gail/library.and.X` | And the letter X! | E a letra X! |
+| 25 | `gail/library.and.Y` | And the letter Y! | E a letra Y! |
+| 26 | `gail/library.and.Z` | And the letter Z! | E a letra Z! |
+
+### Letter puzzles
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `gail/q.next` | What comes next? | O que vem depois? |
+| 2 | `gail/q.missing` | Which letter is missing? | Que letra está faltando? |
 
 ### When Mari taps another letter
 

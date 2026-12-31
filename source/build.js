@@ -13,6 +13,8 @@ const fill = (extraHead, extraBody) => tpl
   .replace('/*DATA*/', () => CLIPS_JS + '\n' + src('data.js'))
   .replace('/*ART*/', () => src('art.js'))
   .replace('/*WORLD*/', () => src('world.js'))
+  .replace('/*STICKERS*/', () => src('stickers.js'))
+  .replace('/*PUZZLES*/', () => src('puzzles.js'))
   .replace('/*GAME*/', () => src('game.js'))
   .replace('<!--MANIFEST-->', () => extraHead)
   .replace('<!--SW-->', () => extraBody);
