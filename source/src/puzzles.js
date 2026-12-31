@@ -1,4 +1,5 @@
-/* Mari's World: Maxi's Puzzle Tent. Six picture games that work with the sound all the way down.
+/* Mari's World: Maxi's Puzzle Tent. Six picture games that work with the sound all the way down,
+   plus a second page of eight hand-eye games (handeye.js).
    No question is ever spoken: a little hand shows what to do, at the start and whenever she pauses.
    Each game has its own level (1 to 5) that goes up when she plays a clean game. */
 (function (G) {
@@ -27,11 +28,14 @@
     function hand(s) {
       const d = s.demo && s.demo(); if (!d || !live(s)) return;
       const old = stage.querySelector('.demo'); if (old) old.remove();
-      const [a, b] = d;
+      const a = d[0], b = d[d.length - 1] !== a && d[d.length - 1];
       const g = svgEl(`<g class="demo" transform="translate(${a[0]} ${a[1]})"><g class="hd" style="opacity:0"><circle class="tapring" r="44" fill="#fff" opacity=".55"/><path d="M-12 4 Q-14 -8 -4 -10 Q6 -10 8 2 L12 34 Q24 26 34 32 Q46 34 48 44 Q60 46 60 60 L58 86 Q54 112 26 112 Q2 112 -10 92 L-34 62 Q-42 48 -28 44 Q-18 44 -6 56Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g></g>`);
       const hd = g.querySelector('.hd'), dx = b ? b[0] - a[0] : 0, dy = b ? b[1] - a[1] : 0;
       const T = (x, y, k = 1) => `translate(${x}px, ${y}px) scale(${k})`;
-      const an = b
+      const go = d.slice(1, -1).map((p, i) => ({ transform: T(p[0] - a[0], p[1] - a[1], 0.88), opacity: 1, offset: 0.2 + (0.6 * (i + 1)) / (d.length - 1) }));
+      const an = d.length > 2 /* along a path */
+        ? hd.animate([{ transform: T(30, 40), opacity: 0 }, { transform: T(0, 0), opacity: 1, offset: 0.12 }, { transform: T(0, 0, 0.88), opacity: 1, offset: 0.2 }, ...go, { transform: T(dx, dy, 0.88), opacity: 1, offset: 0.8 }, { transform: T(dx, dy), opacity: 1, offset: 0.88 }, { transform: T(dx + 30, dy + 40), opacity: 0 }], { duration: Math.min(6000, 1500 + d.length * 190), iterations: 2 })
+        : b
         ? hd.animate([{ transform: T(30, 40), opacity: 0 }, { transform: T(0, 0), opacity: 1, offset: 0.15 }, { transform: T(0, 0, 0.88), opacity: 1, offset: 0.25 }, { transform: T(dx, dy, 0.88), opacity: 1, offset: 0.75 }, { transform: T(dx, dy), opacity: 1, offset: 0.85 }, { transform: T(dx + 30, dy + 40), opacity: 0 }], { duration: 2300, iterations: 2, easing: 'ease-in-out' })
         : hd.animate([{ transform: T(40, 50), opacity: 0 }, { transform: T(0, 0), opacity: 1, offset: 0.3 }, { transform: T(0, 0, 0.8), opacity: 1, offset: 0.5 }, { transform: T(0, 0), opacity: 1, offset: 0.7 }, { transform: T(40, 50), opacity: 0 }], { duration: 1500, iterations: 2 });
       an.onfinish = () => g.remove();
@@ -49,7 +53,7 @@
       round(s);
     }
     function round(s) {
-      s.locked = false; s.miss = 0; s.tap = null; s.demo = null; h.setDrag(null);
+      s.locked = false; s.miss = 0; s.allow = 0; s.demoAt = 0; s.tap = null; s.demo = null; h.setDrag(null);
       stage.querySelector('#pz').innerHTML = '';
       GAMES[s.gid].build(s, stage.querySelector('#pz'));
       SFX.whoosh();
@@ -289,16 +293,26 @@
     const tub = c => `<path d="M-128 -40 L128 -40 L104 92 Q0 108 -104 92Z" fill="${c}" stroke="${A.darken(c, 0.62)}" stroke-width="5"/><path d="M-104 92 Q0 108 104 92 L108 70 Q0 86 -108 70Z" fill="#000" opacity=".1"/><rect x="-138" y="-56" width="276" height="28" rx="13" fill="${c}" stroke="${A.darken(c, 0.62)}" stroke-width="5"/><rect x="-126" y="-51" width="252" height="8" rx="4" fill="#fff" opacity=".4"/>`;
     const restartPile = el => { SFX.pop(); anim(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.06, .92)' }, { transform: 'scale(1)' }], { duration: 300 }, '50% 100%'); };
 
-    /* ---------- pick a game: six big pictures ---------- */
-    function menu(hello) {
+    /* page two: the hand-eye games play by the same rules */
+    const PAGES = [Object.keys(GAMES)];
+    Object.assign(GAMES, G.MW_HANDEYE({ ...h, h, at, art, still, card, row, live, touch, miss, solved, CX }));
+    PAGES.push(Object.keys(GAMES).filter(id => !PAGES[0].includes(id)));
+
+    /* ---------- pick a game: big pictures on two pages ---------- */
+    const TABS = [() => at(0, 4, 0.42, art('puzzle')), () => at(0, 0, 0.42, art('ball', '#E8453C')) + `<path d="M-44 -16 Q-36 -44 -10 -48 M44 16 Q36 44 10 48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`];
+    function menu(hello, page) {
       if (h.timeIsUp()) return h.bedtimeScreen();
       clearTimeout(idle);
-      const ids = Object.keys(GAMES), cols = ['#F25F8B', '#4CB944', '#9B5DE5', '#F58A2A', '#3A7BE0', '#E0A21B'];
+            /* it opens where she left off; the first time after they arrive, on the new games */
+      const pg = page !== undefined ? page : progress.tentPage !== undefined ? progress.tentPage : 1;
+      progress.tentPage = pg; saveProgress();
+      const ids = PAGES[pg], cols = ['#F25F8B', '#4CB944', '#9B5DE5', '#F58A2A', '#3A7BE0', '#E0A21B'];
       newScene(`${h.BACKGROUNDS.tent()}${guideSvg('maxi', 135, 975, 0.95, false)}
-        ${ids.map((id, i) => at(CX + ((i % 3) - 1) * 330 + 20, 345 + Math.floor(i / 3) * 350, 1.3, `<g class="it pop-in" data-tap="x:play:${id}" style="animation-delay:${i * 0.07}s">${hit(125)}${card(232, 236)}<rect x="-104" y="-106" width="208" height="164" rx="20" fill="${cols[i]}" opacity=".2"/>${at(0, -24, 1, GAMES[id].icon())}
+        ${ids.map((id, i) => at(ids.length > 6 ? 445 + (i % 4) * 262 : CX + ((i % 3) - 1) * 330 + 20, 300 + Math.floor(i / (ids.length > 6 ? 4 : 3)) * 330, ids.length > 6 ? 1.06 : 1.25, `<g class="it pop-in" data-tap="x:play:${id}" style="animation-delay:${i * 0.07}s">${hit(125)}${card(232, 236)}<rect x="-104" y="-106" width="208" height="164" rx="20" fill="${cols[i % 6]}" opacity=".2"/>${at(0, -24, 1, GAMES[id].icon())}
           ${Array.from({ length: TOP }, (_, k) => at((k - 2) * 37, 88, 0.17, k < raw(id) ? art('star', '#F7C928') : `<g opacity=".25">${art('star', '#9aa0b4')}</g>`)).join('')}</g>`)).join('')}
+        ${TABS.map((t, i) => at(CX + 20 + (i ? 85 : -85), 900, i === pg ? 1 : 0.86, `<g class="it${i === pg ? '' : ' pulse'}" data-tap="x:page:${i}">${hit(80)}${i === pg ? '<circle r="74" fill="#fff"/>' : ''}${h.candy(62, ['#5C6BC0', '#4CB944'][i], t())}</g>`)).join('')}
         ${homeBtn()}`, h.BG_EDGE.tent);
-      h.setTap((k, el) => { SFX.pop(); restart(el, 'yay'); const t = k.slice(5); setTimeout(() => { if (stage.contains(el)) play(t); }, 180); });
+      h.setTap((k, el) => { if (k.startsWith('page:')) { if (+k.slice(5) === pg) return restart(el, 'yay'); SFX.whoosh(); return menu(false, +k.slice(5)); } SFX.pop(); restart(el, 'yay'); const t = k.slice(5); setTimeout(() => { if (stage.contains(el)) play(t); }, 180); });
       act('waving', 2400);
       if (hello) Speech.say(LOCATIONS.tent.greet, 'maxi');
     }
