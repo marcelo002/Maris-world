@@ -1,6 +1,6 @@
 # Daddy's lines for Mari's World
 
-216 lines. Start with the Story and Cheers sections; they are heard most often.
+220 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Corner Market (Mercadinho)
 
@@ -25,6 +25,12 @@
 | 7 | `daddy/market.find.7` | Find the number seven! | Ache o número sete! |
 | 8 | `daddy/market.find.8` | Find the number eight! | Ache o número oito! |
 | 9 | `daddy/market.find.9` | Find the number nine! | Ache o número nove! |
+
+### What comes next?
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `daddy/q.next` | What comes next? | O que vem depois? |
 
 ### How many?
 
@@ -267,13 +273,16 @@ These are spoken on the title screen, the map and the sticker book. Either paren
 | 1 | `daddy/title.welcome` | Welcome to Mari's World! | Bem-vinda ao Mundo da Mari! |
 | 2 | `daddy/map.where` | Where do you want to go? | Aonde você quer ir? |
 | 3 | `daddy/book.look` | Look at all your stickers! | Olha todas as suas figurinhas! |
-| 4 | `daddy/bedtime` | Time for a rest, Mari. Bye bye! | Hora de descansar, Mari. Tchau tchau! |
-| 5 | `daddy/map.go.house` | Let's go home! | Vamos para casa! |
-| 6 | `daddy/map.go.farm` | Let's go to the farm! | Vamos para a fazenda! |
-| 7 | `daddy/map.go.market` | Let's go to the market! | Vamos para o mercadinho! |
-| 8 | `daddy/map.go.library` | Let's go to the library! | Vamos para a biblioteca! |
-| 9 | `daddy/map.go.park` | Let's go to the park! | Vamos para o parque! |
-| 10 | `daddy/map.go.lake` | Let's go fishing with Grandpa! | Vamos pescar com o vovô! |
-| 11 | `daddy/map.go.beach` | Let's go to the beach! | Vamos para a praia! |
-| 12 | `daddy/map.go.garden` | Let's go to Nana Spera's garden! | Vamos para o jardim da Nana Spera! |
+| 4 | `daddy/sticker.pick` | Pick a sticker! | Escolha uma figurinha! |
+| 5 | `daddy/sticker.play` | Let's play with your stickers! | Vamos brincar com as suas figurinhas! |
+| 6 | `daddy/bedtime` | Time for a rest, Mari. Bye bye! | Hora de descansar, Mari. Tchau tchau! |
+| 7 | `daddy/map.go.house` | Let's go home! | Vamos para casa! |
+| 8 | `daddy/map.go.farm` | Let's go to the farm! | Vamos para a fazenda! |
+| 9 | `daddy/map.go.market` | Let's go to the market! | Vamos para o mercadinho! |
+| 10 | `daddy/map.go.library` | Let's go to the library! | Vamos para a biblioteca! |
+| 11 | `daddy/map.go.park` | Let's go to the park! | Vamos para o parque! |
+| 12 | `daddy/map.go.lake` | Let's go fishing with Grandpa! | Vamos pescar com o vovô! |
+| 13 | `daddy/map.go.beach` | Let's go to the beach! | Vamos para a praia! |
+| 14 | `daddy/map.go.garden` | Let's go to Nana Spera's garden! | Vamos para o jardim da Nana Spera! |
+| 15 | `daddy/map.go.tent` | Let's play puzzles with Maxi! | Vamos brincar de quebra-cabeça com o Maxi! |
 

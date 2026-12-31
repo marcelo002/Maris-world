@@ -1,6 +1,6 @@
 # Nana Spera's lines for Mari's World
 
-33 lines. Start with the Story and Cheers sections; they are heard most often.
+42 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Nana Spera's Garden (Jardim da Nana Spera)
 
@@ -30,6 +30,20 @@
 | 2 | `spera/garden.bug.ladybug` | Where is the ladybug? | Cadê a joaninha? |
 | 3 | `spera/garden.bug.bee` | Where is the bee? | Cadê a abelha? |
 | 4 | `spera/garden.bug.snail` | Where is the snail? | Cadê o caracol? |
+
+### Find two things (second one)
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `spera/garden.and.circle` | And the circle! | E o círculo! |
+| 2 | `spera/garden.and.square` | And the square! | E o quadrado! |
+| 3 | `spera/garden.and.triangle` | And the triangle! | E o triângulo! |
+| 4 | `spera/garden.and.star` | And the star! | E a estrela! |
+| 5 | `spera/garden.and.heart` | And the heart! | E o coração! |
+| 6 | `spera/garden.and.butterfly` | And the butterfly! | E a borboleta! |
+| 7 | `spera/garden.and.ladybug` | And the ladybug! | E a joaninha! |
+| 8 | `spera/garden.and.bee` | And the bee! | E a abelha! |
+| 9 | `spera/garden.and.snail` | And the snail! | E o caracol! |
 
 ### When Mari taps another one
 

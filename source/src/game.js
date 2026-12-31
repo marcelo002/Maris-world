@@ -18,7 +18,7 @@
     get(k, d) { try { const v = JSON.parse(localStorage.getItem('mw_' + k)); return v == null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('mw_' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
   };
-  const settings = Object.assign({ lang: 'both', limit: 0, rate: 0.9 }, store.get('settings', {}));
+  const settings = Object.assign({ lang: 'both', limit: 0, rate: 0.9, quiet: false, hard: 'auto' }, store.get('settings', {}));
   const progress = Object.assign({ stickers: {}, level: {}, visits: {} }, store.get('progress', {}));
   const saveSettings = () => store.set('settings', settings);
   const saveProgress = () => store.set('progress', progress);
@@ -32,7 +32,7 @@
     } catch (e) { actx = null; }
   }
   function tone(f1, f2, dur, type = 'sine', vol = 0.2, delay = 0) {
-    if (!actx) return;
+    if (!actx || settings.quiet) return;
     const t = actx.currentTime + delay, o = actx.createOscillator(), g = actx.createGain();
     o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -131,6 +131,8 @@
       if (!Array.isArray(lines)) lines = [lines];
       const tok = ++token;
       if (syn) syn.cancel();
+      /* sound off: nothing is spoken, just a short beat so the pictures can be seen */
+      if (settings.quiet) { setTalking(null); await wait(Math.min(1100, 350 + lines.length * 250)); return tok === token; }
       await wait(70);
       for (const L of lines) {
         if (tok !== token) return false;
@@ -200,6 +202,7 @@
     tapPlace: { en: 'Tap a place to play!', pt: 'Toque em um lugar para brincar!' },
     world: { en: "Mari's World", pt: 'Mundo da Mari' },
     play: { en: 'Tap to play', pt: 'Toque para jogar' },
+    scenes: { en: 'Pick a picture', pt: 'Escolha um cenário' },
     book: { en: 'Sticker Book', pt: 'Livro de Figurinhas' },
     earned: { en: 'Sticker earned!', pt: 'Você ganhou uma figurinha!' },
     notYet: { en: 'Not yet', pt: 'Ainda não' },
@@ -329,6 +332,7 @@
   function showLabel(k) { const l = stage.querySelector(`.lbl[data-k="${k}"]`); if (l) l.classList.add('on'); }
 
   /* ---------- scene chrome ---------- */
+  const muteBtn = () => `<g class="it" data-tap="mute">${hit(62)}${candy(38, settings.quiet ? '#9aa0b4' : '#3A7BE0', settings.quiet ? speakerIcon.replace(/<path d="M15[^>]*>/, '') + '<path d="M10 -10 L24 8 M24 -10 L10 8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' : speakerIcon)}</g>`;
   const homeBtn = () => place(84, 80, 1, hit(70) + candy(50, '#F25F8B', `<path d="M-24 2 L0 -22 L24 2 L24 24 L-24 24Z" fill="#fff"/><rect x="-7" y="8" width="14" height="16" rx="3" fill="#F25F8B"/>`), 'data-tap="home"');
   const fun = (x, y, s, inner) => place(x, y, s, hit(90) + item(inner), 'data-tap="fun"');
   const sunAt = (x, y, s) => `<circle cx="${x}" cy="${y}" r="${230 * s}" fill="url(#sunglow)"/>` + fun(x, y, s, A.sun());
@@ -372,19 +376,23 @@
     garden: () => SCENES.garden(),
     lake: () => SCENES.lake(),
     beach: () => SCENES.beach(),
+    tent: () => SCENES.tent(),
+    space: () => SCENES.space(),
   };
 
-  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)', lake: 'linear-gradient(#ffd7a8 50%, #a8703f 50%)', beach: 'linear-gradient(#62c4f2 50%, #efd08a 50%)' };
-  const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a', lake: '#2E8BC0', beach: '#E0A21B' };
+  const BG_EDGE = { house: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', farm: 'linear-gradient(#8ecdf0 50%, #6fb54a 50%)', market: 'linear-gradient(#E8453C 50%, #e2c08b 50%)', library: 'linear-gradient(#c99060 50%, #7d4c2a 50%)', park: 'linear-gradient(#5fbdf0 50%, #5eb042 50%)', garden: 'linear-gradient(#78cdf5 50%, #6dbf4c 50%)', lake: 'linear-gradient(#ffd7a8 50%, #a8703f 50%)', beach: 'linear-gradient(#62c4f2 50%, #efd08a 50%)', tent: 'linear-gradient(#6f7fd0 50%, #cf9a63 50%)', space: 'linear-gradient(#1b1f52 50%, #d9d6e8 50%)' };
+  const LOC_COLOR = { house: '#F25F8B', farm: '#E8453C', market: '#3A9AD9', library: '#9B5DE5', park: '#F58A2A', garden: '#3fae4a', lake: '#2E8BC0', beach: '#E0A21B', tent: '#5C6BC0' };
 
   /* ---------- screens ---------- */
+  /* screens with their own taps (data-tap="x:...") or dragging (data-drag="...") set these after newScene */
+  let tapCtl = null, dragCtl = null, drag = null;
   let sceneTok = 0, cur = null, sessionStart = Date.now(), bedtimeShown = false;
   function newScene(html, bg = '#7fd3f0') {
     document.documentElement.style.background = bg; document.body.style.background = bg;
     sceneTok++;
     Speech.stop();
     if (cur && cur.timer) clearTimeout(cur.timer);
-    cur = null;
+    cur = null; tapCtl = null; dragCtl = null; drag = null;
     stage.classList.remove('show'); void stage.getBoundingClientRect();
     stage.innerHTML = DEFS + html + '<g id="fx"></g>' + GRAIN;
     groundShadows(stage);
@@ -417,6 +425,7 @@
     garden: { x: 700, y: 840, art: 'mGarden', s: 0.8, walk: [585, 925], hosts: [[818, 920]] },
     beach: { x: 170, y: 470, art: 'mBeach', s: 0.8, walk: [365, 590], hosts: [[300, 530], [332, 537]] },
     lake: { x: 1225, y: 500, art: 'mDock', s: 0.62, walk: [1075, 600], hosts: [[1100, 545], [1135, 553]] },
+    tent: { x: 700, y: 200, art: 'mTent', s: 0.72, walk: [815, 300], via: [855, 465], hosts: [[806, 262]] },
   };
   const HUB = [700, 650];
   let lastLoc = null, walking = false;
@@ -438,7 +447,8 @@
   function mapScreen(fromTitle) {
     if (timeIsUp()) return bedtimeScreen();
     walking = false;
-    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30, 30, -20][i]));
+    const roads = Object.entries(MAP_SPOTS).filter(([id]) => id !== 'house' && id !== 'tent').map(([id, m], i) => road(HUB[0], HUB[1], m.walk[0], m.walk[1], [40, -40, -50, 50, 30, 30, -20][i]));
+    roads.push(road(862, 462, 805, 300, 20));
     const start = lastLoc ? MAP_SPOTS[lastLoc].walk : MAP_SPOTS.house.walk;
     const tok = newScene(`<rect x="-200" y="-300" width="1800" height="1600" fill="url(#sea)" data-tap="sp:sea"/>
       <g class="waves" pointer-events="none">${Array.from({ length: 16 }, (_, i) => { const x = (i * 211) % 1700 - 150, y = [40, 140, 520, 900, 980, 300, 760][i % 7] + (i % 3) * 30; return `<path d="M${x} ${y} q18 -12 36 0 q18 12 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`; }).join('')}</g>
@@ -452,7 +462,7 @@
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#f3e2b0" stroke-width="32" stroke-linecap="round"/>`).join('')}
       <ellipse cx="${HUB[0]}" cy="${HUB[1]}" rx="70" ry="30" fill="#f3e2b0"/>
       ${roads.map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 22" stroke-linecap="round" opacity=".7"/>`).join('')}
-      ${[[560, 250, 0.26], [860, 250, 0.3], [480, 600, 0.22], [930, 610, 0.24], [1300, 690, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
+      ${[[600, 330, 0.2], [900, 240, 0.26], [480, 600, 0.22], [930, 610, 0.24], [1300, 690, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.roundTree(['#4fae3f', '#5bb553', '#62b84d'][Math.round(t[0]) % 3])}</g>`)).join('')}
       ${[[240, 220, 0.24], [1180, 200, 0.24], [470, 880, 0.22], [930, 900, 0.22]].map(t => at(t[0], t[1], t[2], `<g class="gr">${A.pine()}</g>`)).join('')}
       ${tufts([[230, 620], [560, 420], [880, 680], [470, 890], [940, 895], [600, 700, 0.8], [1150, 380, 0.8], [800, 380, 0.8]], '#4f9e38')}
       ${sp(520, 220, 0.42, 'windmill', A.windmill(), 120, true)}
@@ -466,6 +476,8 @@
       <g transform="translate(${start[0]} ${start[1]})"><g id="walker"><g class="hopper">${guideSvg('mari', 0, 0, 0.42, false)}</g></g></g>
       ${drift(60, 0.5, 70, -15)}${drift(170, 0.35, 95, -60)}
       ${place(1320, 905, 0.85, hit(80) + item(A.stickerBook()), 'data-tap="book"')}
+      ${place(1165, 900, 0.74, hit(85) + item(A.easel()), 'data-tap="decorate"')}
+      <g id="mute" transform="translate(1345 178)">${muteBtn()}</g>
       <g transform="translate(1345 60)"><g class="gear" data-tap="gear">${A.gear()}</g></g>`, 'linear-gradient(#7fd6f4 50%, #3aa9e0 50%)');
     const hosts = () => stage.querySelectorAll('.mhost');
     const timer = setInterval(() => {
@@ -486,6 +498,8 @@
     const from = lastLoc ? MAP_SPOTS[lastLoc].walk : MAP_SPOTS.house.walk, to = MAP_SPOTS[id].walk;
     const pts = [from];
     if ((lastLoc || 'house') !== id) pts.push(HUB);
+    const via = [MAP_SPOTS[lastLoc || 'house'].via, MAP_SPOTS[id].via];
+    if (pts.length > 1) { if (via[0]) pts.splice(1, 0, via[0]); if (via[1]) pts.push(via[1]); }
     pts.push(to);
     let len = 0; const segs = [];
     for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); len += d; }
@@ -500,25 +514,6 @@
     clearInterval(steps); if (hopA) hopA.cancel();
     lastLoc = id;
   }
-  async function stickerScreen() {
-    const ids = Object.keys(LOCATIONS);
-    const tok = newScene(`<defs>${lg('sb', ['#f6efff', '#e9dcff'])}</defs><rect x="-200" y="-300" width="1800" height="1600" fill="url(#sb)"/>
-      <rect x="140" y="150" width="1120" height="800" rx="40" fill="#fff"/><rect x="160" y="170" width="1080" height="760" rx="30" fill="none" stroke="#e3d4fb" stroke-width="5" stroke-dasharray="16 12"/>
-      ${banner(oneLine(T.book), '#9B5DE5', 700, 70, 44)}
-      ${ids.map((id, i) => {
-        const n = progress.stickers[id] || 0, x = 290 + (i % 4) * 274, y = 380 + Math.floor(i / 4) * 330, L = LOCATIONS[id];
-        const art = A[L.sticker.art]();
-        return `<g transform="translate(${x} ${y}) scale(.84)"><g class="it" data-tap="stk:${id}">${hit(140)}
-          <circle r="125" fill="${n ? '#fff6c9' : '#f2f0f5'}" stroke="${n ? '#F7C928' : '#d5cfdc'}" stroke-width="10" stroke-dasharray="${n ? '0' : '18 12'}"/>
-          <g transform="scale(.9)" ${n ? '' : 'opacity=".18" filter="url(#gray)"'}>${art}</g>
-          ${n > 1 ? `<circle cx="92" cy="-92" r="34" fill="#F25F8B" stroke="#fff" stroke-width="5"/><text x="92" y="-80" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" ${FONT}>×${n}</text>` : ''}
-        </g></g>${pill(x, y + 136, n ? langLines(L.name) : [oneLine(T.notYet)], { size: 19, bg: n ? LOC_COLOR[id] : '#ece8f1', fg: n ? '#fff' : '#8a8096', sub: '#ffffffdd' })}`;
-      }).join('')}
-      ${homeBtn()}`, 'linear-gradient(#f6efff 50%, #e9dcff 50%)');
-    Speech.say(SHARED.stickers);
-    return tok;
-  }
-
   function timeIsUp() { return settings.limit > 0 && Date.now() - sessionStart > settings.limit * 60000; }
   function bedtimeScreen() {
     bedtimeShown = true;
@@ -533,11 +528,29 @@
   }
 
   /* ---------- question building ---------- */
-  function levelOf(id) { return Math.min(4, Math.max(2, progress.level[id] || 2)); }
+  /* levels 2 to 6: how many choices, and from 4 up also trickier questions. Grown-ups can hold it down or push it up. */
+  const TOP = 6;
+  const clampLevel = (v, max) => { const m = max || TOP, lo = Math.round(m / 2); return settings.hard === 'easy' ? Math.min(v, lo) : settings.hard === 'hard' ? Math.max(v, m - 1) : v; };
+  const rawLevel = id => Math.min(TOP, Math.max(2, progress.level[id] || 3));
+  const levelOf = id => clampLevel(rawLevel(id));
+  /* pictures for the clue bubble: a dark shape (she still has to work it out) or the real thing */
+  const sil = art => `<g class="sil">${art}</g>`;
+  const splash = hex => `<path d="M-70 -20 Q-90 -70 -40 -64 Q-10 -104 26 -66 Q84 -84 74 -26 Q108 14 62 40 Q50 92 4 66 Q-46 96 -58 44 Q-104 24 -70 -20Z" fill="${hex}" stroke="${darken(hex, 0.7)}" stroke-width="5"/>`;
+  const sizeClue = s => `<circle cx="${s === 'big' ? -22 : -30}" cy="0" r="66" fill="${s === 'big' ? '#F58A2A' : 'none'}" stroke="#b9afc6" stroke-width="6" stroke-dasharray="${s === 'big' ? 0 : '14 10'}"/><circle cx="74" cy="42" r="24" fill="${s === 'big' ? 'none' : '#F58A2A'}" stroke="#b9afc6" stroke-width="6" stroke-dasharray="${s === 'big' ? '9 7' : 0}"/>`;
+  const dots = k => { const rows = k <= 3 ? [k] : k <= 6 ? [Math.ceil(k / 2), Math.floor(k / 2)] : [3, 3, k - 6]; return rows.map((m, r) => Array.from({ length: m }, (_, i) => `<circle cx="${(i - (m - 1) / 2) * 52}" cy="${(r - (rows.length - 1) / 2) * 52}" r="20" fill="#E8453C"/>`).join('')).join(''); };
+  /* "find the cow, and the pig": two or three things to remember at once */
+  function multi(n, pool, mk, first, and) {
+    const all = pickN(pool, Math.min(n, pool.length)), T = all.slice(0, n >= 6 ? 3 : 2);
+    const choices = shuffle(all.map(o => Object.assign(mk(o), { correct: T.includes(o), and: and(o) })));
+    return { kind: 'multi', prompt: first(T[0]), more: T.slice(1).map(and), choices, clue: T.map(o => mk(o).clue) };
+  }
   const colorList = ids => ids.map(c => COLORS[c]);
   const choice = (art, name, correct, extra = {}) => Object.assign({ art, name, correct }, extra);
 
-  function slotPositions(n) {
+  /* top: something is shown above the choices (a sample, a pile, a row), so they sit lower */
+  function slotPositions(n, top) {
+    if (top && n === 4) return [[560, 650], [790, 650], [1020, 650], [1250, 650]];
+    if (n > 4) { const a = Math.ceil(n / 2), y = top ? [560, 800] : [420, 735]; return Array.from({ length: n }, (_, i) => { const r = i < a ? 0 : 1, m = r ? n - a : a; return [910 + ((r ? i - a : i) - (m - 1) / 2) * 290, y[r]]; }); }
     if (n === 2) return [[720, 600], [1110, 600]];
     if (n === 3) return [[600, 610], [900, 610], [1200, 610]];
     return [[720, 420], [1120, 420], [720, 735], [1120, 735]];
@@ -545,67 +558,71 @@
 
   const ROUNDS = {
     house(n) {
-      const L = LOCATIONS.house, items = L.items, out = [];
-      const order = shuffle(['find', 'color', 'use', 'color', 'find']);
-      const used = [];
+      const L = LOCATIONS.house, items = L.items, out = [], used = [];
+      const thing = (o, ok) => choice(A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, ok, { clue: sil(A[o.id]()) });
+      const painted = (it, c, ok) => choice(A[it.id](COLORS[c].hex), { en: `${COLORS[c].en} ${it.en}`, pt: `${it.pt} ${COLORS[c].pt[it.g]}`, g: it.g, id: `${it.id}.${c}` }, ok);
+      const order = shuffle(n >= 4 ? ['two', 'mix', 'use', 'mix', 'two'] : ['find', 'color', 'use', 'color', 'find']);
       for (const t of order) {
-        if (t === 'color') {
+        if (t === 'two') { out.push(multi(n, items, o => thing(o, false), L.prompts.find, L.prompts.and)); continue; }
+        if (t === 'color' || t === 'mix') {
           const it = pick(items.filter(i => i.colorable && !used.includes(i)));
           used.push(it);
-          const cols = pickN(L.colors, n); const target = cols[0];
-          out.push({
-            prompt: L.prompts.color(it, target),
-            choices: shuffle(cols.map(c => choice(A[it.id](COLORS[c].hex), { en: `${COLORS[c].en} ${it.en}`, pt: `${it.pt} ${COLORS[c].pt[it.g]}`, g: it.g, id: `${it.id}.${c}` }, c === target))),
-          });
+          const cols = pickN(L.colors, n), target = cols[0];
+          let choices = cols.map(c => painted(it, c, c === target));
+          if (t === 'mix') {
+            /* the right thing in the wrong colour, and the right colour on the wrong thing */
+            const others = pickN(items.filter(i => i.colorable), 3, [it]), same = Math.ceil((n - 1) / 2);
+            choices = [painted(it, target, true), ...cols.slice(1, 1 + same).map(c => painted(it, c, false)), ...others.slice(0, n - 1 - same).map(o => painted(o, target, false))];
+          }
+          out.push({ prompt: L.prompts.color(it, target), choices: shuffle(choices), clue: [splash(COLORS[target].hex), sil(A[it.id]())] });
         } else {
           const pool = t === 'use' ? items.filter(i => i.use) : items;
           const it = pick(pool.filter(i => !used.includes(i)));
           used.push(it);
-          const others = pickN(items, n - 1, [it]);
           out.push({
-            prompt: t === 'use' ? L.prompts.use(it) : L.prompts.find(it),
-            choices: shuffle([it, ...others].map(o => choice(A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, o === it))),
+            prompt: t === 'use' ? L.prompts.use(it) : L.prompts.find(it), clue: [sil(A[it.id]())],
+            choices: shuffle([it, ...pickN(items, n - 1, [it])].map(o => thing(o, o === it))),
           });
         }
       }
       return out;
     },
     farm(n) {
-      const L = LOCATIONS.farm, out = [];
-      const targets = pickN(L.items, 5);
-      ['find', 'find', 'sound', 'find', 'sound'].forEach((t, i) => {
-        const it = targets[i], others = pickN(L.items, n - 1, [it]);
-        out.push({
-          prompt: t === 'sound' ? L.prompts.sound(it) : L.prompts.find(it),
-          choices: shuffle([it, ...others].map(o => choice(A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, o === it, { says: L.prompts.animal(o) }))),
-        });
+      const L = LOCATIONS.farm, targets = pickN(L.items, 5);
+      const beast = (o, ok) => choice(A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, ok, { says: L.prompts.animal(o), clue: sil(A[o.id]()) });
+      return (n >= 4 ? ['two', 'sound', 'two', 'sound', 'two'] : ['find', 'find', 'sound', 'find', 'sound']).map((t, i) => {
+        if (t === 'two') return multi(n, L.items, o => beast(o, false), L.prompts.find, L.prompts.and);
+        const it = targets[i];
+        return { prompt: t === 'sound' ? L.prompts.sound(it) : L.prompts.find(it), clue: [sil(A[it.id]())], choices: shuffle([it, ...pickN(L.items, n - 1, [it])].map(o => beast(o, o === it))) };
       });
-      return out;
     },
     /* the numbers game: single digits only (1 to 9) */
     market(n) {
       const L = LOCATIONS.market, cols = ['#E8453C', '#3A7BE0', '#4CB944', '#9B5DE5', '#F58A2A', '#F25F8B', '#2EB8A6'];
-      const fr = pickN(L.items, 3), few = Math.min(n, 3);
+      const fr = pickN(L.items, 3), few = Math.min(n, 3), some = Math.min(n, 4);
       const maxQty = n <= 2 ? 5 : n === 3 ? 7 : 9; /* all nine numerals from the start; how many things to count grows with her level */
-      const qty = pickN(L.digits.filter(k => k >= 2 && k <= maxQty), 3);
-      /* 6 and 9 look alike turned around, so they only meet at the top level */
+      const qty = pickN(L.digits.filter(k => k >= (n >= 5 ? 4 : 2) && k <= maxQty), 3);
+      /* 6 and 9 look alike turned around, so they only meet from level 4 */
       const alike = (a, b) => n < 4 && a + b === 15 && a !== b && (a === 6 || a === 9);
       const tags = (T, k, extra = {}) => {
         const nums = [T], cs = shuffle(cols);
         for (const d of shuffle(L.digits)) if (nums.length < k && !nums.includes(d) && !nums.some(x => alike(x, d))) nums.push(d);
         return shuffle(nums).map((d, i) => choice(A.priceTag(d, cs[i]), L.digitName(d), d === T, d === T ? extra : {}));
       };
-      const mkFind = T => ({ prompt: L.prompts.find(T), choices: tags(T, n) });
+      const mkFind = T => ({ prompt: L.prompts.find(T), choices: tags(T, n), clue: [dots(T)] });
       const mkAlong = (it, k) => ({ kind: 'along', item: it, n: k, prompt: L.prompts.along(it) });
-      const mkHowMany = (it, k) => ({ prompt: L.prompts.howMany(it), group: { item: it, n: k }, choices: tags(k, few, { says: L.prompts.alongDone(it, k) }) });
+      const mkHowMany = (it, k) => ({ prompt: L.prompts.howMany(it), group: { item: it, n: k }, choices: tags(k, some, { says: L.prompts.alongDone(it, k) }) });
+      /* three numbers in a row: which one comes next? */
+      const mkNext = () => { const a = 1 + rnd(6); return { prompt: SHARED.next, strip: [a, a + 1, a + 2].map(d => A.priceTag(d, '#9B5DE5')).concat(null), choices: tags(a + 3, some) }; };
       const mkBasket = (it, T) => {
         const nums = [T];
         /* bigger piles must differ by two or more, so she can tell them apart */
         for (const d of shuffle(L.digits.filter(x => x <= maxQty))) if (nums.length < few && nums.every(x => Math.abs(x - d) >= (Math.max(x, d) > 5 ? 2 : 1))) nums.push(d);
-        return { kind: 'count', item: it, prompt: L.prompts.count(it, T), choices: shuffle(nums).map(k => choice(A.basket(it.id, k), null, k === T, { count: k })) };
+        return { kind: 'count', item: it, prompt: L.prompts.count(it, T), clue: [A.priceTag(T, '#3A7BE0')], choices: shuffle(nums).map(k => choice(A.basket(it.id, k), null, k === T, { count: k })) };
       };
       const [d1, d2] = pickN(L.digits, 2);
-      return [mkFind(d1), mkAlong(fr[0], qty[0]), mkFind(d2), mkHowMany(fr[1], qty[1]), mkBasket(fr[2], qty[2])];
+      if (n >= 5) return [mkFind(d1), mkHowMany(fr[0], qty[0]), mkNext(), mkBasket(fr[2], qty[2]), mkNext()];
+      return [mkFind(d1), mkAlong(fr[0], qty[0]), n >= 4 ? mkNext() : mkFind(d2), mkHowMany(fr[1], qty[1]), mkBasket(fr[2], qty[2])];
     },
     library(n) {
       const L = LOCATIONS.library, out = [];
@@ -613,85 +630,90 @@
       const mk = (T, prompt, extra = {}) => {
         const others = pickN(L.letters, n - 1, [T]);
         const cs = shuffle(cols);
-        return Object.assign({ prompt, choices: shuffle([T, ...others]).map((x, i) => choice(A.letter(x, cs[i]), Object.assign({ id: x }, L.letterName(x)), x === T)) }, extra);
+        return Object.assign({ prompt, clue: [A.letter(T, '#8a8096')], choices: shuffle([T, ...others]).map((x, i) => choice(A.letter(x, cs[i]), Object.assign({ id: x }, L.letterName(x)), x === T)) }, extra);
       };
+      const mkTwo = () => { const cs = shuffle(cols); let i = 0; return multi(n, L.letters, x => choice(A.letter(x, cs[i++ % cs.length]), Object.assign({ id: x }, L.letterName(x)), false, { clue: A.letter(x, '#8a8096') }), L.prompts.find, L.prompts.and); };
+      const mkNext = () => { const a = rnd(23), T = L.letters[a + 3]; return mk(T, SHARED.next, { clue: null, strip: [0, 1, 2].map(i => A.letter(L.letters[a + i], '#9B5DE5')).concat(null) }); };
       const nameRound = (progress.visits.library || 1) % 2 === 1;
       if (nameRound) {
-        'MARI'.split('').forEach((T, i) => out.push(mk(T, L.prompts.name(T), i === 0 ? { intro: L.nameIntro } : i === 3 ? { outro: L.nameDone } : {})));
-        out.push(mk(pick(L.letters.filter(x => !'MARI'.includes(x))), L.prompts.find('')));
-        out[4].prompt = L.prompts.find(out[4].choices.find(c => c.correct).name.id);
-      } else {
-        pickN(L.letters, 5).forEach(T => out.push(mk(T, L.prompts.find(T))));
-      }
+        /* from level 4 her name is on the shelf with one letter gone */
+        const name = 'MARI'.split('');
+        (n >= 4 ? shuffle(name) : name).forEach((T, i) => out.push(mk(T, n >= 4 ? SHARED.missing : L.prompts.name(T), Object.assign({}, n >= 4 ? { clue: null, strip: name.map(x => (x === T ? null : A.letter(x, '#F25F8B'))) } : {}, i === 0 ? { intro: L.nameIntro } : i === 3 ? { outro: L.nameDone } : {}))));
+        const T = pick(L.letters.filter(x => !'MARI'.includes(x)));
+        out.push(n >= 4 ? mkTwo() : mk(T, L.prompts.find(T)));
+      } else if (n >= 4) out.push(mkTwo(), mkNext(), mkTwo(), mkNext(), mkTwo());
+      else pickN(L.letters, 5).forEach(T => out.push(mk(T, L.prompts.find(T))));
       return out;
     },
     park(n) {
-      const L = LOCATIONS.park, out = [];
-      ['color', 'size', 'color', 'color', 'size'].forEach(t => {
-        if (t === 'size') {
-          const s = pick(['big', 'little']), c = COLORS[pick(L.colors)].hex;
-          out.push({
-            prompt: L.prompts.size(s), kind: 'size',
-            choices: shuffle(['big', 'little'].map(k => choice(A.ball(c), Object.assign({ id: k }, L.sizes[k]), k === s, { scale: k === 'big' ? 1.45 : 0.6 }))),
-          });
-        } else {
-          const cols = pickN(L.colors, n), target = cols[0];
-          out.push({
-            prompt: L.prompts.color(target),
-            choices: shuffle(cols.map(c => choice(A.balloon(COLORS[c].hex), { en: `${COLORS[c].en} balloon`, pt: `balão ${COLORS[c].pt.m}`, g: 'm', id: `balloon.${c}` }, c === target, { pop: true }))),
-          });
-        }
+      const L = LOCATIONS.park;
+      const bal = (c, ok) => choice(A.balloon(COLORS[c].hex), { en: `${COLORS[c].en} balloon`, pt: `balão ${COLORS[c].pt.m}`, g: 'm', id: `balloon.${c}` }, ok, { pop: true, clue: splash(COLORS[c].hex) });
+      return (n >= 4 ? ['two', 'size', 'two', 'size', 'two'] : ['color', 'size', 'color', 'color', 'size']).map(t => {
+        if (t === 'two') return multi(n, L.colors, c => bal(c, false), L.prompts.color, L.prompts.and);
+        if (t === 'size') return sizeRound(n, L, (s, c) => A.ball(c), {});
+        const cols = pickN(L.colors, n), target = cols[0];
+        return { prompt: L.prompts.color(target), clue: [splash(COLORS[target].hex)], choices: shuffle(cols.map(c => bal(c, c === target))) };
       });
-      return out;
     },
     beach(n) {
-      const L = LOCATIONS.beach, out = [], items = pickN(L.items, 3);
+      const L = LOCATIONS.beach, out = [], items = pickN(L.items, 3), O = L.opposites;
       const nm = o => ({ en: o.en, pt: o.pt, g: o.g, id: o.id });
+      const tint = { starfish: ['#F58A2A', '#9B5DE5', '#F25F8B', '#4CB944'], shell: ['#F7A8C0', '#8fcaf2', '#F7C928', '#9fd36a'], crab: ['#E8453C', '#3A7BE0', '#F58A2A', '#9B5DE5'], pail: ['#3A9AD9', '#E8453C', '#4CB944', '#F7C928'] };
       const mkMatch = it => ({ prompt: L.prompts.match(it), sample: A[it.id](), choices: shuffle([it, ...pickN(L.items, n - 1, [it])].map(o => choice(A[o.id](), nm(o), o === it))) });
-      const mkOpp = pair => { const k = pick(pair), O = L.opposites; return { prompt: L.prompts.opp(k), kind: 'size', choices: shuffle(pair.map(x => choice(A[O[x].art](), Object.assign({ id: x }, O[x]), x === k))) }; };
-      out.push(mkMatch(items[0]), mkOpp(['full', 'empty']), mkMatch(items[1]), mkOpp(['open', 'closed']), mkMatch(items[2]));
+      /* harder: the same thing in other colours too, so she has to look closely */
+      const mkClose = it => {
+        const cs = shuffle(tint[it.id]), more = pickN(L.items, Math.max(0, n - 4), [it]);
+        return { kind: 'close', prompt: L.prompts.match(it), sample: A[it.id](cs[0]), choices: shuffle([...cs.map((c, i) => choice(A[it.id](c), nm(it), i === 0)), ...more.map(o => choice(A[o.id](), nm(o), false))]) };
+      };
+      const mkOpp = pair => { const k = pick(pair), all = n >= 4 ? ['full', 'empty', 'open', 'closed'] : pair; return { prompt: L.prompts.opp(k), kind: 'size', clue: [A[O[k].art]()], choices: shuffle(all.map(x => choice(A[O[x].art](), Object.assign({ id: x }, O[x]), x === k))) }; };
+      const close = pickN(L.items.filter(i => tint[i.id]), 3), m = i => (n >= 4 ? mkClose(close[i]) : mkMatch(items[i]));
+      out.push(m(0), mkOpp(['full', 'empty']), m(1), mkOpp(['open', 'closed']), m(2));
       return out;
     },
     lake(n) {
-      const L = LOCATIONS.lake, out = [], F = L.fish;
+      const L = LOCATIONS.lake, F = L.fish;
       const fishArt = c => `<g class="swimfish">${A.fish(c)}</g>`;
-      const mkColor = () => { const cols = pickN(L.colors, n), target = cols[0]; return { prompt: L.prompts.color(target), choices: shuffle(cols.map(c => choice(fishArt(COLORS[c].hex), { en: `${COLORS[c].en} fish`, pt: `peixe ${COLORS[c].pt.m}`, g: 'm', id: `fish.${c}` }, c === target, { swim: true }))) }; };
-      const mkSize = () => { const s = pick(['big', 'little']), c = COLORS[pick(L.colors)].hex; return { prompt: L.prompts.size(s), kind: 'size', choices: shuffle(['big', 'little'].map(k => choice(fishArt(c), Object.assign({ id: k }, L.sizes[k]), k === s, { swim: true, scale: k === 'big' ? 1.4 : 0.6 }))) }; };
-      const mkCount = () => { const nums = pickN([1, 2, 3, 4, 5].filter(k => k <= (n <= 2 ? 3 : 5)), Math.min(n, 3)), target = nums[0]; return { kind: 'count', item: F, prompt: L.prompts.count(F, target), choices: shuffle(nums.map(k => choice(A.fishBucket(k), null, k === target, { count: k }))) }; };
-      const mkAlong = () => ({ kind: 'along', item: F, n: 2 + rnd(n <= 2 ? 2 : 4), prompt: L.prompts.along(F) });
+      const one = (c, ok) => choice(fishArt(COLORS[c].hex), { en: `${COLORS[c].en} fish`, pt: `peixe ${COLORS[c].pt.m}`, g: 'm', id: `fish.${c}` }, ok, { swim: true, clue: splash(COLORS[c].hex) });
+      const mkColor = () => { if (n >= 4) return multi(n, L.colors, c => one(c, false), L.prompts.color, L.prompts.and); const cols = pickN(L.colors, n), target = cols[0]; return { prompt: L.prompts.color(target), clue: [splash(COLORS[target].hex)], choices: shuffle(cols.map(c => one(c, c === target))) }; };
+      const mkCount = () => { const nums = pickN([1, 2, 3, 4, 5, 6].filter(k => k <= (n <= 2 ? 3 : n === 3 ? 5 : 6)), Math.min(n, 4)), target = nums[0]; return { kind: 'count', item: F, prompt: L.prompts.count(F, target), clue: [A.priceTag(target, '#3A7BE0')], choices: shuffle(nums.map(k => choice(A.fishBucket(k), null, k === target, { count: k }))) }; };
+      const mkAlong = () => ({ kind: 'along', item: F, n: n <= 2 ? 2 + rnd(2) : n === 3 ? 3 + rnd(3) : 5 + rnd(5), prompt: L.prompts.along(F) });
       /* Grandpa asks the fish questions, Mimi does the counting (speakers alternate) */
-      out.push(mkColor(), mkAlong(), mkSize(), mkCount(), mkColor());
-      return out;
+      return [mkColor(), mkAlong(), sizeRound(n, L, (s, c) => fishArt(c), { swim: true }), mkCount(), mkColor()];
     },
     garden(n) {
-      const L = LOCATIONS.garden, out = [];
-      const cols = ['#E8453C', '#3A7BE0', '#4CB944', '#9B5DE5', '#F58A2A', '#F78FB3', '#F7C928'];
-      const sh = pickN(L.shapes, 3), bg = pickN(L.bugs, 2);
-      [['shape', sh[0]], ['bug', bg[0]], ['shape', sh[1]], ['bug', bg[1]], ['shape', sh[2]]].forEach(([t, it]) => {
-        const pool = t === 'shape' ? L.shapes : L.bugs;
-        const cs = shuffle(cols);
-        out.push({
-          prompt: L.prompts[t](it),
-          choices: shuffle([it, ...pickN(pool, n - 1, [it])].map((o, i) => choice(t === 'shape' ? A[o.id](cs[i]) : A[o.id](), { en: o.en, pt: o.pt, g: o.g, id: o.id }, o === it))),
-        });
+      const L = LOCATIONS.garden, cols = ['#E8453C', '#3A7BE0', '#4CB944', '#9B5DE5', '#F58A2A', '#F78FB3', '#F7C928'];
+      const sh = pickN(L.shapes, 3), bg = pickN(L.bugs, 2), all = [...L.shapes, ...L.bugs];
+      const mk = (o, ok) => choice(A[o.id](L.shapes.includes(o) ? pick(cols) : undefined), { en: o.en, pt: o.pt, g: o.g, id: o.id }, ok, { clue: sil(A[o.id]()) });
+      return [['shape', sh[0]], ['bug', bg[0]], ['shape', sh[1]], ['bug', bg[1]], ['shape', sh[2]]].map(([t, it], i) => {
+        if (n >= 4 && i % 2 === 0) return multi(n, all, o => mk(o, false), o => L.prompts[L.shapes.includes(o) ? 'shape' : 'bug'](o), L.prompts.and);
+        const own = t === 'shape' ? L.shapes : L.bugs, near = pickN(own, n - 1, [it]);
+        const others = near.concat(pickN(all, n - 1 - near.length, own));
+        return { prompt: L.prompts[t](it), clue: [sil(A[it.id]())], choices: shuffle([it, ...others].map(o => mk(o, o === it))) };
       });
-      return out;
     },
   };
+  /* big or little: two sizes at first, then three with one in the middle */
+  function sizeRound(n, L, art, extra) {
+    const s = pick(['big', 'little']), c = COLORS[pick(L.colors)].hex;
+    const mk = (k, scale) => choice(art(k, c), k === 'mid' ? null : Object.assign({ id: k }, L.sizes[k]), k === s, Object.assign({ scale }, extra));
+    return { prompt: L.prompts.size(s), kind: 'size', clue: [sizeClue(s)], choices: shuffle(n >= 4 ? [mk('big', 1.15), mk('mid', 0.75), mk('little', 0.45)] : [mk('big', 1.4), mk('little', 0.6)]) };
+  }
 
   /* ---------- playing a location ---------- */
   async function playLocation(id) {
     const L = LOCATIONS[id];
+    if (L.puzzles) { progress.visits[id] = (progress.visits[id] || 0) + 1; saveProgress(); return Puzzles.menu(true); }
     progress.visits[id] = (progress.visits[id] || 0) + 1; saveProgress();
     const guides = L.guides;
     const gHtml = (guides.length === 1 ? guideSvg(guides[0], 190, 965, 1.3, false) + guideSvg('mari', D.GUIDES[guides[0]].look.wheelchair ? 425 : 390, 985, 1.0, false)
       : guideSvg(guides[0], 120, 960, 1.1, false) + guideSvg(guides[1], 280, 980, 1.15, false) + guideSvg('mari', 430, 995, 0.9, false));
-    const tok = newScene(`${BACKGROUNDS[id]()}${gHtml}<g id="choices"></g><g id="labels"></g>${homeBtn()}<g id="prog" transform="translate(1318 92)"></g><g id="qcard"></g>`, BG_EDGE[id]);
+    const tok = newScene(`${BACKGROUNDS[id]()}${gHtml}<g id="choices"></g><g id="labels"></g>${homeBtn()}<g id="prog" transform="translate(1318 92)"></g><g id="clue" transform="translate(240 330)" pointer-events="none"></g><g id="qcard"></g>`, BG_EDGE[id]);
     cur = { id, L, tok, qs: ROUNDS[id](levelOf(id)), i: 0, streak: progress['streak_' + id] || 0 };
     const c = cur;
     setProgress(0, c.qs.length);
     act('waving', 2600, true);
     /* played here before: a fast-forward button skips the hello and goes straight to the first question */
+    if (settings.quiet) { await wait(900); return alive(tok) && skipIntro(c); }
     if (progress.visits[id] > 1) {
       svgEl(`<g id="skip" transform="translate(900 600)"><g class="it pulse" data-tap="skip">${hit(110)}<circle r="96" cy="8" fill="#2a1640" opacity=".18"/><circle r="92" fill="#3A9AD9"/><circle r="92" fill="none" stroke="#24719f" stroke-width="7"/><circle r="74" fill="#55b0e8"/><path d="M-50 -38 L0 0 L-50 38Z M2 -38 L52 0 L2 38Z" fill="#fff" stroke="#24719f" stroke-width="5" stroke-linejoin="round"/></g></g>`, stage);
     }
@@ -740,8 +762,21 @@
     el.appendChild(g);
   }
 
+  /* everything the host asks for: the first thing, then "and the..." for the ones still missing */
+  const askLines = q => { if (q.kind !== 'multi') return [q.prompt]; const left = q.choices.filter(x => x.correct && !x.found); return left.length === 1 + q.more.length ? [q.prompt, ...q.more] : left.map(x => x.and); };
+  const cardText = q => { const ls = askLines(q); return { en: ls.map(l => l.en).join(' '), pt: ls.map(l => l.pt).join(' ') }; };
+  /* the host thinks of what to find: helps when the sound is off, or when she is stuck */
+  function showClue(q) {
+    const g = stage.querySelector('#clue'); if (!g || g.innerHTML) return;
+    if (q.kind === 'along') { showPointer(stage.querySelector('#choices .choice')); return; }
+    if (!q.clue) return;
+    const k = q.clue.length, w = [0, 220, 350, 400][k], sc = [0, 0.8, 0.66, 0.54][k];
+    g.innerHTML = `<g class="it pop-in"><circle cx="-34" cy="168" r="13" fill="#fff"/><circle cx="-14" cy="134" r="20" fill="#fff"/><rect x="${-w / 2}" y="-108" width="${w}" height="216" rx="100" fill="#fff"/><rect x="${-w / 2 + 8}" y="-100" width="${w - 16}" height="200" rx="92" fill="none" stroke="#cdbfe0" stroke-width="5" stroke-dasharray="16 12"/>${q.clue.map((h, i) => `<g transform="translate(${(i - (k - 1) / 2) * (w - 40) / k} 0) scale(${sc})">${h}</g>`).join('')}</g>`;
+  }
+
   async function askQuestion(c) {
     if (!alive(c.tok)) return;
+    const old = stage.querySelector('#clue'); if (old) old.innerHTML = '';
     if (c.i >= c.qs.length) return finishLocation(c);
     const q = c.qs[c.i];
     c.q = q; c.misses = 0; c.locked = false; c.reprompts = 0;
@@ -757,9 +792,14 @@
       stage.querySelector('#labels').innerHTML = '';
       groundShadows(layer);
     } else {
-      const pos = slotPositions(q.choices.length), s = q.choices.length === 4 ? 1.05 : 1.2;
+      const N = q.choices.length, top = !!(q.sample || q.group || q.strip), pos = slotPositions(N, top), s = N <= 3 ? 1.2 : top ? (N === 4 ? 0.9 : 0.78) : N === 4 ? 1.05 : 0.98;
       layer.innerHTML = q.choices.map((ch, k) => `<g transform="translate(${pos[k][0]} ${pos[k][1]}) scale(${s * (ch.scale || 1)})"><g class="it choice pop-in" data-tap="c${k}" style="animation-delay:${k * 0.08}s">${hit(118)}<circle class="glowc" r="120" fill="#fff59d"/>${item(ch.art, !ch.pop && !ch.swim)}</g></g>`).join('');
       if (q.sample) layer.insertAdjacentHTML('afterbegin', `<g transform="translate(910 330)"><g class="pop-in"><circle r="112" fill="#fff" opacity=".85"/><circle r="112" fill="none" stroke="#E0A21B" stroke-width="7" stroke-dasharray="20 12"/><g transform="scale(.72)">${q.sample}</g></g></g>`);
+      if (q.strip) {
+        /* a row with something missing at the end or in the middle */
+        const m = q.strip.length, w = m * 124 + 40;
+        layer.insertAdjacentHTML('afterbegin', `<g transform="translate(900 312)"><g class="pop-in"><rect x="${-w / 2}" y="-84" width="${w}" height="168" rx="36" fill="#fff"/><rect x="${-w / 2}" y="-84" width="${w}" height="168" rx="36" fill="none" stroke="#9B5DE5" stroke-width="7" stroke-dasharray="20 12"/>${q.strip.map((h, i) => `<g transform="translate(${(i - (m - 1) / 2) * 124} 0) scale(.58)">${h || `<rect x="-84" y="-92" width="168" height="184" rx="24" fill="#f4effb" stroke="#9B5DE5" stroke-width="9" stroke-dasharray="22 16"/><text y="48" text-anchor="middle" font-size="130" font-weight="900" fill="#9B5DE5" ${FONT}>?</text>`}</g>`).join('')}</g></g>`);
+      }
       if (q.group) {
         /* a pile to count, in rows of five */
         const G = q.group, rows = G.n > 5 ? [5, G.n - 5] : [G.n], h = rows.length * 104 + 36, w = Math.max(...rows) * 104 + 50;
@@ -767,16 +807,17 @@
         layer.insertAdjacentHTML('afterbegin', `<g transform="translate(900 312)"><g class="pop-in"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="36" fill="#fff"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="36" fill="none" stroke="#3A9AD9" stroke-width="7" stroke-dasharray="20 12"/>${fruit}</g></g>`);
       }
       groundShadows(layer);
-      stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? `<g class="lbl" data-k="${k}">${pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: q.choices.length === 4 ? 24 : 27, pad: 16 })}</g>` : '').join('');
+      stage.querySelector('#labels').innerHTML = q.choices.map((ch, k) => ch.name ? `<g class="lbl" data-k="${k}">${pill(pos[k][0], pos[k][1] + 118 * s * (ch.scale || 1) + 26, langLines(ch.name), { size: N > 4 ? 20 : N === 4 ? 24 : 27, pad: 16 })}</g>` : '').join('');
     }
-    setCard(q.prompt);
+    setCard(cardText(q));
     /* once the items have popped in, drop the class so a later wiggle doesn't replay the pop */
     setTimeout(() => layer.querySelectorAll('.pop-in').forEach(e => e.classList.remove('pop-in')), 900);
     SFX.whoosh();
-    if (q.intro) { setCard(q.intro); if (!(await Speech.say(q.intro, speakerFor(c))) || !alive(c.tok)) return; setCard(q.prompt); }
+    if (q.intro) { setCard(q.intro); if (!(await Speech.say(q.intro, speakerFor(c))) || !alive(c.tok)) return; setCard(cardText(q)); }
     if (c.q !== q) return;
-    await Speech.say(q.prompt, speakerFor(c));
-    scheduleReprompt(c, q);
+    if (settings.quiet) showClue(q);
+    await Speech.say(askLines(q), speakerFor(c));
+    if (c.q === q && alive(c.tok)) scheduleReprompt(c, q);
   }
 
   function scheduleReprompt(c, q) {
@@ -785,7 +826,8 @@
       if (!alive(c.tok) || c.q !== q || c.locked || c.reprompts >= 3) return;
       c.reprompts++;
       stage.querySelectorAll('#choices .choice').forEach(el => restart(el, 'wiggle'));
-      await Speech.say(q.prompt, speakerFor(c));
+      showClue(q);
+      await Speech.say(askLines(q), speakerFor(c));
       scheduleReprompt(c, q);
     }, 8000);
   }
@@ -798,9 +840,21 @@
   async function onChoice(k) {
     const c = cur; if (!c || c.locked) return;
     const q = c.q, ch = q.choices[k], el = choiceEl(k), who = speakerFor(c);
-    if (!ch || !el) return;
+    if (!ch || !el || ch.found) return;
     showLabel(k);
     scheduleReprompt(c, q);
+    if (ch.correct && q.kind === 'multi') {
+      ch.found = true;
+      if (q.choices.some(x => x.correct && !x.found)) {
+        /* found one: it gets a tick, and the host asks for the rest */
+        calm(); el.classList.remove('glow'); const ptr = el.querySelector('.pointer'); if (ptr) ptr.parentNode.remove();
+        restart(el, 'yay'); SFX.ding(); const p = centerOf(el); burst(p.x, p.y, 14, false);
+        el.insertAdjacentHTML('beforeend', `<g transform="translate(78 -78)"><circle r="32" fill="#4CB944" stroke="#fff" stroke-width="6"/><path d="M-14 1 L-4 12 L15 -11" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`);
+        setCard(cardText(q));
+        await Speech.say([GENERIC.thats(ch.name, ch.name.id), ...askLines(q)], who);
+        return;
+      }
+    }
     if (ch.correct) {
       c.locked = true; clearTimeout(c.timer);
       calm();
@@ -824,18 +878,19 @@
       /* no red X and no words to read: the thing shakes its head, the host thinks, then points */
       c.misses++;
       restart(el, 'wiggle'); SFX.soft();
-      const right = q.choices.findIndex(x => x.correct);
+      const right = q.choices.findIndex(x => x.correct && !x.found);
+      showClue(q);
       const lines = [];
       if (ch.says) lines.push(ch.says);
       if (q.kind === 'count') lines.push(c.L.prompts.countHint(q.item, ch.count));
-      else if (q.kind !== 'size') lines.push(GENERIC.thats(ch.name, ch.name.id));
+      else if (q.kind !== 'size' && q.kind !== 'close') lines.push(GENERIC.thats(ch.name, ch.name.id));
       if (c.misses >= 2) {
         const r = choiceEl(right); if (r) { r.classList.add('glow'); showPointer(r); }
         act('pointing', 0);
         lines.push(GENERIC.here);
       } else {
         act('think', 1200);
-        lines.push(GENERIC.tryAgain, q.prompt);
+        lines.push(GENERIC.tryAgain, ...askLines(q));
       }
       await Speech.say(lines, who);
     }
@@ -873,10 +928,10 @@
     const id = c.id;
     if (firstTry) {
       c.streak++;
-      if (c.streak >= 3) { progress.level[id] = Math.min(4, levelOf(id) + 1); c.streak = 0; }
+      if (c.streak >= 2) { progress.level[id] = Math.min(TOP, rawLevel(id) + 1); c.streak = 0; }
     } else {
       c.streak = 0;
-      if (c.misses >= 2) progress.level[id] = Math.max(2, levelOf(id) - 1);
+      if (c.misses >= 2) progress.level[id] = Math.max(2, rawLevel(id) - 1);
     }
     progress['streak_' + id] = c.streak;
     saveProgress();
@@ -885,20 +940,21 @@
   async function finishLocation(c) {
     const L = c.L;
     progress.stickers[c.id] = (progress.stickers[c.id] || 0) + 1; saveProgress();
-    const layer = stage.querySelector('#choices');
-    layer.innerHTML = `<g transform="translate(900 560)"><g class="it pop-in" data-tap="home">${hit(200)}
-      <circle r="190" fill="#fff6c9" stroke="#F7C928" stroke-width="14"/>${item(A[L.sticker.art]())}</g></g>`;
-    stage.querySelector('#labels').innerHTML = '';
+    stage.querySelector('#choices').innerHTML = ''; stage.querySelector('#labels').innerHTML = '';
+    const clue = stage.querySelector('#clue'); if (clue) clue.innerHTML = '';
     setCard(L.end[0]); setProgress(c.qs.length, c.qs.length);
-    SFX.yay(); burst(900, 560); setTimeout(() => alive(c.tok) && burst(700, 400), 500); setTimeout(() => alive(c.tok) && burst(1100, 400), 900);
+    SFX.yay(); setTimeout(() => alive(c.tok) && burst(700, 400), 500); setTimeout(() => alive(c.tok) && burst(1100, 400), 900);
     bumpJar(); balloonParty(c.tok);
     act('dance', 2400, true);
     setTimeout(() => alive(c.tok) && act('waving', 0, true), 2500);
-    await Speech.say([...L.end, GENERIC.sticker], L.guides[0]);
+    /* she chooses her own sticker, then goes to play with it or back to the map */
+    Speech.say([...L.end, SHARED.pickSticker], L.guides[0]);
+    await Stickers.reward(c.id, c.tok, 900, 520, () => setCard(SHARED.pickSticker));
     if (!alive(c.tok)) return;
-    await Speech.say(GENERIC.bye, L.guides[L.guides.length - 1]);
+    setCard(GENERIC.sticker);
+    await Speech.say([GENERIC.sticker, GENERIC.bye], L.guides[L.guides.length - 1]);
     if (!alive(c.tok)) return;
-    await wait(2200);
+    await wait(6000);
     if (alive(c.tok)) mapScreen();
   }
   /* a full jar lets loose a bunch of balloons; Mari can pop them */
@@ -933,8 +989,10 @@
       <div class="row"><span>Language</span>${btn('lang', 'en', 'English')}${btn('lang', 'pt', 'Português')}${btn('lang', 'both', 'Both / Ambos')}</div>
       <div class="row"><span>Play time</span>${btn('limit', 0, 'No limit')}${btn('limit', 10, '10 min')}${btn('limit', 15, '15 min')}${btn('limit', 20, '20 min')}</div>
       <div class="row"><span>Voice speed</span>${btn('rate', 0.75, 'Slow')}${btn('rate', 0.9, 'Normal')}${btn('rate', 1, 'Fast')}</div>
+      <div class="row"><span>Difficulty</span>${btn('hard', 'easy', 'Easy')}${btn('hard', 'auto', 'Grows with Mari')}${btn('hard', 'hard', 'Hard')}</div>
+      <div class="row"><span>Sound</span>${btn('quiet', false, 'On')}${btn('quiet', true, 'Off, show picture clues')}</div>
       <div class="row"><span>Test voice</span><button data-act="test">Play a sample</button></div>
-      <p class="note">Stickers earned: ${Object.values(progress.stickers).reduce((a, b) => a + b, 0)}. Choices per question adapt from 2 to 4.<br>
+      <p class="note">Stickers collected: ${Stickers.count()} of ${Stickers.total}. Each place adapts on its own, from 2 choices up to 6 with two or three things to find. Maxi's Puzzle Tent never needs sound.<br>
       Tip: on iPad, use Settings &gt; Accessibility &gt; Guided Access to keep Mari inside the game. For nicer voices, download an "Enhanced" English and Portuguese voice in Settings &gt; Accessibility &gt; Spoken Content &gt; Voices.</p>
       <div class="row"><button data-act="reset" class="danger">Reset progress</button><button data-act="close" class="primary">Back to the game</button></div>
     </div>`;
@@ -944,14 +1002,14 @@
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.set) {
       const g = b.dataset.set, v = b.dataset.val;
-      settings[g] = g === 'lang' ? v : Number(v);
+      settings[g] = g === 'lang' || g === 'hard' ? v : g === 'quiet' ? v === 'true' : Number(v);
       saveSettings();
       if (g === 'limit') { sessionStart = Date.now(); bedtimeShown = false; }
       openSettings();
     } else if (b.dataset.act === 'test') {
       Speech.say(SHARED.welcome);
     } else if (b.dataset.act === 'reset') {
-      if (b.dataset.confirm) { progress.stickers = {}; progress.level = {}; progress.visits = {}; Object.keys(progress).filter(k => k.startsWith('streak_')).forEach(k => delete progress[k]); saveProgress(); openSettings(); }
+      if (b.dataset.confirm) { progress.stickers = {}; progress.level = {}; progress.visits = {}; progress.scenes = {}; Stickers.reset(); Object.keys(progress).filter(k => k.startsWith('streak_')).forEach(k => delete progress[k]); saveProgress(); openSettings(); }
       else { b.dataset.confirm = '1'; b.textContent = 'Tap again to reset'; }
     } else if (b.dataset.act === 'close') {
       overlay.classList.remove('open'); overlay.innerHTML = '';
@@ -970,6 +1028,10 @@
     e.preventDefault();
     audioInit();
     lastPt = svgPoint(e);
+    if (dragCtl) {
+      const d = e.target.closest('[data-drag]'), h = d && dragCtl(d, lastPt);
+      if (h) { drag = { h, x: lastPt.x, y: lastPt.y, moved: false }; return; }
+    }
     const t = e.target.closest('[data-tap]');
     if (!t) { const p = svgPoint(e); burst(p.x, p.y, 8, false); SFX.sparkle(); return; }
     const key = t.dataset.tap;
@@ -977,8 +1039,16 @@
     const now = Date.now(); if (key === lastKey && now - lastTap < 250) return; lastTap = now; lastKey = key;
     handleTap(key, t);
   });
-  window.addEventListener('pointerup', endHold);
-  window.addEventListener('pointercancel', endHold);
+  /* dragging: the scene's handler gets move(point) and end(point, moved) */
+  window.addEventListener('pointermove', e => {
+    if (!drag || !e.isPrimary) return;
+    const p = svgPoint(e);
+    if (!drag.moved && Math.hypot(p.x - drag.x, p.y - drag.y) < 14) return;
+    drag.moved = true; drag.h.move(p);
+  });
+  const endDrag = e => { endHold(); if (!drag || !e.isPrimary) return; const d = drag; drag = null; d.h.end(svgPoint(e), d.moved); };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('gesturestart', e => e.preventDefault());
 
@@ -1045,10 +1115,16 @@
     if (key === 'skip') { if (cur) { cur.skipped = true; Speech.stop(); act('waving', 1, true); SFX.whoosh(); skipIntro(cur); } return; }
     if (key === 'repeat') {
       restart(el, 'yay'); SFX.pop();
-      if (cur && cur.q && !cur.locked) { stage.querySelectorAll('#choices .choice').forEach(x => restart(x, 'wiggle')); Speech.say(cur.q.prompt, speakerFor(cur)); scheduleReprompt(cur, cur.q); }
+      if (cur && cur.q && !cur.locked) { stage.querySelectorAll('#choices .choice').forEach(x => restart(x, 'wiggle')); showClue(cur.q); Speech.say(askLines(cur.q), speakerFor(cur)); scheduleReprompt(cur, cur.q); }
       return;
     }
-    if (key === 'book') { SFX.sparkle(); return stickerScreen(); }
+    if (key.startsWith('x:')) { if (tapCtl) tapCtl(key.slice(2), el); return; }
+    if (key === 'book') { SFX.sparkle(); return Stickers.book(); }
+    if (key === 'decorate') { SFX.sparkle(); return Stickers.pickScene(); }
+    if (key === 'mute') {
+      settings.quiet = !settings.quiet; saveSettings(); if (settings.quiet) Speech.stop();
+      stage.querySelector('#mute').innerHTML = muteBtn(); SFX.ding(); return;
+    }
     if (key === 'fun') { restart(el, 'wiggle'); funSfx(); const p = centerOf(el); burst(p.x, p.y, 8, false); return; }
     if (key === 'guide:mari') { restart(el, 'yay'); SFX.giggle(); return; }
     if (key.startsWith('guide:')) {
@@ -1058,16 +1134,17 @@
     }
     if (key.startsWith('sp:')) { const f = SURPRISE[key.slice(3)]; if (f && !el.dataset.busy) { el.dataset.busy = '1'; setTimeout(() => delete el.dataset.busy, 900); f(el, lastPt || centerOf(el)); } return; }
     if (key === 'pop') { const p = centerOf(el); burst(p.x, p.y, 16, false); SFX.pop(); const g = el.parentNode; if (g) g.remove(); return; }
-    if (key.startsWith('stk:')) {
-      const id = key.slice(4); restart(el, 'wiggle'); SFX.sparkle();
-      Speech.say(LOCATIONS[id].name);
-      return;
-    }
     if (key.startsWith('cnt')) return onCount(Number(key.slice(3)));
     if (key.startsWith('c')) return onChoice(Number(key.slice(1)));
   }
 
+  const kit = { D, A, stage, settings, progress, saveProgress, store, wait, rnd, pick, pickN, shuffle, SFX, Speech, hit, place, item, lg, banner, pill, candy, oneLine, langLines, T, INK, FONT, LOC_COLOR, BG_EDGE, BACKGROUNDS, MAP_SPOTS,
+    newScene, alive, homeBtn, guideSvg, burst, restart, anim, svgEl, centerOf, setProgress, bumpJar, flyStar, act, balloonParty, mapScreen, timeIsUp: () => timeIsUp(), bedtimeScreen: () => bedtimeScreen(), sil, clampLevel, showPointer,
+    setTap: f => { tapCtl = f; }, setDrag: f => { dragCtl = f; } };
+  const Stickers = window.MW_STICKERS(kit);
+  const Puzzles = kit.Puzzles = window.MW_PUZZLES(Object.assign(kit, { Stickers }));
+
   /* expose a tiny API for testing */
-  window.MW = { ask: askQuestion, mapScreen, playLocation, stickerScreen, titleScreen, settings, progress, ROUNDS, Speech, state: () => cur };
+  window.MW = { ask: askQuestion, mapScreen, playLocation, titleScreen, Stickers, Puzzles, finishLocation, levelOf, settings, progress, ROUNDS, Speech, state: () => cur };
   titleScreen();
 })();

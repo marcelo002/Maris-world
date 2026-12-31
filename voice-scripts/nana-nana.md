@@ -1,6 +1,6 @@
 # Nana's lines for Mari's World
 
-46 lines. Start with the Story and Cheers sections; they are heard most often.
+54 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Sunny Farm (Fazenda do Sol)
 
@@ -25,6 +25,19 @@ Nana and Papa host this place together. Story lines marked for you are yours; th
 | 6 | `nana/farm.find.duck` | Where is the duck? | Cadê o pato? |
 | 7 | `nana/farm.find.dog` | Where is the dog? | Cadê o cachorro? |
 | 8 | `nana/farm.find.cat` | Where is the cat? | Cadê o gato? |
+
+### Find two animals (second one)
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `nana/farm.and.cow` | And the cow! | E a vaca! |
+| 2 | `nana/farm.and.pig` | And the pig! | E o porco! |
+| 3 | `nana/farm.and.sheep` | And the sheep! | E a ovelha! |
+| 4 | `nana/farm.and.chick` | And the chick! | E o pintinho! |
+| 5 | `nana/farm.and.horse` | And the horse! | E o cavalo! |
+| 6 | `nana/farm.and.duck` | And the duck! | E o pato! |
+| 7 | `nana/farm.and.dog` | And the dog! | E o cachorro! |
+| 8 | `nana/farm.and.cat` | And the cat! | E o gato! |
 
 ### Animal sounds
 

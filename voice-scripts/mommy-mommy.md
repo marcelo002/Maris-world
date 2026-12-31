@@ -1,6 +1,6 @@
 # Mommy's lines for Mari's World
 
-128 lines. Start with the Story and Cheers sections; they are heard most often.
+141 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Mari's House (Casa da Mari)
 
@@ -26,6 +26,21 @@
 | 8 | `mommy/house.find.spoon` | Can you find the spoon? | Você acha a colher? |
 | 9 | `mommy/house.find.toothbrush` | Can you find the toothbrush? | Você acha a escova de dentes? |
 | 10 | `mommy/house.find.book` | Can you find the book? | Você acha o livro? |
+
+### Find two things (second one)
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `mommy/house.and.hairbrush` | And the hairbrush! | E a escova de cabelo! |
+| 2 | `mommy/house.and.cup` | And the cup! | E o copo! |
+| 3 | `mommy/house.and.sock` | And the sock! | E a meia! |
+| 4 | `mommy/house.and.ball` | And the ball! | E a bola! |
+| 5 | `mommy/house.and.shoe` | And the shoe! | E o sapato! |
+| 6 | `mommy/house.and.hat` | And the hat! | E o chapéu! |
+| 7 | `mommy/house.and.teddy` | And the teddy bear! | E o ursinho! |
+| 8 | `mommy/house.and.spoon` | And the spoon! | E a colher! |
+| 9 | `mommy/house.and.toothbrush` | And the toothbrush! | E a escova de dentes! |
+| 10 | `mommy/house.and.book` | And the book! | E o livro! |
 
 ### What is it for?
 
@@ -159,13 +174,16 @@ These are spoken on the title screen, the map and the sticker book. Either paren
 | 1 | `mommy/title.welcome` | Welcome to Mari's World! | Bem-vinda ao Mundo da Mari! |
 | 2 | `mommy/map.where` | Where do you want to go? | Aonde você quer ir? |
 | 3 | `mommy/book.look` | Look at all your stickers! | Olha todas as suas figurinhas! |
-| 4 | `mommy/bedtime` | Time for a rest, Mari. Bye bye! | Hora de descansar, Mari. Tchau tchau! |
-| 5 | `mommy/map.go.house` | Let's go home! | Vamos para casa! |
-| 6 | `mommy/map.go.farm` | Let's go to the farm! | Vamos para a fazenda! |
-| 7 | `mommy/map.go.market` | Let's go to the market! | Vamos para o mercadinho! |
-| 8 | `mommy/map.go.library` | Let's go to the library! | Vamos para a biblioteca! |
-| 9 | `mommy/map.go.park` | Let's go to the park! | Vamos para o parque! |
-| 10 | `mommy/map.go.lake` | Let's go fishing with Grandpa! | Vamos pescar com o vovô! |
-| 11 | `mommy/map.go.beach` | Let's go to the beach! | Vamos para a praia! |
-| 12 | `mommy/map.go.garden` | Let's go to Nana Spera's garden! | Vamos para o jardim da Nana Spera! |
+| 4 | `mommy/sticker.pick` | Pick a sticker! | Escolha uma figurinha! |
+| 5 | `mommy/sticker.play` | Let's play with your stickers! | Vamos brincar com as suas figurinhas! |
+| 6 | `mommy/bedtime` | Time for a rest, Mari. Bye bye! | Hora de descansar, Mari. Tchau tchau! |
+| 7 | `mommy/map.go.house` | Let's go home! | Vamos para casa! |
+| 8 | `mommy/map.go.farm` | Let's go to the farm! | Vamos para a fazenda! |
+| 9 | `mommy/map.go.market` | Let's go to the market! | Vamos para o mercadinho! |
+| 10 | `mommy/map.go.library` | Let's go to the library! | Vamos para a biblioteca! |
+| 11 | `mommy/map.go.park` | Let's go to the park! | Vamos para o parque! |
+| 12 | `mommy/map.go.lake` | Let's go fishing with Grandpa! | Vamos pescar com o vovô! |
+| 13 | `mommy/map.go.beach` | Let's go to the beach! | Vamos para a praia! |
+| 14 | `mommy/map.go.garden` | Let's go to Nana Spera's garden! | Vamos para o jardim da Nana Spera! |
+| 15 | `mommy/map.go.tent` | Let's play puzzles with Maxi! | Vamos brincar de quebra-cabeça com o Maxi! |
 

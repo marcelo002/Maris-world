@@ -130,6 +130,46 @@
   "text": "Nove!"
  },
  {
+  "file": "en-3808b727.mp3",
+  "lang": "en",
+  "text": "What comes next?"
+ },
+ {
+  "file": "pt-a2e3a5e2.mp3",
+  "lang": "pt",
+  "text": "O que vem depois?"
+ },
+ {
+  "file": "en-e0bf5894.mp3",
+  "lang": "en",
+  "text": "Which letter is missing?"
+ },
+ {
+  "file": "pt-f83482af.mp3",
+  "lang": "pt",
+  "text": "Que letra está faltando?"
+ },
+ {
+  "file": "en-3f0ea2ea.mp3",
+  "lang": "en",
+  "text": "Pick a sticker!"
+ },
+ {
+  "file": "pt-3694b4e3.mp3",
+  "lang": "pt",
+  "text": "Escolha uma figurinha!"
+ },
+ {
+  "file": "en-46da94bd.mp3",
+  "lang": "en",
+  "text": "Let's play with your stickers!"
+ },
+ {
+  "file": "pt-e6e63bcc.mp3",
+  "lang": "pt",
+  "text": "Vamos brincar com as suas figurinhas!"
+ },
+ {
   "file": "en-674943ce.mp3",
   "lang": "en",
   "text": "Yay!"
@@ -298,6 +338,106 @@
   "file": "pt-70ffabc3.mp3",
   "lang": "pt",
   "text": "Estamos prontas! Obrigada pela ajuda, Mari!"
+ },
+ {
+  "file": "en-6dff055f.mp3",
+  "lang": "en",
+  "text": "And the hairbrush!"
+ },
+ {
+  "file": "pt-05efce68.mp3",
+  "lang": "pt",
+  "text": "E a escova de cabelo!"
+ },
+ {
+  "file": "en-05adfe2f.mp3",
+  "lang": "en",
+  "text": "And the cup!"
+ },
+ {
+  "file": "pt-c2b7717d.mp3",
+  "lang": "pt",
+  "text": "E o copo!"
+ },
+ {
+  "file": "en-ef4ceaf3.mp3",
+  "lang": "en",
+  "text": "And the sock!"
+ },
+ {
+  "file": "pt-b81086ca.mp3",
+  "lang": "pt",
+  "text": "E a meia!"
+ },
+ {
+  "file": "en-e047bd44.mp3",
+  "lang": "en",
+  "text": "And the ball!"
+ },
+ {
+  "file": "pt-af3f74f6.mp3",
+  "lang": "pt",
+  "text": "E a bola!"
+ },
+ {
+  "file": "en-1aab48fe.mp3",
+  "lang": "en",
+  "text": "And the shoe!"
+ },
+ {
+  "file": "pt-422d8d26.mp3",
+  "lang": "pt",
+  "text": "E o sapato!"
+ },
+ {
+  "file": "en-4d79556c.mp3",
+  "lang": "en",
+  "text": "And the hat!"
+ },
+ {
+  "file": "pt-7f29d2f4.mp3",
+  "lang": "pt",
+  "text": "E o chapéu!"
+ },
+ {
+  "file": "en-69ac3263.mp3",
+  "lang": "en",
+  "text": "And the teddy bear!"
+ },
+ {
+  "file": "pt-66eefde0.mp3",
+  "lang": "pt",
+  "text": "E o ursinho!"
+ },
+ {
+  "file": "en-4160a664.mp3",
+  "lang": "en",
+  "text": "And the spoon!"
+ },
+ {
+  "file": "pt-e6358df9.mp3",
+  "lang": "pt",
+  "text": "E a colher!"
+ },
+ {
+  "file": "en-b19fb395.mp3",
+  "lang": "en",
+  "text": "And the toothbrush!"
+ },
+ {
+  "file": "pt-751cbaa3.mp3",
+  "lang": "pt",
+  "text": "E a escova de dentes!"
+ },
+ {
+  "file": "en-c164ba94.mp3",
+  "lang": "en",
+  "text": "And the book!"
+ },
+ {
+  "file": "pt-2254ecde.mp3",
+  "lang": "pt",
+  "text": "E o livro!"
  },
  {
   "file": "en-b9ff7732.mp3",
@@ -1368,6 +1508,86 @@
   "file": "pt-85e17e42.mp3",
   "lang": "pt",
   "text": "Você achou todos os bichinhos! Hora do jantar deles."
+ },
+ {
+  "file": "en-9972ed02.mp3",
+  "lang": "en",
+  "text": "And the cow!"
+ },
+ {
+  "file": "pt-463114a5.mp3",
+  "lang": "pt",
+  "text": "E a vaca!"
+ },
+ {
+  "file": "en-15f2a067.mp3",
+  "lang": "en",
+  "text": "And the pig!"
+ },
+ {
+  "file": "pt-637efad3.mp3",
+  "lang": "pt",
+  "text": "E o porco!"
+ },
+ {
+  "file": "en-85528c82.mp3",
+  "lang": "en",
+  "text": "And the sheep!"
+ },
+ {
+  "file": "pt-7d66fb8f.mp3",
+  "lang": "pt",
+  "text": "E a ovelha!"
+ },
+ {
+  "file": "en-a8580c57.mp3",
+  "lang": "en",
+  "text": "And the chick!"
+ },
+ {
+  "file": "pt-c3fdf1bd.mp3",
+  "lang": "pt",
+  "text": "E o pintinho!"
+ },
+ {
+  "file": "en-faf2fc74.mp3",
+  "lang": "en",
+  "text": "And the horse!"
+ },
+ {
+  "file": "pt-5b8e499c.mp3",
+  "lang": "pt",
+  "text": "E o cavalo!"
+ },
+ {
+  "file": "en-b50cb250.mp3",
+  "lang": "en",
+  "text": "And the duck!"
+ },
+ {
+  "file": "pt-56e38a0a.mp3",
+  "lang": "pt",
+  "text": "E o pato!"
+ },
+ {
+  "file": "en-63798f99.mp3",
+  "lang": "en",
+  "text": "And the dog!"
+ },
+ {
+  "file": "pt-fa4df0cb.mp3",
+  "lang": "pt",
+  "text": "E o cachorro!"
+ },
+ {
+  "file": "en-10d737b7.mp3",
+  "lang": "en",
+  "text": "And the cat!"
+ },
+ {
+  "file": "pt-51c5687f.mp3",
+  "lang": "pt",
+  "text": "E o gato!"
  },
  {
   "file": "en-07a46534.mp3",
@@ -3170,6 +3390,266 @@
   "text": "M, A, R, I. Isso é Mari!"
  },
  {
+  "file": "en-a3f8ce3e.mp3",
+  "lang": "en",
+  "text": "And the letter A!"
+ },
+ {
+  "file": "pt-66e75805.mp3",
+  "lang": "pt",
+  "text": "E a letra A!"
+ },
+ {
+  "file": "en-cbfb4bcd.mp3",
+  "lang": "en",
+  "text": "And the letter B!"
+ },
+ {
+  "file": "pt-7ee53f36.mp3",
+  "lang": "pt",
+  "text": "E a letra B!"
+ },
+ {
+  "file": "en-2ffe27d0.mp3",
+  "lang": "en",
+  "text": "And the letter C!"
+ },
+ {
+  "file": "pt-5ae2c7f3.mp3",
+  "lang": "pt",
+  "text": "E a letra C!"
+ },
+ {
+  "file": "en-1800409f.mp3",
+  "lang": "en",
+  "text": "And the letter D!"
+ },
+ {
+  "file": "pt-62f41dac.mp3",
+  "lang": "pt",
+  "text": "E a letra D!"
+ },
+ {
+  "file": "en-3c02b7e2.mp3",
+  "lang": "en",
+  "text": "And the letter E!"
+ },
+ {
+  "file": "pt-fef141a9.mp3",
+  "lang": "pt",
+  "text": "E a letra E!"
+ },
+ {
+  "file": "en-a4059a31.mp3",
+  "lang": "en",
+  "text": "And the letter F!"
+ },
+ {
+  "file": "pt-16ef28da.mp3",
+  "lang": "pt",
+  "text": "E a letra F!"
+ },
+ {
+  "file": "en-c8081174.mp3",
+  "lang": "en",
+  "text": "And the letter G!"
+ },
+ {
+  "file": "pt-f2ecb197.mp3",
+  "lang": "pt",
+  "text": "E a letra G!"
+ },
+ {
+  "file": "en-8fe2e873.mp3",
+  "lang": "en",
+  "text": "And the letter H!"
+ },
+ {
+  "file": "pt-fafe0750.mp3",
+  "lang": "pt",
+  "text": "E a letra H!"
+ },
+ {
+  "file": "en-b3e55fb6.mp3",
+  "lang": "en",
+  "text": "And the letter I!"
+ },
+ {
+  "file": "pt-96fb2b4d.mp3",
+  "lang": "pt",
+  "text": "E a letra I!"
+ },
+ {
+  "file": "en-9be77885.mp3",
+  "lang": "en",
+  "text": "And the letter J!"
+ },
+ {
+  "file": "pt-6ef8adbe.mp3",
+  "lang": "pt",
+  "text": "E a letra J!"
+ },
+ {
+  "file": "en-bfe9efc8.mp3",
+  "lang": "en",
+  "text": "And the letter K!"
+ },
+ {
+  "file": "pt-8af69b3b.mp3",
+  "lang": "pt",
+  "text": "E a letra K!"
+ },
+ {
+  "file": "en-27ecd217.mp3",
+  "lang": "en",
+  "text": "And the letter L!"
+ },
+ {
+  "file": "pt-9307f0f4.mp3",
+  "lang": "pt",
+  "text": "E a letra L!"
+ },
+ {
+  "file": "en-4bef495a.mp3",
+  "lang": "en",
+  "text": "And the letter M!"
+ },
+ {
+  "file": "pt-6f0579b1.mp3",
+  "lang": "pt",
+  "text": "E a letra M!"
+ },
+ {
+  "file": "en-33f16229.mp3",
+  "lang": "en",
+  "text": "And the letter N!"
+ },
+ {
+  "file": "pt-07029762.mp3",
+  "lang": "pt",
+  "text": "E a letra N!"
+ },
+ {
+  "file": "en-97f43e2c.mp3",
+  "lang": "en",
+  "text": "And the letter O!"
+ },
+ {
+  "file": "pt-e300201f.mp3",
+  "lang": "pt",
+  "text": "E a letra O!"
+ },
+ {
+  "file": "en-201e624b.mp3",
+  "lang": "en",
+  "text": "And the letter P!"
+ },
+ {
+  "file": "pt-eb1175d8.mp3",
+  "lang": "pt",
+  "text": "E a letra P!"
+ },
+ {
+  "file": "en-4420d98e.mp3",
+  "lang": "en",
+  "text": "And the letter Q!"
+ },
+ {
+  "file": "pt-070f6355.mp3",
+  "lang": "pt",
+  "text": "E a letra Q!"
+ },
+ {
+  "file": "en-2c22f25d.mp3",
+  "lang": "en",
+  "text": "And the letter R!"
+ },
+ {
+  "file": "pt-df0ce5c6.mp3",
+  "lang": "pt",
+  "text": "E a letra R!"
+ },
+ {
+  "file": "en-9025ce60.mp3",
+  "lang": "en",
+  "text": "And the letter S!"
+ },
+ {
+  "file": "pt-7b0a09c3.mp3",
+  "lang": "pt",
+  "text": "E a letra S!"
+ },
+ {
+  "file": "en-b8284bef.mp3",
+  "lang": "en",
+  "text": "And the letter T!"
+ },
+ {
+  "file": "pt-831b5f7c.mp3",
+  "lang": "pt",
+  "text": "E a letra T!"
+ },
+ {
+  "file": "en-9c2a5e72.mp3",
+  "lang": "en",
+  "text": "And the letter U!"
+ },
+ {
+  "file": "pt-5f18e839.mp3",
+  "lang": "pt",
+  "text": "E a letra U!"
+ },
+ {
+  "file": "en-c42cdc01.mp3",
+  "lang": "en",
+  "text": "And the letter V!"
+ },
+ {
+  "file": "pt-7716cf6a.mp3",
+  "lang": "pt",
+  "text": "E a letra V!"
+ },
+ {
+  "file": "en-282fb804.mp3",
+  "lang": "en",
+  "text": "And the letter W!"
+ },
+ {
+  "file": "pt-1313f367.mp3",
+  "lang": "pt",
+  "text": "E a letra W!"
+ },
+ {
+  "file": "en-b00a2a43.mp3",
+  "lang": "en",
+  "text": "And the letter X!"
+ },
+ {
+  "file": "pt-5b25ade0.mp3",
+  "lang": "pt",
+  "text": "E a letra X!"
+ },
+ {
+  "file": "en-140d0646.mp3",
+  "lang": "en",
+  "text": "And the letter Y!"
+ },
+ {
+  "file": "pt-f722d1dd.mp3",
+  "lang": "pt",
+  "text": "E a letra Y!"
+ },
+ {
+  "file": "en-3c0f83d5.mp3",
+  "lang": "en",
+  "text": "And the letter Z!"
+ },
+ {
+  "file": "pt-0f20b90e.mp3",
+  "lang": "pt",
+  "text": "E a letra Z!"
+ },
+ {
   "file": "en-d8c952c8.mp3",
   "lang": "en",
   "text": "Find the M for Mari!"
@@ -3780,6 +4260,76 @@
   "text": "Pegamos todos os balões! Viva!"
  },
  {
+  "file": "en-28134602.mp3",
+  "lang": "en",
+  "text": "And the red one!"
+ },
+ {
+  "file": "pt-62fc4568.mp3",
+  "lang": "pt",
+  "text": "E o vermelho!"
+ },
+ {
+  "file": "en-c5b85a53.mp3",
+  "lang": "en",
+  "text": "And the blue one!"
+ },
+ {
+  "file": "pt-0e5d5d0e.mp3",
+  "lang": "pt",
+  "text": "E o azul!"
+ },
+ {
+  "file": "en-068c651f.mp3",
+  "lang": "en",
+  "text": "And the yellow one!"
+ },
+ {
+  "file": "pt-d3949d8d.mp3",
+  "lang": "pt",
+  "text": "E o amarelo!"
+ },
+ {
+  "file": "en-e072779e.mp3",
+  "lang": "en",
+  "text": "And the green one!"
+ },
+ {
+  "file": "pt-d98e2f5c.mp3",
+  "lang": "pt",
+  "text": "E o verde!"
+ },
+ {
+  "file": "en-6e1ecd0d.mp3",
+  "lang": "en",
+  "text": "And the orange one!"
+ },
+ {
+  "file": "pt-a29609ed.mp3",
+  "lang": "pt",
+  "text": "E o laranja!"
+ },
+ {
+  "file": "en-c9fa727d.mp3",
+  "lang": "en",
+  "text": "And the purple one!"
+ },
+ {
+  "file": "pt-67837382.mp3",
+  "lang": "pt",
+  "text": "E o roxo!"
+ },
+ {
+  "file": "en-bcaf28a3.mp3",
+  "lang": "en",
+  "text": "And the pink one!"
+ },
+ {
+  "file": "pt-59b4a0c9.mp3",
+  "lang": "pt",
+  "text": "E o rosa!"
+ },
+ {
   "file": "en-81c77eb5.mp3",
   "lang": "en",
   "text": "Pop the red balloon!"
@@ -4140,6 +4690,46 @@
   "text": "Cinco peixes! Muito bem contado!"
  },
  {
+  "file": "en-7b562d2e.mp3",
+  "lang": "en",
+  "text": "Six fish! Great counting!"
+ },
+ {
+  "file": "pt-28cc00bb.mp3",
+  "lang": "pt",
+  "text": "Seis peixes! Muito bem contado!"
+ },
+ {
+  "file": "en-d8359983.mp3",
+  "lang": "en",
+  "text": "Seven fish! Great counting!"
+ },
+ {
+  "file": "pt-241c673e.mp3",
+  "lang": "pt",
+  "text": "Sete peixes! Muito bem contado!"
+ },
+ {
+  "file": "en-d9cdafc5.mp3",
+  "lang": "en",
+  "text": "Eight fish! Great counting!"
+ },
+ {
+  "file": "pt-2b9403f4.mp3",
+  "lang": "pt",
+  "text": "Oito peixes! Muito bem contado!"
+ },
+ {
+  "file": "en-45dc2596.mp3",
+  "lang": "en",
+  "text": "Nine fish! Great counting!"
+ },
+ {
+  "file": "pt-83db84d5.mp3",
+  "lang": "pt",
+  "text": "Nove peixes! Muito bem contado!"
+ },
+ {
   "file": "en-1a507810.mp3",
   "lang": "en",
   "text": "Which bucket has one fish?"
@@ -4190,6 +4780,16 @@
   "text": "Qual baldinho tem cinco peixes?"
  },
  {
+  "file": "en-ac696584.mp3",
+  "lang": "en",
+  "text": "Which bucket has six fish?"
+ },
+ {
+  "file": "pt-b15c62f0.mp3",
+  "lang": "pt",
+  "text": "Qual baldinho tem seis peixes?"
+ },
+ {
   "file": "pt-11665744.mp3",
   "lang": "pt",
   "text": "Esse tem um!"
@@ -4213,6 +4813,11 @@
   "file": "pt-ed3218d0.mp3",
   "lang": "pt",
   "text": "Esse tem cinco!"
+ },
+ {
+  "file": "pt-9bbca2c6.mp3",
+  "lang": "pt",
+  "text": "Esse tem seis!"
  },
  {
   "file": "en-03b43efc.mp3",
@@ -4555,6 +5160,96 @@
   "text": "Que jardim lindo! Obrigada, Mari!"
  },
  {
+  "file": "en-21c4ed77.mp3",
+  "lang": "en",
+  "text": "And the circle!"
+ },
+ {
+  "file": "pt-d327026f.mp3",
+  "lang": "pt",
+  "text": "E o círculo!"
+ },
+ {
+  "file": "en-7a16e492.mp3",
+  "lang": "en",
+  "text": "And the square!"
+ },
+ {
+  "file": "pt-797ba341.mp3",
+  "lang": "pt",
+  "text": "E o quadrado!"
+ },
+ {
+  "file": "en-58602e37.mp3",
+  "lang": "en",
+  "text": "And the triangle!"
+ },
+ {
+  "file": "pt-7d37a8e2.mp3",
+  "lang": "pt",
+  "text": "E o triângulo!"
+ },
+ {
+  "file": "en-175ece2b.mp3",
+  "lang": "en",
+  "text": "And the star!"
+ },
+ {
+  "file": "pt-2acdf162.mp3",
+  "lang": "pt",
+  "text": "E a estrela!"
+ },
+ {
+  "file": "en-2df70f7f.mp3",
+  "lang": "en",
+  "text": "And the heart!"
+ },
+ {
+  "file": "pt-06e192f8.mp3",
+  "lang": "pt",
+  "text": "E o coração!"
+ },
+ {
+  "file": "en-50cdf056.mp3",
+  "lang": "en",
+  "text": "And the butterfly!"
+ },
+ {
+  "file": "pt-f813dae0.mp3",
+  "lang": "pt",
+  "text": "E a borboleta!"
+ },
+ {
+  "file": "en-e1be6841.mp3",
+  "lang": "en",
+  "text": "And the ladybug!"
+ },
+ {
+  "file": "pt-1584074e.mp3",
+  "lang": "pt",
+  "text": "E a joaninha!"
+ },
+ {
+  "file": "en-35725c77.mp3",
+  "lang": "en",
+  "text": "And the bee!"
+ },
+ {
+  "file": "pt-90ebdc31.mp3",
+  "lang": "pt",
+  "text": "E a abelha!"
+ },
+ {
+  "file": "en-6515ce70.mp3",
+  "lang": "en",
+  "text": "And the snail!"
+ },
+ {
+  "file": "pt-aae16d11.mp3",
+  "lang": "pt",
+  "text": "E o caracol!"
+ },
+ {
   "file": "en-8b9a6f75.mp3",
   "lang": "en",
   "text": "Find the circle!"
@@ -4735,6 +5430,46 @@
   "text": "Esse é o caracol!"
  },
  {
+  "file": "en-67d60cfc.mp3",
+  "lang": "en",
+  "text": "Maxi's Puzzle Tent"
+ },
+ {
+  "file": "pt-c90d1f03.mp3",
+  "lang": "pt",
+  "text": "Tenda do Maxi"
+ },
+ {
+  "file": "en-a9fa5058.mp3",
+  "lang": "en",
+  "text": "Let's play puzzles with Maxi!"
+ },
+ {
+  "file": "pt-a61c0499.mp3",
+  "lang": "pt",
+  "text": "Vamos brincar de quebra-cabeça com o Maxi!"
+ },
+ {
+  "file": "en-be77cf48.mp3",
+  "lang": "en",
+  "text": "Hi Mari! Pick a puzzle!"
+ },
+ {
+  "file": "pt-af1162f6.mp3",
+  "lang": "pt",
+  "text": "Oi Mari! Escolha um jogo!"
+ },
+ {
+  "file": "en-f559049d.mp3",
+  "lang": "en",
+  "text": "You solved it! High five!"
+ },
+ {
+  "file": "pt-31af1e08.mp3",
+  "lang": "pt",
+  "text": "Você conseguiu! Toca aqui!"
+ },
+ {
   "file": "enm-904e835a.mp3",
   "lang": "enm",
   "text": "Sunny Farm"
@@ -4793,6 +5528,86 @@
   "file": "ptm-75f33841.mp3",
   "lang": "ptm",
   "text": "Você achou todos os bichinhos! Hora do jantar deles."
+ },
+ {
+  "file": "enm-36892653.mp3",
+  "lang": "enm",
+  "text": "And the cow!"
+ },
+ {
+  "file": "ptm-cc628f78.mp3",
+  "lang": "ptm",
+  "text": "E a vaca!"
+ },
+ {
+  "file": "enm-dac58c1a.mp3",
+  "lang": "enm",
+  "text": "And the pig!"
+ },
+ {
+  "file": "ptm-ae7753c4.mp3",
+  "lang": "ptm",
+  "text": "E o porco!"
+ },
+ {
+  "file": "enm-71181b9f.mp3",
+  "lang": "enm",
+  "text": "And the sheep!"
+ },
+ {
+  "file": "ptm-5d2bc70a.mp3",
+  "lang": "ptm",
+  "text": "E a ovelha!"
+ },
+ {
+  "file": "enm-0817595e.mp3",
+  "lang": "enm",
+  "text": "And the chick!"
+ },
+ {
+  "file": "ptm-5ef9fe30.mp3",
+  "lang": "ptm",
+  "text": "E o pintinho!"
+ },
+ {
+  "file": "enm-b4310815.mp3",
+  "lang": "enm",
+  "text": "And the horse!"
+ },
+ {
+  "file": "ptm-8ce110dd.mp3",
+  "lang": "ptm",
+  "text": "E o cavalo!"
+ },
+ {
+  "file": "enm-dc7f162b.mp3",
+  "lang": "enm",
+  "text": "And the duck!"
+ },
+ {
+  "file": "ptm-745f3e37.mp3",
+  "lang": "ptm",
+  "text": "E o pato!"
+ },
+ {
+  "file": "enm-2fc99948.mp3",
+  "lang": "enm",
+  "text": "And the dog!"
+ },
+ {
+  "file": "ptm-2c682e0a.mp3",
+  "lang": "ptm",
+  "text": "E o cachorro!"
+ },
+ {
+  "file": "enm-a2defe02.mp3",
+  "lang": "enm",
+  "text": "And the cat!"
+ },
+ {
+  "file": "ptm-81754a22.mp3",
+  "lang": "ptm",
+  "text": "E o gato!"
  },
  {
   "file": "enm-40b1c827.mp3",
@@ -5323,6 +6138,26 @@
   "file": "ptm-99e65d29.mp3",
   "lang": "ptm",
   "text": "Nove!"
+ },
+ {
+  "file": "enm-01cceb9e.mp3",
+  "lang": "enm",
+  "text": "What comes next?"
+ },
+ {
+  "file": "ptm-97e54c33.mp3",
+  "lang": "ptm",
+  "text": "O que vem depois?"
+ },
+ {
+  "file": "enm-a240f42d.mp3",
+  "lang": "enm",
+  "text": "Pick a sticker!"
+ },
+ {
+  "file": "ptm-75e0b49c.mp3",
+  "lang": "ptm",
+  "text": "Escolha uma figurinha!"
  },
  {
   "file": "enm-0ab5d44e.mp3",
@@ -6795,6 +7630,76 @@
   "text": "Que pescaria boa! Agora os peixinhos voltam para casa. Tchau, peixinhos!"
  },
  {
+  "file": "enm-6b2d48fb.mp3",
+  "lang": "enm",
+  "text": "And the red one!"
+ },
+ {
+  "file": "ptm-68727ea1.mp3",
+  "lang": "ptm",
+  "text": "E o vermelho!"
+ },
+ {
+  "file": "enm-4c00768c.mp3",
+  "lang": "enm",
+  "text": "And the blue one!"
+ },
+ {
+  "file": "ptm-69c49053.mp3",
+  "lang": "ptm",
+  "text": "E o azul!"
+ },
+ {
+  "file": "enm-a763c978.mp3",
+  "lang": "enm",
+  "text": "And the yellow one!"
+ },
+ {
+  "file": "ptm-561241e6.mp3",
+  "lang": "ptm",
+  "text": "E o amarelo!"
+ },
+ {
+  "file": "enm-84fe785b.mp3",
+  "lang": "enm",
+  "text": "And the green one!"
+ },
+ {
+  "file": "ptm-bf959933.mp3",
+  "lang": "ptm",
+  "text": "E o verde!"
+ },
+ {
+  "file": "enm-fb22237e.mp3",
+  "lang": "enm",
+  "text": "And the orange one!"
+ },
+ {
+  "file": "ptm-a8c07df6.mp3",
+  "lang": "ptm",
+  "text": "E o laranja!"
+ },
+ {
+  "file": "enm-51a77922.mp3",
+  "lang": "enm",
+  "text": "And the purple one!"
+ },
+ {
+  "file": "ptm-c95401bb.mp3",
+  "lang": "ptm",
+  "text": "E o roxo!"
+ },
+ {
+  "file": "enm-da40acec.mp3",
+  "lang": "enm",
+  "text": "And the pink one!"
+ },
+ {
+  "file": "ptm-cf04b2c8.mp3",
+  "lang": "ptm",
+  "text": "E o rosa!"
+ },
+ {
   "file": "enm-e8d74bb3.mp3",
   "lang": "enm",
   "text": "Catch the red fish!"
@@ -6935,6 +7840,46 @@
   "text": "Cinco peixes! Muito bem contado!"
  },
  {
+  "file": "enm-8b428421.mp3",
+  "lang": "enm",
+  "text": "Six fish! Great counting!"
+ },
+ {
+  "file": "ptm-a6b58eda.mp3",
+  "lang": "ptm",
+  "text": "Seis peixes! Muito bem contado!"
+ },
+ {
+  "file": "enm-f05e3b9c.mp3",
+  "lang": "enm",
+  "text": "Seven fish! Great counting!"
+ },
+ {
+  "file": "ptm-0ff77b33.mp3",
+  "lang": "ptm",
+  "text": "Sete peixes! Muito bem contado!"
+ },
+ {
+  "file": "enm-a6e928d2.mp3",
+  "lang": "enm",
+  "text": "Eight fish! Great counting!"
+ },
+ {
+  "file": "ptm-e5b68b51.mp3",
+  "lang": "ptm",
+  "text": "Oito peixes! Muito bem contado!"
+ },
+ {
+  "file": "enm-da1f8fe7.mp3",
+  "lang": "enm",
+  "text": "Nine fish! Great counting!"
+ },
+ {
+  "file": "ptm-db5c9568.mp3",
+  "lang": "ptm",
+  "text": "Nove peixes! Muito bem contado!"
+ },
+ {
   "file": "enm-fbc29c5d.mp3",
   "lang": "enm",
   "text": "Which bucket has one fish?"
@@ -6985,6 +7930,16 @@
   "text": "Qual baldinho tem cinco peixes?"
  },
  {
+  "file": "enm-a91b8805.mp3",
+  "lang": "enm",
+  "text": "Which bucket has six fish?"
+ },
+ {
+  "file": "ptm-c625086b.mp3",
+  "lang": "ptm",
+  "text": "Qual baldinho tem seis peixes?"
+ },
+ {
   "file": "ptm-e178664f.mp3",
   "lang": "ptm",
   "text": "Esse tem um!"
@@ -7008,6 +7963,11 @@
   "file": "ptm-7ef380b5.mp3",
   "lang": "ptm",
   "text": "Esse tem cinco!"
+ },
+ {
+  "file": "ptm-ffeb4e41.mp3",
+  "lang": "ptm",
+  "text": "Esse tem seis!"
  },
  {
   "file": "enm-dd2d7ad5.mp3",

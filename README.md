@@ -6,6 +6,7 @@ Play it at https://marcelo002.github.io/Maris-world/ On the iPad, open it in Saf
 
 - `index.html`, `manifest.webmanifest`, `sw.js`, icons: the built game that GitHub Pages serves.
 - `source/`: the editable source. `source/src/data.js` holds every word, person and place.
+- `source/src/stickers.js`: every sticker, the sticker book and the pictures to decorate. `source/src/puzzles.js`: Maxi's Puzzle Tent, six games that need no sound.
 - `voice-scripts/`: recording scripts for each family member.
 
 To rebuild after editing the source: `cd source && node build.js && node scripts.js`, then copy `dist/web/*` to the repository root.
