@@ -12,7 +12,7 @@ One script per family member. Each line has an English and a Portuguese version;
 
 ## Scripts
 
-- [Mommy](mommy-mommy.md): Mari's House, 186 lines
+- [Mommy](mommy-mommy.md): Mari's House, 192 lines
 - [Daddy](daddy-daddy.md): Corner Market, 220 lines
 - [Maxi](maxi-maxi.md): Balloon Park, Maxi's Puzzle Tent, 40 lines
 - [Nana](nana-nana.md): Sunny Farm, 54 lines
