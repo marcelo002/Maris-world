@@ -8,6 +8,7 @@ Play it at https://marcelo002.github.io/Maris-world/ On the iPad, open it in Saf
 - `source/`: the editable source. `source/src/data.js` holds every word, person and place.
 - `source/src/stickers.js`: every sticker, the sticker book and the pictures to decorate. `source/src/puzzles.js`: Maxi's Puzzle Tent, six puzzles that need no sound. `source/src/handeye.js`: the tent's second page, eight hand-eye coordination games.
 - `source/src/hideseek.js`: hide and seek at Mari's House (rooms, hiding places, levels).
+- `source/src/dragplay.js`: two dragging games: clean up at Mari's House and dress up at the Story Tree Library, plus the menus of those two places.
 - `voice-scripts/`: recording scripts for each family member.
 
 To rebuild after editing the source: `cd source && node build.js && node scripts.js`, then copy `dist/web/*` to the repository root.

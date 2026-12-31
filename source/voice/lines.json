@@ -170,6 +170,16 @@
   "text": "Vamos brincar com as suas figurinhas!"
  },
  {
+  "file": "en-47ff6f96.mp3",
+  "lang": "en",
+  "text": "What do you want to play?"
+ },
+ {
+  "file": "pt-aeeb53b8.mp3",
+  "lang": "pt",
+  "text": "Do que você quer brincar?"
+ },
+ {
   "file": "en-674943ce.mp3",
   "lang": "en",
   "text": "Yay!"
@@ -1450,16 +1460,6 @@
   "text": "Esse é o chapéu roxo!"
  },
  {
-  "file": "en-47ff6f96.mp3",
-  "lang": "en",
-  "text": "What do you want to play?"
- },
- {
-  "file": "pt-aeeb53b8.mp3",
-  "lang": "pt",
-  "text": "Do que você quer brincar?"
- },
- {
   "file": "en-c30c4c1d.mp3",
   "lang": "en",
   "text": "Everybody is going to hide! Cover your eyes and count with me."
@@ -1958,6 +1958,86 @@
   "file": "pt-352d17a6.mp3",
   "lang": "pt",
   "text": "Olha atrás do carrinho de mão!"
+ },
+ {
+  "file": "en-8085409e.mp3",
+  "lang": "en",
+  "text": "Oh my, what a mess! Can you help me clean up?"
+ },
+ {
+  "file": "pt-29cfac67.mp3",
+  "lang": "pt",
+  "text": "Nossa, que bagunça! Você me ajuda a arrumar?"
+ },
+ {
+  "file": "en-c1c06c74.mp3",
+  "lang": "en",
+  "text": "Look, there is more to clean up here!"
+ },
+ {
+  "file": "pt-97b5eff9.mp3",
+  "lang": "pt",
+  "text": "Olha, tem mais bagunça aqui!"
+ },
+ {
+  "file": "en-4c29483b.mp3",
+  "lang": "en",
+  "text": "Toys go in the toy box!"
+ },
+ {
+  "file": "pt-c7c9286c.mp3",
+  "lang": "pt",
+  "text": "Os brinquedos vão na caixa de brinquedos!"
+ },
+ {
+  "file": "en-e6872a3a.mp3",
+  "lang": "en",
+  "text": "Books go on the bookshelf!"
+ },
+ {
+  "file": "pt-bdc18972.mp3",
+  "lang": "pt",
+  "text": "Os livros vão na estante!"
+ },
+ {
+  "file": "en-8162059c.mp3",
+  "lang": "en",
+  "text": "Clothes go in the laundry basket!"
+ },
+ {
+  "file": "pt-a2159373.mp3",
+  "lang": "pt",
+  "text": "As roupas vão no cesto de roupa!"
+ },
+ {
+  "file": "en-2d811b07.mp3",
+  "lang": "en",
+  "text": "Shoes go on the shoe rack!"
+ },
+ {
+  "file": "pt-1906937c.mp3",
+  "lang": "pt",
+  "text": "Os sapatos vão na sapateira!"
+ },
+ {
+  "file": "en-eed897c3.mp3",
+  "lang": "en",
+  "text": "All clean!"
+ },
+ {
+  "file": "pt-6e594cc9.mp3",
+  "lang": "pt",
+  "text": "Tudo arrumado!"
+ },
+ {
+  "file": "en-4b1a08a3.mp3",
+  "lang": "en",
+  "text": "The whole house is clean! Thank you for helping, Mari!"
+ },
+ {
+  "file": "pt-f4f6ff33.mp3",
+  "lang": "pt",
+  "text": "A casa está toda arrumada! Obrigada pela ajuda, Mari!"
  },
  {
   "file": "en-45b8439b.mp3",
@@ -4718,6 +4798,446 @@
   "file": "pt-8f8698f8.mp3",
   "lang": "pt",
   "text": "Essa é a letra Z!"
+ },
+ {
+  "file": "en-f3d9da3a.mp3",
+  "lang": "en",
+  "text": "Let's dress up like the pictures in my storybook!"
+ },
+ {
+  "file": "pt-61f4702a.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir como nas figuras do meu livro!"
+ },
+ {
+  "file": "en-b66eb86f.mp3",
+  "lang": "en",
+  "text": "It's raining! Let's get dressed for the rain."
+ },
+ {
+  "file": "pt-50debede.mp3",
+  "lang": "pt",
+  "text": "Está chovendo! Vamos nos vestir para a chuva."
+ },
+ {
+  "file": "en-c37d3771.mp3",
+  "lang": "en",
+  "text": "It's snowing! Let's get dressed for the snow."
+ },
+ {
+  "file": "pt-4243153c.mp3",
+  "lang": "pt",
+  "text": "Está nevando! Vamos nos vestir para a neve."
+ },
+ {
+  "file": "en-aa81515f.mp3",
+  "lang": "en",
+  "text": "It's sunny! Let's get dressed for the beach."
+ },
+ {
+  "file": "pt-4fb2b840.mp3",
+  "lang": "pt",
+  "text": "Está sol! Vamos nos vestir para a praia."
+ },
+ {
+  "file": "en-3646cbb0.mp3",
+  "lang": "en",
+  "text": "Let's dress up for the castle!"
+ },
+ {
+  "file": "pt-e2d9535f.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir para o castelo!"
+ },
+ {
+  "file": "en-9dcfbb2d.mp3",
+  "lang": "en",
+  "text": "Let's dress up like a pirate!"
+ },
+ {
+  "file": "pt-6f786caf.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir de pirata!"
+ },
+ {
+  "file": "en-97b225cd.mp3",
+  "lang": "en",
+  "text": "Let's dress up like an astronaut!"
+ },
+ {
+  "file": "pt-e102166a.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir de astronauta!"
+ },
+ {
+  "file": "en-2fecc01b.mp3",
+  "lang": "en",
+  "text": "Let's dress up like a firefighter!"
+ },
+ {
+  "file": "pt-51da0f03.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir de bombeiro!"
+ },
+ {
+  "file": "en-ea8baf44.mp3",
+  "lang": "en",
+  "text": "Rain hat!"
+ },
+ {
+  "file": "pt-30426514.mp3",
+  "lang": "pt",
+  "text": "Chapéu de chuva!"
+ },
+ {
+  "file": "en-a411d412.mp3",
+  "lang": "en",
+  "text": "Raincoat!"
+ },
+ {
+  "file": "pt-ae9ffa1f.mp3",
+  "lang": "pt",
+  "text": "Capa de chuva!"
+ },
+ {
+  "file": "en-ea0f9050.mp3",
+  "lang": "en",
+  "text": "Rain boots!"
+ },
+ {
+  "file": "pt-db74f89f.mp3",
+  "lang": "pt",
+  "text": "Botas de chuva!"
+ },
+ {
+  "file": "en-a38766d5.mp3",
+  "lang": "en",
+  "text": "Umbrella!"
+ },
+ {
+  "file": "pt-5b354f18.mp3",
+  "lang": "pt",
+  "text": "Guarda-chuva!"
+ },
+ {
+  "file": "en-a185dbf1.mp3",
+  "lang": "en",
+  "text": "Warm hat!"
+ },
+ {
+  "file": "pt-3a03968e.mp3",
+  "lang": "pt",
+  "text": "Gorro quentinho!"
+ },
+ {
+  "file": "en-67e0d311.mp3",
+  "lang": "en",
+  "text": "Warm coat!"
+ },
+ {
+  "file": "pt-d9d753ff.mp3",
+  "lang": "pt",
+  "text": "Casaco quentinho!"
+ },
+ {
+  "file": "en-b4af6bcb.mp3",
+  "lang": "en",
+  "text": "Snow boots!"
+ },
+ {
+  "file": "pt-e5fd8b28.mp3",
+  "lang": "pt",
+  "text": "Botas de neve!"
+ },
+ {
+  "file": "en-c414c62a.mp3",
+  "lang": "en",
+  "text": "Scarf!"
+ },
+ {
+  "file": "pt-3a50c4fe.mp3",
+  "lang": "pt",
+  "text": "Cachecol!"
+ },
+ {
+  "file": "en-858c60e8.mp3",
+  "lang": "en",
+  "text": "Sun hat!"
+ },
+ {
+  "file": "pt-2751b90b.mp3",
+  "lang": "pt",
+  "text": "Chapéu de sol!"
+ },
+ {
+  "file": "en-7530d46d.mp3",
+  "lang": "en",
+  "text": "Swim shirt!"
+ },
+ {
+  "file": "pt-398da509.mp3",
+  "lang": "pt",
+  "text": "Camiseta de praia!"
+ },
+ {
+  "file": "en-0dfcc50d.mp3",
+  "lang": "en",
+  "text": "Sandals!"
+ },
+ {
+  "file": "pt-2d1ac6fa.mp3",
+  "lang": "pt",
+  "text": "Sandálias!"
+ },
+ {
+  "file": "en-159a0247.mp3",
+  "lang": "en",
+  "text": "Sunglasses!"
+ },
+ {
+  "file": "pt-86b58a8a.mp3",
+  "lang": "pt",
+  "text": "Óculos de sol!"
+ },
+ {
+  "file": "en-7a2f331c.mp3",
+  "lang": "en",
+  "text": "Crown!"
+ },
+ {
+  "file": "pt-5d26eba0.mp3",
+  "lang": "pt",
+  "text": "Coroa!"
+ },
+ {
+  "file": "en-d19b2d08.mp3",
+  "lang": "en",
+  "text": "Royal clothes!"
+ },
+ {
+  "file": "pt-ad7970d9.mp3",
+  "lang": "pt",
+  "text": "Roupa do castelo!"
+ },
+ {
+  "file": "en-7b048303.mp3",
+  "lang": "en",
+  "text": "Sparkly shoes!"
+ },
+ {
+  "file": "pt-c0f405fd.mp3",
+  "lang": "pt",
+  "text": "Sapatos brilhantes!"
+ },
+ {
+  "file": "en-17c49a2c.mp3",
+  "lang": "en",
+  "text": "Magic wand!"
+ },
+ {
+  "file": "pt-a0ed6855.mp3",
+  "lang": "pt",
+  "text": "Varinha mágica!"
+ },
+ {
+  "file": "en-18feae21.mp3",
+  "lang": "en",
+  "text": "Pirate hat!"
+ },
+ {
+  "file": "pt-0bcf7576.mp3",
+  "lang": "pt",
+  "text": "Chapéu de pirata!"
+ },
+ {
+  "file": "en-cc7eedbe.mp3",
+  "lang": "en",
+  "text": "Pirate shirt!"
+ },
+ {
+  "file": "pt-abc6892c.mp3",
+  "lang": "pt",
+  "text": "Camisa de pirata!"
+ },
+ {
+  "file": "en-6d41f721.mp3",
+  "lang": "en",
+  "text": "Pirate boots!"
+ },
+ {
+  "file": "pt-e104fb3f.mp3",
+  "lang": "pt",
+  "text": "Botas de pirata!"
+ },
+ {
+  "file": "en-64af3f94.mp3",
+  "lang": "en",
+  "text": "Eye patch!"
+ },
+ {
+  "file": "pt-32027617.mp3",
+  "lang": "pt",
+  "text": "Tapa-olho!"
+ },
+ {
+  "file": "en-69b84390.mp3",
+  "lang": "en",
+  "text": "Space helmet!"
+ },
+ {
+  "file": "pt-cb9c85be.mp3",
+  "lang": "pt",
+  "text": "Capacete espacial!"
+ },
+ {
+  "file": "en-a4f69364.mp3",
+  "lang": "en",
+  "text": "Space suit!"
+ },
+ {
+  "file": "pt-8e911ead.mp3",
+  "lang": "pt",
+  "text": "Roupa espacial!"
+ },
+ {
+  "file": "en-8762551c.mp3",
+  "lang": "en",
+  "text": "Space boots!"
+ },
+ {
+  "file": "pt-ccdecc09.mp3",
+  "lang": "pt",
+  "text": "Botas espaciais!"
+ },
+ {
+  "file": "en-2327ceb5.mp3",
+  "lang": "en",
+  "text": "Jet pack!"
+ },
+ {
+  "file": "pt-7462e9b4.mp3",
+  "lang": "pt",
+  "text": "Mochila a jato!"
+ },
+ {
+  "file": "en-04fa50ba.mp3",
+  "lang": "en",
+  "text": "Fire helmet!"
+ },
+ {
+  "file": "pt-4936131e.mp3",
+  "lang": "pt",
+  "text": "Capacete de bombeiro!"
+ },
+ {
+  "file": "en-644b8ab9.mp3",
+  "lang": "en",
+  "text": "Firefighter coat!"
+ },
+ {
+  "file": "pt-9dafd03c.mp3",
+  "lang": "pt",
+  "text": "Casaco de bombeiro!"
+ },
+ {
+  "file": "en-95744a6a.mp3",
+  "lang": "en",
+  "text": "Fire boots!"
+ },
+ {
+  "file": "pt-cbccef13.mp3",
+  "lang": "pt",
+  "text": "Botas de bombeiro!"
+ },
+ {
+  "file": "en-6691dc8d.mp3",
+  "lang": "en",
+  "text": "Water hose!"
+ },
+ {
+  "file": "pt-18c72a6c.mp3",
+  "lang": "pt",
+  "text": "Mangueira de água!"
+ },
+ {
+  "file": "en-813ac3ea.mp3",
+  "lang": "en",
+  "text": "Bunny ears!"
+ },
+ {
+  "file": "pt-fae84a95.mp3",
+  "lang": "pt",
+  "text": "Orelhas de coelho!"
+ },
+ {
+  "file": "en-4bc904a6.mp3",
+  "lang": "en",
+  "text": "Party hat!"
+ },
+ {
+  "file": "pt-b3d8f05a.mp3",
+  "lang": "pt",
+  "text": "Chapéu de festa!"
+ },
+ {
+  "file": "en-2e1f0ad0.mp3",
+  "lang": "en",
+  "text": "Superhero shirt!"
+ },
+ {
+  "file": "pt-7c60b184.mp3",
+  "lang": "pt",
+  "text": "Camisa de super-herói!"
+ },
+ {
+  "file": "en-4811937b.mp3",
+  "lang": "en",
+  "text": "Superhero cape!"
+ },
+ {
+  "file": "pt-a9ad8b45.mp3",
+  "lang": "pt",
+  "text": "Capa de super-herói!"
+ },
+ {
+  "file": "en-e295a49e.mp3",
+  "lang": "en",
+  "text": "That's silly! Let's try another one."
+ },
+ {
+  "file": "pt-9ead4c04.mp3",
+  "lang": "pt",
+  "text": "Que engraçado! Vamos tentar outro."
+ },
+ {
+  "file": "en-019f6ca8.mp3",
+  "lang": "en",
+  "text": "Now you choose! Put on anything you like!"
+ },
+ {
+  "file": "pt-8b2b5aec.mp3",
+  "lang": "pt",
+  "text": "Agora você escolhe! Pode vestir o que quiser!"
+ },
+ {
+  "file": "en-26a1c251.mp3",
+  "lang": "en",
+  "text": "Say cheese!"
+ },
+ {
+  "file": "pt-985e5b32.mp3",
+  "lang": "pt",
+  "text": "Digam xis!"
+ },
+ {
+  "file": "en-40eccadc.mp3",
+  "lang": "en",
+  "text": "You both look wonderful!"
+ },
+ {
+  "file": "pt-98a01a1a.mp3",
+  "lang": "pt",
+  "text": "Vocês estão lindos!"
  },
  {
   "file": "en-fe61eb33.mp3",

@@ -712,7 +712,7 @@
   /* ---------- playing a location ---------- */
   async function playLocation(id, mode) {
     const L = LOCATIONS[id];
-    if (L.hide && mode !== 'things') return HideSeek.menu();
+    if (L.menu && !mode) return DragPlay.menu(id);
     if (L.puzzles) { progress.visits[id] = (progress.visits[id] || 0) + 1; saveProgress(); return Puzzles.menu(true); }
     progress.visits[id] = (progress.visits[id] || 0) + 1; saveProgress();
     const guides = L.guides;
@@ -728,7 +728,7 @@
     if (progress.visits[id] > 1) {
       svgEl(`<g id="skip" transform="translate(900 600)"><g class="it pulse" data-tap="skip">${hit(110)}<circle r="96" cy="8" fill="#2a1640" opacity=".18"/><circle r="92" fill="#3A9AD9"/><circle r="92" fill="none" stroke="#24719f" stroke-width="7"/><circle r="74" fill="#55b0e8"/><path d="M-50 -38 L0 0 L-50 38Z M2 -38 L52 0 L2 38Z" fill="#fff" stroke="#24719f" stroke-width="5" stroke-linejoin="round"/></g></g>`, stage);
     }
-    for (const line of [...(mode ? [] : L.greet), ...L.setup]) { /* the house said hello on its own menu */
+    for (const line of [...(mode ? [] : L.greet), ...L.setup]) { /* the menu of games already said hello */
       setCard(line);
       if (!(await Speech.say(line, guides[0])) || !alive(tok) || c.skipped) return;
     }
@@ -1156,8 +1156,9 @@
   const Puzzles = kit.Puzzles = window.MW_PUZZLES(Object.assign(kit, { Stickers }));
 
   const HideSeek = window.MW_HIDESEEK(Object.assign(kit, { playLocation }));
+  const DragPlay = window.MW_DRAGPLAY(Object.assign(kit, { HideSeek }));
 
   /* expose a tiny API for testing */
-  window.MW = { ask: askQuestion, mapScreen, playLocation, titleScreen, Stickers, Puzzles, HideSeek, finishLocation, levelOf, settings, progress, ROUNDS, Speech, state: () => cur };
+  window.MW = { ask: askQuestion, mapScreen, playLocation, titleScreen, Stickers, Puzzles, HideSeek, DragPlay, finishLocation, levelOf, settings, progress, ROUNDS, Speech, state: () => cur };
   titleScreen();
 })();

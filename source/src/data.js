@@ -66,6 +66,7 @@
     next: { id: 'q.next', en: 'What comes next?', pt: 'O que vem depois?' },
     missing: { id: 'q.missing', en: 'Which letter is missing?', pt: 'Que letra está faltando?' },
     pickSticker: { id: 'sticker.pick', en: 'Pick a sticker!', pt: 'Escolha uma figurinha!' },
+    pickGame: { id: 'house.pick', en: 'What do you want to play?', pt: 'Do que você quer brincar?' },
     playStickers: { id: 'sticker.play', en: "Let's play with your stickers!", pt: 'Vamos brincar com as suas figurinhas!' },
     count: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ id: 'count.' + n, en: cap(NUM.en[n]) + '!', pt: cap(NUM.m[n]) + '!' })),
   };
@@ -95,7 +96,7 @@
   const LOCATIONS = {
     house: {
       id: 'house', name: { en: "Mari's House", pt: 'Casa da Mari' }, to: { en: "Let's go home!", pt: 'Vamos para casa!' },
-      guides: ['mommy'], sticker: { art: 'teddy' },
+      guides: ['mommy'], sticker: { art: 'teddy' }, menu: true, things: { en: 'Find things', pt: 'Achar coisas' },
       greet: [{ id: 'house.greet', en: "Hi Mari! It's Mommy!", pt: 'Oi Mari! É a mamãe!' }],
       setup: [{ id: 'house.setup', en: "Let's get ready to go out and play. Can you help me find some things?", pt: 'Vamos nos arrumar para brincar lá fora. Você me ajuda a achar algumas coisas?' }],
       end: [{ id: 'house.end', en: 'We are all ready! Thank you for helping, Mari!', pt: 'Estamos prontas! Obrigada pela ajuda, Mari!' }],
@@ -120,10 +121,9 @@
       },
       /* hide and seek (see hideseek.js). hiders: who can hide. Grandpa is left out on purpose, so nobody asks where he is. */
       hide: {
-        name: { en: 'Hide and seek', pt: 'Esconde-esconde' }, things: { en: 'Find things', pt: 'Achar coisas' },
+        name: { en: 'Hide and seek', pt: 'Esconde-esconde' },
         hiders: ['daddy', 'maxi', 'nana', 'papa', 'gail', 'spera', 'mimi', 'paulo', 'aimee'],
         places: HIDE_PLACES,
-        pick: { id: 'house.pick', en: 'What do you want to play?', pt: 'Do que você quer brincar?' },
         intro: { id: 'hide.intro', en: "Everybody is going to hide! Cover your eyes and count with me.", pt: 'Todo mundo vai se esconder! Feche os olhos e conte comigo.' },
         ready: { id: 'hide.ready', en: 'Ready or not, here we come!', pt: 'Prontos ou não, lá vamos nós!' },
         nobody: { id: 'hide.nobody', en: 'Nobody here!', pt: 'Não tem ninguém aqui!' },
@@ -132,6 +132,20 @@
         found: w => ({ id: `hide.found.${w}`, en: `You found ${GUIDES[w].name.en}!`, pt: `Você achou ${art(GUIDES[w].g)} ${GUIDES[w].name.pt.replace(/^(Papai|Tio|Tia)/, x => x.toLowerCase())}!` }),
         at: p => ({ id: `hide.at.${p}`, en: cap(HIDE_PLACES[p].en) + '!', pt: cap(HIDE_PLACES[p].pt) + '!' }),
         look: p => ({ id: `hide.look.${p}`, en: `Look ${HIDE_PLACES[p].en}!`, pt: `Olha ${HIDE_PLACES[p].pt}!` }),
+      },
+      /* clean up the room (see dragplay.js) */
+      tidy: {
+        name: { en: 'Clean up', pt: 'Arrumar' },
+        intro: { id: 'tidy.intro', en: 'Oh my, what a mess! Can you help me clean up?', pt: 'Nossa, que bagunça! Você me ajuda a arrumar?' },
+        more: { id: 'tidy.more', en: 'Look, there is more to clean up here!', pt: 'Olha, tem mais bagunça aqui!' },
+        homes: {
+          toys: { id: 'tidy.toys', en: 'Toys go in the toy box!', pt: 'Os brinquedos vão na caixa de brinquedos!' },
+          books: { id: 'tidy.books', en: 'Books go on the bookshelf!', pt: 'Os livros vão na estante!' },
+          clothes: { id: 'tidy.clothes', en: 'Clothes go in the laundry basket!', pt: 'As roupas vão no cesto de roupa!' },
+          shoes: { id: 'tidy.shoes', en: 'Shoes go on the shoe rack!', pt: 'Os sapatos vão na sapateira!' },
+        },
+        clean: { id: 'tidy.clean', en: 'All clean!', pt: 'Tudo arrumado!' },
+        end: { id: 'tidy.end', en: 'The whole house is clean! Thank you for helping, Mari!', pt: 'A casa está toda arrumada! Obrigada pela ajuda, Mari!' },
       },
     },
 
@@ -190,10 +204,39 @@
 
     library: {
       id: 'library', name: { en: 'Story Tree Library', pt: 'Biblioteca da Árvore' }, to: { en: "Let's go to the library!", pt: 'Vamos para a biblioteca!' },
-      guides: ['gail'], sticker: { art: 'letterM' },
+      guides: ['gail'], sticker: { art: 'letterM' }, menu: true, things: { en: 'Find letters', pt: 'Achar letras' },
       greet: [{ id: 'library.greet', en: "Hi Mari! It's Nana Gail!", pt: 'Oi Mari! É a Nana Gail!' }],
       setup: [{ id: 'library.setup', en: "Oh no, the letters fell out of the storybook! Let's put them back.", pt: 'Ah não, as letras caíram do livro de histórias! Vamos colocar de volta.' }],
       end: [{ id: 'library.end', en: 'All the letters are back! Now we can read the story. Thank you, Mari!', pt: 'As letras voltaram! Agora podemos ler a história. Obrigada, Mari!' }],
+      /* dress up Mari and Maxi (see dragplay.js). pieces: said when she puts them on */
+      dress: {
+        name: { en: 'Dress up', pt: 'Fantasias' },
+        intro: { id: 'dress.intro', en: "Let's dress up like the pictures in my storybook!", pt: 'Vamos nos vestir como nas figuras do meu livro!' },
+        looks: {
+          rain: { id: 'dress.rain', en: "It's raining! Let's get dressed for the rain.", pt: 'Está chovendo! Vamos nos vestir para a chuva.' },
+          snow: { id: 'dress.snow', en: "It's snowing! Let's get dressed for the snow.", pt: 'Está nevando! Vamos nos vestir para a neve.' },
+          beach: { id: 'dress.beach', en: "It's sunny! Let's get dressed for the beach.", pt: 'Está sol! Vamos nos vestir para a praia.' },
+          royal: { id: 'dress.royal', en: "Let's dress up for the castle!", pt: 'Vamos nos vestir para o castelo!' },
+          pirate: { id: 'dress.pirate', en: "Let's dress up like a pirate!", pt: 'Vamos nos vestir de pirata!' },
+          space: { id: 'dress.space', en: "Let's dress up like an astronaut!", pt: 'Vamos nos vestir de astronauta!' },
+          fire: { id: 'dress.fire', en: "Let's dress up like a firefighter!", pt: 'Vamos nos vestir de bombeiro!' },
+        },
+        pieces: {
+          rainhat: ['Rain hat', 'Chapéu de chuva'], raincoat: ['Raincoat', 'Capa de chuva'], rainboots: ['Rain boots', 'Botas de chuva'], umbrella: ['Umbrella', 'Guarda-chuva'],
+          beanie: ['Warm hat', 'Gorro quentinho'], coat: ['Warm coat', 'Casaco quentinho'], snowboots: ['Snow boots', 'Botas de neve'], scarf: ['Scarf', 'Cachecol'],
+          sunhat: ['Sun hat', 'Chapéu de sol'], swimshirt: ['Swim shirt', 'Camiseta de praia'], sandals: ['Sandals', 'Sandálias'], sunglasses: ['Sunglasses', 'Óculos de sol'],
+          crown: ['Crown', 'Coroa'], gown: ['Royal clothes', 'Roupa do castelo'], slippers: ['Sparkly shoes', 'Sapatos brilhantes'], wand: ['Magic wand', 'Varinha mágica'],
+          piratehat: ['Pirate hat', 'Chapéu de pirata'], piratevest: ['Pirate shirt', 'Camisa de pirata'], pirateboots: ['Pirate boots', 'Botas de pirata'], eyepatch: ['Eye patch', 'Tapa-olho'],
+          helmet: ['Space helmet', 'Capacete espacial'], spacesuit: ['Space suit', 'Roupa espacial'], spaceboots: ['Space boots', 'Botas espaciais'], jetpack: ['Jet pack', 'Mochila a jato'],
+          firehat: ['Fire helmet', 'Capacete de bombeiro'], firecoat: ['Firefighter coat', 'Casaco de bombeiro'], fireboots: ['Fire boots', 'Botas de bombeiro'], hose: ['Water hose', 'Mangueira de água'],
+          bunnyears: ['Bunny ears', 'Orelhas de coelho'], partyhat: ['Party hat', 'Chapéu de festa'], heroshirt: ['Superhero shirt', 'Camisa de super-herói'], cape: ['Superhero cape', 'Capa de super-herói'],
+        },
+        piece: (k, p) => ({ id: `dress.piece.${k}`, en: p[0] + '!', pt: p[1] + '!' }),
+        silly: { id: 'dress.silly', en: "That's silly! Let's try another one.", pt: 'Que engraçado! Vamos tentar outro.' },
+        free: { id: 'dress.free', en: 'Now you choose! Put on anything you like!', pt: 'Agora você escolhe! Pode vestir o que quiser!' },
+        photo: { id: 'dress.photo', en: 'Say cheese!', pt: 'Digam xis!' },
+        end: { id: 'dress.end', en: 'You both look wonderful!', pt: 'Vocês estão lindos!' },
+      },
       letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
       nameIntro: { id: 'library.name.intro', en: "Let's find the letters in your name. M, A, R, I!", pt: 'Vamos achar as letras do seu nome. M, A, R, I!' },
       nameDone: { id: 'library.name.done', en: 'M, A, R, I. That spells Mari!', pt: 'M, A, R, I. Isso é Mari!' },

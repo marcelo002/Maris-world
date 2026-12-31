@@ -17,6 +17,7 @@ const fill = (extraHead, extraBody) => tpl
   .replace('/*HANDEYE*/', () => src('handeye.js'))
   .replace('/*PUZZLES*/', () => src('puzzles.js'))
   .replace('/*HIDESEEK*/', () => src('hideseek.js'))
+  .replace('/*DRAGPLAY*/', () => src('dragplay.js'))
   .replace('/*GAME*/', () => src('game.js'))
   .replace('<!--MANIFEST-->', () => extraHead)
   .replace('<!--SW-->', () => extraBody);
