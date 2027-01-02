@@ -1,5 +1,5 @@
 /* Mari's World: Maxi's Puzzle Tent. Six picture games that work with the sound all the way down,
-   plus a second page of eight hand-eye games (handeye.js).
+   plus a second page of eight hand-eye games (handeye.js) and a third of eight more puzzles (brainy.js).
    No question is ever spoken: a little hand shows what to do, at the start and whenever she pauses.
    Each game has its own level (1 to 5) that goes up when she plays a clean game. */
 (function (G) {
@@ -86,7 +86,7 @@
     /* ---------- dragging pieces to homes ----------
        pieces: {html, x, y, s, home, w}   homes: {x, y, r, s, key}   A piece fits when keys match. */
     function dragBoard(s, root, pieces, homes, o = {}) {
-      root.insertAdjacentHTML('beforeend', pieces.map((p, i) => at(p.x, p.y, p.s, `<g class="it pop-in" style="animation-delay:${i * 0.06}s">${o.noHit ? '' : hit(100)}${p.html}</g>`, `data-drag="${i}"`)).join(''));
+      root.insertAdjacentHTML('beforeend', pieces.map((p, i) => at(p.x, p.y, p.s, `<g class="it pop-in" style="animation-delay:${i * 0.06}s${o.zero ? ';transform-box:view-box;transform-origin:0 0' : ''}">${o.noHit ? '' : hit(100)}${p.html}</g>`, `data-drag="${i}"`)).join(''));
       const els = [...root.querySelectorAll('[data-drag]')];
       const put = (i, x, y, k) => els[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})`);
       let left = pieces.length;
@@ -104,7 +104,9 @@
           end(q, moved) {
             touch(s);
             if (!moved) { put(i, p.x, p.y, p.s); return restart(els[i].firstChild, 'yay'); }
-            const near = homes.filter(t => !t.full).map(t => [Math.hypot(t.x - p.cx, (t.y - p.cy) * (t.ry || 1)), t]).sort((a, b) => a[0] - b[0])[0];
+            const open = homes.filter(t => !t.full).map(t => [Math.hypot(t.x - p.cx, (t.y - p.cy) * (t.ry || 1)), t]).sort((a, b) => a[0] - b[0]);
+            /* loose: homes sit close together, so its own home wins when it is near enough */
+            const near = (o.loose && open.find(q => q[1].key === p.key && q[0] < q[1].r)) || open[0];
             if (near && near[0] < near[1].r && near[1].key === p.key) {
               const t = near[1]; p.done = true; left--;
               if (o.drop) o.drop(p, t, els[i], put, i); else { t.full = true; put(i, t.x, t.y, t.s); }
@@ -128,6 +130,28 @@
     const row = (n, y, gap, cx = CX) => Array.from({ length: n }, (_, i) => [cx + (i - (n - 1) / 2) * gap, y]);
     const card = (w, hh, fill = '#fff', extra = '') => `<rect x="${-w / 2}" y="${-hh / 2 + 7}" width="${w}" height="${hh}" rx="26" fill="#2a1640" opacity=".16"/><rect x="${-w / 2}" y="${-hh / 2}" width="${w}" height="${hh}" rx="26" fill="${fill}" ${extra}/>`;
     const glow = `<circle class="glowc" r="118" fill="#fff59d"/>`;
+
+    /* jigsaw pictures, drawn fresh every time */
+    const person = id => still(A.person(D.GUIDES[id].look));
+    const PICTURES = {
+      animals: () => {
+        const star = pickN(['dino', 'unicorn', 'cow', 'cat', 'pig', 'robot', 'horse', 'dog', 'turtle'], 2), sky = pick([['#bfe9ff', '#8fd062'], ['#ffe3c2', '#f3cf86'], ['#e6d6ff', '#a6d98a']]), small = pickN(['butterfly', 'star', 'heart', 'balloon', 'moon', 'planet', 'flower', 'icecream'], 3);
+        return `<rect width="600" height="450" fill="${sky[0]}"/>${at(100, 85, 0.7, art('sun'))}<path d="M0 290 Q150 240 320 280 Q470 230 600 270 L600 450 L0 450Z" fill="${sky[1]}"/>
+          ${at(300, 90, 0.55, art(small[0]))}${at(500, 95, 0.62, art(small[1]))}${at(180, 290, 1.3, art(star[0]))}${at(440, 300, 1.15, art(star[1]))}${at(560, 400, 0.4, art(small[2]))}${at(50, 400, 0.45, art('flower'))}${at(310, 410, 0.35, art('mushroom'))}`;
+      },
+      family: () => {
+        const [a, b] = pickN(['mommy', 'daddy', 'nana', 'papa', 'gail', 'spera', 'mimi', 'grandpa', 'paulo', 'aimee'], 2), kids = shuffle(['mari', 'maxi']);
+        return `<rect width="600" height="450" fill="#bfe9ff"/>${at(300, 75, 0.62, art('heart'))}${at(195, 60, 0.4, art('cloud'))}${at(420, 60, 0.4, art('cloud'))}<path d="M0 300 Q150 260 320 290 Q470 250 600 285 L600 450 L0 450Z" fill="#8fd062"/>
+          ${at(95, 425, 0.98, person(a))}${at(505, 425, 0.98, person(b))}${at(235, 430, 1, person(kids[0]))}${at(370, 430, 1, person(kids[1]))}`;
+      },
+      sea: () => {
+        const [a, b] = pickN(C, 2);
+        return `<rect width="600" height="450" fill="#7cc8f2"/><path d="M0 0 L600 0 L600 60 Q560 80 520 60 T440 60 T360 60 T280 60 T200 60 T120 60 T40 60 L0 70Z" fill="#d8f2ff"/><path d="M0 380 Q150 340 320 375 Q470 345 600 370 L600 450 L0 450Z" fill="#f3d9a0"/>
+          ${at(180, 190, 1.35, art('whale'))}${at(460, 150, 0.85, art('fish', a))}${at(500, 285, 0.8, art('turtle'))}${at(330, 320, 0.7, art('fish', b))}${at(110, 385, 0.6, art('crab'))}${at(430, 400, 0.5, art('starfish'))}${[[330, 90, 12], [350, 130, 8], [60, 300, 12], [80, 265, 8], [570, 200, 11]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".7"/>`).join('')}`;
+      },
+      space: () => `<rect width="600" height="450" fill="#39327a"/>${[[40, 50], [150, 190], [250, 40], [390, 180], [560, 60], [570, 250], [60, 290], [330, 300], [460, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff" opacity=".85"/>`).join('')}<path d="M0 370 Q300 300 600 370 L600 450 L0 450Z" fill="#b9a5e8"/>
+          ${at(95, 110, 0.75, art('moon'))}${at(490, 125, 0.95, art('planet'))}${at(290, 180, 1.35, art('rocket'))}${at(120, 335, 1, art('alien'))}${at(475, 335, 1.05, art('robot'))}${at(300, 385, 0.45, art('star'))}`,
+    };
 
     const GAMES = {
       /* ---------- find the pairs ---------- */
@@ -222,21 +246,31 @@
       jigsaw: {
         icon: () => at(-6, 4, 0.78, art('puzzle')),
         build(s, root) {
-          const [cols, rows] = [null, [2, 2], [3, 2], [3, 3], [4, 3], [4, 3]][s.lvl], W = 600, H = 450, pw = W / cols, ph = H / rows, X0 = 320, Y0 = 190;
-          const star = pickN(['dino', 'unicorn', 'whale', 'cow', 'cat', 'pig', 'robot', 'horse', 'dog', 'turtle'], 2), sky = pick([['#bfe9ff', '#8fd062'], ['#ffe3c2', '#f3cf86'], ['#e6d6ff', '#a6d98a']]);
-          const small = pickN(['butterfly', 'star', 'heart', 'balloon', 'moon', 'planet', 'flower', 'icecream'], 3);
-          const picture = `<rect width="${W}" height="${H}" fill="${sky[0]}"/>${at(100, 85, 0.7, art('sun'))}<path d="M0 290 Q150 240 320 280 Q470 230 600 270 L600 450 L0 450Z" fill="${sky[1]}"/>
-            ${at(300, 90, 0.55, art(small[0]))}${at(500, 95, 0.62, art(small[1]))}${at(180, 290, 1.3, art(star[0]))}${at(440, 300, 1.15, art(star[1]))}${at(560, 400, 0.4, art(small[2]))}${at(50, 400, 0.45, art('flower'))}${at(310, 410, 0.35, art('mushroom'))}`;
-          root.innerHTML = `<defs><g id="pic">${picture}</g></defs><rect x="${X0 - 14}" y="${Y0 - 14}" width="${W + 28}" height="${H + 28}" rx="22" fill="#fff"/><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" fill="#ece8f4"/>
+          const [cols, rows] = [null, [2, 2], [3, 2], [3, 3], [4, 3], [5, 3]][s.lvl], W = 600, H = 450, pw = W / cols, ph = H / rows, X0 = 320, Y0 = 190, n = cols * rows;
+          s.pics = s.pics || shuffle(Object.keys(PICTURES));
+          const picture = PICTURES[s.pics[s.i % s.pics.length]](W, H);
+          /* real jigsaw edges: every inside edge has a knob that goes one way or the other */
+          const m = Math.min(pw, ph), way = {}, side = k => (way[k] = way[k] || (rnd(2) ? 1 : -1));
+          const edge = (x1, y1, x2, y2, d) => {
+            if (!d) return `L${x2} ${y2}`;
+            const flat = y1 === y2, f = Math.sign(flat ? x2 - x1 : y2 - y1), c = flat ? (x1 + x2) / 2 : (y1 + y2) / 2;
+            const q = (a, b) => (flat ? `${(c + f * a * m).toFixed(1)} ${(y1 + d * b * m).toFixed(1)}` : `${(x1 + d * b * m).toFixed(1)} ${(c + f * a * m).toFixed(1)}`);
+            return `L${q(-0.09, 0)} C${q(-0.05, 0.06)} ${q(-0.17, 0.07)} ${q(-0.15, 0.15)} C${q(-0.12, 0.25)} ${q(0.12, 0.25)} ${q(0.15, 0.15)} C${q(0.17, 0.07)} ${q(0.05, 0.06)} ${q(0.09, 0)} L${x2} ${y2}`;
+          };
+          const outline = i => {
+            const c = i % cols, r = Math.floor(i / cols), x = pw / 2, y = ph / 2;
+            return `M${-x} ${-y} ${edge(-x, -y, x, -y, r && side(`h${r},${c}`))} ${edge(x, -y, x, y, c < cols - 1 && side(`v${r},${c + 1}`))} ${edge(x, y, -x, y, r < rows - 1 && side(`h${r + 1},${c}`))} ${edge(-x, y, -x, -y, c && side(`v${r},${c}`))}Z`;
+          };
+          const homes = Array.from({ length: n }, (_, i) => ({ x: X0 + ((i % cols) + 0.5) * pw, y: Y0 + (Math.floor(i / cols) + 0.5) * ph, s: 1, r: m * 0.62, key: i })), cuts = homes.map((_, i) => outline(i));
+          root.innerHTML = `<defs><g id="pic"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${picture}</svg></g>${cuts.map((d, i) => `<clipPath id="jp${i}"><path d="${d}"/></clipPath>`).join('')}</defs><rect x="${X0 - 14}" y="${Y0 - 14}" width="${W + 28}" height="${H + 28}" rx="22" fill="#fff"/><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" fill="#ece8f4"/>
             <g transform="translate(${X0} ${Y0})" opacity="${[0, 0.35, 0.28, 0.2, 0.16, 0.1][s.lvl]}" pointer-events="none"><use href="#pic"/></g>
-            ${Array.from({ length: cols * rows }, (_, i) => `<rect class="slot" x="${X0 + (i % cols) * pw}" y="${Y0 + Math.floor(i / cols) * ph}" width="${pw}" height="${ph}" fill="none" stroke="#b9afc6" stroke-width="3" stroke-dasharray="10 8"/>`).join('')}`;
-          const homes = Array.from({ length: cols * rows }, (_, i) => ({ x: X0 + ((i % cols) + 0.5) * pw, y: Y0 + (Math.floor(i / cols) + 0.5) * ph, s: 1, r: Math.min(pw, ph) * 0.62, key: i }));
-          const k = Math.min(1, 165 / pw, 135 / ph);
-          const loose = shuffle([...[250, 400, 550, 700].flatMap(y => [[1040, y], [1230, y]]), [400, 790], [590, 790], [780, 790], [970, 850]]);
-          const free = cols * rows <= 6 ? shuffle([[1040, 270], [1230, 270], [1040, 450], [1230, 450], [1040, 630], [1230, 630]]) : loose;
-          const piece = i => `<svg x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" viewBox="${(i % cols) * pw} ${Math.floor(i / cols) * ph} ${pw} ${ph}" preserveAspectRatio="none"><use href="#pic"/></svg><rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" fill="#fff" fill-opacity="0.001" stroke="#fff" stroke-width="5"/>`;
+            ${cuts.map((d, i) => `<path class="slot" d="${d}" transform="translate(${homes[i].x} ${homes[i].y})" fill="none" stroke="#b9afc6" stroke-width="3" stroke-dasharray="10 8"/>`).join('')}`;
+          const k = Math.min(1, 140 / pw, 112 / ph);
+          const loose = shuffle([...[225, 365, 505, 645, 785].flatMap(y => [[1055, y], [1255, y]]), ...(n > 12 ? [345, 490, 635, 780, 915] : n > 10 ? [420, 760] : []).map(x => [x, 785])]);
+          const free = n <= 6 ? shuffle([[1050, 270], [1250, 270], [1050, 450], [1250, 450], [1050, 630], [1250, 630]]) : loose;
+          const piece = i => `<g clip-path="url(#jp${i})"><use href="#pic" x="${-((i % cols) + 0.5) * pw}" y="${-(Math.floor(i / cols) + 0.5) * ph}"/></g><path d="${cuts[i]}" fill="#fff" fill-opacity="0.001" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
           s.allow = 1;
-          dragBoard(s, root, shuffle(homes.map((_, i) => i)).map((i, j) => ({ x: free[j][0], y: free[j][1], s: k, lift: 1, key: i, html: piece(i) })), homes, { noHit: true });
+          dragBoard(s, root, shuffle(homes.map((_, i) => i)).map((i, j) => ({ x: free[j][0], y: free[j][1], s: k, lift: 1, key: i, html: piece(i) })), homes, { noHit: true, zero: true });
         },
       },
 
@@ -297,20 +331,24 @@
     const PAGES = [Object.keys(GAMES)];
     Object.assign(GAMES, G.MW_HANDEYE({ ...h, h, at, art, still, card, row, live, touch, miss, solved, CX }));
     PAGES.push(Object.keys(GAMES).filter(id => !PAGES[0].includes(id)));
+    /* page three: more puzzles */
+    const MORE = G.MW_BRAINY({ ...h, h, at, art, still, card, row, glow, live, miss, solved, dragBoard, SIDED, CX });
+    Object.assign(GAMES, MORE); PAGES.push(Object.keys(MORE));
 
-    /* ---------- pick a game: big pictures on two pages ---------- */
-    const TABS = [() => at(0, 4, 0.42, art('puzzle')), () => at(0, 0, 0.42, art('ball', '#E8453C')) + `<path d="M-44 -16 Q-36 -44 -10 -48 M44 16 Q36 44 10 48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`];
+    /* ---------- pick a game: big pictures on three pages ---------- */
+    const TABS = [() => at(0, 4, 0.42, art('puzzle')), () => at(0, 0, 0.42, art('ball', '#E8453C')) + `<path d="M-44 -16 Q-36 -44 -10 -48 M44 16 Q36 44 10 48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
+      () => `<path d="M0 -42 L40 -4 L-40 -4Z" fill="#F7C928"/><rect x="-32" y="2" width="30" height="34" rx="5" fill="#fff"/><circle cx="18" cy="19" r="17" fill="#E8453C"/>`];
     function menu(hello, page) {
       if (h.timeIsUp()) return h.bedtimeScreen();
       clearTimeout(idle);
-            /* it opens where she left off; the first time after they arrive, on the new games */
-      const pg = page !== undefined ? page : progress.tentPage !== undefined ? progress.tentPage : 1;
-      progress.tentPage = pg; saveProgress();
+      /* it opens where she left off; the first time after they arrive, on the newest games */
+      const pg = page !== undefined ? page : progress.tentPages === PAGES.length && PAGES[progress.tentPage] ? progress.tentPage : PAGES.length - 1;
+      progress.tentPage = pg; progress.tentPages = PAGES.length; saveProgress();
       const ids = PAGES[pg], cols = ['#F25F8B', '#4CB944', '#9B5DE5', '#F58A2A', '#3A7BE0', '#E0A21B'];
       newScene(`${h.BACKGROUNDS.tent()}${guideSvg('maxi', 135, 975, 0.95, false)}
         ${ids.map((id, i) => at(ids.length > 6 ? 445 + (i % 4) * 262 : CX + ((i % 3) - 1) * 330 + 20, 300 + Math.floor(i / (ids.length > 6 ? 4 : 3)) * 330, ids.length > 6 ? 1.06 : 1.25, `<g class="it pop-in" data-tap="x:play:${id}" style="animation-delay:${i * 0.07}s">${hit(125)}${card(232, 236)}<rect x="-104" y="-106" width="208" height="164" rx="20" fill="${cols[i % 6]}" opacity=".2"/>${at(0, -24, 1, GAMES[id].icon())}
           ${Array.from({ length: TOP }, (_, k) => at((k - 2) * 37, 88, 0.17, k < raw(id) ? art('star', '#F7C928') : `<g opacity=".25">${art('star', '#9aa0b4')}</g>`)).join('')}</g>`)).join('')}
-        ${TABS.map((t, i) => at(CX + 20 + (i ? 85 : -85), 900, i === pg ? 1 : 0.86, `<g class="it${i === pg ? '' : ' pulse'}" data-tap="x:page:${i}">${hit(80)}${i === pg ? '<circle r="74" fill="#fff"/>' : ''}${h.candy(62, ['#5C6BC0', '#4CB944'][i], t())}</g>`)).join('')}
+        ${TABS.map((t, i) => at(CX + 20 + (i - 1) * 165, 900, i === pg ? 1 : 0.86, `<g class="it${i === pg ? '' : ' pulse'}" data-tap="x:page:${i}">${hit(80)}${i === pg ? '<circle r="74" fill="#fff"/>' : ''}${h.candy(62, ['#5C6BC0', '#4CB944', '#9B5DE5'][i], t())}</g>`)).join('')}
         ${homeBtn()}`, h.BG_EDGE.tent);
       h.setTap((k, el) => { if (k.startsWith('page:')) { if (+k.slice(5) === pg) return restart(el, 'yay'); SFX.whoosh(); return menu(false, +k.slice(5)); } SFX.pop(); restart(el, 'yay'); const t = k.slice(5); setTimeout(() => { if (stage.contains(el)) play(t); }, 180); });
       act('waving', 2400);
