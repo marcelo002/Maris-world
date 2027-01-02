@@ -17,7 +17,7 @@ One script per family member. Each line has an English and a Portuguese version;
 - [Maxi](maxi-maxi.md): Balloon Park, Maxi's Puzzle Tent, 40 lines
 - [Nana](nana-nana.md): Sunny Farm, 54 lines
 - [Papa](papa-papa.md): Sunny Farm, 54 lines
-- [Nana Gail](gail-nana-gail.md): Story Tree Library, 146 lines
+- [Nana Gail](gail-nana-gail.md): Story Tree Library, 215 lines
 - [Nana Spera](spera-nana-spera.md): Nana Spera's Garden, 42 lines
 - [Mimi](mimi-mimi.md): Grandpa's Fishing Dock, 14 lines
 - [Grandpa](grandpa-grandpa.md): Grandpa's Fishing Dock, 14 lines

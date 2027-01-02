@@ -1152,7 +1152,7 @@
   }
 
   const kit = { D, A, stage, settings, progress, saveProgress, store, wait, rnd, pick, pickN, shuffle, SFX, Speech, hit, place, item, lg, banner, pill, candy, oneLine, langLines, T, INK, FONT, LOC_COLOR, BG_EDGE, BACKGROUNDS, MAP_SPOTS,
-    newScene, alive, homeBtn, guideSvg, burst, restart, anim, svgEl, centerOf, setProgress, bumpJar, flyStar, act, balloonParty, mapScreen, timeIsUp: () => timeIsUp(), bedtimeScreen: () => bedtimeScreen(), sil, clampLevel, showPointer,
+    newScene, alive, groundShadows, homeBtn, guideSvg, burst, restart, anim, svgEl, centerOf, setProgress, bumpJar, flyStar, act, balloonParty, mapScreen, timeIsUp: () => timeIsUp(), bedtimeScreen: () => bedtimeScreen(), sil, clampLevel, showPointer,
     setTap: f => { tapCtl = f; }, setDrag: f => { dragCtl = f; } };
   const Stickers = window.MW_STICKERS(kit);
   const Puzzles = kit.Puzzles = window.MW_PUZZLES(Object.assign(kit, { Stickers }));

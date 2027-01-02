@@ -5430,6 +5430,66 @@
   "text": "Vamos nos vestir de bombeiro!"
  },
  {
+  "file": "en-c4dd12b7.mp3",
+  "lang": "en",
+  "text": "Let's dress up like a doctor!"
+ },
+ {
+  "file": "pt-a66478b5.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir de médico!"
+ },
+ {
+  "file": "en-bfcf7b2a.mp3",
+  "lang": "en",
+  "text": "Let's dress up like a chef!"
+ },
+ {
+  "file": "pt-b813ca90.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir de cozinheiro!"
+ },
+ {
+  "file": "en-8ffb3384.mp3",
+  "lang": "en",
+  "text": "Let's dress up for the ballet!"
+ },
+ {
+  "file": "pt-179d6072.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir para o balé!"
+ },
+ {
+  "file": "en-56bd9757.mp3",
+  "lang": "en",
+  "text": "Let's dress up like a dinosaur!"
+ },
+ {
+  "file": "pt-f7776f51.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir de dinossauro!"
+ },
+ {
+  "file": "en-26242ac5.mp3",
+  "lang": "en",
+  "text": "Let's dress up like a butterfly!"
+ },
+ {
+  "file": "pt-c5af1716.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir de borboleta!"
+ },
+ {
+  "file": "en-dc0dbea2.mp3",
+  "lang": "en",
+  "text": "Let's get dressed for soccer!"
+ },
+ {
+  "file": "pt-e8c2c7bb.mp3",
+  "lang": "pt",
+  "text": "Vamos nos vestir para o futebol!"
+ },
+ {
   "file": "en-ea8baf44.mp3",
   "lang": "en",
   "text": "Rain hat!"
@@ -5750,6 +5810,326 @@
   "text": "Capa de super-herói!"
  },
  {
+  "file": "en-aba76f0b.mp3",
+  "lang": "en",
+  "text": "Doctor hat!"
+ },
+ {
+  "file": "pt-571e8a2e.mp3",
+  "lang": "pt",
+  "text": "Touca de médico!"
+ },
+ {
+  "file": "en-2b80a777.mp3",
+  "lang": "en",
+  "text": "Doctor coat!"
+ },
+ {
+  "file": "pt-3fce1a10.mp3",
+  "lang": "pt",
+  "text": "Jaleco de médico!"
+ },
+ {
+  "file": "en-cba0294e.mp3",
+  "lang": "en",
+  "text": "White shoes!"
+ },
+ {
+  "file": "pt-770b297f.mp3",
+  "lang": "pt",
+  "text": "Sapatos brancos!"
+ },
+ {
+  "file": "en-ac0d9992.mp3",
+  "lang": "en",
+  "text": "Stethoscope!"
+ },
+ {
+  "file": "pt-49d3ac67.mp3",
+  "lang": "pt",
+  "text": "Estetoscópio!"
+ },
+ {
+  "file": "en-5e7683b6.mp3",
+  "lang": "en",
+  "text": "Chef hat!"
+ },
+ {
+  "file": "pt-45b0b565.mp3",
+  "lang": "pt",
+  "text": "Chapéu de cozinheiro!"
+ },
+ {
+  "file": "en-2d7833bb.mp3",
+  "lang": "en",
+  "text": "Chef jacket!"
+ },
+ {
+  "file": "pt-c4850fd8.mp3",
+  "lang": "pt",
+  "text": "Roupa de cozinheiro!"
+ },
+ {
+  "file": "en-3cfda38d.mp3",
+  "lang": "en",
+  "text": "Kitchen shoes!"
+ },
+ {
+  "file": "pt-5a848460.mp3",
+  "lang": "pt",
+  "text": "Sapatos de cozinha!"
+ },
+ {
+  "file": "en-bdc68e38.mp3",
+  "lang": "en",
+  "text": "Wooden spoon!"
+ },
+ {
+  "file": "pt-375b5126.mp3",
+  "lang": "pt",
+  "text": "Colher de pau!"
+ },
+ {
+  "file": "en-cf1f9d4c.mp3",
+  "lang": "en",
+  "text": "Tiara!"
+ },
+ {
+  "file": "pt-f9bc3335.mp3",
+  "lang": "pt",
+  "text": "Tiara!"
+ },
+ {
+  "file": "en-3568e549.mp3",
+  "lang": "en",
+  "text": "Tutu!"
+ },
+ {
+  "file": "pt-062450aa.mp3",
+  "lang": "pt",
+  "text": "Tutu!"
+ },
+ {
+  "file": "en-eca6b2b5.mp3",
+  "lang": "en",
+  "text": "Ballet shoes!"
+ },
+ {
+  "file": "pt-a012ad8f.mp3",
+  "lang": "pt",
+  "text": "Sapatilhas de balé!"
+ },
+ {
+  "file": "en-b17a9b35.mp3",
+  "lang": "en",
+  "text": "Ribbon!"
+ },
+ {
+  "file": "pt-92c0ab94.mp3",
+  "lang": "pt",
+  "text": "Fita!"
+ },
+ {
+  "file": "en-b3da31b3.mp3",
+  "lang": "en",
+  "text": "Dinosaur hat!"
+ },
+ {
+  "file": "pt-0cda9920.mp3",
+  "lang": "pt",
+  "text": "Chapéu de dinossauro!"
+ },
+ {
+  "file": "en-e63cddd5.mp3",
+  "lang": "en",
+  "text": "Dinosaur suit!"
+ },
+ {
+  "file": "pt-72e59049.mp3",
+  "lang": "pt",
+  "text": "Roupa de dinossauro!"
+ },
+ {
+  "file": "en-61c03ac6.mp3",
+  "lang": "en",
+  "text": "Dinosaur feet!"
+ },
+ {
+  "file": "pt-870be7d6.mp3",
+  "lang": "pt",
+  "text": "Pés de dinossauro!"
+ },
+ {
+  "file": "en-782c3b74.mp3",
+  "lang": "en",
+  "text": "Dinosaur tail!"
+ },
+ {
+  "file": "pt-637c4de6.mp3",
+  "lang": "pt",
+  "text": "Rabo de dinossauro!"
+ },
+ {
+  "file": "en-46232b04.mp3",
+  "lang": "en",
+  "text": "Butterfly antennae!"
+ },
+ {
+  "file": "pt-75c4d2b5.mp3",
+  "lang": "pt",
+  "text": "Antenas de borboleta!"
+ },
+ {
+  "file": "en-df6a8015.mp3",
+  "lang": "en",
+  "text": "Flower dress!"
+ },
+ {
+  "file": "pt-a8a1f2de.mp3",
+  "lang": "pt",
+  "text": "Vestido de flores!"
+ },
+ {
+  "file": "en-a33457e0.mp3",
+  "lang": "en",
+  "text": "Flower shoes!"
+ },
+ {
+  "file": "pt-5dbd35eb.mp3",
+  "lang": "pt",
+  "text": "Sapatos de flor!"
+ },
+ {
+  "file": "en-7ab13488.mp3",
+  "lang": "en",
+  "text": "Butterfly wings!"
+ },
+ {
+  "file": "pt-5faa9505.mp3",
+  "lang": "pt",
+  "text": "Asas de borboleta!"
+ },
+ {
+  "file": "en-34c5607e.mp3",
+  "lang": "en",
+  "text": "Headband!"
+ },
+ {
+  "file": "pt-f51754ea.mp3",
+  "lang": "pt",
+  "text": "Faixa de cabelo!"
+ },
+ {
+  "file": "en-68cd5db0.mp3",
+  "lang": "en",
+  "text": "Soccer shirt!"
+ },
+ {
+  "file": "pt-68bedb1e.mp3",
+  "lang": "pt",
+  "text": "Camisa de futebol!"
+ },
+ {
+  "file": "en-b51fc054.mp3",
+  "lang": "en",
+  "text": "Soccer shoes!"
+ },
+ {
+  "file": "pt-c0add41a.mp3",
+  "lang": "pt",
+  "text": "Chuteiras!"
+ },
+ {
+  "file": "en-1ed5b2d6.mp3",
+  "lang": "en",
+  "text": "Ball!"
+ },
+ {
+  "file": "pt-72d2a12a.mp3",
+  "lang": "pt",
+  "text": "Bola!"
+ },
+ {
+  "file": "en-32e1d915.mp3",
+  "lang": "en",
+  "text": "Flower crown!"
+ },
+ {
+  "file": "pt-b3b70f3a.mp3",
+  "lang": "pt",
+  "text": "Coroa de flores!"
+ },
+ {
+  "file": "en-2d812271.mp3",
+  "lang": "en",
+  "text": "Star glasses!"
+ },
+ {
+  "file": "pt-be95fe1e.mp3",
+  "lang": "pt",
+  "text": "Óculos de estrela!"
+ },
+ {
+  "file": "en-d27cb219.mp3",
+  "lang": "en",
+  "text": "Necklace!"
+ },
+ {
+  "file": "pt-b11e752b.mp3",
+  "lang": "pt",
+  "text": "Colar!"
+ },
+ {
+  "file": "en-33565d4f.mp3",
+  "lang": "en",
+  "text": "Bow tie!"
+ },
+ {
+  "file": "pt-a207e336.mp3",
+  "lang": "pt",
+  "text": "Gravata borboleta!"
+ },
+ {
+  "file": "en-9bf8b307.mp3",
+  "lang": "en",
+  "text": "Backpack!"
+ },
+ {
+  "file": "pt-36cf724f.mp3",
+  "lang": "pt",
+  "text": "Mochila!"
+ },
+ {
+  "file": "en-b58d4d69.mp3",
+  "lang": "en",
+  "text": "Teddy bear!"
+ },
+ {
+  "file": "pt-083a9e3a.mp3",
+  "lang": "pt",
+  "text": "Ursinho!"
+ },
+ {
+  "file": "en-ef62ba74.mp3",
+  "lang": "en",
+  "text": "Balloon!"
+ },
+ {
+  "file": "pt-9db0e46f.mp3",
+  "lang": "pt",
+  "text": "Balão!"
+ },
+ {
+  "file": "en-ce782bdd.mp3",
+  "lang": "en",
+  "text": "Flowers!"
+ },
+ {
+  "file": "pt-7bf0f75b.mp3",
+  "lang": "pt",
+  "text": "Flores!"
+ },
+ {
   "file": "en-e295a49e.mp3",
   "lang": "en",
   "text": "That's silly! Let's try another one."
@@ -5780,14 +6160,324 @@
   "text": "Digam xis!"
  },
  {
-  "file": "en-40eccadc.mp3",
+  "file": "en-a8ada531.mp3",
   "lang": "en",
-  "text": "You both look wonderful!"
+  "text": "What a beautiful picture!"
  },
  {
-  "file": "pt-98a01a1a.mp3",
+  "file": "pt-44b7df01.mp3",
   "lang": "pt",
-  "text": "Vocês estão lindos!"
+  "text": "Que foto linda!"
+ },
+ {
+  "file": "en-8515b4d2.mp3",
+  "lang": "en",
+  "text": "Who do you want to dress up?"
+ },
+ {
+  "file": "pt-bdf06196.mp3",
+  "lang": "pt",
+  "text": "Quem você quer vestir?"
+ },
+ {
+  "file": "en-357d5f12.mp3",
+  "lang": "en",
+  "text": "Mommy!"
+ },
+ {
+  "file": "pt-db767b6f.mp3",
+  "lang": "pt",
+  "text": "Mamãe!"
+ },
+ {
+  "file": "en-10192dc3.mp3",
+  "lang": "en",
+  "text": "Daddy!"
+ },
+ {
+  "file": "pt-d23b52d9.mp3",
+  "lang": "pt",
+  "text": "Papai!"
+ },
+ {
+  "file": "en-55d9d7a2.mp3",
+  "lang": "en",
+  "text": "Maxi!"
+ },
+ {
+  "file": "pt-2c36c669.mp3",
+  "lang": "pt",
+  "text": "Maxi!"
+ },
+ {
+  "file": "en-53df6645.mp3",
+  "lang": "en",
+  "text": "Nana!"
+ },
+ {
+  "file": "pt-6a764986.mp3",
+  "lang": "pt",
+  "text": "Nana!"
+ },
+ {
+  "file": "en-fb29e381.mp3",
+  "lang": "en",
+  "text": "Papa!"
+ },
+ {
+  "file": "pt-3d28751a.mp3",
+  "lang": "pt",
+  "text": "Papa!"
+ },
+ {
+  "file": "en-9716f60a.mp3",
+  "lang": "en",
+  "text": "Nana Gail!"
+ },
+ {
+  "file": "pt-20006927.mp3",
+  "lang": "pt",
+  "text": "Nana Gail!"
+ },
+ {
+  "file": "en-168ac978.mp3",
+  "lang": "en",
+  "text": "Nana Spera!"
+ },
+ {
+  "file": "pt-9f71c04f.mp3",
+  "lang": "pt",
+  "text": "Nana Spera!"
+ },
+ {
+  "file": "en-862e71cd.mp3",
+  "lang": "en",
+  "text": "Mimi!"
+ },
+ {
+  "file": "pt-0cb32c96.mp3",
+  "lang": "pt",
+  "text": "Mimi!"
+ },
+ {
+  "file": "en-dc434046.mp3",
+  "lang": "en",
+  "text": "Grandpa!"
+ },
+ {
+  "file": "pt-f3d20845.mp3",
+  "lang": "pt",
+  "text": "Vovô!"
+ },
+ {
+  "file": "en-9cd93e41.mp3",
+  "lang": "en",
+  "text": "Uncle Paulo!"
+ },
+ {
+  "file": "pt-cd49348d.mp3",
+  "lang": "pt",
+  "text": "Tio Paulo!"
+ },
+ {
+  "file": "en-e54150a0.mp3",
+  "lang": "en",
+  "text": "Aunt Aimee!"
+ },
+ {
+  "file": "pt-e651f8eb.mp3",
+  "lang": "pt",
+  "text": "Tia Aimee!"
+ },
+ {
+  "file": "en-1c7208a0.mp3",
+  "lang": "en",
+  "text": "Mari!"
+ },
+ {
+  "file": "pt-dffcf797.mp3",
+  "lang": "pt",
+  "text": "Mari!"
+ },
+ {
+  "file": "en-6e9ce7f9.mp3",
+  "lang": "en",
+  "text": "A rainy day!"
+ },
+ {
+  "file": "pt-95dcf500.mp3",
+  "lang": "pt",
+  "text": "Um dia de chuva!"
+ },
+ {
+  "file": "en-ffe05edb.mp3",
+  "lang": "en",
+  "text": "The snow!"
+ },
+ {
+  "file": "pt-949cd8d9.mp3",
+  "lang": "pt",
+  "text": "A neve!"
+ },
+ {
+  "file": "en-227ecdd9.mp3",
+  "lang": "en",
+  "text": "The beach!"
+ },
+ {
+  "file": "pt-e307da54.mp3",
+  "lang": "pt",
+  "text": "A praia!"
+ },
+ {
+  "file": "en-e17a443a.mp3",
+  "lang": "en",
+  "text": "The castle!"
+ },
+ {
+  "file": "pt-f49e9036.mp3",
+  "lang": "pt",
+  "text": "O castelo!"
+ },
+ {
+  "file": "en-80197cb7.mp3",
+  "lang": "en",
+  "text": "The pirate ship!"
+ },
+ {
+  "file": "pt-1ce26ecd.mp3",
+  "lang": "pt",
+  "text": "O navio pirata!"
+ },
+ {
+  "file": "en-6e3f83da.mp3",
+  "lang": "en",
+  "text": "Outer space!"
+ },
+ {
+  "file": "pt-6392c8fc.mp3",
+  "lang": "pt",
+  "text": "O espaço!"
+ },
+ {
+  "file": "en-6e284dae.mp3",
+  "lang": "en",
+  "text": "The fire station!"
+ },
+ {
+  "file": "pt-4634122e.mp3",
+  "lang": "pt",
+  "text": "Os bombeiros!"
+ },
+ {
+  "file": "en-97924035.mp3",
+  "lang": "en",
+  "text": "The doctor's office!"
+ },
+ {
+  "file": "pt-9b35ea24.mp3",
+  "lang": "pt",
+  "text": "O consultório!"
+ },
+ {
+  "file": "en-08f50d84.mp3",
+  "lang": "en",
+  "text": "The kitchen!"
+ },
+ {
+  "file": "pt-f241b29d.mp3",
+  "lang": "pt",
+  "text": "A cozinha!"
+ },
+ {
+  "file": "en-eeb74f5a.mp3",
+  "lang": "en",
+  "text": "The stage!"
+ },
+ {
+  "file": "pt-93455372.mp3",
+  "lang": "pt",
+  "text": "O palco!"
+ },
+ {
+  "file": "en-c97940e1.mp3",
+  "lang": "en",
+  "text": "Dinosaur land!"
+ },
+ {
+  "file": "pt-e6692125.mp3",
+  "lang": "pt",
+  "text": "A terra dos dinossauros!"
+ },
+ {
+  "file": "en-5b37fa43.mp3",
+  "lang": "en",
+  "text": "The flower field!"
+ },
+ {
+  "file": "pt-b7c2dfdb.mp3",
+  "lang": "pt",
+  "text": "O campo de flores!"
+ },
+ {
+  "file": "en-9c59eb5f.mp3",
+  "lang": "en",
+  "text": "The soccer field!"
+ },
+ {
+  "file": "pt-18103625.mp3",
+  "lang": "pt",
+  "text": "O campo de futebol!"
+ },
+ {
+  "file": "en-9f5792ba.mp3",
+  "lang": "en",
+  "text": "Mari's House!"
+ },
+ {
+  "file": "pt-90e02c23.mp3",
+  "lang": "pt",
+  "text": "A casa da Mari!"
+ },
+ {
+  "file": "en-ba526b7a.mp3",
+  "lang": "en",
+  "text": "The farm!"
+ },
+ {
+  "file": "pt-29dd8efe.mp3",
+  "lang": "pt",
+  "text": "A fazenda!"
+ },
+ {
+  "file": "en-88b85cfa.mp3",
+  "lang": "en",
+  "text": "The park!"
+ },
+ {
+  "file": "pt-0ce99c47.mp3",
+  "lang": "pt",
+  "text": "O parque!"
+ },
+ {
+  "file": "en-5dd45f39.mp3",
+  "lang": "en",
+  "text": "The fishing dock!"
+ },
+ {
+  "file": "pt-302f2fa2.mp3",
+  "lang": "pt",
+  "text": "O píer de pesca!"
+ },
+ {
+  "file": "en-de096295.mp3",
+  "lang": "en",
+  "text": "The garden!"
+ },
+ {
+  "file": "pt-c2903b58.mp3",
+  "lang": "pt",
+  "text": "O jardim!"
  },
  {
   "file": "en-fe61eb33.mp3",
