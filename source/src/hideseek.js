@@ -1,16 +1,15 @@
-/* Mari's World: hide and seek at Mari's House, hosted by Mommy.
-   Mari covers her eyes and counts, the family hides, and she looks for them in three rooms.
+/* Mari's World: hide and seek. At Mari's House the host is Mommy; the farm, the beach and the park are in hideplaces.js.
+   Mari covers her eyes and counts, the family hides, and she looks for them in three rooms or scenes.
    It works with the sound off: the faces at the top show who is still hiding, and hiders peek out.
    Its own level (1 to 5) changes how many hide, how many places there are and how much they peek.
    Only safe hiding places: never a fridge, a washing machine or anything with a door or lid that shuts. */
 (function (G) {
   G.MW_HIDESEEK = h => {
     const { D, A, stage, settings, progress, saveProgress, wait, rnd, pick, pickN, shuffle, SFX, Speech, hit, place, candy, newScene, alive, homeBtn, guideSvg, burst, restart, anim, svgEl, centerOf, setProgress, bumpJar, flyStar, act, balloonParty, Stickers, lg, FONT } = h;
-    const { GUIDES, GENERIC, SHARED, LOCATIONS } = D, L = LOCATIONS.house, T = L.hide, S = A.S;
+    const { GUIDES, GENERIC, SHARED, LOCATIONS } = D, T = LOCATIONS.house.hide, S = A.S;
     const F = c => `fill="${c}" ${S}`;
     const P = A.polish;
     const at = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
-    const HIDERS = T.hiders;
 
     /* ---------- hiding places ----------
        Drawn standing on y = 0. back: behind the hider. cover: in front of the hider.
@@ -113,13 +112,17 @@
       },
     };
 
-    /* ---------- three rooms: [place, x, y, size], the ones at the back first ---------- */
+    /* the other places */
+    const AWAY = G.MW_HIDEPLACES({ A, lg, at, F, P, hop, drape });
+    Object.assign(SPOTS, AWAY.SPOTS);
+
+    /* ---------- three rooms in the house: [place, x, y, size], the ones at the back first ---------- */
     const wallpaper = (w1, w2, dot, f1, f2, rug) => `<defs>${lg('hsw', [w1, w2])}${lg('hsf', [f1, f2])}</defs><rect x="-200" y="-300" width="1800" height="960" fill="url(#hsw)"/>
       ${Array.from({ length: 60 }, (_, i) => `<circle cx="${-130 + (i % 12) * 150 + (Math.floor(i / 12) % 2) * 75}" cy="${40 + Math.floor(i / 12) * 116}" r="7" fill="${dot}" opacity=".6"/>`).join('')}
       <rect x="-200" y="600" width="1800" height="40" fill="#fff" opacity=".85"/><rect x="-200" y="638" width="1800" height="600" fill="url(#hsf)"/>
       ${[720, 820, 940].map(y => `<path d="M-200 ${y} L1600 ${y}" stroke="#7a4a2a" stroke-width="2.5" opacity=".14"/>`).join('')}
       <ellipse cx="800" cy="850" rx="520" ry="110" fill="${rug}"/><ellipse cx="800" cy="850" rx="440" ry="84" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="20 14" opacity=".8"/>`;
-    const ROOMS = [
+    const HOUSE = [
       { edge: 'linear-gradient(#fdeee2 50%, #cf9568 50%)', bg: () => wallpaper('#fdeee2', '#f8dccd', '#f3c9bb', '#dba57a', '#cf9568', '#f4b8c4') + at(715, 330, 0.85, A.drawing()),
         spots: [['curtain', 440, 668, 0.86], ['sofa', 715, 684, 0.8], ['shelf', 985, 672, 0.86], ['door', 1245, 668, 0.88], ['table', 480, 955, 0.78], ['box', 745, 960, 0.82], ['chair', 990, 960, 0.84], ['plant', 1230, 960, 0.8]] },
       { edge: 'linear-gradient(#e4ecff 50%, #b98a66 50%)', bg: () => wallpaper('#e4ecff', '#d3defa', '#ffffff', '#c99b76', '#b98a66', '#cdb8f0') + at(430, 320, 0.7, A.clock()) + at(610, 300, 0.6, A.moon()),
@@ -129,6 +132,8 @@
           ${[[330, 800], [700, 790], [1010, 800], [1340, 830], [690, 975], [1040, 985]].map(p => at(p[0], p[1], 1, A.tuft('#4f9e38'))).join('')}`,
         spots: [['tree', 440, 690, 0.86], ['bush', 715, 690, 0.8], ['tent', 970, 690, 0.82], ['sheet', 1235, 690, 0.86], ['barrow', 480, 955, 0.8], ['umbrella', 745, 960, 0.84], ['kennel', 995, 960, 0.84], ['bush', 1250, 960, 0.76]] },
     ];
+
+    const ROOMS = Object.assign({ house: HOUSE }, AWAY.ROOMS);
 
     /* ---------- levels ---------- */
     const TOP = 5;
@@ -140,7 +145,7 @@
       /* and when somebody is found, somebody else may run to a new place */
       { n: 5, spots: 8, peek: 0, pop: 3600, up: 700, slips: 4, help: 18000, sneak: 0.6 }, { n: 6, spots: 8, peek: 0, pop: 5000, up: 550, slips: 4, help: 20000, sneak: 1 }];
     /* these stay out of the box, off the bed and so on: a power wheelchair needs room */
-    const ROOMY = ['curtain', 'sofa', 'plant', 'tree', 'bush', 'sheet', 'tent'];
+    const ROOMY = ['curtain', 'sofa', 'plant', 'tree', 'bush', 'sheet', 'tent', ...AWAY.ROOMY];
 
     let s = null, idle = null;
     const live = x => x === s && alive(x.tok);
@@ -153,7 +158,7 @@
 
     const hiderSvg = (sp, i) => { const Q = SPOTS[sp.id], who = GUIDES[sp.who].look; return `<g class="hidwig" style="animation-delay:${-i * 0.7}s"><g transform="translate(${Q.at[0]} ${Q.at[1]}) scale(${Q.body || Q.head})">${Q.body ? A.person(who) : A.head(who)}</g></g>`; };
     function spotSvg(sp, i) {
-      const Q = SPOTS[sp.id], inner = `<g class="hid">${sp.who ? hiderSvg(sp, i) : ''}</g>`;
+      const Q = SPOTS[sp.id], inner = `<g${Q.body ? '' : ' clip-path="url(#hsclip)"'}><g class="hid">${sp.who ? hiderSvg(sp, i) : ''}</g></g>`; /* long hair stays above the floor */
       return at(sp.x, sp.y, sp.s, `<g class="it" data-tap="x:spot:${i}"><ellipse cy="-2" rx="${Q.w * 0.54}" ry="20" fill="url(#cshadow)"/><rect x="${-Q.w / 2 - 10}" y="${-Q.tall - 10}" width="${Q.w + 20}" height="${Q.tall + 20}" fill="#fff" fill-opacity="0.001"/>
         ${Q.back()}${inner}<g class="cov">${Q.cover()}</g>${Q.top ? Q.top() : ''}</g>`);
     }
@@ -167,17 +172,17 @@
     }
 
     /* ---------- a game: three rooms ---------- */
-    function play() {
+    function play(id = 'house') {
       if (h.timeIsUp()) return h.bedtimeScreen();
       Speech.preload([...SHARED.count.slice(0, 5), T.intro, T.ready]);
-      s = { tok: null, i: 0, clean: 0, lvl: h.clampLevel(raw(), TOP), order: [0, 1, 2], left: [] };
+      s = { id, host: LOCATIONS[id].hide.host, tok: null, i: 0, clean: 0, lvl: h.clampLevel(raw(), TOP), order: [0, 1, 2], left: [] };
       round();
     }
     async function round() {
       clearTimeout(idle);
-      const me = s, how = HOW[s.lvl], room = ROOMS[s.order[s.i]];
+      const me = s, how = HOW[s.lvl], room = ROOMS[s.id][s.order[s.i]];
       /* nobody hides twice until everybody has had a turn */
-      if (s.left.length < how.n) s.left = [...s.left, ...shuffle(HIDERS.filter(w => !s.left.includes(w)))];
+      if (s.left.length < how.n) s.left = [...s.left, ...shuffle(LOCATIONS[s.id].hide.hiders.filter(w => !s.left.includes(w)))];
       s.who = s.left.splice(0, how.n);
       const use = pickN(room.spots, how.spots).sort((a, b) => a[2] - b[2]);
       s.spots = use.map(([id, x, y, sz]) => ({ id, x, y, s: sz, who: null, open: false, k: 0 }));
@@ -186,7 +191,7 @@
         pick(ok.length ? ok : free).who = w;
       }
       s.miss = 0; s.row = 0; s.locked = true;
-      s.tok = newScene(`${room.bg()}${s.spots.map(spotSvg).join('')}${guideSvg('mommy', 120, 985, 0.98, false)}${guideSvg('mari', 268, 990, 0.8, false)}
+      s.tok = newScene(`<defs><clipPath id="hsclip"><rect x="-500" y="-700" width="1000" height="698"/></clipPath></defs>${room.bg()}${s.spots.map(spotSvg).join('')}${guideSvg(s.host, 120, 985, 0.98, false)}${guideSvg('mari', 268, 990, 0.8, false)}
         ${strip()}${homeBtn()}<g id="prog" transform="translate(1318 92)"></g><g id="cast"></g>`, room.edge);
       setProgress(s.i, 3);
       h.setTap((k, el) => {
@@ -202,7 +207,7 @@
       if (how.peek) s.spots.forEach((p, i) => p.who && setTimeout(() => live(me) && !p.open && shift(i, how.peek), 300 + i * 120));
       else popOut(me, how);
       nudgeLater();
-      Speech.say(T.ready, 'mommy');
+      Speech.say(T.ready, s.host);
     }
 
     /* everybody waves, then Mari covers her eyes and we count together. A tap goes straight to looking. */
@@ -211,7 +216,7 @@
       cast.innerHTML = me.who.map((w, i) => at(800 + (i - (n - 1) / 2) * 175, 900, 0.95, `<g class="it pop-in" style="animation-delay:${i * 0.12}s">${A.person(GUIDES[w].look)}</g>`)).join('');
       cast.querySelectorAll('.it').forEach(g => g.classList.add('waving'));
       SFX.giggle();
-      if (me.i === 0) await Promise.all([Speech.say(T.intro, 'mommy'), wait(1800)]); else await wait(1700);
+      if (me.i === 0) await Promise.all([Speech.say(T.intro, s.host), wait(1800)]); else await wait(1700);
       if (!live(me)) return;
       const eyes = [-1, 1].map(d => `<g class="hand${d < 0 ? 'L' : 'R'}"><ellipse cx="${d * 26}" cy="4" rx="27" ry="22" fill="#F8DAC8" stroke="#c99f8b" stroke-width="3"/>${[-12, 0, 12].map(x => `<path d="M${d * 26 + x} -14 L${d * 26 + x} -2" stroke="#c99f8b" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>`).join('');
       const g = svgEl(`<g data-tap="x:count" class="counting"><rect x="-200" y="-300" width="1800" height="1600" fill="#F78FB3"/>
@@ -257,7 +262,7 @@
       const i = c.find(j => s.spots[j].helped) !== undefined ? c.find(j => s.spots[j].helped) : pick(c), p = s.spots[i];
       const again = p.helped; p.helped = true; shift(i, 1); restart(spotEl(i), 'wiggle'); SFX.giggle();
       if (again) arrow(i);
-      act('pointing', 1500); Speech.say(T.look(p.id), 'mommy');
+      act('pointing', 1500); Speech.say(T.look(p.id), s.host);
       if (asked) nudgeLater();
     }
     /* the second time, a big arrow bounces above the place */
@@ -287,7 +292,7 @@
       b.busy = false; restart(spotEl(j), 'wiggle');
     }
 
-    const DECOYS = [['cat', 'meow'], ['duck', 'quack'], ['ball', 'boing'], ['teddy', 'giggle'], ['sock', 'pop'], ['chick', 'tweet']];
+    const DECOYS = Object.assign({ house: [['cat', 'meow'], ['duck', 'quack'], ['ball', 'boing'], ['teddy', 'giggle'], ['sock', 'pop'], ['chick', 'tweet']] }, AWAY.DECOYS);
     async function look(i, el) {
       const me = s, p = me.spots[i], Q = SPOTS[p.id];
       if (p.open || p.busy) return restart(el, 'wiggle');
@@ -297,11 +302,11 @@
         /* nobody: something silly pops up, and the place shuts again */
         p.busy = true; me.miss++; me.row++; SFX.pop();
         anim(cov, [opened[0], Object.assign({ offset: 0.2 }, Q.open), Object.assign({ offset: 0.75 }, Q.open), opened[0]], { duration: 1500 }, origin);
-        const [art, sfx] = pick(DECOYS), y = p.y - Math.min(Q.tall * 0.55, 170) * p.s;
-        const d = svgEl(`<g transform="translate(${p.x} ${y})" pointer-events="none"><g class="decoy"><g transform="scale(.62)">${A[art]()}</g></g></g>`);
+        const [art, sfx, tint] = pick(DECOYS[me.id]), y = p.y - Math.min(Q.tall * 0.55, 170) * p.s;
+        const d = svgEl(`<g transform="translate(${p.x} ${y})" pointer-events="none"><g class="decoy"><g transform="scale(.62)">${A[art](tint)}</g></g></g>`);
         anim(d.querySelector('.decoy'), [{ transform: 'translateY(60px) scale(.2)', opacity: 0 }, { transform: 'translateY(-50px) scale(1.1)', opacity: 1, offset: 0.25 }, { transform: 'translateY(-40px) scale(1)', opacity: 1, offset: 0.75 }, { transform: 'translateY(60px) scale(.2)', opacity: 0 }], { duration: 1500, fill: 'forwards' });
         setTimeout(() => { d.remove(); p.busy = false; }, 1500); setTimeout(() => SFX[sfx](), 150);
-        if (me.row >= (me.lvl >= 3 ? 3 : 2)) { me.row = 0; Speech.say(T.nobody, 'mommy').then(ok => { if (ok && live(me) && !me.locked) clue(true); }); } else Speech.say(T.nobody, 'mommy');
+        if (me.row >= (me.lvl >= 3 ? 3 : 2)) { me.row = 0; Speech.say(T.nobody, s.host).then(ok => { if (ok && live(me) && !me.locked) clue(true); }); } else Speech.say(T.nobody, s.host);
         return;
       }
       /* found! They jump out, wave, and their face lights up at the top. */
@@ -323,7 +328,7 @@
         face.removeAttribute('filter'); face.setAttribute('opacity', 1); restart(face.parentNode, 'yay'); SFX.ding();
         face.parentNode.querySelector('.tick').innerHTML = `<circle cx="52" cy="52" r="26" fill="#4CB944" stroke="#fff" stroke-width="6"/><path d="M40 53 L49 62 L65 43" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
       }, 500);
-      const said = Speech.say([T.found(w), T.at(p.id)], 'mommy');
+      const said = Speech.say([T.found(w), T.at(p.id)], s.host);
       if (!last) {
         setTimeout(() => { const a = j.isConnected && anim(jump, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.1)', opacity: 0 }], { duration: 350, fill: 'forwards' }, '50% 0%'); if (a) a.onfinish = () => j.remove(); else j.remove(); }, 2300);
         if (Math.random() < (HOW[me.lvl].sneak || 0)) sneak(me);
@@ -342,17 +347,17 @@
       me.i++; const done = me.i;
       SFX.yay(); burst(800, 560); act('dance', 1700, true);
       flyStar(800, 560, () => { if (live(me)) { setProgress(done, 3); bumpJar(); } });
-      await Promise.all([Speech.say([T.all, pick(GENERIC.praise)], 'mommy'), wait(2600)]);
+      await Promise.all([Speech.say([T.all, pick(GENERIC.praise)], s.host), wait(2600)]);
       if (!live(me)) return;
       if (me.i < 3) return round();
       const lv = raw();
       progress.level.p_hide = me.clean >= 2 ? Math.min(TOP, lv + 1) : me.clean === 0 ? Math.max(1, lv - 1) : lv;
-      progress.stickers.house = (progress.stickers.house || 0) + 1; saveProgress();
+      progress.stickers[me.id] = (progress.stickers[me.id] || 0) + 1; saveProgress();
       stage.querySelector('#cast').innerHTML = '';
       balloonParty(me.tok); SFX.yay();
-      Speech.say([T.end, SHARED.pickSticker], 'mommy');
-      await Stickers.reward('house', me.tok, 820, 480, null, { go: play, icon: icon(0.42) });
-      if (live(me)) Speech.say(GENERIC.sticker, 'mommy');
+      Speech.say([T.end, SHARED.pickSticker], s.host);
+      await Stickers.reward(me.id, me.tok, 820, 480, null, { go: () => play(me.id), icon: icon(0.42) });
+      if (live(me)) Speech.say(GENERIC.sticker, s.host);
     }
 
     /* the play-again button */

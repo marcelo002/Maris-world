@@ -1,6 +1,6 @@
 # Mommy's lines for Mari's World
 
-200 lines. Start with the Story and Cheers sections; they are heard most often.
+255 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Mari's House (Casa da Mari)
 
@@ -163,15 +163,16 @@
 
 | # | File name | English | Português |
 | --- | --- | --- | --- |
-| 1 | `mommy/hide.found.daddy` | You found Daddy! | Você achou o papai! |
-| 2 | `mommy/hide.found.maxi` | You found Maxi! | Você achou o Maxi! |
-| 3 | `mommy/hide.found.nana` | You found Nana! | Você achou a Nana! |
-| 4 | `mommy/hide.found.papa` | You found Papa! | Você achou o Papa! |
-| 5 | `mommy/hide.found.gail` | You found Nana Gail! | Você achou a Nana Gail! |
-| 6 | `mommy/hide.found.spera` | You found Nana Spera! | Você achou a Nana Spera! |
-| 7 | `mommy/hide.found.mimi` | You found Mimi! | Você achou a Mimi! |
-| 8 | `mommy/hide.found.paulo` | You found Uncle Paulo! | Você achou o tio Paulo! |
-| 9 | `mommy/hide.found.aimee` | You found Aunt Aimee! | Você achou a tia Aimee! |
+| 1 | `mommy/hide.found.mommy` | You found Mommy! | Você achou a mamãe! |
+| 2 | `mommy/hide.found.daddy` | You found Daddy! | Você achou o papai! |
+| 3 | `mommy/hide.found.maxi` | You found Maxi! | Você achou o Maxi! |
+| 4 | `mommy/hide.found.nana` | You found Nana! | Você achou a Nana! |
+| 5 | `mommy/hide.found.papa` | You found Papa! | Você achou o Papa! |
+| 6 | `mommy/hide.found.gail` | You found Nana Gail! | Você achou a Nana Gail! |
+| 7 | `mommy/hide.found.spera` | You found Nana Spera! | Você achou a Nana Spera! |
+| 8 | `mommy/hide.found.mimi` | You found Mimi! | Você achou a Mimi! |
+| 9 | `mommy/hide.found.paulo` | You found Uncle Paulo! | Você achou o tio Paulo! |
+| 10 | `mommy/hide.found.aimee` | You found Aunt Aimee! | Você achou a tia Aimee! |
 
 ### Hide and seek: where they were
 
@@ -195,6 +196,33 @@
 | 16 | `mommy/hide.at.chair` | Behind the armchair! | Atrás da poltrona! |
 | 17 | `mommy/hide.at.kennel` | Behind the doghouse! | Atrás da casinha do cachorro! |
 | 18 | `mommy/hide.at.barrow` | Behind the wheelbarrow! | Atrás do carrinho de mão! |
+| 19 | `mommy/hide.at.barndoor` | Behind the barn door! | Atrás da porta do celeiro! |
+| 20 | `mommy/hide.at.hay` | Behind the hay! | Atrás do feno! |
+| 21 | `mommy/hide.at.corn` | Behind the corn! | Atrás do milho! |
+| 22 | `mommy/hide.at.pumpkin` | Behind the giant pumpkin! | Atrás da abóbora gigante! |
+| 23 | `mommy/hide.at.sunflowers` | Behind the sunflowers! | Atrás dos girassóis! |
+| 24 | `mommy/hide.at.crates` | Behind the apple crates! | Atrás das caixas de maçã! |
+| 25 | `mommy/hide.at.coop` | Behind the chicken coop! | Atrás do galinheiro! |
+| 26 | `mommy/hide.at.sheep` | Behind the fluffy sheep! | Atrás da ovelha fofinha! |
+| 27 | `mommy/hide.at.barrel` | Behind the barrel! | Atrás do barril! |
+| 28 | `mommy/hide.at.hut` | Inside the beach hut! | Dentro da cabana de praia! |
+| 29 | `mommy/hide.at.palm` | Behind the palm tree! | Atrás do coqueiro! |
+| 30 | `mommy/hide.at.boat` | Behind the boat! | Atrás do barco! |
+| 31 | `mommy/hide.at.surf` | Behind the surfboards! | Atrás das pranchas de surfe! |
+| 32 | `mommy/hide.at.towel` | Behind the beach towel! | Atrás da toalha de praia! |
+| 33 | `mommy/hide.at.bigball` | Behind the giant ball! | Atrás da bola gigante! |
+| 34 | `mommy/hide.at.cart` | Behind the ice cream cart! | Atrás do carrinho de sorvete! |
+| 35 | `mommy/hide.at.rock` | Behind the big rock! | Atrás da pedra grande! |
+| 36 | `mommy/hide.at.parasol` | Behind the beach umbrella! | Atrás do guarda-sol! |
+| 37 | `mommy/hide.at.castle` | Behind the sandcastle! | Atrás do castelo de areia! |
+| 38 | `mommy/hide.at.shell` | Behind the giant shell! | Atrás da concha gigante! |
+| 39 | `mommy/hide.at.slide` | Behind the slide! | Atrás do escorregador! |
+| 40 | `mommy/hide.at.tunnel` | Inside the tunnel! | Dentro do túnel! |
+| 41 | `mommy/hide.at.playhouse` | Inside the playhouse! | Dentro da casinha! |
+| 42 | `mommy/hide.at.bench` | Behind the bench! | Atrás do banco! |
+| 43 | `mommy/hide.at.balloons` | Behind the balloons! | Atrás dos balões! |
+| 44 | `mommy/hide.at.log` | Behind the log! | Atrás do tronco! |
+| 45 | `mommy/hide.at.toadstool` | Behind the giant mushroom! | Atrás do cogumelo gigante! |
 
 ### Hide and seek: clues
 
@@ -218,6 +246,33 @@
 | 16 | `mommy/hide.look.chair` | Look behind the armchair! | Olha atrás da poltrona! |
 | 17 | `mommy/hide.look.kennel` | Look behind the doghouse! | Olha atrás da casinha do cachorro! |
 | 18 | `mommy/hide.look.barrow` | Look behind the wheelbarrow! | Olha atrás do carrinho de mão! |
+| 19 | `mommy/hide.look.barndoor` | Look behind the barn door! | Olha atrás da porta do celeiro! |
+| 20 | `mommy/hide.look.hay` | Look behind the hay! | Olha atrás do feno! |
+| 21 | `mommy/hide.look.corn` | Look behind the corn! | Olha atrás do milho! |
+| 22 | `mommy/hide.look.pumpkin` | Look behind the giant pumpkin! | Olha atrás da abóbora gigante! |
+| 23 | `mommy/hide.look.sunflowers` | Look behind the sunflowers! | Olha atrás dos girassóis! |
+| 24 | `mommy/hide.look.crates` | Look behind the apple crates! | Olha atrás das caixas de maçã! |
+| 25 | `mommy/hide.look.coop` | Look behind the chicken coop! | Olha atrás do galinheiro! |
+| 26 | `mommy/hide.look.sheep` | Look behind the fluffy sheep! | Olha atrás da ovelha fofinha! |
+| 27 | `mommy/hide.look.barrel` | Look behind the barrel! | Olha atrás do barril! |
+| 28 | `mommy/hide.look.hut` | Look inside the beach hut! | Olha dentro da cabana de praia! |
+| 29 | `mommy/hide.look.palm` | Look behind the palm tree! | Olha atrás do coqueiro! |
+| 30 | `mommy/hide.look.boat` | Look behind the boat! | Olha atrás do barco! |
+| 31 | `mommy/hide.look.surf` | Look behind the surfboards! | Olha atrás das pranchas de surfe! |
+| 32 | `mommy/hide.look.towel` | Look behind the beach towel! | Olha atrás da toalha de praia! |
+| 33 | `mommy/hide.look.bigball` | Look behind the giant ball! | Olha atrás da bola gigante! |
+| 34 | `mommy/hide.look.cart` | Look behind the ice cream cart! | Olha atrás do carrinho de sorvete! |
+| 35 | `mommy/hide.look.rock` | Look behind the big rock! | Olha atrás da pedra grande! |
+| 36 | `mommy/hide.look.parasol` | Look behind the beach umbrella! | Olha atrás do guarda-sol! |
+| 37 | `mommy/hide.look.castle` | Look behind the sandcastle! | Olha atrás do castelo de areia! |
+| 38 | `mommy/hide.look.shell` | Look behind the giant shell! | Olha atrás da concha gigante! |
+| 39 | `mommy/hide.look.slide` | Look behind the slide! | Olha atrás do escorregador! |
+| 40 | `mommy/hide.look.tunnel` | Look inside the tunnel! | Olha dentro do túnel! |
+| 41 | `mommy/hide.look.playhouse` | Look inside the playhouse! | Olha dentro da casinha! |
+| 42 | `mommy/hide.look.bench` | Look behind the bench! | Olha atrás do banco! |
+| 43 | `mommy/hide.look.balloons` | Look behind the balloons! | Olha atrás dos balões! |
+| 44 | `mommy/hide.look.log` | Look behind the log! | Olha atrás do tronco! |
+| 45 | `mommy/hide.look.toadstool` | Look behind the giant mushroom! | Olha atrás do cogumelo gigante! |
 
 ### Clean up
 

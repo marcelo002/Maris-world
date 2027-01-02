@@ -30,7 +30,7 @@ function allLines() {
       case 'house':
         add(L.items.map(P.and), L.items.map(P.find), L.items.filter(i => i.use).map(P.use), L.items.map(thats));
         L.items.filter(i => i.colorable).forEach(it => L.colors.forEach(c => add(P.color(it, c), thats({ en: `${COLORS[c].en} ${it.en}`, pt: `${it.pt} ${COLORS[c].pt[it.g]}`, g: it.g }))));
-        { const H = L.hide, W = Object.keys(H.places); add(H.intro, H.ready, H.nobody, H.all, H.end, H.hiders.map(H.found), W.map(H.at), W.map(H.look)); }
+        { const H = L.hide, W = Object.keys(H.places); add(H.intro, H.ready, H.nobody, H.all, H.end, H.everybody.map(H.found), W.map(H.at), W.map(H.look)); }
         { const C = L.tidy; add(C.intro, C.more, Object.values(C.homes), C.clean, C.end); }
         break;
       case 'farm': add(L.items.map(P.and), L.items.map(P.find), L.items.map(P.sound), L.items.map(P.animal), L.items.map(thats)); break;
