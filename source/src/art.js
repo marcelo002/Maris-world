@@ -458,7 +458,7 @@
       `<path d="${d}" ${k} stroke-dasharray="${len} 200" stroke="${darken(sleeve, 0.6)}" stroke-width="36"/><path d="${d}" ${k} stroke-dasharray="${len - 1} 200" stroke="${sleeve}" stroke-width="28"/>` +
       `<circle cx="${x2}" cy="${y2}" r="17" ${F(skin)}/><ellipse cx="${x2 + (x2 > x1 ? -11 : 11)}" cy="${y2 - 11}" rx="7" ry="9" ${F(skin)}/>`;
   }
-  /* p.wear (dress-up, see dragplay.js) adds drawings in layers: back, feet, body, face, head, hand */
+  /* p.wear (dress-up, see dragplay.js) adds drawings in layers: back, feet, body, face, head, hand, and handR, which moves with the waving arm */
   A.person = (p) => {
     const W = p.wear || {};
     const kid = !!p.kid;
@@ -526,7 +526,7 @@
       s += `<rect x="${wb + 14}" y="${hip - 26}" width="26" height="20" rx="6" ${F('#3A3940')}/><path d="M${wb + 27} ${hip - 26} L${wb + 27} ${hip - 44}" stroke="#2E2D33" stroke-width="6" stroke-linecap="round"/><circle cx="${wb + 27}" cy="${hip - 48}" r="8" ${F('#56555E')}/>`;
     }
     if (W.body) s += W.body;
-    s += `<g class="arm">${limb(wt - 8, top + 24, wt + 22, top + 70, wt + 16, hip + 4, p.cardigan || p.shirt, p.skin, sleeve)}</g>`;
+    s += `<g class="arm">${limb(wt - 8, top + 24, wt + 22, top + 70, wt + 16, hip + 4, p.cardigan || p.shirt, p.skin, sleeve)}${W.handR || ''}</g>`;
     s += `<rect x="-12" y="${top - 16}" width="24" height="22" fill="${darken(p.skin, 0.88)}"/>`;
     const Hc = top - R * (kid ? 0.84 : 0.88);
     s += hairBack(p, Hc, R) + face(p, Hc, R) + hairFront(p, Hc, R) + (W.face || '') + (W.head || '') + (W.hand || '');

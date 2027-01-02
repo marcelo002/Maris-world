@@ -1,6 +1,7 @@
 /* Mari's World: two dragging games, and the menu of game cards for the places that have more than one game.
    Clean up (Mari's House, with Mommy): everything on the floor has a home. Drag it there.
-   Dress up (Story Tree Library, with Nana Gail): dress Mari, then Maxi, like the storybook picture. Then she dresses both any way she likes.
+   Dress up (Story Tree Library, with Nana Gail): she picks one or two of the family and dresses them like the storybook pictures, then any way she likes.
+   Big closet (same place): straight to dressing them any way she likes, with any place behind them, and a photo.
    Both work with the sound off: pictures show what goes where, and a hand shows how when she pauses.
    Nothing is ever lost, and each game has its own level (1 to 5). */
 (function (G) {
@@ -137,7 +138,7 @@
 
     /* ==================== dress up ====================
        Pieces are drawn on a child standing at (0, 0): head centre (0, -223), shoulders -168, waist -78 (see A.person).
-       slot: head, body, feet or extra. layer: where A.person draws it. look: changes to the child's own clothes.
+       slot: head, body, feet, eyes, neck, back or hand (either hand). layer: where A.person draws it, if not the usual place for its slot. over: hides the hand. look: changes to the child's own clothes.
        pic: [x, y, size], the middle of the piece and how big it is on the rack. */
     const TD = LOCATIONS.library.dress;
     const torso = (c, b = -62, w = 50) => `<path d="M-41 -144 Q-41 -169 -16 -169 L16 -169 Q41 -169 41 -144 L${w} ${b - 12} Q${w + 3} ${b} ${w - 11} ${b} L${11 - w} ${b} Q${-w - 3} ${b} ${-w} ${b - 12}Z" ${F(c)}/>`;
@@ -152,54 +153,79 @@
       rainhat: { slot: 'head', pic: [0, -292, 1], svg: `<path d="M-62 -262 Q-60 -348 0 -350 Q60 -348 62 -262Z" ${F('#F7C928')}/><path d="M-96 -250 Q-70 -286 0 -284 Q70 -286 96 -250 Q50 -262 0 -262 Q-50 -262 -96 -250Z" ${F('#ffdb52')}/><path d="M-30 -330 Q-46 -312 -46 -292" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>` },
       raincoat: { slot: 'body', pic: [0, -106, 1.15], look: { shirt: '#F7C928', sleeve: 92 }, svg: `${torso('#F7C928', -42, 58)}<path d="M0 -150 L0 -46" stroke="#c79a10" stroke-width="3"/><path d="M-30 -168 Q0 -138 30 -168 L36 -152 Q0 -122 -36 -152Z" ${F('#ffdb52')}/>${buttons('#3A7BE0', [-124, -100, -76])}<path d="M-44 -78 L-20 -78 M20 -78 L44 -78" stroke="#c79a10" stroke-width="6" stroke-linecap="round"/>` },
       rainboots: { slot: 'feet', pic: [0, -28, 1.5], svg: boot('#4CB944', 56, d => band(-60, 13, '#7fd86f')(d) + `<circle cx="${d * 18}" cy="-34" r="5" fill="#fff" opacity=".85"/><circle cx="${d * 34}" cy="-12" r="5" fill="#fff" opacity=".85"/>`) },
-      umbrella: { slot: 'extra', layer: 'back', pic: [-34, -250, 0.6], svg: `<path d="M-60 -66 L-32 -420" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-146 -318 Q-142 -432 -32 -434 Q78 -432 82 -318 Q63 -336 44 -318 Q25 -336 6 -318 Q-13 -336 -32 -318 Q-51 -336 -70 -318 Q-89 -336 -108 -318 Q-127 -336 -146 -318Z" ${F('#E8453C')}/><path d="M-32 -432 Q-72 -394 -70 -320 M-32 -432 Q10 -394 6 -320" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>` },
+      umbrella: { slot: 'hand', layer: 'back', pic: [-34, -250, 0.6], svg: `<path d="M-60 -66 L-32 -420" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-146 -318 Q-142 -432 -32 -434 Q78 -432 82 -318 Q63 -336 44 -318 Q25 -336 6 -318 Q-13 -336 -32 -318 Q-51 -336 -70 -318 Q-89 -336 -108 -318 Q-127 -336 -146 -318Z" ${F('#E8453C')}/><path d="M-32 -432 Q-72 -394 -70 -320 M-32 -432 Q10 -394 6 -320" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>` },
       /* snow */
       beanie: { slot: 'head', pic: [0, -306, 1], svg: `<circle cy="-354" r="20" ${F('#ffffff')}/><path d="M-66 -262 Q-68 -342 0 -344 Q68 -342 66 -262Z" ${F('#3A7BE0')}/><path d="M-54 -300 L-36 -316 L-18 -300 L0 -316 L18 -300 L36 -316 L54 -300" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="-76" y="-280" width="152" height="32" rx="14" ${F('#ffffff')}/>` },
       coat: { slot: 'body', pic: [0, -104, 1.15], look: { shirt: '#E8453C', sleeve: 90, pants: '#3a4a78', shorts: false }, svg: `${torso('#E8453C', -48, 60)}<path d="M-46 -126 Q0 -116 46 -126 M-50 -100 Q0 -90 50 -100" fill="none" stroke="#b52f28" stroke-width="4"/><path d="M0 -150 L0 -60" stroke="#fff" stroke-width="5"/><rect x="-64" y="-68" width="128" height="24" rx="12" ${F('#ffffff')}/><path d="M-34 -172 Q0 -140 34 -172 Q48 -156 32 -146 Q0 -124 -32 -146 Q-48 -156 -34 -172Z" ${F('#ffffff')}/>` },
       snowboots: { slot: 'feet', pic: [0, -28, 1.5], svg: boot('#a8693a', 50, d => band(-60, 18, '#ffffff')(d) + `<path d="M${d * 10} -30 L${d * 28} -30 M${d * 10} -20 L${d * 28} -20" stroke="#F7C928" stroke-width="4" stroke-linecap="round"/>`) },
-      scarf: { slot: 'extra', layer: 'face', pic: [6, -124, 1.25], svg: `<path d="M18 -156 L42 -160 L50 -96 L24 -94Z" ${F('#4CB944')}/><path d="M22 -128 L46 -132 M24 -110 L48 -114" stroke="#fff" stroke-width="6"/><path d="M-48 -172 Q0 -146 48 -172 Q58 -154 46 -146 Q0 -124 -46 -146 Q-58 -154 -48 -172Z" ${F('#4CB944')}/><path d="M-26 -158 L-28 -139 M0 -153 L0 -133 M26 -158 L28 -139" stroke="#fff" stroke-width="6"/>` },
+      scarf: { slot: 'neck', pic: [6, -124, 1.25], svg: `<path d="M18 -156 L42 -160 L50 -96 L24 -94Z" ${F('#4CB944')}/><path d="M22 -128 L46 -132 M24 -110 L48 -114" stroke="#fff" stroke-width="6"/><path d="M-48 -172 Q0 -146 48 -172 Q58 -154 46 -146 Q0 -124 -46 -146 Q-58 -154 -48 -172Z" ${F('#4CB944')}/><path d="M-26 -158 L-28 -139 M0 -153 L0 -133 M26 -158 L28 -139" stroke="#fff" stroke-width="6"/>` },
       /* beach */
       sunhat: { slot: 'head', pic: [0, -292, 0.9], svg: `<ellipse cy="-262" rx="112" ry="24" ${F('#f3d387')}/><path d="M-58 -264 Q-58 -340 0 -342 Q58 -340 58 -264 Q0 -248 -58 -264Z" ${F('#f7dd9c')}/><path d="M-59 -284 Q0 -266 59 -284 L58 -264 Q0 -246 -58 -264Z" ${F('#F25F8B')}/><circle cx="44" cy="-272" r="11" ${F('#ffffff')}/><circle cx="44" cy="-272" r="4" fill="#F7C928"/>` },
       swimshirt: { slot: 'body', pic: [0, -114, 1.2], look: { shirt: '#3cc3c9', pants: '#F58A2A', shorts: true }, svg: `${torso('#3cc3c9', -60, 48)}<path d="M-44 -92 q11 -12 22 0 t22 0 t22 0 t22 0 L46 -74 L-46 -74Z" fill="#fff" opacity=".85"/>${starAt(0, -122, 20, '#F7C928')}` },
       sandals: { slot: 'feet', pic: [0, -12, 1.5], look: { shoes: 'skin' }, svg: both(d => `<path d="M${d * 3} -1 L${d * 50} -1 Q${d * 54} 9 ${d * 44} 9 L${d * 8} 9 Q${d * 1} 9 ${d * 3} -1Z" ${F('#c98a4a')}/><path d="M${d * 12} 0 Q${d * 16} -27 ${d * 30} -28 Q${d * 44} -24 ${d * 46} 0" fill="none" stroke="#b03a63" stroke-width="13" stroke-linecap="round"/><path d="M${d * 12} 0 Q${d * 16} -27 ${d * 30} -28 Q${d * 44} -24 ${d * 46} 0" fill="none" stroke="#F25F8B" stroke-width="8" stroke-linecap="round"/><circle cx="${d * 30}" cy="-26" r="7" fill="#F7C928"/>`) },
-      sunglasses: { slot: 'extra', layer: 'face', pic: [0, -218, 1.25], svg: `<path d="M-64 -224 L-46 -222 M64 -224 L46 -222 M-8 -222 Q0 -228 8 -222" fill="none" stroke="#d0367f" stroke-width="7" stroke-linecap="round"/>` + both(d => `<rect x="${d > 0 ? 5 : -49}" y="-240" width="44" height="40" rx="17" ${F('#F25F8B')}/><rect x="${d > 0 ? 11 : -43}" y="-234" width="32" height="28" rx="12" fill="#3b3350"/><path d="M${d > 0 ? 18 : -36} -226 L${d > 0 ? 26 : -28} -230" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`) },
+      sunglasses: { slot: 'eyes', pic: [0, -218, 1.25], svg: `<path d="M-64 -224 L-46 -222 M64 -224 L46 -222 M-8 -222 Q0 -228 8 -222" fill="none" stroke="#d0367f" stroke-width="7" stroke-linecap="round"/>` + both(d => `<rect x="${d > 0 ? 5 : -49}" y="-240" width="44" height="40" rx="17" ${F('#F25F8B')}/><rect x="${d > 0 ? 11 : -43}" y="-234" width="32" height="28" rx="12" fill="#3b3350"/><path d="M${d > 0 ? 18 : -36} -226 L${d > 0 ? 26 : -28} -230" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`) },
       /* castle */
       crown: { slot: 'head', pic: [0, -294, 1.15], svg: `<path d="M-58 -258 L-68 -330 L-34 -298 L0 -346 L34 -298 L68 -330 L58 -258 Q0 -244 -58 -258Z" ${F('#F7C928')}/><circle cx="-68" cy="-332" r="8" ${F('#E8453C')}/><circle cy="-348" r="8" ${F('#3A7BE0')}/><circle cx="68" cy="-332" r="8" ${F('#E8453C')}/><circle cx="-32" cy="-272" r="7" fill="#4CB944"/><circle cy="-270" r="9" fill="#F25F8B"/><circle cx="32" cy="-272" r="7" fill="#4CB944"/>` },
       gown: { slot: 'body', pic: [0, -92, 0.98], look: { shirt: '#9B5DE5', sleeve: 40 }, svg: `<path d="M-40 -92 L40 -92 Q74 -52 82 -18 Q0 2 -82 -18 Q-74 -52 -40 -92Z" ${F('#9B5DE5')}/><path d="M-14 -88 Q-30 -40 -34 -8 L34 -8 Q30 -40 14 -88Z" fill="#c9a5f5"/><path d="M-80 -20 Q0 0 80 -20" fill="none" stroke="#F7C928" stroke-width="7" stroke-linecap="round"/>${torso('#9B5DE5', -80, 42)}<rect x="-43" y="-96" width="86" height="15" rx="7" ${F('#F7C928')}/>${starAt(0, -128, 14, '#F7C928')}` },
       slippers: { slot: 'feet', pic: [0, -12, 1.55], look: { shoes: '#F78FB3' }, svg: both(d => `<path d="M${d * 3} -4 Q${d * 4} -24 ${d * 22} -24 Q${d * 46} -24 ${d * 52} -4 Q${d * 52} 6 ${d * 42} 6 L${d * 8} 6 Q${d * 3} 6 ${d * 3} -4Z" ${F('#F78FB3')}/>${starAt(d * 30, -15, 10, '#fff6c9')}<circle cx="${d * 14}" cy="-8" r="2.5" fill="#fff"/><circle cx="${d * 44}" cy="-4" r="2.5" fill="#fff"/>`) },
-      wand: { slot: 'extra', layer: 'hand', pic: [-76, -112, 1.05], svg: hold(`<path d="M8 28 L-34 -64" stroke="#7a3fc4" stroke-width="10" stroke-linecap="round"/><path d="M0 -26 L7.8 -9.1 L26 -7.8 L12 4.2 L16.4 22.4 L0 12.5 L-16.4 22.4 L-12 4.2 L-26 -7.8 L-7.8 -9.1Z" transform="translate(-40 -80) scale(1.25)" ${F('#F7C928')}/>`) },
+      wand: { slot: 'hand', pic: [-76, -112, 1.05], svg: hold(`<path d="M8 28 L-34 -64" stroke="#7a3fc4" stroke-width="10" stroke-linecap="round"/><path d="M0 -26 L7.8 -9.1 L26 -7.8 L12 4.2 L16.4 22.4 L0 12.5 L-16.4 22.4 L-12 4.2 L-26 -7.8 L-7.8 -9.1Z" transform="translate(-40 -80) scale(1.25)" ${F('#F7C928')}/>`) },
       /* pirate */
       piratehat: { slot: 'head', pic: [0, -298, 0.92], svg: `<path d="M-108 -262 Q-84 -290 -62 -322 Q0 -372 62 -322 Q84 -290 108 -262 Q50 -276 0 -252 Q-50 -276 -108 -262Z" ${F('#3a3547')}/><path d="M-98 -267 Q-50 -282 0 -260 Q50 -282 98 -267" fill="none" stroke="#F7C928" stroke-width="6" stroke-linecap="round"/><path d="M-20 -310 Q-20 -334 0 -334 Q20 -334 20 -310 Q20 -300 11 -298 L11 -290 L-11 -290 L-11 -298 Q-20 -300 -20 -310Z" fill="#fff"/><circle cx="-8" cy="-312" r="5" fill="#3a3547"/><circle cx="8" cy="-312" r="5" fill="#3a3547"/>` },
       piratevest: { slot: 'body', pic: [0, -112, 1.2], look: { shirt: '#ffffff', sleeve: 70, pants: '#3a4a78', shorts: false }, svg: `${torso('#ffffff', -60, 48)}<path d="M-38 -140 L38 -140 M-40 -118 L40 -118 M-42 -96 L42 -96" stroke="#E8453C" stroke-width="11"/>` + both(d => `<path d="M${d * 22} -169 Q${d * 41} -167 ${d * 41} -144 L${d * 49} -62 L${d * 26} -62 Q${d * 14} -120 ${d * 22} -169Z" ${F('#8a4b2a')}/>`) + `<rect x="-49" y="-78" width="98" height="17" rx="6" ${F('#3a3547')}/><rect x="-12" y="-82" width="24" height="25" rx="5" fill="none" stroke="#F7C928" stroke-width="6"/>` },
       pirateboots: { slot: 'feet', pic: [0, -28, 1.5], svg: boot('#5a3a2a', 54, d => band(-60, 16, '#8a5a3a')(d) + `<rect x="${d * 20 - 8}" y="-26" width="16" height="13" rx="3" fill="none" stroke="#F7C928" stroke-width="5"/>`) },
-      eyepatch: { slot: 'extra', layer: 'face', pic: [4, -226, 1.2], svg: `<path d="M-62 -238 Q0 -262 62 -214" fill="none" stroke="#3a3547" stroke-width="6" stroke-linecap="round"/><path d="M4 -238 L46 -232 Q48 -196 26 -196 Q4 -200 4 -238Z" ${F('#3a3547')}/>` },
+      eyepatch: { slot: 'eyes', pic: [4, -226, 1.2], svg: `<path d="M-62 -238 Q0 -262 62 -214" fill="none" stroke="#3a3547" stroke-width="6" stroke-linecap="round"/><path d="M4 -238 L46 -232 Q48 -196 26 -196 Q4 -200 4 -238Z" ${F('#3a3547')}/>` },
       /* space */
       helmet: { slot: 'head', pic: [0, -232, 0.72], svg: `<circle cy="-232" r="112" fill="#bfe7ff" opacity=".12"/><circle cy="-232" r="112" fill="none" stroke="#8b93ad" stroke-width="17"/><circle cy="-232" r="112" fill="none" stroke="#ffffff" stroke-width="10"/><path d="M-78 -274 Q-60 -314 -22 -324" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".85"/><rect x="-60" y="-140" width="120" height="22" rx="11" ${F('#ffffff')}/><circle cx="-112" cy="-232" r="15" ${F('#F58A2A')}/><circle cx="112" cy="-232" r="15" ${F('#F58A2A')}/>` },
       spacesuit: { slot: 'body', pic: [0, -108, 1.2], look: { shirt: '#f4f6fb', sleeve: 92, pants: '#f4f6fb', shorts: false }, svg: `${torso('#ffffff', -56, 52)}<path d="M-42 -146 L-48 -66 M42 -146 L48 -66" stroke="#F58A2A" stroke-width="9" stroke-linecap="round"/><rect x="-28" y="-122" width="56" height="36" rx="8" ${F('#9fb4d8')}/><circle cx="-14" cy="-104" r="6" fill="#E8453C"/><circle cx="2" cy="-104" r="6" fill="#4CB944"/><circle cx="17" cy="-104" r="6" fill="#F7C928"/>` },
       spaceboots: { slot: 'feet', pic: [0, -28, 1.5], svg: boot('#ffffff', 52, d => band(-58, 14, '#F58A2A')(d) + `<path d="M${d * 6} -2 L${d * 48} -2" stroke="#6b7a99" stroke-width="9" stroke-linecap="round"/>`) },
-      jetpack: { slot: 'extra', layer: 'back', pic: [0, -96, 0.95], svg: both(d => `<path d="M${d * 52} -62 Q${d * 66} -6 ${d * 78} -62Z" fill="#F58A2A"/><path d="M${d * 58} -62 Q${d * 66} -30 ${d * 73} -62Z" fill="#FFE28A"/><path d="M${d * 40} -66 L${d * 40} -146 Q${d * 42} -176 ${d * 65} -186 Q${d * 88} -176 ${d * 90} -146 L${d * 90} -66Z" ${F('#5AA9E6')}/><path d="M${d * 40} -128 L${d * 90} -128" stroke="#fff" stroke-width="9"/>`) + `<rect x="-42" y="-130" width="84" height="34" rx="8" ${F('#9fb4d8')}/>` },
+      jetpack: { slot: 'back', pic: [0, -96, 0.95], svg: both(d => `<path d="M${d * 52} -62 Q${d * 66} -6 ${d * 78} -62Z" fill="#F58A2A"/><path d="M${d * 58} -62 Q${d * 66} -30 ${d * 73} -62Z" fill="#FFE28A"/><path d="M${d * 40} -66 L${d * 40} -146 Q${d * 42} -176 ${d * 65} -186 Q${d * 88} -176 ${d * 90} -146 L${d * 90} -66Z" ${F('#5AA9E6')}/><path d="M${d * 40} -128 L${d * 90} -128" stroke="#fff" stroke-width="9"/>`) + `<rect x="-42" y="-130" width="84" height="34" rx="8" ${F('#9fb4d8')}/>` },
       /* firefighter */
       firehat: { slot: 'head', pic: [0, -292, 1], svg: `<path d="M-98 -250 Q-60 -274 0 -272 Q60 -274 98 -250 Q50 -238 0 -240 Q-50 -238 -98 -250Z" ${F('#c9302a')}/><path d="M-64 -258 Q-64 -340 0 -344 Q64 -340 64 -258 Q0 -244 -64 -258Z" ${F('#E8453C')}/><path d="M0 -342 L0 -314" stroke="#c9302a" stroke-width="10" stroke-linecap="round"/><path d="M-24 -312 L24 -312 L22 -276 Q0 -258 -22 -276Z" ${F('#F7C928')}/><path d="M0 -304 Q14 -288 8 -278 Q0 -270 -8 -278 Q-14 -288 0 -304Z" fill="#E8453C"/>` },
       firecoat: { slot: 'body', pic: [0, -106, 1.15], look: { shirt: '#4a4f66', sleeve: 92, pants: '#4a4f66', shorts: false }, svg: `${torso('#4a4f66', -46, 57)}<path d="M-46 -108 L46 -108 M-54 -62 L54 -62" stroke="#F7E04A" stroke-width="13"/><path d="M-46 -108 L46 -108 M-54 -62 L54 -62" stroke="#fff" stroke-width="4"/><path d="M0 -152 L0 -50" stroke="#2b2f42" stroke-width="4"/><path d="M-30 -168 Q0 -142 30 -168 L34 -154 Q0 -128 -34 -154Z" ${F('#E8453C')}/>` },
       fireboots: { slot: 'feet', pic: [0, -28, 1.5], svg: boot('#3a3547', 56, d => band(-60, 13, '#F7C928')(d) + `<path d="M${d * 38} -22 Q${d * 50} -20 ${d * 50} -2" fill="none" stroke="#F7C928" stroke-width="7" stroke-linecap="round"/>`) },
-      hose: { slot: 'extra', layer: 'hand', pic: [-96, -92, 0.95], svg: hold(`<path d="M10 6 Q30 44 -4 56 Q-40 66 -30 86" fill="none" stroke="#a82822" stroke-width="17" stroke-linecap="round"/><path d="M10 6 Q30 44 -4 56 Q-40 66 -30 86" fill="none" stroke="#E8453C" stroke-width="11" stroke-linecap="round"/><path d="M18 -6 L6 14 L-36 -18 L-26 -34Z" ${F('#F7C928')}/>${[[-50, -40, 11], [-72, -58, 13], [-62, -28, 8], [-94, -52, 9], [-86, -82, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#6fc3f5" stroke="#3a8fc7" stroke-width="3"/>`).join('')}`) },
+      hose: { slot: 'hand', pic: [-96, -92, 0.95], svg: hold(`<path d="M10 6 Q30 44 -4 56 Q-40 66 -30 86" fill="none" stroke="#a82822" stroke-width="17" stroke-linecap="round"/><path d="M10 6 Q30 44 -4 56 Q-40 66 -30 86" fill="none" stroke="#E8453C" stroke-width="11" stroke-linecap="round"/><path d="M18 -6 L6 14 L-36 -18 L-26 -34Z" ${F('#F7C928')}/>${[[-50, -40, 11], [-72, -58, 13], [-62, -28, 8], [-94, -52, 9], [-86, -82, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#6fc3f5" stroke="#3a8fc7" stroke-width="3"/>`).join('')}`) },
       /* only when she chooses for herself */
       bunnyears: { slot: 'head', pic: [0, -332, 0.95], svg: both(d => `<path d="M${d * 14} -286 Q${d * 10} -390 ${d * 44} -396 Q${d * 76} -390 ${d * 54} -280Z" ${F('#ffffff')}/><path d="M${d * 26} -296 Q${d * 24} -368 ${d * 43} -374 Q${d * 60} -368 ${d * 46} -292Z" fill="#F9B4CC"/>`) + `<path d="M-66 -262 Q0 -314 66 -262" fill="none" stroke="#d0367f" stroke-width="17" stroke-linecap="round"/><path d="M-66 -262 Q0 -314 66 -262" fill="none" stroke="#F25F8B" stroke-width="11" stroke-linecap="round"/>` },
       partyhat: { slot: 'head', pic: [0, -330, 1], svg: `<path d="M0 -398 L52 -274 Q0 -258 -52 -274Z" ${F('#5AA9E6')}/><circle cy="-398" r="16" ${F('#F7C928')}/>${[[-6, -350, '#F25F8B'], [16, -320, '#F7C928'], [-20, -310, '#fff'], [-28, -282, '#4CB944'], [6, -290, '#F25F8B'], [34, -286, '#fff']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`).join('')}` },
       heroshirt: { slot: 'body', pic: [0, -114, 1.2], look: { shirt: '#3A7BE0', sleeve: 92, pants: '#3A7BE0', shorts: false }, svg: `${torso('#3A7BE0', -60, 48)}<path d="M0 -152 L32 -138 Q30 -104 0 -90 Q-30 -104 -32 -138Z" ${F('#F7C928')}/>${starAt(0, -122, 18, '#E8453C')}<rect x="-49" y="-78" width="98" height="16" rx="6" ${F('#F7C928')}/>` },
-      cape: { slot: 'extra', layer: 'back', pic: [0, -88, 0.9], svg: `<path d="M-40 -168 L40 -168 Q92 -90 104 -14 Q78 -30 52 -10 Q26 -30 0 -10 Q-26 -30 -52 -10 Q-78 -30 -104 -14 Q-92 -90 -40 -168Z" ${F('#E8453C')}/><path d="M-44 -110 Q-60 -60 -62 -26 M44 -110 Q60 -60 62 -26" fill="none" stroke="#b52f28" stroke-width="4" stroke-linecap="round"/>` },
+      cape: { slot: 'back', pic: [0, -88, 0.9], svg: `<path d="M-40 -168 L40 -168 Q92 -90 104 -14 Q78 -30 52 -10 Q26 -30 0 -10 Q-26 -30 -52 -10 Q-78 -30 -104 -14 Q-92 -90 -40 -168Z" ${F('#E8453C')}/><path d="M-44 -110 Q-60 -60 -62 -26 M44 -110 Q60 -60 62 -26" fill="none" stroke="#b52f28" stroke-width="4" stroke-linecap="round"/>` },
     };
     const SETS = { rain: ['raincoat', 'rainhat', 'rainboots', 'umbrella'], snow: ['coat', 'beanie', 'snowboots', 'scarf'], beach: ['swimshirt', 'sunhat', 'sandals', 'sunglasses'], royal: ['gown', 'crown', 'slippers', 'wand'], pirate: ['piratevest', 'piratehat', 'pirateboots', 'eyepatch'], space: ['spacesuit', 'helmet', 'spaceboots', 'jetpack'], fire: ['firecoat', 'firehat', 'fireboots', 'hose'] };
-    const SLOTS = ['body', 'head', 'feet', 'extra'], HOME_Y = { body: -115, head: -270, feet: -20, extra: -150 };
+    /* six more costumes, the mixing pieces and the big places are in wardrobe.js */
+    const W = G.MW_WARDROBE(h, { F, at, both, torso, boot, band, hold, buttons, starAt });
+    Object.assign(PIECES, W.PIECES); Object.assign(SETS, W.SETS);
 
-    /* a child wearing on = {slot: piece}. off: the pieces can be dragged off again (child i) */
-    function dressed(kid, on, off) {
-      const base = GUIDES[kid].look, look = Object.assign({}, base, { backpack: null }), wear = {};
-      SLOTS.forEach(sl => {
-        const id = on[sl]; if (!id) return;
-        const q = PIECES[id], layer = q.layer || sl;
+    /* where a piece goes on the body. Each place holds one piece, so a child can wear glasses, a scarf, a cape and something in each hand. */
+    const ANCHOR = { body: [0, -115], head: [0, -270], feet: [0, -20], back: [0, -120], neck: [0, -150], eyes: [0, -220], handL: [-56, -72], handR: [56, -72] };
+    const WHERE = Object.keys(ANCHOR), LAYER = { body: 'body', head: 'head', feet: 'feet', back: 'back', neck: 'face', eyes: 'face', handL: 'hand', handR: 'handR' };
+    const placeOf = id => PIECES[id].slot === 'hand' ? 'handL' : PIECES[id].slot;
+    const kind = id => ['head', 'body', 'feet'].includes(PIECES[id].slot) ? PIECES[id].slot : 'acc';
+    /* pieces are drawn on a child. On a grown-up they are moved and stretched: [x scale, y scale, x, y] (sizes from A.person) */
+    function fit(who, where) {
+      const p = GUIDES[who].look; if (p.kid) return [1, 1, 0, 0];
+      const top = p.wheelchair ? -222 : -262, hip = p.wheelchair ? -88 : -128, sy = (hip + 18 - top) / 108, k = 1.15;
+      if (where === 'head' || where === 'eyes') return [1, 1, 0, top + 167];
+      if (where === 'neck') return [k, 1.1, 0, top + 168 * 1.1];
+      if (where === 'feet') return [1.25, 1.25, 0, 0];
+      if (where === 'handL') return [k, k, 56 * k - 62, hip + 4 + 72 * k];
+      if (where === 'handR') return [k, k, 62 - 56 * k, hip + 4 + 72 * k];
+      return [p.belly ? 1.34 : 1.24, sy, 0, top + 168 * sy];
+    }
+    /* somebody wearing on = {place: piece}. off: the pieces can be dragged off again (child i) */
+    function dressed(who, on, off) {
+      const base = GUIDES[who].look, look = Object.assign({}, base, { backpack: null }), wear = {};
+      if (on.body) Object.assign(look, { cardigan: null, skirt: null, pattern: null, collar: false, buttons: null, belt: null, necklace: null });
+      if (on.neck) look.necklace = null;
+      if (on.eyes) look.glasses = null;
+      WHERE.forEach(w => {
+        const id = on[w]; if (!id) return;
+        const q = PIECES[id], [kx, ky, x, y] = fit(who, w), hand = w.startsWith('hand'), right = w === 'handR';
         Object.assign(look, q.look);
-        wear[layer] = (wear[layer] || '') + (off === undefined ? q.svg : `<g data-drag="off:${off}:${sl}">${q.svg}</g>`);
+        const add = (layer, svg) => { wear[layer] = (wear[layer] || '') + `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${right ? -kx : kx} ${ky.toFixed(3)})"${off === undefined ? '' : ` data-drag="off:${off}:${w}"`}>${svg}</g>`; };
+        /* the fingers close around whatever is held */
+        const fist = hand && !q.over && (right || !q.layer) ? `<circle cx="-56" cy="-73" r="16" ${F(base.skin)}/><ellipse cx="-45" cy="-84" rx="7" ry="9" ${F(base.skin)}/>` : '';
+        add(right ? 'handR' : q.layer || LAYER[w], q.svg + fist);
+        if (q.front) add('body', q.front);
       });
       if (look.shoes === 'skin') look.shoes = base.skin;
       return A.person(Object.assign(look, { wear }));
@@ -225,45 +251,88 @@
 
     /* which pieces she needs, and how many other pieces are on the rack */
     const LOOK = [null, { need: 2, other: 1 }, { need: 3, other: 1 }, { need: 3, other: 3 }, { need: 4, other: 4 }, { need: 4, other: 5 }];
-    const KIDS = ['mari', 'maxi'], SIZE = { mari: 1.13, maxi: 1 };
+    const WHO = ['mari', 'maxi', 'mommy', 'daddy', 'nana', 'papa', 'gail', 'spera', 'mimi', 'grandpa', 'paulo', 'aimee'];
+    const SIZE = Object.fromEntries(WHO.map(w => [w, w === 'mari' ? 1.13 : w === 'maxi' ? 1 : w === 'gail' ? 0.94 : 0.9]));
+    /* how big A.person draws them */
+    const DRAWN = w => { const l = GUIDES[w].look; return l.kid ? (l.tall ? 1.04 : 0.9) : 0.88; };
     let looksLeft = [];
 
-    function dress() {
+    /* the places to stand in: the costume places, then some from Mari's World */
+    const PLACES = [...Object.keys(SETS), 'house', 'farm', 'park', 'lake', 'garden'];
+    const placeArt = id => W.WIDE[id] ? W.WIDE[id].art() : h.BACKGROUNDS[id]();
+    const placeEdge = id => W.WIDE[id] ? W.WIDE[id].edge : h.BG_EDGE[id];
+    const picture = id => (SCENE[id] || W.PICTURES[id])();
+    const thumb = id => SETS[id] ? picture(id) : REALPIC[id]();
+    const hill = (sky, ground) => `<rect x="-150" y="-150" width="300" height="300" fill="${sky}"/><path d="M-150 44 Q0 14 150 44 L150 150 L-150 150Z" fill="${ground}"/>`;
+    const REALPIC = {
+      house: () => hill('#bfe7ff', '#8fd062') + at(0, 14, 0.82, A.bHouse()), farm: () => hill('#ffe6b8', '#9fd46a') + at(-10, 10, 0.85, A.bBarn()),
+      park: () => hill('#8fd8f7', '#86d35c') + at(-74, 0, 0.62, A.balloon('#E8453C')) + at(0, -14, 0.62, A.balloon('#F7C928')) + at(74, 0, 0.62, A.balloon('#3A7BE0')),
+      lake: () => hill('#ffd7a8', '#3a93cc') + P(`<path d="M-120 100 L-40 30 L40 30 L120 100Z" ${F('#b97a42')}/>`) + '<path d="M-98 80 L98 80 M-74 58 L74 58" stroke="#8a5a2b" stroke-width="5"/>' + at(84, 6, 0.42, A.fish ? A.fish('#F58A2A') : A.duck()),
+      garden: () => hill('#a9e0fa', '#6dbf4c') + at(-72, 24, 0.66, A.flower('#F25F8B')) + at(4, 10, 0.76, A.flower('#F7C928')) + at(78, 24, 0.66, A.flower('#9B5DE5')),
+    };
+
+    /* ---------- who do you want to dress up? One or two of the family ---------- */
+    const dress = () => pickWho(false), closet = () => pickWho(true);
+    function pickWho(free) {
       if (h.timeIsUp()) return h.bedtimeScreen();
-      if (looksLeft.length < 2) looksLeft = shuffle(Object.keys(SETS)); /* every costume gets a turn */
-      begin('dress', { on: [{}, {}], looks: looksLeft.splice(0, 2) });
-      dressRound();
+      const me = begin('dress', { free, who: [], on: [{}, {}], place: 'library', locked: false });
+      const X = i => 690 + (i % 4) * 182, Y = i => 250 + Math.floor(i / 4) * 205, SPOT = [200, 440];
+      me.tok = newScene(`${h.BACKGROUNDS.library()}${SPOT.map(x => `<ellipse cx="${x}" cy="950" rx="104" ry="26" fill="#fff" opacity=".28"/><ellipse cx="${x}" cy="950" rx="104" ry="26" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="16 12"/>`).join('')}<g id="chosen"></g>
+        ${rack(580, 120, 770, 666)}<g id="faces">${WHO.map((w, i) => at(X(i), Y(i), 1, `<g class="it pop-in" data-tap="x:who:${w}" style="animation-delay:${i * 0.04}s">${hit(88)}<circle class="ring" r="84" fill="#e3f4ff" stroke="#fff" stroke-width="7"/>${at(0, 6, 0.9, A.head(GUIDES[w].look))}<g class="tick" style="display:none"><circle cx="60" cy="-58" r="24" fill="#4CB944" stroke="#fff" stroke-width="5"/><path d="M49 -58 l8 9 l14 -17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`)).join('')}</g>
+        <g id="go" style="opacity:.3">${place(965, 885, 1, `<g class="goin">${hit(95)}${candy(72, '#4CB944', '<path d="M-32 2 L-10 26 L34 -24" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>')}</g>`, 'data-tap="x:go"')}</g>${homeBtn()}`, h.BG_EDGE.library);
+      unpop(me.tok); SFX.whoosh();
+      const show = fresh => {
+        stage.querySelector('#chosen').innerHTML = me.who.map((w, i) => at(SPOT[i], 950, 1.22 * SIZE[w], `<g class="it doll ${w === fresh ? 'yay' : ''}" data-tap="x:who:${w}">${dressed(w, {})}</g>`)).join('');
+        WHO.forEach(w => { const g = stage.querySelector(`#faces [data-tap="x:who:${w}"]`), on = me.who.includes(w); g.querySelector('.ring').setAttribute('fill', on ? '#ffe98f' : '#e3f4ff'); g.querySelector('.ring').setAttribute('stroke', on ? '#4CB944' : '#fff'); g.querySelector('.tick').style.display = on ? '' : 'none'; });
+        stage.querySelector('#go').style.opacity = me.who.length ? 1 : 0.3; stage.querySelector('.goin').classList.toggle('pulse', me.who.length > 0);
+      };
+      me.demo = () => me.who.length ? [[965, 885]] : [[X(0), Y(0)]];
+      h.setTap((key, el) => {
+        if (!live(me) || me.locked) return; touched();
+        if (key === 'go') {
+          if (!me.who.length) { SFX.soft(); return Puzzles.showHand(me.demo()); }
+          me.locked = true; clearTimeout(idle); SFX.yay(); restart(el, 'yay');
+          const n = me.who.length;
+          if (!free) { if (looksLeft.length < n) looksLeft = shuffle(Object.keys(SETS)); me.looks = looksLeft.splice(0, n); } /* every costume gets a turn */
+          return setTimeout(() => { if (live(me)) free ? freeRound() : dressRound(); }, 450);
+        }
+        const w = key.slice(4), i = me.who.indexOf(w);
+        if (i >= 0) { me.who.splice(i, 1); SFX.pop(); return show(); }
+        if (me.who.length > 1) me.who.shift(); /* two at a time: the first one makes room */
+        me.who.push(w); SFX.ding(); show(w); Speech.say(TD.who(w, GUIDES[w].name), 'gail');
+      });
+      Speech.say(TD.pick, 'gail'); nudge(7000);
     }
     /* children on stage: {kid, x, y, k}. The same drag code serves the storybook rounds and the free round. */
     function kidSvg(c, i, off) { return at(c.x, c.y, c.k * SIZE[c.kid], `<g class="it doll" data-tap="x:kid:${i}">${dressed(c.kid, s.on[c.n], off ? i : undefined)}</g>`, `id="kid${i}"`); }
     function redraw(kids, i, off) { const g = stage.querySelector('#kid' + i); g.innerHTML = `<g class="it doll" data-tap="x:kid:${i}">${dressed(kids[i].kid, s.on[kids[i].n], off ? i : undefined)}</g>`; return g.firstChild; }
-    const spot = (c, slot) => [c.x, c.y + HOME_Y[slot] * 0.98 * c.k];
+    const spot = (c, where) => { const [kx, ky, x, y] = fit(c.kid, where), a = ANCHOR[where], k = c.k * SIZE[c.kid] * DRAWN(c.kid); return [c.x + (a[0] * kx + x) * k, c.y + (a[1] * ky + y) * k]; };
     const kidAt = (kids, x, y) => kids.map((c, i) => [Math.abs(c.x - x), i]).filter(([d, i]) => d < 115 * kids[i].k && y > kids[i].y - 400 * kids[i].k && y < kids[i].y + 60).sort((a, b) => a[0] - b[0]).map(a => a[1])[0];
     const rackPiece = (id, x, y, k, i) => at(x, y, k, `<g class="it pop-in" style="animation-delay:${i * 0.05}s">${hit(92)}${icon(id)}</g>`, `data-drag="piece:${id}"`);
     const rack = (x, y, w, ht) => P(`<rect x="${x}" y="${y}" width="${w}" height="${ht}" rx="34" ${F('#b97a4a')}/>`) + `<rect x="${x + 18}" y="${y + 18}" width="${w - 36}" height="${ht - 36}" rx="22" fill="#fff6e6"/>`;
 
     function dressRound() {
-      const me = s; if (me.i >= 2) return freeRound();
+      const me = s; if (me.i >= me.who.length) return freeRound();
       const lk = me.looks[me.i], cfg = LOOK[me.lvl], need = SETS[lk].slice(0, cfg.need);
-      const kids = [{ kid: KIDS[me.i], n: me.i, x: 610, y: 945, k: 1.85 }];
+      const who = me.who[me.i], kids = [{ kid: who, n: me.i, x: 610, y: 945, k: 1.85 }], host = who !== 'gail';
       /* other pieces come from other costumes, first of all the kinds she needs */
-      const others = pickN(shuffle(Object.keys(PIECES).filter(p => !SETS[lk].includes(p) && need.some(n => PIECES[n].slot === PIECES[p].slot))), cfg.other);
+      const others = pickN(shuffle(Object.keys(PIECES).filter(p => !SETS[lk].includes(p) && need.some(n => kind(n) === kind(p)))), cfg.other);
       const items = shuffle([...need, ...others]), cols = items.length > 4 ? 3 : 2, rows = Math.ceil(items.length / cols), gx = cols === 3 ? 188 : 230, gy = rows > 2 ? 215 : 245, H = rows * gy + 50, top = 560 - H / 2;
       const pos = Object.fromEntries(items.map((id, i) => [id, [1088 + (i % cols - (cols - 1) / 2) * gx, top + 25 + gy * (Math.floor(i / cols) + 0.5)]]));
       const clear = me.lvl <= 3; /* up to level 3 the picture shows the clothes; later only the place */
       me.locked = false; me.miss = 0; me.on[me.i] = {};
-      const goal = Object.fromEntries(need.map(p => [PIECES[p].slot, p]));
-      me.tok = newScene(`${h.BACKGROUNDS.library()}${guideSvg('gail', 165, 985, 1, false)}
-        ${at(214, 352, 1, `<g class="it" data-tap="x:look"><rect x="-162" y="-155" width="324" height="324" rx="30" fill="#2a1640" opacity=".18"/><rect x="-162" y="-162" width="324" height="324" rx="30" fill="#fff"/><defs><clipPath id="pg"><rect x="-146" y="-146" width="292" height="292" rx="20"/></clipPath></defs><g clip-path="url(#pg)">${SCENE[lk]()}<g id="goal" style="opacity:${clear ? 1 : 0};transition:opacity .6s">${at(0, 138, 0.66 * SIZE[KIDS[me.i]], dressed(KIDS[me.i], goal))}</g></g></g>`)}
+      const goal = Object.fromEntries(need.map(p => [placeOf(p), p]));
+      me.tok = newScene(`${h.BACKGROUNDS.library()}${host ? guideSvg('gail', 165, 985, 1, false) : ''}
+        ${at(214, 352, 1, `<g class="it" data-tap="x:look"><rect x="-162" y="-155" width="324" height="324" rx="30" fill="#2a1640" opacity=".18"/><rect x="-162" y="-162" width="324" height="324" rx="30" fill="#fff"/><defs><clipPath id="pg"><rect x="-146" y="-146" width="292" height="292" rx="20"/></clipPath></defs><g clip-path="url(#pg)">${picture(lk)}<g id="goal" style="opacity:${clear ? 1 : 0};transition:opacity .6s">${at(0, 138, 0.66 * SIZE[who], dressed(who, goal))}</g></g></g>`)}
         ${rack(790, top, 596, H)}<g id="dolls">${kidSvg(kids[0], 0)}</g>
         <g id="rack">${items.map((id, i) => rackPiece(id, ...pos[id], cols === 3 ? 0.87 : 1.1, i)).join('')}</g>${homeBtn()}<g id="prog" transform="translate(1318 92)"></g>`, h.BG_EDGE.library);
       setProgress(me.i, 3); unpop(me.tok); SFX.whoosh();
       const showGoal = () => { const g = stage.querySelector('#goal'); if (g) g.style.opacity = 1; };
-      me.demo = () => { const p = need.find(n => me.on[me.i][PIECES[n].slot] !== n); if (!p) return null; if (!clear) showGoal(); return [pos[p], spot(kids[0], PIECES[p].slot)]; };
+      me.demo = () => { const p = need.find(n => me.on[me.i][placeOf(n)] !== n); if (!p) return null; if (!clear) showGoal(); return [pos[p], spot(kids[0], placeOf(p))]; };
       h.setTap((k, el) => { if (!live(me)) return; restart(el, 'yay'); if (k === 'look') { touched(); SFX.pop(); if (!me.locked) Speech.say(TD.looks[lk], 'gail'); } else SFX.giggle(); });
       const k0 = cols === 3 ? 0.87 : 1.1;
       h.setDrag((el, p0) => {
-        const id = el.dataset.drag.slice(6), q = PIECES[id];
+        const id = el.dataset.drag.slice(6), where = placeOf(id);
         if (!live(me) || me.locked || el.dataset.busy) return null;
         touched(); SFX.pop(); el.parentNode.appendChild(el);
         const [x0, y0] = pos[id], dx = x0 - p0.x, dy = y0 - p0.y; let x = x0, y = y0;
@@ -276,24 +345,24 @@
             touched();
             if (!moved) { put(x0, y0); return restart(el.firstChild, 'yay'); }
             if (kidAt(kids, x, y) === undefined) { SFX.soft(); return back(); }
-            const [sx, sy] = spot(kids[0], q.slot);
+            const [sx, sy] = spot(kids[0], where);
             if (need.includes(id)) {
-              el.remove(); me.on[me.i][q.slot] = id; restart(redraw(kids, 0), 'yay'); SFX.ding(); burst(sx, sy, 14, false);
-              const last = need.every(n => me.on[me.i][PIECES[n].slot] === n);
+              el.remove(); me.on[me.i][where] = id; restart(redraw(kids, 0), 'yay'); SFX.ding(); burst(sx, sy, 14, false);
+              const last = need.every(n => me.on[me.i][placeOf(n)] === n);
               Speech.say(TD.piece(id, TD.pieces[id]), 'gail').then(() => { if (last && live(me)) lookDone(me, kids); });
               if (last) { me.locked = true; clearTimeout(idle); }
               return;
             }
             /* not from this picture: it goes on for a moment, which looks silly, and comes off again */
             const was = me.on[me.i]; me.miss++; me.locked = true; el.style.display = 'none';
-            me.on[me.i] = Object.assign({}, was, { [q.slot]: id }); restart(redraw(kids, 0), 'wiggle'); SFX.giggle(); act('think', 1100);
+            me.on[me.i] = Object.assign({}, was, { [where]: id }); restart(redraw(kids, 0), 'wiggle'); SFX.giggle(); act('think', 1100);
             Speech.say(TD.silly, 'gail'); if (me.miss >= 2) showGoal();
             setTimeout(() => { if (!live(me)) return; me.on[me.i] = was; redraw(kids, 0); me.locked = false; SFX.pop(); [x, y] = [sx, sy]; back(); }, 1300);
           },
         };
       });
       act('waving', 1800);
-      if (me.i === 0) setTimeout(() => { if (live(me) && !me.locked && !Object.keys(me.on[0]).length && !stage.querySelector('.demo')) { const n = need[0]; Puzzles.showHand([pos[n], spot(kids[0], PIECES[n].slot)]); } }, 1700);
+      if (me.i === 0) setTimeout(() => { if (live(me) && !me.locked && !Object.keys(me.on[0]).length && !stage.querySelector('.demo')) { const n = need[0]; Puzzles.showHand([pos[n], spot(kids[0], placeOf(n))]); } }, 1700);
       Speech.say(me.i ? TD.looks[lk] : [...(me.lvl > 3 ? [] : [TD.intro]), TD.looks[lk]], 'gail'); nudge(9000);
     }
     async function lookDone(me, kids) {
@@ -305,28 +374,50 @@
       if (live(me)) dressRound();
     }
 
-    /* ---------- the big closet: anything goes, on both of them. Then a photo. ---------- */
-    const TABS = ['head', 'body', 'feet', 'extra'], TABICON = { head: 'crown', body: 'heroshirt', feet: 'rainboots', extra: 'sunglasses' }, TABCOL = { head: '#F7C928', body: '#5AA9E6', feet: '#4CB944', extra: '#F78FB3' };
+    /* ---------- the big closet: anything goes, in any place. Then a photo. ---------- */
+    const TABS = ['head', 'body', 'feet', 'acc', 'place'], TABCOL = { head: '#F7C928', body: '#5AA9E6', feet: '#4CB944', acc: '#F78FB3', place: '#9B5DE5' };
+    const TABICON = { head: () => icon('crown'), body: () => icon('heroshirt'), feet: () => icon('rainboots'), acc: () => icon('sunglasses'),
+      place: () => `<rect x="-78" y="-60" width="156" height="120" rx="14" fill="#fff"/><rect x="-66" y="-48" width="132" height="96" rx="6" fill="#8fd8f7"/><circle cx="36" cy="-20" r="16" fill="#F7C928"/><path d="M-66 48 L-66 18 L-24 -22 L10 20 L30 4 L66 34 L66 48Z" fill="#4CB944"/>` };
+    const ORDER = ['eyes', 'neck', 'back', 'hand'];
+    const inTab = t => t === 'place' ? PLACES : Object.keys(PIECES).filter(p => kind(p) === t).sort((a, b) => ORDER.indexOf(PIECES[a].slot) - ORDER.indexOf(PIECES[b].slot));
+    const hostIn = (me, x, k) => me.who.includes('gail') ? '' : guideSvg('gail', x, 985, k, false);
     function freeRound() {
-      const me = s, kids = [{ kid: 'mari', n: 0, x: 375, y: 960, k: 1.42 }, { kid: 'maxi', n: 1, x: 680, y: 955, k: 1.42 }];
-      let tab = 'body', pos = {};
+      const me = s, two = me.who.length > 1, kids = me.who.map((w, i) => ({ kid: w, n: i, x: two ? [385, 685][i] : 530, y: 958, k: two ? 1.42 : 1.7 }));
+      let tab = 'body', pos = {}; const page = { head: 0, body: 0, feet: 0, acc: 0, place: 0 };
       me.locked = false;
-      me.tok = newScene(`${h.BACKGROUNDS.library()}${guideSvg('gail', 128, 985, 0.9, false)}${rack(846, 160, 540, 700)}
-        <g id="tabs"></g><g id="dolls">${kids.map((c, i) => kidSvg(c, i, true)).join('')}</g><g id="rack"></g>
-        ${place(1116, 925, 1, `<g class="pulse">${hit(88)}${candy(62, '#F25F8B', '<rect x="-36" y="-20" width="72" height="50" rx="10" fill="#fff"/><path d="M-16 -20 L-9 -33 L9 -33 L16 -20Z" fill="#fff"/><circle cy="5" r="17" fill="#F25F8B"/><circle cy="5" r="9" fill="#fff"/>')}</g>`, 'data-tap="x:photo"')}
-        ${homeBtn()}<g id="prog" transform="translate(1318 92)"></g>`, h.BG_EDGE.library);
-      setProgress(2, 3); SFX.whoosh(); act('waving', 1800);
+      me.tok = newScene(`<g id="place">${placeArt(me.place)}</g>${hostIn(me, 128, 0.9)}${rack(846, 160, 540, 700)}
+        <g id="tabs"></g><g id="dolls">${kids.map((c, i) => kidSvg(c, i, true)).join('')}</g><g id="rack"></g><g id="more"></g>
+        ${place(1030, 930, 1, `<g class="pulse">${hit(85)}${candy(60, '#F25F8B', '<rect x="-36" y="-20" width="72" height="50" rx="10" fill="#fff"/><path d="M-16 -20 L-9 -33 L9 -33 L16 -20Z" fill="#fff"/><circle cy="5" r="17" fill="#F25F8B"/><circle cy="5" r="9" fill="#fff"/>')}</g>`, 'data-tap="x:photo"')}
+        ${homeBtn()}<g id="prog" transform="translate(1318 92)"></g>`, placeEdge(me.place));
+      setProgress(me.i, me.i + 1); SFX.whoosh(); act('waving', 1800);
       const fill = () => {
-        stage.querySelector('#tabs').innerHTML = TABS.map((t, i) => at(923 + i * 129, 232, t === tab ? 1 : 0.86, `<g class="it" data-tap="x:tab:${t}">${hit(64)}<circle r="58" fill="${TABCOL[t]}" stroke="${t === tab ? INK : '#fff'}" stroke-width="6"/>${at(0, 0, 0.48, icon(TABICON[t]))}</g>`)).join('');
-        const ids = Object.keys(PIECES).filter(p => PIECES[p].slot === tab), gy = 178;
-        pos = Object.fromEntries(ids.map((id, i) => [id, [1116 + (i % 3 - 1) * 170, 392 + gy * Math.floor(i / 3)]]));
-        stage.querySelector('#rack').innerHTML = ids.map((id, i) => rackPiece(id, ...pos[id], 0.86, i)).join(''); unpop(me.tok);
+        const all = inTab(tab), per = tab === 'place' ? 6 : 9, pages = Math.ceil(all.length / per), ids = all.slice(page[tab] * per, (page[tab] + 1) * per);
+        stage.querySelector('#tabs').innerHTML = TABS.map((t, i) => at(908 + i * 104, 232, t === tab ? 1 : 0.86, `<g class="it" data-tap="x:tab:${t}">${hit(54)}<circle r="49" fill="${TABCOL[t]}" stroke="${t === tab ? INK : '#fff'}" stroke-width="6"/>${at(0, 0, 0.4, TABICON[t]())}</g>`)).join('');
+        if (tab === 'place') {
+          pos = {};
+          stage.querySelector('#rack').innerHTML = ids.map((id, i) => at(1116 + (i % 2 ? 122 : -122), 384 + Math.floor(i / 2) * 166, 0.76, `<g class="it pop-in" data-tap="x:place:${id}" style="animation-delay:${i * 0.05}s"><rect x="-152" y="-100" width="304" height="200" rx="28" fill="${id === me.place ? '#4CB944' : '#fff'}"/><rect x="-152" y="-100" width="304" height="200" rx="28" fill="none" stroke="${id === me.place ? '#2f8a3a' : '#d9c3a6'}" stroke-width="5"/><clipPath id="th${id}"><rect x="-138" y="-86" width="276" height="172" rx="18"/></clipPath><g clip-path="url(#th${id})"><g pointer-events="none">${thumb(id)}</g></g></g>`)).join('');
+        } else {
+          pos = Object.fromEntries(ids.map((id, i) => [id, [1116 + (i % 3 - 1) * 170, 384 + 166 * Math.floor(i / 3)]]));
+          stage.querySelector('#rack').innerHTML = ids.map((id, i) => rackPiece(id, ...pos[id], 0.82, i)).join('');
+        }
+        stage.querySelector('#more').innerHTML = pages < 2 ? '' : Array.from({ length: pages }, (_, i) => `<circle cx="${1116 + (i - (pages - 1) / 2) * 30}" cy="822" r="${i === page[tab] ? 9 : 6}" fill="${i === page[tab] ? TABCOL[tab] : '#d9c3a6'}"/>`).join('') + place(1230, 930, 1, `${hit(85)}${candy(60, '#F58A2A', '<path d="M-24 0 L18 0 M0 -24 L24 0 L0 24" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>')}`, 'data-tap="x:next"');
+        unpop(me.tok);
       };
       fill();
-      me.demo = () => { const id = Object.keys(pos).find(p => !me.on.some(o => Object.values(o).includes(p))); return id && [pos[id], spot(kids[1], PIECES[id].slot)]; };
+      me.demo = () => { const id = Object.keys(pos).find(p => !me.on.some(o => Object.values(o).includes(p))); return id ? [pos[id], spot(kids[kids.length - 1], placeOf(id))] : tab === 'place' ? [[994, 384]] : null; };
       h.setTap((k, el) => {
         if (!live(me) || me.locked) return; touched();
         if (k.startsWith('tab:')) { tab = k.slice(4); SFX.pop(); return fill(); }
+        if (k === 'next') { page[tab] = (page[tab] + 1) % Math.ceil(inTab(tab).length / (tab === 'place' ? 6 : 9)); SFX.swoosh(); return fill(); }
+        if (k.startsWith('place:')) {
+          const id = k.slice(6), same = me.place === id; me.place = id; SFX.sparkle();
+          if (!same) {
+            const g = stage.querySelector('#place'); g.innerHTML = placeArt(id); h.groundShadows(g); anim(g, [{ opacity: 0.2 }, { opacity: 1 }], { duration: 450 });
+            document.documentElement.style.background = document.body.style.background = placeEdge(id);
+            stage.querySelectorAll('.doll').forEach(d => restart(d, 'yay'));
+          }
+          fill(); return Speech.say(TD.place(id, TD.places[id]), 'gail');
+        }
         if (k === 'photo') return photo(me, kids);
         restart(el, 'yay'); SFX.giggle();
       });
@@ -337,7 +428,7 @@
         touched(); SFX.pop();
         /* the piece in her hand is a copy; the rack always keeps one */
         let g = null, x = p0.x, y = p0.y;
-        const lift = () => { if (off) { delete me.on[kids[from].n][q.slot]; redraw(kids, from, true); } g = svgEl(`<g pointer-events="none">${icon(id)}</g>`, stage); };
+        const lift = () => { if (off) { delete me.on[kids[from].n][a[2]]; redraw(kids, from, true); } g = svgEl(`<g pointer-events="none">${icon(id)}</g>`, stage); };
         const put = () => g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.05)`);
         return {
           move(p) { if (!g) lift(); x = p.x; y = p.y; put(); },
@@ -346,7 +437,10 @@
             if (!moved) { const t = off ? stage.querySelector(`#kid${from} .doll`) : el.firstChild; SFX.giggle(); return t && restart(t, 'yay'); }
             const i = kidAt(kids, x, y);
             if (i === undefined) return off ? SFX.whoosh() : SFX.soft(); /* off she takes it */
-            me.on[kids[i].n][q.slot] = id; restart(redraw(kids, i, true), 'yay'); SFX.ding(); burst(...spot(kids[i], q.slot), 12, false);
+            /* things to hold go in the nearer hand, or in the other one if that is free */
+            const on = me.on[kids[i].n]; let where = placeOf(id);
+            if (q.slot === 'hand') { const [near, far] = x < kids[i].x ? ['handL', 'handR'] : ['handR', 'handL']; where = on[near] && !on[far] ? far : near; }
+            on[where] = id; restart(redraw(kids, i, true), 'yay'); SFX.ding(); burst(...spot(kids[i], where), 12, false);
             Speech.say(TD.piece(id, TD.pieces[id]), 'gail');
           },
         };
@@ -354,22 +448,22 @@
       Speech.say(TD.free, 'gail'); nudge(12000);
     }
     async function photo(me, kids) {
-      me.locked = true; clearTimeout(idle); noDemo(); h.setDrag(null); me.i = 3;
+      me.locked = true; clearTimeout(idle); noDemo(); h.setDrag(null); const done = me.i + 1;
       await Promise.all([Speech.say(TD.photo, 'gail'), wait(700)]); if (!live(me)) return;
       SFX.tick(6); SFX.pop();
-      const pair = kids.map((c, i) => at(i ? 118 : -118, 232, 1.02 * SIZE[c.kid], dressed(c.kid, me.on[c.n]))).join('');
-      const g = svgEl(`<rect x="-200" y="-300" width="1800" height="1600" fill="#2a1640" opacity=".45"/><g transform="translate(700 490)"><g class="snap"><g transform="rotate(-3)"><rect x="-330" y="-330" width="660" height="720" rx="16" fill="#fff"/><defs><clipPath id="ph"><rect x="-300" y="-300" width="600" height="580" rx="8"/></clipPath></defs><g clip-path="url(#ph)"><rect x="-300" y="-300" width="600" height="580" fill="#ffe3a8"/><circle r="260" cy="-20" fill="#fff3cf"/><rect x="-300" y="190" width="600" height="100" fill="#f0b98a"/>${pair}</g>${at(0, 336, 0.3, A.heart('#F25F8B'))}</g></g></g><rect class="flash" x="-200" y="-300" width="1800" height="1600" fill="#fff" pointer-events="none"/>`, stage);
+      const pair = kids.map((c, i) => at(kids.length < 2 ? 0 : i ? 132 : -132, 236, 1.02 * SIZE[c.kid], dressed(c.kid, me.on[c.n]))).join('');
+      const g = svgEl(`<rect x="-200" y="-300" width="1800" height="1600" fill="#2a1640" opacity=".45"/><g transform="translate(700 490)"><g class="snap"><g transform="rotate(-3)"><rect x="-330" y="-330" width="660" height="720" rx="16" fill="#fff"/><defs><clipPath id="ph"><rect x="-300" y="-300" width="600" height="580" rx="8"/></clipPath></defs><g clip-path="url(#ph)">${at(-406, -321, 0.58, placeArt(me.place))}${pair}</g>${at(0, 336, 0.3, A.heart('#F25F8B'))}</g></g></g><rect class="flash" x="-200" y="-300" width="1800" height="1600" fill="#fff" pointer-events="none"/>`, stage);
       anim(g.querySelector('.flash'), [{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: 'forwards' });
       anim(g.querySelector('.snap'), [{ transform: 'scale(.7)' }, { transform: 'scale(1.04)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: 600 });
       setTimeout(() => { if (live(me)) { SFX.yay(); burst(700, 250); } }, 500);
       await Promise.all([Speech.say(TD.end, 'gail'), wait(3400)]); if (!live(me)) return;
-      flyStar(700, 400, () => { if (live(me)) { setProgress(3, 3); bumpJar(); } });
-      g.remove(); ['#tabs', '#rack', '[data-tap="x:photo"]'].forEach(z => { const e = stage.querySelector(z); if (e) e.remove(); });
-      saveLevel('dress', 2); progress.stickers.library = (progress.stickers.library || 0) + 1; saveProgress();
+      flyStar(700, 400, () => { if (live(me)) { setProgress(done, done); bumpJar(); } });
+      if (!me.free) saveLevel('dress', me.who.length);
+      progress.stickers.library = (progress.stickers.library || 0) + 1; saveProgress();
       /* they stand to the side, still dressed, while she picks a sticker */
-      me.tok = newScene(`${h.BACKGROUNDS.library()}${guideSvg('gail', 150, 985, 1, false)}${kids.map((c, i) => at(350 + i * 165, 990, 0.82 * SIZE[c.kid], `<g class="it guide dance">${dressed(c.kid, me.on[c.n])}</g>`)).join('')}${homeBtn()}<g id="prog" transform="translate(1318 92)"></g>`, h.BG_EDGE.library);
-      setProgress(3, 3); balloonParty(me.tok); SFX.yay(); Speech.say(SHARED.pickSticker, 'gail');
-      await Stickers.reward('library', me.tok, 900, 440, null, { go: dress, icon: at(0, 0, 0.5, icon('crown')) });
+      me.tok = newScene(`${placeArt(me.place)}${hostIn(me, 130, 0.9)}${kids.map((c, i) => at(330 + i * 200, 990, 0.82 * SIZE[c.kid], `<g class="it guide dance">${dressed(c.kid, me.on[c.n])}</g>`)).join('')}${homeBtn()}<g id="prog" transform="translate(1318 92)"></g>`, placeEdge(me.place));
+      setProgress(done, done); balloonParty(me.tok); SFX.yay(); Speech.say(SHARED.pickSticker, 'gail');
+      await Stickers.reward('library', me.tok, 920, 440, null, { go: me.free ? closet : dress, icon: at(0, 0, 0.5, icon('crown')) });
       if (live(me)) Speech.say(GENERIC.sticker, 'gail');
     }
 
@@ -384,7 +478,8 @@
       ],
       library: [
         ['things', LOCATIONS.library.things, '#efe3ff', () => at(-70, -84, 0.72, A.letter('A', '#E8453C')) + at(72, -80, 0.72, A.letter('B', '#3A7BE0')) + at(0, 28, 0.78, A.letter('M', '#9B5DE5'))],
-        ['dress', TD.name, '#fff0c9', () => at(-74, 88, 0.62 * SIZE.mari, dressed('mari', { head: 'crown', body: 'gown', feet: 'slippers' })) + at(76, 88, 0.62, dressed('maxi', { head: 'piratehat', body: 'piratevest', feet: 'pirateboots', extra: 'eyepatch' })), dress],
+        ['dress', TD.name, '#fff0c9', () => at(-74, 88, 0.62 * SIZE.mari, dressed('mari', { head: 'crown', body: 'gown', feet: 'slippers' })) + at(76, 88, 0.62, dressed('maxi', { head: 'piratehat', body: 'piratevest', feet: 'pirateboots', eyes: 'eyepatch' })), dress],
+        ['closet', TD.closet, '#e6f7d6', () => at(-80, 88, 0.6 * SIZE.mari, dressed('mari', { head: 'flowercrown', body: 'flowerdress', feet: 'petalshoes', back: 'wings', eyes: 'starglasses', handL: 'balloon' })) + at(84, 88, 0.6, dressed('mommy', { head: 'chefhat', body: 'heroshirt', feet: 'rainboots', back: 'cape' })), closet],
       ],
       farm: [
         ['things', LOCATIONS.farm.things, '#fff0c9', () => at(-72, -88, 0.62, A.cow()) + at(74, -88, 0.62, A.pig()) + at(-66, 34, 0.62, A.duck()) + at(74, 30, 0.6, A.horse())],
@@ -415,6 +510,6 @@
       Speech.say([...L.greet, SHARED.pickGame], L.hide ? L.hide.host : who);
     }
 
-    return { menu, tidy, dress, PIECES, SETS, dressed, state: () => s };
+    return { menu, tidy, dress, closet, PIECES, SETS, PLACES, WHO, placeArt, picture, icon, dressed, state: () => s };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

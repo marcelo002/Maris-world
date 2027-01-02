@@ -1,6 +1,6 @@
 # Nana Gail's lines for Mari's World
 
-146 lines. Start with the Story and Cheers sections; they are heard most often.
+215 lines. Start with the Story and Cheers sections; they are heard most often.
 
 ## Story Tree Library (Biblioteca da Árvore)
 
@@ -136,10 +136,57 @@
 | 7 | `gail/dress.pirate` | Let's dress up like a pirate! | Vamos nos vestir de pirata! |
 | 8 | `gail/dress.space` | Let's dress up like an astronaut! | Vamos nos vestir de astronauta! |
 | 9 | `gail/dress.fire` | Let's dress up like a firefighter! | Vamos nos vestir de bombeiro! |
-| 10 | `gail/dress.silly` | That's silly! Let's try another one. | Que engraçado! Vamos tentar outro. |
-| 11 | `gail/dress.free` | Now you choose! Put on anything you like! | Agora você escolhe! Pode vestir o que quiser! |
-| 12 | `gail/dress.photo` | Say cheese! | Digam xis! |
-| 13 | `gail/dress.end` | You both look wonderful! | Vocês estão lindos! |
+| 10 | `gail/dress.doctor` | Let's dress up like a doctor! | Vamos nos vestir de médico! |
+| 11 | `gail/dress.chef` | Let's dress up like a chef! | Vamos nos vestir de cozinheiro! |
+| 12 | `gail/dress.ballet` | Let's dress up for the ballet! | Vamos nos vestir para o balé! |
+| 13 | `gail/dress.dino` | Let's dress up like a dinosaur! | Vamos nos vestir de dinossauro! |
+| 14 | `gail/dress.butterfly` | Let's dress up like a butterfly! | Vamos nos vestir de borboleta! |
+| 15 | `gail/dress.soccer` | Let's get dressed for soccer! | Vamos nos vestir para o futebol! |
+| 16 | `gail/dress.silly` | That's silly! Let's try another one. | Que engraçado! Vamos tentar outro. |
+| 17 | `gail/dress.free` | Now you choose! Put on anything you like! | Agora você escolhe! Pode vestir o que quiser! |
+| 18 | `gail/dress.photo` | Say cheese! | Digam xis! |
+| 19 | `gail/dress.end` | What a beautiful picture! | Que foto linda! |
+| 20 | `gail/dress.pick` | Who do you want to dress up? | Quem você quer vestir? |
+
+### Dress up: who Mari picks
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `gail/dress.who.mommy` | Mommy! | Mamãe! |
+| 2 | `gail/dress.who.daddy` | Daddy! | Papai! |
+| 3 | `gail/dress.who.maxi` | Maxi! | Maxi! |
+| 4 | `gail/dress.who.nana` | Nana! | Nana! |
+| 5 | `gail/dress.who.papa` | Papa! | Papa! |
+| 6 | `gail/dress.who.gail` | Nana Gail! | Nana Gail! |
+| 7 | `gail/dress.who.spera` | Nana Spera! | Nana Spera! |
+| 8 | `gail/dress.who.mimi` | Mimi! | Mimi! |
+| 9 | `gail/dress.who.grandpa` | Grandpa! | Vovô! |
+| 10 | `gail/dress.who.paulo` | Uncle Paulo! | Tio Paulo! |
+| 11 | `gail/dress.who.aimee` | Aunt Aimee! | Tia Aimee! |
+| 12 | `gail/dress.who.mari` | Mari! | Mari! |
+
+### Dress up: the places
+
+| # | File name | English | Português |
+| --- | --- | --- | --- |
+| 1 | `gail/dress.place.rain` | A rainy day! | Um dia de chuva! |
+| 2 | `gail/dress.place.snow` | The snow! | A neve! |
+| 3 | `gail/dress.place.beach` | The beach! | A praia! |
+| 4 | `gail/dress.place.royal` | The castle! | O castelo! |
+| 5 | `gail/dress.place.pirate` | The pirate ship! | O navio pirata! |
+| 6 | `gail/dress.place.space` | Outer space! | O espaço! |
+| 7 | `gail/dress.place.fire` | The fire station! | Os bombeiros! |
+| 8 | `gail/dress.place.doctor` | The doctor's office! | O consultório! |
+| 9 | `gail/dress.place.chef` | The kitchen! | A cozinha! |
+| 10 | `gail/dress.place.ballet` | The stage! | O palco! |
+| 11 | `gail/dress.place.dino` | Dinosaur land! | A terra dos dinossauros! |
+| 12 | `gail/dress.place.butterfly` | The flower field! | O campo de flores! |
+| 13 | `gail/dress.place.soccer` | The soccer field! | O campo de futebol! |
+| 14 | `gail/dress.place.house` | Mari's House! | A casa da Mari! |
+| 15 | `gail/dress.place.farm` | The farm! | A fazenda! |
+| 16 | `gail/dress.place.park` | The park! | O parque! |
+| 17 | `gail/dress.place.lake` | The fishing dock! | O píer de pesca! |
+| 18 | `gail/dress.place.garden` | The garden! | O jardim! |
 
 ### Dress up: what Mari puts on
 
@@ -177,6 +224,38 @@
 | 30 | `gail/dress.piece.partyhat` | Party hat! | Chapéu de festa! |
 | 31 | `gail/dress.piece.heroshirt` | Superhero shirt! | Camisa de super-herói! |
 | 32 | `gail/dress.piece.cape` | Superhero cape! | Capa de super-herói! |
+| 33 | `gail/dress.piece.doctorcap` | Doctor hat! | Touca de médico! |
+| 34 | `gail/dress.piece.doctorcoat` | Doctor coat! | Jaleco de médico! |
+| 35 | `gail/dress.piece.clogs` | White shoes! | Sapatos brancos! |
+| 36 | `gail/dress.piece.stethoscope` | Stethoscope! | Estetoscópio! |
+| 37 | `gail/dress.piece.chefhat` | Chef hat! | Chapéu de cozinheiro! |
+| 38 | `gail/dress.piece.chefjacket` | Chef jacket! | Roupa de cozinheiro! |
+| 39 | `gail/dress.piece.kitchenshoes` | Kitchen shoes! | Sapatos de cozinha! |
+| 40 | `gail/dress.piece.woodspoon` | Wooden spoon! | Colher de pau! |
+| 41 | `gail/dress.piece.tiara` | Tiara! | Tiara! |
+| 42 | `gail/dress.piece.tutu` | Tutu! | Tutu! |
+| 43 | `gail/dress.piece.balletshoes` | Ballet shoes! | Sapatilhas de balé! |
+| 44 | `gail/dress.piece.ribbon` | Ribbon! | Fita! |
+| 45 | `gail/dress.piece.dinohood` | Dinosaur hat! | Chapéu de dinossauro! |
+| 46 | `gail/dress.piece.dinosuit` | Dinosaur suit! | Roupa de dinossauro! |
+| 47 | `gail/dress.piece.dinofeet` | Dinosaur feet! | Pés de dinossauro! |
+| 48 | `gail/dress.piece.dinotail` | Dinosaur tail! | Rabo de dinossauro! |
+| 49 | `gail/dress.piece.antennae` | Butterfly antennae! | Antenas de borboleta! |
+| 50 | `gail/dress.piece.flowerdress` | Flower dress! | Vestido de flores! |
+| 51 | `gail/dress.piece.petalshoes` | Flower shoes! | Sapatos de flor! |
+| 52 | `gail/dress.piece.wings` | Butterfly wings! | Asas de borboleta! |
+| 53 | `gail/dress.piece.sweatband` | Headband! | Faixa de cabelo! |
+| 54 | `gail/dress.piece.jersey` | Soccer shirt! | Camisa de futebol! |
+| 55 | `gail/dress.piece.soccershoes` | Soccer shoes! | Chuteiras! |
+| 56 | `gail/dress.piece.ball` | Ball! | Bola! |
+| 57 | `gail/dress.piece.flowercrown` | Flower crown! | Coroa de flores! |
+| 58 | `gail/dress.piece.starglasses` | Star glasses! | Óculos de estrela! |
+| 59 | `gail/dress.piece.beads` | Necklace! | Colar! |
+| 60 | `gail/dress.piece.bowtie` | Bow tie! | Gravata borboleta! |
+| 61 | `gail/dress.piece.backpack` | Backpack! | Mochila! |
+| 62 | `gail/dress.piece.teddy` | Teddy bear! | Ursinho! |
+| 63 | `gail/dress.piece.balloon` | Balloon! | Balão! |
+| 64 | `gail/dress.piece.bouquet` | Flowers! | Flores! |
 
 ## Cheers and hints (used everywhere)
 

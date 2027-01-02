@@ -39,7 +39,7 @@ function allLines() {
         L.items.forEach(it => { add(N29.map(n => P.alongDone(it, n)), N29.map(n => P.count(it, n)), L.digits.map(n => P.countHint(it, n))); });
         break;
       case 'library': add(L.letters.map(P.and), 'MARI'.split('').map(P.name), L.letters.map(P.find), L.letters.map(x => thats(L.letterName(x))));
-        { const W = L.dress; add(W.intro, Object.values(W.looks), Object.entries(W.pieces).map(([k, p]) => W.piece(k, p)), W.silly, W.free, W.photo, W.end); }
+        { const W = L.dress; add(W.intro, Object.values(W.looks), Object.entries(W.pieces).map(([k, p]) => W.piece(k, p)), W.silly, W.free, W.photo, W.end, W.pick, Object.keys(GUIDES).map(g => W.who(g, GUIDES[g].name)), Object.entries(W.places).map(([k, p]) => W.place(k, p))); }
         break;
       case 'park': add(L.colors.map(P.and), L.colors.map(P.color), ['big', 'little'].map(P.size), L.colors.map(c => thats({ en: `${COLORS[c].en} balloon`, pt: `balão ${COLORS[c].pt.m}`, g: 'm' }))); break;
       case 'garden': add([...L.shapes, ...L.bugs].map(P.and), L.shapes.map(P.shape), L.bugs.map(P.bug), [...L.shapes, ...L.bugs].map(thats)); break;

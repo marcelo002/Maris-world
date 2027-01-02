@@ -47,7 +47,9 @@ function linesFor(L) {
     sec.push(['Letter puzzles', [SHARED.next, SHARED.missing]]);
     sec.push(['When Mari taps another letter', L.letters.map(x => GENERIC.thats(L.letterName(x), x))]);
     const W = L.dress;
-    sec.push(['Dress up', [SHARED.pickGame, W.intro, ...Object.values(W.looks), W.silly, W.free, W.photo, W.end]]);
+    sec.push(['Dress up', [SHARED.pickGame, W.intro, ...Object.values(W.looks), W.silly, W.free, W.photo, W.end, W.pick]]);
+    sec.push(['Dress up: who Mari picks', Object.keys(GUIDES).map(g => W.who(g, GUIDES[g].name))]);
+    sec.push(['Dress up: the places', Object.entries(W.places).map(([k, p]) => W.place(k, p))]);
     sec.push(['Dress up: what Mari puts on', Object.entries(W.pieces).map(([k, p]) => W.piece(k, p))]);
   }
   if (L.id === 'park') {
