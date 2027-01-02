@@ -71,7 +71,7 @@
     count: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ id: 'count.' + n, en: cap(NUM.en[n]) + '!', pt: cap(NUM.m[n]) + '!' })),
   };
 
-  /* hiding places at Mari's House */
+  /* hiding places. First the ones at Mari's House */
   const HIDE_PLACES = {
     curtain: { en: 'behind the curtain', pt: 'atrás da cortina' },
     door: { en: 'behind the door', pt: 'atrás da porta' },
@@ -91,7 +91,42 @@
     chair: { en: 'behind the armchair', pt: 'atrás da poltrona' },
     kennel: { en: 'behind the doghouse', pt: 'atrás da casinha do cachorro' },
     barrow: { en: 'behind the wheelbarrow', pt: 'atrás do carrinho de mão' },
+    /* at the farm */
+    barndoor: { en: 'behind the barn door', pt: 'atrás da porta do celeiro' },
+    hay: { en: 'behind the hay', pt: 'atrás do feno' },
+    corn: { en: 'behind the corn', pt: 'atrás do milho' },
+    pumpkin: { en: 'behind the giant pumpkin', pt: 'atrás da abóbora gigante' },
+    sunflowers: { en: 'behind the sunflowers', pt: 'atrás dos girassóis' },
+    crates: { en: 'behind the apple crates', pt: 'atrás das caixas de maçã' },
+    coop: { en: 'behind the chicken coop', pt: 'atrás do galinheiro' },
+    sheep: { en: 'behind the fluffy sheep', pt: 'atrás da ovelha fofinha' },
+    barrel: { en: 'behind the barrel', pt: 'atrás do barril' },
+    /* at the beach */
+    hut: { en: 'inside the beach hut', pt: 'dentro da cabana de praia' },
+    palm: { en: 'behind the palm tree', pt: 'atrás do coqueiro' },
+    boat: { en: 'behind the boat', pt: 'atrás do barco' },
+    surf: { en: 'behind the surfboards', pt: 'atrás das pranchas de surfe' },
+    towel: { en: 'behind the beach towel', pt: 'atrás da toalha de praia' },
+    bigball: { en: 'behind the giant ball', pt: 'atrás da bola gigante' },
+    cart: { en: 'behind the ice cream cart', pt: 'atrás do carrinho de sorvete' },
+    rock: { en: 'behind the big rock', pt: 'atrás da pedra grande' },
+    parasol: { en: 'behind the beach umbrella', pt: 'atrás do guarda-sol' },
+    castle: { en: 'behind the sandcastle', pt: 'atrás do castelo de areia' },
+    shell: { en: 'behind the giant shell', pt: 'atrás da concha gigante' },
+    /* at the park */
+    slide: { en: 'behind the slide', pt: 'atrás do escorregador' },
+    tunnel: { en: 'inside the tunnel', pt: 'dentro do túnel' },
+    playhouse: { en: 'inside the playhouse', pt: 'dentro da casinha' },
+    bench: { en: 'behind the bench', pt: 'atrás do banco' },
+    balloons: { en: 'behind the balloons', pt: 'atrás dos balões' },
+    log: { en: 'behind the log', pt: 'atrás do tronco' },
+    toadstool: { en: 'behind the giant mushroom', pt: 'atrás do cogumelo gigante' },
   };
+
+  /* hide and seek: who can hide. The host of a place looks with Mari, so they never hide there.
+     Grandpa is left out on purpose, so nobody asks where he is. */
+  const HIDERS = ['mommy', 'daddy', 'maxi', 'nana', 'papa', 'gail', 'spera', 'mimi', 'paulo', 'aimee'];
+  const hideWith = host => ({ host, hiders: HIDERS.filter(w => w !== host) });
 
   const LOCATIONS = {
     house: {
@@ -119,17 +154,17 @@
         color: (it, c) => ({ id: `house.color.${it.id}.${c}`, en: `Tap the ${COLORS[c].en} ${it.en}!`, pt: `Toque ${na(it.g)} ${it.pt} ${COLORS[c].pt[it.g]}!` }),
         use: it => ({ id: `house.use.${it.id}`, en: it.use.en, pt: it.use.pt }),
       },
-      /* hide and seek (see hideseek.js). hiders: who can hide. Grandpa is left out on purpose, so nobody asks where he is. */
+      /* hide and seek (see hideseek.js). The words here are used at every place. */
       hide: {
         name: { en: 'Hide and seek', pt: 'Esconde-esconde' },
-        hiders: ['daddy', 'maxi', 'nana', 'papa', 'gail', 'spera', 'mimi', 'paulo', 'aimee'],
+        ...hideWith('mommy'), everybody: HIDERS,
         places: HIDE_PLACES,
         intro: { id: 'hide.intro', en: "Everybody is going to hide! Cover your eyes and count with me.", pt: 'Todo mundo vai se esconder! Feche os olhos e conte comigo.' },
         ready: { id: 'hide.ready', en: 'Ready or not, here we come!', pt: 'Prontos ou não, lá vamos nós!' },
         nobody: { id: 'hide.nobody', en: 'Nobody here!', pt: 'Não tem ninguém aqui!' },
         all: { id: 'hide.all', en: 'You found everybody!', pt: 'Você achou todo mundo!' },
         end: { id: 'hide.end', en: 'You are so good at hide and seek, Mari!', pt: 'Você é ótima no esconde-esconde, Mari!' },
-        found: w => ({ id: `hide.found.${w}`, en: `You found ${GUIDES[w].name.en}!`, pt: `Você achou ${art(GUIDES[w].g)} ${GUIDES[w].name.pt.replace(/^(Papai|Tio|Tia)/, x => x.toLowerCase())}!` }),
+        found: w => ({ id: `hide.found.${w}`, en: `You found ${GUIDES[w].name.en}!`, pt: `Você achou ${art(GUIDES[w].g)} ${GUIDES[w].name.pt.replace(/^(Mamãe|Papai|Tio|Tia)/, x => x.toLowerCase())}!` }),
         at: p => ({ id: `hide.at.${p}`, en: cap(HIDE_PLACES[p].en) + '!', pt: cap(HIDE_PLACES[p].pt) + '!' }),
         look: p => ({ id: `hide.look.${p}`, en: `Look ${HIDE_PLACES[p].en}!`, pt: `Olha ${HIDE_PLACES[p].pt}!` }),
       },
@@ -151,7 +186,7 @@
 
     farm: {
       id: 'farm', name: { en: 'Sunny Farm', pt: 'Fazenda do Sol' }, to: { en: "Let's go to the farm!", pt: 'Vamos para a fazenda!' },
-      guides: ['nana', 'papa'], sticker: { art: 'cow' },
+      guides: ['nana', 'papa'], sticker: { art: 'cow' }, menu: true, things: { en: 'Find animals', pt: 'Achar bichinhos' }, hide: hideWith('nana'),
       greet: [
         { id: 'farm.greet.nana', who: 'nana', en: "Hi Mari! It's Nana!", pt: 'Oi Mari! É a Nana!' },
         { id: 'farm.greet.papa', who: 'papa', en: 'And Papa! Welcome to the farm!', pt: 'E o Papa! Bem-vinda à fazenda!' },
@@ -250,7 +285,7 @@
 
     park: {
       id: 'park', name: { en: 'Balloon Park', pt: 'Parque dos Balões' }, to: { en: "Let's go to the park!", pt: 'Vamos para o parque!' },
-      guides: ['maxi'], sticker: { art: 'balloon' },
+      guides: ['maxi'], sticker: { art: 'balloon' }, menu: true, things: { en: 'Catch balloons', pt: 'Pegar balões' }, hide: hideWith('maxi'),
       greet: [{ id: 'park.greet', en: "Hi Mari! It's Maxi!", pt: 'Oi Mari! Sou eu, o Maxi!' }],
       setup: [{ id: 'park.setup', en: "The balloons are flying away. Let's catch them!", pt: 'Os balões estão voando. Vamos pegar eles!' }],
       end: [{ id: 'park.end', en: 'We caught all the balloons! Hooray!', pt: 'Pegamos todos os balões! Viva!' }],
@@ -296,7 +331,7 @@
 
     beach: {
       id: 'beach', name: { en: 'Sunny Beach', pt: 'Praia do Sol' }, to: { en: "Let's go to the beach!", pt: 'Vamos para a praia!' },
-      guides: ['paulo', 'aimee'], sticker: { art: 'starfish' },
+      guides: ['paulo', 'aimee'], sticker: { art: 'starfish' }, menu: true, things: { en: 'Find toys', pt: 'Achar brinquedos' }, hide: hideWith('aimee'),
       greet: [
         { id: 'beach.greet.paulo', who: 'paulo', en: "Hi Mari! It's Uncle Paulo!", pt: 'Oi Mari! É o tio Paulo!' },
         { id: 'beach.greet.aimee', who: 'aimee', en: 'And Aunt Aimee! Welcome to the beach!', pt: 'E a tia Aimee! Bem-vinda à praia!' },

@@ -97,17 +97,19 @@
         fetch('audio/' + f).then(r => (r.ok ? r.blob() : null)).then(b => { if (b) ready[f] = URL.createObjectURL(b); }).catch(() => {});
       }
     }
+    let clipNo = 0;
     function playClip(file, tok) {
       return new Promise(res => {
+        const mine = ++clipNo; /* a newer clip may take over the player before this one notices: then leave the player alone */
         let done = false;
-        const fin = ok => { if (done) return; done = true; clearTimeout(to); aud.onended = aud.onerror = null; res(ok); };
+        const fin = ok => { if (done) return; done = true; clearTimeout(to); if (mine === clipNo) aud.onended = aud.onerror = null; res(ok); };
         const to = setTimeout(() => fin(true), 15000);
         aud.onended = () => fin(true); aud.onerror = () => fin(false);
         aud.src = ready[file] || 'audio/' + file;
         aud.playbackRate = settings.rate / 0.9;
         const p = aud.play(); if (p && p.catch) p.catch(() => fin(false));
         /* done comes first: this clip may be over and the player already busy with the next one, which must not be paused */
-        const chk = setInterval(() => { if (done) clearInterval(chk); else if (tok !== token) { clearInterval(chk); aud.pause(); fin(true); } }, 100);
+        const chk = setInterval(() => { if (done) clearInterval(chk); else if (tok !== token) { clearInterval(chk); if (mine === clipNo) aud.pause(); fin(true); } }, 100);
       });
     }
     /* grown-up men (Daddy, Papa, Grandpa, Uncle Paulo) have their own clips: Michael and Alex */

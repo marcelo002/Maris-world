@@ -374,31 +374,45 @@
     }
 
     /* ==================== the menu: one big card for each game ==================== */
+    /* somebody looks out from behind a hiding place */
+    const hideCard = (id, tint, who, spot, k) => ['hide', LOCATIONS.house.hide.name, tint, () => `<g class="hidwig">${at(0, -76, 0.95, A.head(GUIDES[who].look))}</g>` + at(0, 92, k, HideSeek.SPOTS[spot].cover()), () => HideSeek.play(id)];
     const CARDS = {
       house: [
         ['things', LOCATIONS.house.things, '#ffe3ec', () => at(-70, -86, 0.62, A.hat('#3A7BE0')) + at(72, -84, 0.62, A.ball('#E8453C')) + at(-66, 34, 0.6, A.cup('#F7C928')) + at(74, 30, 0.6, A.shoe('#4CB944'))],
-        ['hide', LOCATIONS.house.hide.name, '#d6f1ff', () => `<g class="hidwig">${at(0, -76, 0.95, A.head(GUIDES.maxi.look))}</g>` + at(0, 92, 0.74, HideSeek.SPOTS.sofa.cover()), HideSeek.play],
+        hideCard('house', '#d6f1ff', 'maxi', 'sofa', 0.74),
         ['tidy', TT.name, '#e6f7d6', () => at(0, -34, 1, toyBox()), tidy],
       ],
       library: [
         ['things', LOCATIONS.library.things, '#efe3ff', () => at(-70, -84, 0.72, A.letter('A', '#E8453C')) + at(72, -80, 0.72, A.letter('B', '#3A7BE0')) + at(0, 28, 0.78, A.letter('M', '#9B5DE5'))],
         ['dress', TD.name, '#fff0c9', () => at(-74, 88, 0.62 * SIZE.mari, dressed('mari', { head: 'crown', body: 'gown', feet: 'slippers' })) + at(76, 88, 0.62, dressed('maxi', { head: 'piratehat', body: 'piratevest', feet: 'pirateboots', extra: 'eyepatch' })), dress],
       ],
+      farm: [
+        ['things', LOCATIONS.farm.things, '#fff0c9', () => at(-72, -88, 0.62, A.cow()) + at(74, -88, 0.62, A.pig()) + at(-66, 34, 0.62, A.duck()) + at(74, 30, 0.6, A.horse())],
+        hideCard('farm', '#d6f1ff', 'papa', 'hay', 0.76),
+      ],
+      beach: [
+        ['things', LOCATIONS.beach.things, '#fff0c9', () => at(-72, -88, 0.66, A.starfish('#F58A2A')) + at(74, -88, 0.62, A.beachball()) + at(-68, 32, 0.6, A.pail('#3A7BE0')) + at(74, 30, 0.62, A.crab('#E8453C'))],
+        hideCard('beach', '#d6f1ff', 'paulo', 'parasol', 0.92),
+      ],
+      park: [
+        ['things', LOCATIONS.park.things, '#ffe3ec', () => at(-84, -66, 0.8, A.balloon('#E8453C')) + at(84, -66, 0.8, A.balloon('#3A7BE0')) + at(0, -36, 0.8, A.balloon('#F7C928'))],
+        hideCard('park', '#e6f7d6', 'daddy', 'bigball', 0.66),
+      ],
     };
     let busy = false;
     function menu(id) {
       if (h.timeIsUp()) return h.bedtimeScreen();
       clearTimeout(idle); busy = false;
-      const L = LOCATIONS[id], who = L.guides[0], cards = CARDS[id], n = cards.length, k = n > 2 ? 0.79 : 1;
-      const tok = newScene(`${h.BACKGROUNDS[id]()}${guideSvg(who, n > 2 ? 160 : 190, 965, n > 2 ? 1.2 : 1.3, false)}${guideSvg('mari', n > 2 ? 345 : 400, 985, n > 2 ? 0.92 : 1, false)}
-        ${cards.map(([key, name, tint, art], i) => at((n > 2 ? 922 : 890) + (i - (n - 1) / 2) * (n > 2 ? 312 : 420), 520, k, `<g class="it pop-in" data-tap="x:${key}" style="animation-delay:${0.1 + i * 0.12}s">${hit(200)}<rect x="-185" y="-193" width="370" height="400" rx="44" fill="#2a1640" opacity=".16"/><rect x="-185" y="-200" width="370" height="400" rx="44" fill="#fff"/><rect x="-161" y="-176" width="322" height="270" rx="28" fill="${tint}"/>${art()}${pill(0, 146, langLines(name), { size: 32, pad: 6 }).replace(/<rect[^>]*>/g, '')}</g>`)).join('')}${homeBtn()}`, h.BG_EDGE[id]);
+      const L = LOCATIONS[id], who = L.guides[0], two = L.guides[1], cards = CARDS[id], n = cards.length, k = n > 2 ? 0.79 : 1;
+      const tok = newScene(`${h.BACKGROUNDS[id]()}${two ? guideSvg(who, 105, 960, 1.05, false) + guideSvg(two, 270, 975, 1.05, false) + guideSvg('mari', 415, 995, 0.85, false) : guideSvg(who, n > 2 ? 160 : 190, 965, n > 2 ? 1.2 : 1.3, false) + guideSvg('mari', n > 2 ? 345 : 400, 985, n > 2 ? 0.92 : 1, false)}
+        ${cards.map(([key, name, tint, art], i) => at((n > 2 ? 922 : two ? 945 : 890) + (i - (n - 1) / 2) * (n > 2 ? 312 : 420), 520, k, `<g class="it pop-in" data-tap="x:${key}" style="animation-delay:${0.1 + i * 0.12}s">${hit(200)}<rect x="-185" y="-193" width="370" height="400" rx="44" fill="#2a1640" opacity=".16"/><rect x="-185" y="-200" width="370" height="400" rx="44" fill="#fff"/><rect x="-161" y="-176" width="322" height="270" rx="28" fill="${tint}"/>${art()}${pill(0, 146, langLines(name), { size: 32, pad: 6 }).replace(/<rect[^>]*>/g, '')}</g>`)).join('')}${homeBtn()}`, h.BG_EDGE[id]);
       h.setTap((key, el) => {
         if (busy) return; busy = true; SFX.pop(); restart(el, 'yay');
         const go = cards.find(c => c[0] === key)[4];
         setTimeout(() => { busy = false; if (!alive(tok)) return; if (go) go(); else h.playLocation(id, 'things'); }, 180);
       });
       unpop(tok); act('waving', 2400, true);
-      Speech.say([...L.greet, SHARED.pickGame], who);
+      Speech.say([...L.greet, SHARED.pickGame], L.hide ? L.hide.host : who);
     }
 
     return { menu, tidy, dress, PIECES, SETS, dressed, state: () => s };
